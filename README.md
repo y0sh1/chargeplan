@@ -23,7 +23,7 @@ Local Home Assistant control for any car, charger, calendar, and price sensor.
 
 ## Quick start
 
-1. **Install** `custom_components/ev_charge_planner` into Home Assistant (`config/custom_components/`) and restart. HACS users can install from a GitHub mirror of this GitLab project.
+1. **Install** `custom_components/ev_charge_planner` into Home Assistant (`config/custom_components/`) and restart. HACS users can install from [y0sh1/ev-charge-planner](https://github.com/y0sh1/ev-charge-planner) on GitHub.
 2. **Add the integration** in **Settings → Devices & services → Add integration → EV Charge Planner**. Create one entry per car.
 3. **Add a calendar event** such as `Polestar 80%`. The event end time is the departure deadline.
 
@@ -356,9 +356,9 @@ Download diagnostics from the config entry. The dump includes merged configurati
 
 ### Installation notes
 
-HACS installs custom integrations from GitHub. This project is developed on GitLab:
+HACS installs custom integrations from GitHub:
 
-1. Mirror the repository to GitHub and add that mirror as a HACS custom repository of type Integration.
+1. Add [https://github.com/y0sh1/ev-charge-planner](https://github.com/y0sh1/ev-charge-planner) as a HACS custom repository of type Integration.
 2. Or copy `custom_components/ev_charge_planner/` into `config/custom_components/` and restart Home Assistant.
 
 Minimum Home Assistant version: 2024.12.0. Translations: 25 European languages (`bg`, `ca`, `cs`, `da`, `de`, `el`, `en`, `es`, `et`, `fi`, `fr`, `hr`, `hu`, `it`, `lt`, `lv`, `nb`, `nl`, `pl`, `pt`, `ro`, `sk`, `sl`, `sv`, `uk`).
@@ -368,6 +368,8 @@ Minimum Home Assistant version: 2024.12.0. Translations: 25 European languages (
 - Tests use `pytest` and `pytest-homeassistant-custom-component`.
 - Coverage includes the planner, partial-price planning, price adapters, calendar parser, solar surplus (including the `>= 0 W` clamp and unavailable PV sensor), presence, charge limit, shared charger conflict, config flow, preconditioning, boost, fail-safe, entities, and diagnostics.
 - `.gitlab-ci.yml` runs `ruff`, `pytest`, hassfest, HACS, and translation validation.
+- `.github/workflows/validate.yml` runs hassfest and HACS validation on GitHub.
+- `.github/workflows/release.yml` creates a GitHub Release when a version tag (`v*`) is pushed.
 
 ```text
 ruff check custom_components tests scripts

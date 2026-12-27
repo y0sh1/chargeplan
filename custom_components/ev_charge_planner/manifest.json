@@ -3,9 +3,9 @@
   "name": "EV Charge Planner",
   "codeowners": ["@y0sh1"],
   "config_flow": true,
-  "documentation": "https://gitlab.com/theinternets/ev-charge-planner",
+  "documentation": "https://github.com/y0sh1/ev-charge-planner",
   "iot_class": "local_polling",
-  "issue_tracker": "https://gitlab.com/theinternets/ev-charge-planner/-/issues",
+  "issue_tracker": "https://github.com/y0sh1/ev-charge-planner/issues",
   "requirements": [],
   "single_config_entry": false,
   "version": "0.1.0"
