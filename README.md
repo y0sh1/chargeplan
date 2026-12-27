@@ -2,7 +2,7 @@
 
 Home Assistant HACS custom integration for smart EV charging based on calendar deadlines, dynamic electricity prices, and opt-in solar surplus.
 
-> **Status:** Specification only. This README describes what will be built. Implementation starts after the specification is reviewed and approved. The implementation milestones in section 10 will become GitLab issues after that review.
+> **Status:** Specification approved, including preconditioning, boost override, and fail-safe. The implementation milestones in section 10 are tracked as GitLab issues in this project.
 
 ## Table of contents
 
@@ -36,6 +36,7 @@ Design goals:
 - **Vendor neutral.** Chargers, cars, price sources, and calendars are referenced by entity ID.
 - **Safe by default.** The planner only controls a charger when the configured car is at home and connected. It never fights other cars on a shared charger.
 - **Predictable.** The deadline target always wins over solar-only charging when the target would otherwise be missed.
+- **Fail-safe.** When the target cannot be reached in time, or prices are missing close to the deadline, the planner charges immediately and warns the user.
 - **Multiple cars.** One config entry per car. Several entries can share one charger.
 
 ---
@@ -120,7 +121,7 @@ Planning algorithm:
 3. Convert the energy to a charging duration with the configured charging power (or the power that follows from the configured max current and number of phases).
 4. Convert the duration to the number of required price slots, rounded up.
 5. Select the cheapest slots between now and the departure deadline. Slots can be non-contiguous.
-6. If not enough time remains before the deadline, schedule all remaining slots and report that the target may not be reached.
+6. If not enough time remains before the deadline, the fail-safe applies (see 2.9).
 7. Recalculate automatically when:
    - tomorrow's prices arrive,
    - the car SoC changes,
@@ -156,6 +157,43 @@ During a planned slot, the planner turns the charger on. Outside planned slots, 
 - **Priority:** the dynamic deadline plan takes priority over solar-only mode when solar charging alone cannot meet the calendar target on time. See section 3.
 - Home battery coordination is **not** part of v1 (see section 10).
 
+### 2.7 Preconditioning (climate before departure)
+
+Preconditioning heats or cools the cabin before departure. If the car is plugged in, the climate system can draw power from the grid instead of from the battery. This keeps the battery at the target SoC at departure.
+
+- Optional `precondition_entity`: a `switch.*`, `climate.*`, or `button.*` entity that starts preconditioning.
+  - `switch.*` / `climate.*`: the planner turns it on at the start of the preconditioning window.
+  - `button.*`: the planner presses it once at the start of the preconditioning window.
+- **Lead time:** configurable, default 20 minutes. The preconditioning window starts `lead_time` before the calendar event **end time** (the charging target deadline) and ends at that end time.
+- **Opt-in:** a `switch` entity "Preconditioning enabled" (default off).
+- **Optional calendar keyword trigger:** a configurable keyword (for example `precondition`). If set, preconditioning runs only for events whose summary or description contains that keyword. If not set, preconditioning runs for every matching charging event.
+- **Charger during preconditioning:** while the car is plugged in, the planner keeps the charger enabled during the preconditioning window, even if the target SoC is already reached. The cabin climate then draws from the grid, and the EV departs at the target SoC.
+- The charging mode is `preconditioning` when the window is active and no higher-priority charging reason applies. When the car charges for another reason during the window (for example `dynamic_planned`), the mode keeps that reason and the charging mode sensor sets the attribute `preconditioning: true`.
+- Preconditioning follows the same safety rules as charging: the car must be at home and connected, and this entry must own the charger. At the end of the window, the planner turns off a `switch.*` or `climate.*` preconditioning entity if it turned it on.
+
+### 2.8 Direct charging (boost override)
+
+- A `switch` entity "Boost / Charge now" starts immediate charging at the full configured power (max current, 3 phases if available).
+- Boost overrides the calendar schedule, the dynamic price plan, solar surplus, and negative-price charging.
+- Boost still respects the safety rules: the car must be at home and connected, this entry must own the charger, and the car charge limit applies.
+- **Boost target SoC:** configurable. Default: the current effective target SoC, or the car charge limit if there is no calendar target.
+- Boost turns off automatically when:
+  - the car is unplugged, or
+  - the car reaches the boost target SoC or the car charge limit.
+- The charging mode is `boost` while boost is active.
+
+### 2.9 Fail-safe (insufficient time or missing prices)
+
+The fail-safe makes sure the car reaches its target even when the cheap-slot plan cannot.
+
+- **Insufficient time:** if the remaining time before the calendar event end time is less than the charging time still needed to reach the effective target SoC, the planner charges immediately at full configured power.
+- **Missing prices:** if dynamic price data is unavailable or does not cover the time until the deadline, and the time until the deadline is within a configurable safety window (default 6 hours), the planner charges immediately at full configured power.
+- Outside the safety window, missing prices do not trigger the fail-safe. The planner waits for prices and recalculates when they arrive.
+- The charging mode is `failsafe` while the fail-safe is active.
+- The `binary_sensor` "Schedule warning" (`failsafe_active`) turns on, with the reason in the attribute `reason` (`insufficient_time` or `missing_prices`). The planner also logs a warning.
+- The fail-safe stops when the target SoC is reached, the car is unplugged, or the condition that triggered it clears (for example prices arrive and the cheap-slot plan is feasible again).
+- The fail-safe respects the car charge limit and the shared charger rules.
+
 ---
 
 ## 3. Control logic and priority
@@ -165,14 +203,21 @@ The coordinator evaluates the state on every relevant state change and at least 
 1. **Planner disabled** → the planner sends no charger commands. Mode: `idle`.
 2. **Charger conflict** → no charger commands. Mode: `charger_conflict`.
 3. **Car not at home** → passive, no charger commands. Mode: `away`.
-4. **Car not connected** → passive, no charger commands. Mode: `unplugged`.
-5. **Target reached** (SoC ≥ effective target) → stop charging if this entry started it. Mode: `target_reached`.
-6. **Deadline plan requires charging now** → charge at the configured max current (3 phases if available). Mode: `dynamic_planned`.
-7. **Negative-price charging enabled and price ≤ 0** → charge. Mode: `negative_price`.
-8. **Solar surplus enabled and surplus above the start threshold** → charge with surplus-matched current and phases. Mode: `solar_surplus`.
-9. **Otherwise** → stop charging if this entry started it. Mode: `idle`.
+4. **Car not connected** → passive, no charger commands. Boost turns off. Mode: `unplugged`.
+5. **Boost enabled** and boost target not reached → charge at full configured power. Mode: `boost`.
+6. **Fail-safe active** (insufficient time, or missing prices within the safety window) → charge at full configured power and turn on the schedule warning. Mode: `failsafe`.
+7. **Target reached** (SoC ≥ effective target):
+   - If the preconditioning window is active → keep the charger enabled. Mode: `preconditioning`.
+   - Otherwise → stop charging if this entry started it. Mode: `target_reached`.
+8. **Deadline plan requires charging now** → charge at the configured max current (3 phases if available). Mode: `dynamic_planned`.
+9. **Negative-price charging enabled and price ≤ 0** → charge. Mode: `negative_price`.
+10. **Solar surplus enabled and surplus above the start threshold** → charge with surplus-matched current and phases. Mode: `solar_surplus`.
+11. **Preconditioning window active** → keep the charger enabled and start preconditioning. Mode: `preconditioning`.
+12. **Otherwise** → stop charging if this entry started it. Mode: `idle`.
 
-Deadline feasibility check: before the deadline, the planner estimates whether the remaining solar and planned slots are enough. If the target is at risk, it adds the cheapest remaining slots, and rule 6 applies during those slots.
+When the preconditioning window is active and rules 5, 6, 8, 9, or 10 apply, the planner starts preconditioning and sets the attribute `preconditioning: true` on the charging mode sensor.
+
+Deadline feasibility check: before the deadline, the planner estimates whether the remaining solar and planned slots are enough. If the target is at risk, it adds the cheapest remaining slots, and rule 8 applies during those slots. If even charging continuously from now cannot reach the target in time, the fail-safe applies (rule 6).
 
 The planner only stops charging that it started itself, or charging while it owns the charger. It does not stop charging that the user started manually, unless the user enables that option.
 
@@ -192,12 +237,14 @@ All entities are created per EV config entry and grouped under one device per ca
 | Solar surplus enabled | off | Opt-in for solar surplus charging. |
 | Negative-price charging enabled | off | Charge when price ≤ 0 €/kWh. |
 | Auto-raise car charge limit enabled | off | Allow raising a writable car charge limit. |
+| Preconditioning enabled | off | Opt-in for preconditioning before departure. |
+| Boost / Charge now | off | Charge immediately at full configured power. Turns off automatically when the car is unplugged or reaches the boost target. |
 
 ### `sensor`
 
 | Entity | Values / unit | Purpose |
 | --- | --- | --- |
-| Charging mode | `idle`, `away`, `unplugged`, `dynamic_planned`, `solar_surplus`, `negative_price`, `target_reached`, `charger_conflict` | Current planner state. Attributes include warnings, such as an active car charge timer. |
+| Charging mode | `idle`, `away`, `unplugged`, `dynamic_planned`, `solar_surplus`, `negative_price`, `target_reached`, `charger_conflict`, `boost`, `failsafe`, `preconditioning` | Current planner state. Attributes include warnings, such as an active car charge timer, and `preconditioning: true` when preconditioning runs alongside charging. |
 | Next departure deadline | timestamp | End time of the next matching calendar event (the charging target deadline). |
 | Target SoC | % | Effective target for the current plan. |
 | Planned schedule | number of planned slots | Attribute `slots`: list of planned slots with start, end, and price. |
@@ -210,6 +257,7 @@ All entities are created per EV config entry and grouped under one device per ca
 | --- | --- |
 | Charge limit warning | On when the calendar target exceeds the car limit and the planner cannot raise it. Attribute `reason`. |
 | Car home and plugged in | On when this car is at home and connected. |
+| Schedule warning (`failsafe_active`) | On while the fail-safe is active. Attribute `reason`: `insufficient_time` or `missing_prices`. |
 
 ### `number`
 
@@ -217,6 +265,7 @@ All entities are created per EV config entry and grouped under one device per ca
 | --- | --- |
 | Fallback minimum SoC | Minimum SoC for the `minimum_soc` fallback. |
 | Max charging current | Upper current limit (A) that the planner may use. |
+| Boost target SoC | Target SoC for boost charging. |
 
 ### `button`
 
@@ -251,6 +300,8 @@ The config flow creates one entry per car. The options flow allows changing all 
    - Adapter (automatic, Zonneplan, Tibber, Nord Pool / ENTSO-e, generic)
    - Generic adapter fields, if selected
    - Negative-price cap SoC
+   - Fail-safe safety window for missing prices (default 6 hours)
+   - Boost target SoC (default: effective target SoC or car charge limit)
 4. **Calendar and defaults**
    - Calendar entity (`calendar.*`)
    - Optional keyword filter
@@ -264,6 +315,10 @@ The config flow creates one entry per car. The options flow allows changing all 
    - Start and stop thresholds
    - Minimum on and off durations
    - Phase-switch cooldown
+6. **Preconditioning**
+   - Optional preconditioning entity (`switch.*`, `climate.*`, or `button.*`)
+   - Lead time before the event end time (default 20 minutes)
+   - Optional preconditioning keyword
 
 The config flow validates that selected entities exist and have the expected domain. It prevents duplicate entries for the same car (same SoC sensor and charger).
 
@@ -274,7 +329,8 @@ The config flow validates that selected entities exist and have the expected dom
 - **`__init__.py`**: sets up and unloads config entries, forwards platforms, and owns the shared charger registry in `hass.data[DOMAIN]`.
 - **`coordinator.py`**: `DataUpdateCoordinator` per entry. Subscribes to state changes of the configured entities, runs the control logic in section 3, and publishes the result to the entities.
 - **`calendar_parser.py`**: reads calendar events through the `calendar.get_events` service, applies the keyword filter, and parses the target SoC and deadline.
-- **`planner.py`**: pure planning logic. Calculates energy and slots, selects the cheapest slots, and checks deadline feasibility. No Home Assistant calls, so it is easy to unit test.
+- **`planner.py`**: pure planning logic. Calculates energy and slots, selects the cheapest slots, checks deadline feasibility, and decides boost and fail-safe conditions. No Home Assistant calls, so it is easy to unit test.
+- **`preconditioning.py`**: computes the preconditioning window from the event end time and lead time, evaluates the keyword trigger, and starts or stops the preconditioning entity.
 - **`price_adapters/`**: one module per price source plus a base class and a normalized slot type.
 - **`solar.py`**: surplus calculation, PV upper bound, hysteresis, current calculation, and phase selection.
 - **`charger_controller.py`**: sends charger commands (switch, current, phases), tracks whether this entry started the charging, and coordinates with the shared charger registry.
@@ -300,6 +356,7 @@ ev-charge-planner/
 │       ├── solar.py
 │       ├── calendar_parser.py
 │       ├── charger_controller.py
+│       ├── preconditioning.py
 │       ├── diagnostics.py
 │       ├── sensor.py
 │       ├── switch.py
@@ -356,7 +413,10 @@ The choice is open. It does not block development.
   - home and connection detection,
   - car charge limit handling (keep, raise to step, warning and cap),
   - shared charger coordination and `charger_conflict`,
-  - config flow and options flow.
+  - config flow and options flow,
+  - preconditioning (window calculation, keyword trigger, charger kept enabled),
+  - boost override (start, override, automatic turn-off),
+  - fail-safe (insufficient time, missing prices inside and outside the safety window).
 - `.gitlab-ci.yml` runs linting, tests, and HACS / hassfest validation.
 
 ---
@@ -370,17 +430,16 @@ The choice is open. It does not block development.
 
 ### Implementation milestones
 
-These milestones will become GitLab issues after the specification is reviewed.
+These milestones are tracked as GitLab issues in this project. The issue numbers match the list below.
 
-1. Project scaffolding: HACS structure, `manifest.json`, `hacs.json`, translations, GitLab CI, test setup.
-2. Config flow and options flow with the five configuration steps.
-3. Calendar parser: event selection, keyword filter, target SoC, deadline.
-4. Price adapters: base model, Zonneplan, Tibber, Nord Pool / ENTSO-e, generic.
-5. Planner algorithm: energy, slots, cheapest selection, recalculation triggers.
-6. Home location, connection detection, and car timer warning.
-7. Car charge limit handling and warning.
-8. Charger controller and shared charger coordination for multiple cars.
-9. Solar surplus charging: surplus calculation, hysteresis, current control, phase switching.
-10. Entities: switches, sensors, binary sensors, numbers, button.
-11. Diagnostics, documentation, and first release.
-12. Phase 2: Lovelace card.
+1. Project scaffolding: HACS structure, `manifest.json`, `hacs.json`, `const.py`, translations, GitLab CI, test setup.
+2. Config flow and options flow with the six configuration steps.
+3. Price adapters: base model, Zonneplan, Tibber, Nord Pool / ENTSO-e, generic.
+4. Calendar parser: event selection, keyword filter, target SoC, event end time as deadline, fallback rules.
+5. Planner algorithm: energy, slots, cheapest selection, negative-price charging, boost override, fail-safe.
+6. Solar surplus charging: surplus calculation, PV upper bound, hysteresis, current control, phase switching.
+7. Home and connection detection, charger controller, shared charger coordination for multiple cars, and car charge limit handling.
+8. Preconditioning: window before the event end time, opt-in, keyword trigger, charger kept enabled.
+9. Coordinator integration, entities, and diagnostics.
+10. End-to-end tests, HACS / hassfest validation, and user documentation.
+11. Phase 2: Lovelace card.
