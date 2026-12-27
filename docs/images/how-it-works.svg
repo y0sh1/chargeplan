@@ -1,0 +1,123 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="520" viewBox="0 0 1120 520" role="img" aria-labelledby="title desc">
+  <title id="title">How EV Charge Planner works</title>
+  <desc id="desc">Calendar, prices, solar, and car state flow into EV Charge Planner, which charges in cheap slots, follows solar surplus, and has the car warm at departure.</desc>
+  <defs>
+    <linearGradient id="centerGlow" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#10B981" stop-opacity="0.28"/>
+      <stop offset="55%" stop-color="#38BDF8" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#F59E0B" stop-opacity="0.22"/>
+    </linearGradient>
+    <filter id="soft" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#020617" flood-opacity="0.45"/>
+    </filter>
+  </defs>
+
+  <rect x="8" y="8" width="1104" height="504" rx="28" fill="#0F172A"/>
+  <rect x="8.5" y="8.5" width="1103" height="503" rx="27.5" fill="none" stroke="#334155" stroke-width="1"/>
+
+  <text x="560" y="48" text-anchor="middle" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="22" font-weight="700" fill="#F8FAFC">From calendar deadline to a cheaper, warmer departure</text>
+  <text x="560" y="74" text-anchor="middle" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="14" fill="#94A3B8">Inputs stay in Home Assistant. The planner only acts when the car is home and plugged in.</text>
+
+  <!-- Column labels -->
+  <text x="176" y="108" text-anchor="middle" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="12" font-weight="700" letter-spacing="1.4" fill="#38BDF8">INPUTS</text>
+  <text x="560" y="108" text-anchor="middle" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="12" font-weight="700" letter-spacing="1.4" fill="#10B981">PLANNER</text>
+  <text x="944" y="108" text-anchor="middle" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="12" font-weight="700" letter-spacing="1.4" fill="#F59E0B">OUTPUTS</text>
+
+  <!-- Input cards -->
+  <g font-family="Inter, Segoe UI, system-ui, sans-serif">
+    <rect x="36" y="124" width="280" height="78" rx="16" fill="#1E293B" stroke="#334155"/>
+    <rect x="52" y="142" width="42" height="42" rx="12" fill="#0C4A6E"/>
+    <rect x="61" y="154" width="24" height="20" rx="3" fill="none" stroke="#38BDF8" stroke-width="2"/>
+    <line x1="61" y1="161" x2="85" y2="161" stroke="#38BDF8" stroke-width="2"/>
+    <line x1="67" y1="150" x2="67" y2="156" stroke="#38BDF8" stroke-width="2" stroke-linecap="round"/>
+    <line x1="79" y1="150" x2="79" y2="156" stroke="#38BDF8" stroke-width="2" stroke-linecap="round"/>
+    <circle cx="68" cy="167" r="1.5" fill="#38BDF8"/>
+    <circle cx="73" cy="167" r="1.5" fill="#38BDF8"/>
+    <circle cx="78" cy="167" r="1.5" fill="#38BDF8"/>
+    <text x="108" y="156" font-size="15" font-weight="700" fill="#F8FAFC">Calendar</text>
+    <text x="108" y="178" font-size="13" fill="#94A3B8">Polestar 80% by 08:00</text>
+
+    <rect x="36" y="214" width="280" height="78" rx="16" fill="#1E293B" stroke="#334155"/>
+    <rect x="52" y="232" width="42" height="42" rx="12" fill="#064E3B"/>
+    <rect x="62" y="256" width="5" height="10" rx="1" fill="#10B981"/>
+    <rect x="70" y="248" width="5" height="18" rx="1" fill="#10B981"/>
+    <rect x="78" y="242" width="5" height="24" rx="1" fill="#10B981"/>
+    <text x="108" y="246" font-size="15" font-weight="700" fill="#F8FAFC">Dynamic prices</text>
+    <text x="108" y="268" font-size="13" fill="#94A3B8">15-min or 60-min slots</text>
+
+    <rect x="36" y="304" width="280" height="78" rx="16" fill="#1E293B" stroke="#334155"/>
+    <rect x="52" y="322" width="42" height="42" rx="12" fill="#78350F"/>
+    <circle cx="73" cy="343" r="8" fill="#F59E0B"/>
+    <g stroke="#F59E0B" stroke-width="2" stroke-linecap="round">
+      <line x1="73" y1="328" x2="73" y2="332"/>
+      <line x1="73" y1="354" x2="73" y2="358"/>
+      <line x1="58" y1="343" x2="62" y2="343"/>
+      <line x1="84" y1="343" x2="88" y2="343"/>
+    </g>
+    <text x="108" y="336" font-size="15" font-weight="700" fill="#F8FAFC">P1 and solar PV</text>
+    <text x="108" y="358" font-size="13" fill="#94A3B8">Grid power and inverter cap</text>
+
+    <rect x="36" y="394" width="280" height="78" rx="16" fill="#1E293B" stroke="#334155"/>
+    <rect x="52" y="412" width="42" height="42" rx="12" fill="#0C4A6E"/>
+    <path d="M61 436 h24 v-6 h-4 l-3-6 h-12 l-3 6 h-2 z" fill="none" stroke="#38BDF8" stroke-width="2" stroke-linejoin="round"/>
+    <circle cx="67" cy="438" r="2.4" fill="#38BDF8"/>
+    <circle cx="80" cy="438" r="2.4" fill="#38BDF8"/>
+    <text x="108" y="426" font-size="15" font-weight="700" fill="#F8FAFC">Car location and SoC</text>
+    <text x="108" y="448" font-size="13" fill="#94A3B8">Home, plugged in, 42%</text>
+  </g>
+
+  <!-- Arrows in -->
+  <g fill="none" stroke="#38BDF8" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M316 163 H360 V298 H400"/>
+    <path d="M316 253 H360"/>
+    <path d="M316 343 H360"/>
+    <path d="M316 433 H360 V298"/>
+  </g>
+  <polygon points="412,298 400,291 400,305" fill="#38BDF8"/>
+
+  <!-- Center planner card -->
+  <rect x="416" y="132" width="288" height="332" rx="22" fill="url(#centerGlow)" stroke="#10B981" stroke-width="1.6" filter="url(#soft)"/>
+  <rect x="432" y="148" width="256" height="300" rx="18" fill="#162032"/>
+  <circle cx="560" cy="214" r="42" fill="#0B1220" stroke="#10B981" stroke-width="2"/>
+  <path d="M548 214 h10 l-6 18 h14 l-20 26 6-20 h-12 z" fill="#38BDF8"/>
+  <text x="560" y="278" text-anchor="middle" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="20" font-weight="700" fill="#F8FAFC">EV Charge Planner</text>
+  <text x="560" y="304" text-anchor="middle" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="13" fill="#94A3B8">Local Home Assistant logic</text>
+
+  <g font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="13" fill="#F8FAFC">
+    <circle cx="468" cy="338" r="5" fill="#10B981"/>
+    <text x="482" y="342">Cheapest non-contiguous slots</text>
+    <circle cx="468" cy="366" r="5" fill="#F59E0B"/>
+    <text x="482" y="370">Solar surplus current and phases</text>
+    <circle cx="468" cy="394" r="5" fill="#38BDF8"/>
+    <text x="482" y="398">Deadline, boost, and fail-safe</text>
+    <circle cx="468" cy="422" r="5" fill="#94A3B8"/>
+    <text x="482" y="426">Shared charger lock per car</text>
+  </g>
+
+  <!-- Arrows out -->
+  <g fill="none" stroke="#F59E0B" stroke-width="2.4" stroke-linecap="round">
+    <path d="M716 298 H748"/>
+    <path d="M748 298 V188 H792"/>
+    <path d="M748 298 H792"/>
+    <path d="M748 298 V408 H792"/>
+  </g>
+  <polygon points="792,188 782,182 782,194" fill="#F59E0B"/>
+  <polygon points="792,298 782,292 782,304" fill="#F59E0B"/>
+  <polygon points="792,408 782,402 782,414" fill="#F59E0B"/>
+
+  <!-- Output cards -->
+  <g font-family="Inter, Segoe UI, system-ui, sans-serif">
+    <rect x="804" y="148" width="280" height="80" rx="16" fill="#1E293B" stroke="#10B981" stroke-width="1.4"/>
+    <text x="828" y="180" font-size="15" font-weight="700" fill="#F8FAFC">Cheapest-slot charging</text>
+    <text x="828" y="204" font-size="13" fill="#94A3B8">Scattered cheap quarters, not one block</text>
+
+    <rect x="804" y="258" width="280" height="80" rx="16" fill="#1E293B" stroke="#F59E0B" stroke-width="1.4"/>
+    <text x="828" y="290" font-size="15" font-weight="700" fill="#F8FAFC">Solar surplus modulation</text>
+    <text x="828" y="314" font-size="13" fill="#94A3B8">Match current, switch 1 or 3 phases</text>
+
+    <rect x="804" y="368" width="280" height="80" rx="16" fill="#1E293B" stroke="#38BDF8" stroke-width="1.4"/>
+    <text x="828" y="400" font-size="15" font-weight="700" fill="#F8FAFC">Warm car at departure</text>
+    <text x="828" y="424" font-size="13" fill="#94A3B8">Target SoC and optional preconditioning</text>
+  </g>
+</svg>
