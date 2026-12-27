@@ -374,7 +374,8 @@ ev-charge-planner/
 │       │   └── generic.py
 │       └── translations/
 │           ├── en.json
-│           └── nl.json
+│           ├── nl.json
+│           └── other European language files
 ├── tests/
 ├── .gitlab-ci.yml
 ├── hacs.json
@@ -386,7 +387,7 @@ HACS requirements:
 
 - `hacs.json` with `name` and a minimum Home Assistant version.
 - `manifest.json` with `domain`, `name`, `version` (semver), `codeowners`, `documentation`, `issue_tracker`, `config_flow: true`, `iot_class: local_polling`, and `single_config_entry: false`, so multiple config entries (one per car) are allowed.
-- Translations for English and Dutch.
+- Translations for English, Dutch, and other major European languages supported by Home Assistant.
 - Versioned releases with semantic versioning.
 
 ---

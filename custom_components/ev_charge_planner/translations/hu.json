@@ -1,0 +1,405 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Elektromos autó és helyszín",
+        "description": "Állítsd be az autót, az akkumulátort, és azt, hogyan érzékeli a tervező, hogy az autó otthon van és csatlakoztatva van. Ha nincs megadva csatlakozásérzékelő, a tervező azt feltételezi, hogy az autó csatlakoztatva van, amikor otthon van. Kapcsold ki az autó beépített töltésidőzítőjét.",
+        "data": {
+          "car_name": "Autó neve",
+          "soc_sensor": "Töltöttségérzékelő",
+          "battery_capacity_kwh": "Használható akkumulátorkapacitás (kWh)",
+          "location_entity": "Helyszínentitás",
+          "home_zone": "Otthoni zóna",
+          "connection_sensor": "Csatlakozásérzékelő (opcionális)",
+          "connected_states": "Csatlakoztatott állapotok státuszérzékelőhöz",
+          "car_charge_limit_entity": "Autó töltési limit entitása (opcionális)",
+          "car_charge_timer_entity": "Autó töltésidőzítő entitása (opcionális)"
+        },
+        "data_description": {
+          "car_name": "Megjelenített név ennek az autónak az eszközéhez és entitásaihoz, például Polestar 2.",
+          "soc_sensor": "Érzékelő, amely az autó akkumulátorának töltöttségét százalékban jelzi, például sensor.polestar_battery.",
+          "battery_capacity_kwh": "Használható akkumulátorkapacitás a hátralévő töltési energia és idő becsléséhez, például 60 kWh.",
+          "location_entity": "Device tracker vagy person entitás annak eldöntéséhez, hogy az autó otthon van-e, például device_tracker.polestar.",
+          "home_zone": "Zóna, amely otthonnak számít; a tervező csak akkor lép, ha a helyszínentitás ebben a zónában van, jellemzően zone.home.",
+          "connection_sensor": "Opcionális bináris érzékelő vagy töltőstátusz-érzékelő, amely jelzi, hogy az autó be van dugva; hagyd üresen, hogy a tervező azt feltételezze, az autó csatlakoztatva van, amikor otthon van.",
+          "connected_states": "Vesszővel elválasztott státuszértékek, amelyek azt jelentik, hogy az autó csatlakoztatva van, ha a csatlakozásérzékelő státuszérzékelő, például connected,charging,waiting.",
+          "car_charge_limit_entity": "Opcionális number vagy sensor entitás az autó saját töltési limitjével, hogy a tervező ne töltsön fölé, például number.polestar_charge_limit.",
+          "car_charge_timer_entity": "Opcionális kapcsoló vagy bináris érzékelő, amely be van kapcsolva, amíg az autó beépített töltésidőzítője aktív, hogy a tervező figyelmeztethessen: az olcsó idősávok blokkolva lehetnek."
+        }
+      },
+      "charger": {
+        "title": "Töltő és fázisvezérlés",
+        "description": "Válaszd ki a töltőkapcsolót, valamint az opcionális áram-, teljesítmény- és fázisvezérlést.",
+        "data": {
+          "charger_switch": "Töltőkapcsoló",
+          "charger_power_sensor": "Töltő teljesítményérzékelője (opcionális)",
+          "charger_current_entity": "Töltőáram-entitás (opcionális)",
+          "phases": "Fázisok száma",
+          "voltage": "Feszültség (V)",
+          "charging_efficiency": "Töltési hatásfok",
+          "phase_mode_entity": "Fázismód-vezérlő entitás (opcionális)",
+          "phase_1_value": "1 fázisú érték",
+          "phase_3_value": "3 fázisú érték",
+          "stop_manual_charging": "Engedd, hogy a tervező leállítsa a kézzel indított töltést"
+        },
+        "data_description": {
+          "charger_switch": "Kapcsoló, amely elindítja és leállítja a töltést a wallboxon, például switch.wallbox.",
+          "charger_power_sensor": "Opcionális érzékelő a töltő aktuális teljesítményéhez W vagy kW egységben, hogy a napelemes többlet az autóba már menő teljesítményt is beszámítsa, például sensor.wallbox_power.",
+          "charger_current_entity": "Opcionális number entitás, amely a töltőáramot amperben állítja, jellemzően 6 A és 16 A között.",
+          "phases": "A fázisok száma, amelyet a töltő a töltési teljesítmény és időtartam becsléséhez használ, jellemzően 3.",
+          "voltage": "Hálózati feszültség, amelyet a fázisokkal és az árammal együtt a töltési teljesítmény becsléséhez használnak, jellemzően 230 V.",
+          "charging_efficiency": "A hálózati energia azon hányada, amely eléri az akkumulátort a töltési idő becslésekor, jellemzően 0,90.",
+          "phase_mode_entity": "Opcionális select, number, switch vagy sensor entitás, amely a töltőt 1 fázisú és 3 fázisú töltés között váltja.",
+          "phase_1_value": "A fázismód entitásra írt érték 1 fázisú töltéshez, jellemzően 1.",
+          "phase_3_value": "A fázismód entitásra írt érték 3 fázisú töltéshez, jellemzően 3.",
+          "stop_manual_charging": "Ha be van kapcsolva, a tervező leállíthat egy olyan töltési munkamenetet, amelyet te magad indítottál; hagyd kikapcsolva, hogy csak a tervező által indított töltést állítsa le."
+        }
+      },
+      "prices": {
+        "title": "Dinamikus árak",
+        "description": "Válaszd ki az árérzékelőt és az adaptert. Az általános adapter mezői akkor érvényesek, ha az általános adapter van kiválasztva.",
+        "data": {
+          "price_sensor": "Árérzékelő",
+          "price_adapter": "Áradapter",
+          "generic_attribute": "Általános attribútumnév",
+          "generic_start_field": "Általános kezdőmező",
+          "generic_end_field": "Általános zárómező",
+          "generic_price_field": "Általános ármező",
+          "generic_price_multiplier": "Általános árszorzó",
+          "negative_price_cap_soc": "Töltöttségi plafon negatív árnál (%)",
+          "failsafe_safety_window_hours": "Fail-safe biztonsági ablak hiányzó árakhoz (óra)",
+          "boost_target_soc": "Boost cél töltöttség (opcionális)"
+        },
+        "data_description": {
+          "price_sensor": "Érzékelő, amely dinamikus villamosenergia-árakat ad, például sensor.zonneplan_current_quarter_hourly_electricity_tariff.",
+          "price_adapter": "Parser az árérzékelő formátumához: automatikus, Zonneplan, Tibber, Nord Pool vagy általános.",
+          "generic_attribute": "Attribútum, amely az árlistát tartalmazza, ha az általános adapter van kiválasztva, például forecast.",
+          "generic_start_field": "Mezőnév az idősáv kezdőidejéhez minden általános árelemben, például start.",
+          "generic_end_field": "Mezőnév az idősáv záróidejéhez minden általános árelemben, például end.",
+          "generic_price_field": "Mezőnév az árértékhez minden általános árelemben, például price.",
+          "generic_price_multiplier": "Szorzó, amellyel az általános árakat euró/kWh értékre váltják, jellemzően 1,0 vagy 0,01.",
+          "negative_price_cap_soc": "A legmagasabb töltöttség, amelyet az autó elérhet, ha csak azért tölt, mert az ár nulla vagy negatív, jellemzően 100%.",
+          "failsafe_safety_window_hours": "Ha az árak ilyen közel hiányoznak a határidőhöz, a tervező azonnal tölt, jellemzően 6 óra.",
+          "boost_target_soc": "Opcionális töltöttség, amelynél a boost töltés leáll; hagyd üresen a naptári cél, az autós limit vagy a 100% használatához."
+        }
+      },
+      "calendar": {
+        "title": "Naptár és alapértékek",
+        "description": "Az esemény végideje a töltési cél határideje. Az egész napos események a beállított határidő-időpontot használják.",
+        "data": {
+          "calendar_entity": "Naptárentitás",
+          "calendar_keyword": "Kulcsszószűrő (opcionális)",
+          "lookahead_days": "Előretekintési napok",
+          "all_day_deadline_time": "Egész napos esemény határideje",
+          "fallback_behavior": "Tartalék viselkedés, ha nincs esemény",
+          "fallback_min_soc": "Tartalék minimális töltöttség (%)",
+          "calendar_refresh_minutes": "Naptárfrissítési időköz (perc)"
+        },
+        "data_description": {
+          "calendar_entity": "Naptár, amely a töltési céleseményeket tartalmazza, például calendar.ev_charging.",
+          "calendar_keyword": "Opcionális szöveg, amelynek szerepelnie kell az esemény összefoglalójában, hogy ez az autó figyelmen kívül hagyja a többi eseményt, például EV vagy Autó A.",
+          "lookahead_days": "Hány nappal előre keresi a tervező a következő egyező naptáreseményt, jellemzően 7.",
+          "all_day_deadline_time": "Helyi idő, amely az egész napos események töltési határidejeként szolgál, jellemzően 08:00:00.",
+          "fallback_behavior": "Mit tesz a tervező, ha nincs közelgő naptáresemény: idle, minimum_soc vagy negative_price_only.",
+          "fallback_min_soc": "Minimális töltöttség, amelyet az autó tart, ha nincs naptáresemény, és a tartalék viselkedés minimum_soc, jellemzően 50%.",
+          "calendar_refresh_minutes": "Milyen gyakran tölti újra a tervező a naptáreseményeket, jellemzően 15 perc."
+        }
+      },
+      "solar": {
+        "title": "Napelemes többlet",
+        "description": "A napelemes töltés opcionális, és kikapcsolva marad, amíg be nem kapcsolod a napelemes többlet kapcsolóját. Adj meg egy előjeles nettó teljesítményérzékelőt, vagy külön import- és exportérzékelőt.",
+        "data": {
+          "p1_net_power_sensor": "P1 nettó teljesítményérzékelő (opcionális)",
+          "p1_import_power_sensor": "P1 import teljesítményérzékelő (opcionális)",
+          "p1_export_power_sensor": "P1 export teljesítményérzékelő (opcionális)",
+          "pv_power_sensor": "PV inverter teljesítményérzékelő (opcionális)",
+          "solar_start_threshold_w": "Indítási küszöb (W)",
+          "solar_stop_threshold_w": "Leállítási küszöb (W)",
+          "solar_min_on_seconds": "Minimális bekapcsolási idő (másodperc)",
+          "solar_min_off_seconds": "Minimális kikapcsolási idő (másodperc)",
+          "solar_smoothing_samples": "Többletsimítási minták",
+          "phase_switch_cooldown_seconds": "Fázisváltási várakozás (másodperc)"
+        },
+        "data_description": {
+          "p1_net_power_sensor": "Opcionális előjeles P1 nettó teljesítményérzékelő, pozitív importnál és negatív exportnál, például sensor.p1_net_power.",
+          "p1_import_power_sensor": "Opcionális P1 import teljesítményérzékelő, amelyet az exportérzékelővel együtt használnak, ha nincs nettó teljesítményérzékelő beállítva.",
+          "p1_export_power_sensor": "Opcionális P1 export teljesítményérzékelő, amelyet az importérzékelővel együtt használnak, ha nincs nettó teljesítményérzékelő beállítva.",
+          "pv_power_sensor": "Opcionális PV inverter teljesítményérzékelő, amely korlátozza a napelemes többletet; az unavailable vagy unknown 0 W-nak számít, ami éjszaka gyakori.",
+          "solar_start_threshold_w": "Többlet, amelynek rendelkezésre kell állnia, mielőtt a napelemes töltés elindul, jellemzően 1400 W.",
+          "solar_stop_threshold_w": "Többlet, amely alatt a napelemes töltés leáll, jellemzően 1200 W; ennek az értéknek az indítási küszöb alatt kell maradnia.",
+          "solar_min_on_seconds": "Minimális idő, ameddig a napelemes töltés az indulás után bekapcsolva marad, jellemzően 60 másodperc.",
+          "solar_min_off_seconds": "Minimális idő, ameddig a napelemes töltés a leállás után kikapcsolva marad, jellemzően 60 másodperc.",
+          "solar_smoothing_samples": "A legutóbbi többletminták száma, amelyeket a villogás csökkentéséhez átlagolnak, jellemzően 3.",
+          "phase_switch_cooldown_seconds": "Minimális várakozás az 1 fázisú és 3 fázisú töltés közötti váltás vagy a visszaváltás között, jellemzően 300 másodperc."
+        }
+      },
+      "preconditioning": {
+        "title": "Előkondicionálás",
+        "description": "Opcionális utastér-előkondicionálás a naptáresemény végideje előtt.",
+        "data": {
+          "precondition_entity": "Előkondicionálási entitás (opcionális)",
+          "precondition_lead_minutes": "Előidő az esemény vége előtt (perc)",
+          "precondition_keyword": "Előkondicionálási kulcsszó (opcionális)"
+        },
+        "data_description": {
+          "precondition_entity": "Opcionális kapcsoló, climate vagy button entitás az utastér fűtéséhez vagy hűtéséhez indulás előtt.",
+          "precondition_lead_minutes": "Hány perccel a naptáresemény végideje előtt indulhat az előkondicionálás, jellemzően 20.",
+          "precondition_keyword": "Opcionális extra kulcsszó, amelynek egyeznie kell a naptáreseménnyel, mielőtt az előkondicionálás fut, például Preheat."
+        }
+      }
+    },
+    "error": {
+      "entity_not_found": "A kiválasztott entitás nem létezik.",
+      "invalid_domain": "A kiválasztott entitás tartománya helytelen.",
+      "entity_required": "Ez az entitás kötelező.",
+      "already_configured": "Ez az autó- és töltőkombináció már be van állítva."
+    },
+    "abort": {
+      "already_configured": "Ez az autó- és töltőkombináció már be van állítva."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "EV Charge Planner beállítások",
+        "description": "Válaszd ki a módosítandó beállításcsoportot.",
+        "menu_options": {
+          "user": "Elektromos autó és helyszín",
+          "charger": "Töltő és fázisvezérlés",
+          "prices": "Dinamikus árak",
+          "calendar": "Naptár és alapértékek",
+          "solar": "Napelemes többlet",
+          "preconditioning": "Előkondicionálás"
+        }
+      },
+      "user": {
+        "title": "Elektromos autó és helyszín",
+        "data": {
+          "car_name": "Autó neve",
+          "soc_sensor": "Töltöttségérzékelő",
+          "battery_capacity_kwh": "Használható akkumulátorkapacitás (kWh)",
+          "location_entity": "Helyszínentitás",
+          "home_zone": "Otthoni zóna",
+          "connection_sensor": "Csatlakozásérzékelő (opcionális)",
+          "connected_states": "Csatlakoztatott állapotok státuszérzékelőhöz",
+          "car_charge_limit_entity": "Autó töltési limit entitása (opcionális)",
+          "car_charge_timer_entity": "Autó töltésidőzítő entitása (opcionális)"
+        },
+        "data_description": {
+          "car_name": "Megjelenített név ennek az autónak az eszközéhez és entitásaihoz, például Polestar 2.",
+          "soc_sensor": "Érzékelő, amely az autó akkumulátorának töltöttségét százalékban jelzi, például sensor.polestar_battery.",
+          "battery_capacity_kwh": "Használható akkumulátorkapacitás a hátralévő töltési energia és idő becsléséhez, például 60 kWh.",
+          "location_entity": "Device tracker vagy person entitás annak eldöntéséhez, hogy az autó otthon van-e, például device_tracker.polestar.",
+          "home_zone": "Zóna, amely otthonnak számít; a tervező csak akkor lép, ha a helyszínentitás ebben a zónában van, jellemzően zone.home.",
+          "connection_sensor": "Opcionális bináris érzékelő vagy töltőstátusz-érzékelő, amely jelzi, hogy az autó be van dugva; hagyd üresen, hogy a tervező azt feltételezze, az autó csatlakoztatva van, amikor otthon van.",
+          "connected_states": "Vesszővel elválasztott státuszértékek, amelyek azt jelentik, hogy az autó csatlakoztatva van, ha a csatlakozásérzékelő státuszérzékelő, például connected,charging,waiting.",
+          "car_charge_limit_entity": "Opcionális number vagy sensor entitás az autó saját töltési limitjével, hogy a tervező ne töltsön fölé, például number.polestar_charge_limit.",
+          "car_charge_timer_entity": "Opcionális kapcsoló vagy bináris érzékelő, amely be van kapcsolva, amíg az autó beépített töltésidőzítője aktív, hogy a tervező figyelmeztethessen: az olcsó idősávok blokkolva lehetnek."
+        }
+      },
+      "charger": {
+        "title": "Töltő és fázisvezérlés",
+        "data": {
+          "charger_switch": "Töltőkapcsoló",
+          "charger_power_sensor": "Töltő teljesítményérzékelője (opcionális)",
+          "charger_current_entity": "Töltőáram-entitás (opcionális)",
+          "phases": "Fázisok száma",
+          "voltage": "Feszültség (V)",
+          "charging_efficiency": "Töltési hatásfok",
+          "phase_mode_entity": "Fázismód-vezérlő entitás (opcionális)",
+          "phase_1_value": "1 fázisú érték",
+          "phase_3_value": "3 fázisú érték",
+          "stop_manual_charging": "Engedd, hogy a tervező leállítsa a kézzel indított töltést"
+        },
+        "data_description": {
+          "charger_switch": "Kapcsoló, amely elindítja és leállítja a töltést a wallboxon, például switch.wallbox.",
+          "charger_power_sensor": "Opcionális érzékelő a töltő aktuális teljesítményéhez W vagy kW egységben, hogy a napelemes többlet az autóba már menő teljesítményt is beszámítsa, például sensor.wallbox_power.",
+          "charger_current_entity": "Opcionális number entitás, amely a töltőáramot amperben állítja, jellemzően 6 A és 16 A között.",
+          "phases": "A fázisok száma, amelyet a töltő a töltési teljesítmény és időtartam becsléséhez használ, jellemzően 3.",
+          "voltage": "Hálózati feszültség, amelyet a fázisokkal és az árammal együtt a töltési teljesítmény becsléséhez használnak, jellemzően 230 V.",
+          "charging_efficiency": "A hálózati energia azon hányada, amely eléri az akkumulátort a töltési idő becslésekor, jellemzően 0,90.",
+          "phase_mode_entity": "Opcionális select, number, switch vagy sensor entitás, amely a töltőt 1 fázisú és 3 fázisú töltés között váltja.",
+          "phase_1_value": "A fázismód entitásra írt érték 1 fázisú töltéshez, jellemzően 1.",
+          "phase_3_value": "A fázismód entitásra írt érték 3 fázisú töltéshez, jellemzően 3.",
+          "stop_manual_charging": "Ha be van kapcsolva, a tervező leállíthat egy olyan töltési munkamenetet, amelyet te magad indítottál; hagyd kikapcsolva, hogy csak a tervező által indított töltést állítsa le."
+        }
+      },
+      "prices": {
+        "title": "Dinamikus árak",
+        "data": {
+          "price_sensor": "Árérzékelő",
+          "price_adapter": "Áradapter",
+          "generic_attribute": "Általános attribútumnév",
+          "generic_start_field": "Általános kezdőmező",
+          "generic_end_field": "Általános zárómező",
+          "generic_price_field": "Általános ármező",
+          "generic_price_multiplier": "Általános árszorzó",
+          "negative_price_cap_soc": "Töltöttségi plafon negatív árnál (%)",
+          "failsafe_safety_window_hours": "Fail-safe biztonsági ablak hiányzó árakhoz (óra)",
+          "boost_target_soc": "Boost cél töltöttség (opcionális)"
+        },
+        "data_description": {
+          "price_sensor": "Érzékelő, amely dinamikus villamosenergia-árakat ad, például sensor.zonneplan_current_quarter_hourly_electricity_tariff.",
+          "price_adapter": "Parser az árérzékelő formátumához: automatikus, Zonneplan, Tibber, Nord Pool vagy általános.",
+          "generic_attribute": "Attribútum, amely az árlistát tartalmazza, ha az általános adapter van kiválasztva, például forecast.",
+          "generic_start_field": "Mezőnév az idősáv kezdőidejéhez minden általános árelemben, például start.",
+          "generic_end_field": "Mezőnév az idősáv záróidejéhez minden általános árelemben, például end.",
+          "generic_price_field": "Mezőnév az árértékhez minden általános árelemben, például price.",
+          "generic_price_multiplier": "Szorzó, amellyel az általános árakat euró/kWh értékre váltják, jellemzően 1,0 vagy 0,01.",
+          "negative_price_cap_soc": "A legmagasabb töltöttség, amelyet az autó elérhet, ha csak azért tölt, mert az ár nulla vagy negatív, jellemzően 100%.",
+          "failsafe_safety_window_hours": "Ha az árak ilyen közel hiányoznak a határidőhöz, a tervező azonnal tölt, jellemzően 6 óra.",
+          "boost_target_soc": "Opcionális töltöttség, amelynél a boost töltés leáll; hagyd üresen a naptári cél, az autós limit vagy a 100% használatához."
+        }
+      },
+      "calendar": {
+        "title": "Naptár és alapértékek",
+        "data": {
+          "calendar_entity": "Naptárentitás",
+          "calendar_keyword": "Kulcsszószűrő (opcionális)",
+          "lookahead_days": "Előretekintési napok",
+          "all_day_deadline_time": "Egész napos esemény határideje",
+          "fallback_behavior": "Tartalék viselkedés, ha nincs esemény",
+          "fallback_min_soc": "Tartalék minimális töltöttség (%)",
+          "calendar_refresh_minutes": "Naptárfrissítési időköz (perc)"
+        },
+        "data_description": {
+          "calendar_entity": "Naptár, amely a töltési céleseményeket tartalmazza, például calendar.ev_charging.",
+          "calendar_keyword": "Opcionális szöveg, amelynek szerepelnie kell az esemény összefoglalójában, hogy ez az autó figyelmen kívül hagyja a többi eseményt, például EV vagy Autó A.",
+          "lookahead_days": "Hány nappal előre keresi a tervező a következő egyező naptáreseményt, jellemzően 7.",
+          "all_day_deadline_time": "Helyi idő, amely az egész napos események töltési határidejeként szolgál, jellemzően 08:00:00.",
+          "fallback_behavior": "Mit tesz a tervező, ha nincs közelgő naptáresemény: idle, minimum_soc vagy negative_price_only.",
+          "fallback_min_soc": "Minimális töltöttség, amelyet az autó tart, ha nincs naptáresemény, és a tartalék viselkedés minimum_soc, jellemzően 50%.",
+          "calendar_refresh_minutes": "Milyen gyakran tölti újra a tervező a naptáreseményeket, jellemzően 15 perc."
+        }
+      },
+      "solar": {
+        "title": "Napelemes többlet",
+        "data": {
+          "p1_net_power_sensor": "P1 nettó teljesítményérzékelő (opcionális)",
+          "p1_import_power_sensor": "P1 import teljesítményérzékelő (opcionális)",
+          "p1_export_power_sensor": "P1 export teljesítményérzékelő (opcionális)",
+          "pv_power_sensor": "PV inverter teljesítményérzékelő (opcionális)",
+          "solar_start_threshold_w": "Indítási küszöb (W)",
+          "solar_stop_threshold_w": "Leállítási küszöb (W)",
+          "solar_min_on_seconds": "Minimális bekapcsolási idő (másodperc)",
+          "solar_min_off_seconds": "Minimális kikapcsolási idő (másodperc)",
+          "solar_smoothing_samples": "Többletsimítási minták",
+          "phase_switch_cooldown_seconds": "Fázisváltási várakozás (másodperc)"
+        },
+        "data_description": {
+          "p1_net_power_sensor": "Opcionális előjeles P1 nettó teljesítményérzékelő, pozitív importnál és negatív exportnál, például sensor.p1_net_power.",
+          "p1_import_power_sensor": "Opcionális P1 import teljesítményérzékelő, amelyet az exportérzékelővel együtt használnak, ha nincs nettó teljesítményérzékelő beállítva.",
+          "p1_export_power_sensor": "Opcionális P1 export teljesítményérzékelő, amelyet az importérzékelővel együtt használnak, ha nincs nettó teljesítményérzékelő beállítva.",
+          "pv_power_sensor": "Opcionális PV inverter teljesítményérzékelő, amely korlátozza a napelemes többletet; az unavailable vagy unknown 0 W-nak számít, ami éjszaka gyakori.",
+          "solar_start_threshold_w": "Többlet, amelynek rendelkezésre kell állnia, mielőtt a napelemes töltés elindul, jellemzően 1400 W.",
+          "solar_stop_threshold_w": "Többlet, amely alatt a napelemes töltés leáll, jellemzően 1200 W; ennek az értéknek az indítási küszöb alatt kell maradnia.",
+          "solar_min_on_seconds": "Minimális idő, ameddig a napelemes töltés az indulás után bekapcsolva marad, jellemzően 60 másodperc.",
+          "solar_min_off_seconds": "Minimális idő, ameddig a napelemes töltés a leállás után kikapcsolva marad, jellemzően 60 másodperc.",
+          "solar_smoothing_samples": "A legutóbbi többletminták száma, amelyeket a villogás csökkentéséhez átlagolnak, jellemzően 3.",
+          "phase_switch_cooldown_seconds": "Minimális várakozás az 1 fázisú és 3 fázisú töltés közötti váltás vagy a visszaváltás között, jellemzően 300 másodperc."
+        }
+      },
+      "preconditioning": {
+        "title": "Előkondicionálás",
+        "data": {
+          "precondition_entity": "Előkondicionálási entitás (opcionális)",
+          "precondition_lead_minutes": "Előidő az esemény vége előtt (perc)",
+          "precondition_keyword": "Előkondicionálási kulcsszó (opcionális)"
+        },
+        "data_description": {
+          "precondition_entity": "Opcionális kapcsoló, climate vagy button entitás az utastér fűtéséhez vagy hűtéséhez indulás előtt.",
+          "precondition_lead_minutes": "Hány perccel a naptáresemény végideje előtt indulhat az előkondicionálás, jellemzően 20.",
+          "precondition_keyword": "Opcionális extra kulcsszó, amelynek egyeznie kell a naptáreseménnyel, mielőtt az előkondicionálás fut, például Preheat."
+        }
+      }
+    },
+    "error": {
+      "entity_not_found": "A kiválasztott entitás nem létezik.",
+      "invalid_domain": "A kiválasztott entitás tartománya helytelen.",
+      "entity_required": "Ez az entitás kötelező.",
+      "already_configured": "Ez az autó- és töltőkombináció már be van állítva."
+    }
+  },
+  "entity": {
+    "switch": {
+      "planner_enabled": {
+        "name": "Tervező engedélyezve"
+      },
+      "solar_surplus_enabled": {
+        "name": "Napelemes többlet engedélyezve"
+      },
+      "negative_price_enabled": {
+        "name": "Töltés negatív árnál engedélyezve"
+      },
+      "auto_raise_charge_limit": {
+        "name": "Autó töltési limitjének automatikus emelése engedélyezve"
+      },
+      "preconditioning_enabled": {
+        "name": "Előkondicionálás engedélyezve"
+      },
+      "boost": {
+        "name": "Boost / Töltés most"
+      }
+    },
+    "sensor": {
+      "charging_mode": {
+        "name": "Töltési mód",
+        "state": {
+          "idle": "Tétlen",
+          "away": "Távol",
+          "unplugged": "Nincs csatlakoztatva",
+          "dynamic_planned": "Dinamikusan ütemezve",
+          "solar_surplus": "Napelemes többlet",
+          "negative_price": "Negatív ár",
+          "target_reached": "Cél elérve",
+          "charger_conflict": "Töltőkonfliktus",
+          "boost": "Boost",
+          "failsafe": "Fail-safe",
+          "preconditioning": "Előkondicionálás"
+        }
+      },
+      "next_departure": {
+        "name": "Következő indulási határidő"
+      },
+      "target_soc": {
+        "name": "Cél töltöttség"
+      },
+      "planned_schedule": {
+        "name": "Tervezett ütemezés"
+      },
+      "estimated_session_cost": {
+        "name": "Becsült munkamenetköltség"
+      },
+      "available_solar_surplus": {
+        "name": "Elérhető napelemes többlet"
+      }
+    },
+    "binary_sensor": {
+      "charge_limit_warning": {
+        "name": "Töltési limit figyelmeztetés"
+      },
+      "car_home_and_plugged_in": {
+        "name": "Autó otthon és bedugva"
+      },
+      "failsafe_active": {
+        "name": "Ütemezési figyelmeztetés"
+      }
+    },
+    "number": {
+      "fallback_min_soc": {
+        "name": "Tartalék minimális töltöttség"
+      },
+      "max_charging_current": {
+        "name": "Maximális töltőáram"
+      },
+      "boost_target_soc": {
+        "name": "Boost cél töltöttség"
+      }
+    },
+    "button": {
+      "recalculate_schedule": {
+        "name": "Ütemezés újraszámítása most"
+      }
+    }
+  }
+}
