@@ -50,9 +50,9 @@ Design goals:
   - Accepted formats include `EV 80%`, `Polestar 90%`, `80 %`, and `SoC 75%`.
   - The first percentage in the range 1–100 wins.
   - An event that matches the keyword but has no valid percentage is ignored. The planner logs a warning.
-- **The event start time is the departure deadline.** The car must reach the target SoC by this time.
+- **The event end time is the charging target deadline.** The car must reach the target SoC by the end time of the event, not by its start time.
 - All-day events: the deadline is a configurable time on that day (default 08:00 local time).
-- The planner looks ahead a configurable number of days (default 7) and uses the next upcoming matching event.
+- The planner looks ahead a configurable number of days (default 7) and uses the next matching event whose end time is still in the future.
 - When no upcoming event exists, a configurable fallback applies:
   - `idle`: do not charge (default),
   - `minimum_soc`: charge to a fallback minimum SoC, using the cheapest slots or solar surplus,
@@ -198,7 +198,7 @@ All entities are created per EV config entry and grouped under one device per ca
 | Entity | Values / unit | Purpose |
 | --- | --- | --- |
 | Charging mode | `idle`, `away`, `unplugged`, `dynamic_planned`, `solar_surplus`, `negative_price`, `target_reached`, `charger_conflict` | Current planner state. Attributes include warnings, such as an active car charge timer. |
-| Next departure deadline | timestamp | Start time of the next matching calendar event. |
+| Next departure deadline | timestamp | End time of the next matching calendar event (the charging target deadline). |
 | Target SoC | % | Effective target for the current plan. |
 | Planned schedule | number of planned slots | Attribute `slots`: list of planned slots with start, end, and price. |
 | Estimated session cost | € | Estimated cost of the planned slots. |
