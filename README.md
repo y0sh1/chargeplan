@@ -361,7 +361,7 @@ HACS installs custom integrations from GitHub. This project is developed on GitL
 1. Mirror the repository to GitHub and add that mirror as a HACS custom repository of type Integration.
 2. Or copy `custom_components/ev_charge_planner/` into `config/custom_components/` and restart Home Assistant.
 
-Minimum Home Assistant version: 2024.12.0. Translations: English and Dutch.
+Minimum Home Assistant version: 2024.12.0. Translations: 25 European languages (`bg`, `ca`, `cs`, `da`, `de`, `el`, `en`, `es`, `et`, `fi`, `fr`, `hr`, `hu`, `it`, `lt`, `lv`, `nb`, `nl`, `pl`, `pt`, `ro`, `sk`, `sl`, `sv`, `uk`).
 
 ### Testing and CI
 
