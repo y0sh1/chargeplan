@@ -1,6 +1,7 @@
 {
   "domain": "ev_charge_planner",
   "name": "EV Charge Planner",
+  "categories": ["energy.ev_charging"],
   "codeowners": ["@y0sh1"],
   "config_flow": true,
   "documentation": "https://github.com/y0sh1/ev-charge-planner",
