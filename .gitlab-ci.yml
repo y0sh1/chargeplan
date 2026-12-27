@@ -1,0 +1,40 @@
+stages:
+  - lint
+  - test
+  - validate
+
+variables:
+  PIP_DISABLE_PIP_VERSION_CHECK: "1"
+
+ruff:
+  stage: lint
+  image: python:3.12
+  script:
+    - pip install ruff
+    - ruff check custom_components tests scripts
+
+pytest:
+  stage: test
+  image: python:3.12
+  script:
+    - pip install -r requirements_test.txt
+    - pytest -q --tb=short
+
+hassfest:
+  stage: validate
+  image: python:3.12
+  script:
+    - python scripts/validate_hassfest.py
+    - python scripts/validate_translations.py
+
+hacs:
+  stage: validate
+  image: python:3.12
+  script:
+    - python scripts/validate_hacs.py
+
+translations:
+  stage: validate
+  image: python:3.12
+  script:
+    - python scripts/validate_translations.py

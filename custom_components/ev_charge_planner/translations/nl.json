@@ -1,0 +1,247 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Auto en locatie",
+        "description": "Stel de auto, de batterij en de detectie van thuis en verbonden zijn in. Zonder verbindingssensor gaat de planner ervan uit dat de auto verbonden is wanneer hij thuis is. Schakel de ingebouwde laadtimer van de auto uit.",
+        "data": {
+          "car_name": "Naam van de auto",
+          "soc_sensor": "Laadstatussensor",
+          "battery_capacity_kwh": "Bruikbare batterijcapaciteit (kWh)",
+          "location_entity": "Locatie-entiteit",
+          "home_zone": "Thuiszone",
+          "connection_sensor": "Verbindingssensor (optioneel)",
+          "connected_states": "Verbonden statussen voor een statussensor",
+          "car_charge_limit_entity": "Laadlimiet van de auto (optioneel)",
+          "car_charge_timer_entity": "Laadtimer van de auto (optioneel)"
+        }
+      },
+      "charger": {
+        "title": "Lader en faseregeling",
+        "description": "Kies de laadschakelaar en optionele stroom-, vermogen- en fasebediening.",
+        "data": {
+          "charger_switch": "Laadschakelaar",
+          "charger_power_sensor": "Vermogenssensor van de lader (optioneel)",
+          "charger_current_entity": "Laadstroomentiteit (optioneel)",
+          "phases": "Aantal fasen",
+          "voltage": "Spanning (V)",
+          "charging_efficiency": "Laadrendement",
+          "phase_mode_entity": "Fasebediening (optioneel)",
+          "phase_1_value": "Waarde voor 1 fase",
+          "phase_3_value": "Waarde voor 3 fasen",
+          "stop_manual_charging": "Sta toe dat de planner handmatig gestart laden stopt"
+        }
+      },
+      "prices": {
+        "title": "Dynamische prijzen",
+        "description": "Kies de prijssensor en de adapter. Velden van de generieke adapter gelden wanneer die adapter is gekozen.",
+        "data": {
+          "price_sensor": "Prijssensor",
+          "price_adapter": "Prijsadapter",
+          "generic_attribute": "Generieke attribuutnaam",
+          "generic_start_field": "Generiek startveld",
+          "generic_end_field": "Generiek eindveld",
+          "generic_price_field": "Generiek prijsveld",
+          "generic_price_multiplier": "Generieke prijsmultiplier",
+          "negative_price_cap_soc": "Plafond laadstatus bij negatieve prijs (%)",
+          "failsafe_safety_window_hours": "Fail-safe veiligheidsvenster bij ontbrekende prijzen (uren)",
+          "boost_target_soc": "Boost-doel laadstatus (optioneel)"
+        }
+      },
+      "calendar": {
+        "title": "Kalender en standaardwaarden",
+        "description": "De eindtijd van het evenement is de laaddeadline. Hele-dag-evenementen gebruiken de ingestelde deadlinetijd.",
+        "data": {
+          "calendar_entity": "Kalenderentiteit",
+          "calendar_keyword": "Trefwoordfilter (optioneel)",
+          "lookahead_days": "Aantal dagen vooruitkijken",
+          "all_day_deadline_time": "Deadlinetijd voor hele-dag-evenementen",
+          "fallback_behavior": "Terugval als er geen evenement is",
+          "fallback_min_soc": "Minimale terugval-laadstatus (%)",
+          "calendar_refresh_minutes": "Kalendervernieuwing (minuten)"
+        }
+      },
+      "solar": {
+        "title": "Zonne-overschot",
+        "description": "Laden op zonne-overschot is opt-in en blijft uit tot u de schakelaar inschakelt. Geef een getekende netto vermogenssensor op, of aparte import- en exportsensoren.",
+        "data": {
+          "p1_net_power_sensor": "P1 netto vermogenssensor (optioneel)",
+          "p1_import_power_sensor": "P1 import vermogenssensor (optioneel)",
+          "p1_export_power_sensor": "P1 export vermogenssensor (optioneel)",
+          "pv_power_sensor": "PV-omvormer vermogenssensor (optioneel)",
+          "solar_start_threshold_w": "Startdrempel (W)",
+          "solar_stop_threshold_w": "Stopdrempel (W)",
+          "solar_min_on_seconds": "Minimale aan-duur (seconden)",
+          "solar_min_off_seconds": "Minimale uit-duur (seconden)",
+          "solar_smoothing_samples": "Aantal samples voor vereffening",
+          "phase_switch_cooldown_seconds": "Afkoelperiode voor fasewissel (seconden)"
+        }
+      },
+      "preconditioning": {
+        "title": "Voorconditionering",
+        "description": "Optionele cabinevoorconditionering vóór de eindtijd van het kalenderevenement.",
+        "data": {
+          "precondition_entity": "Voorconditioneringsentiteit (optioneel)",
+          "precondition_lead_minutes": "Voorsprong vóór eindtijd (minuten)",
+          "precondition_keyword": "Trefwoord voor voorconditionering (optioneel)"
+        }
+      }
+    },
+    "error": {
+      "entity_not_found": "De geselecteerde entiteit bestaat niet.",
+      "invalid_domain": "De geselecteerde entiteit heeft het verkeerde domein.",
+      "entity_required": "Deze entiteit is verplicht.",
+      "already_configured": "Deze combinatie van auto en lader is al geconfigureerd."
+    },
+    "abort": {
+      "already_configured": "Deze combinatie van auto en lader is al geconfigureerd."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Opties EV Charge Planner",
+        "description": "Kies welke instellingengroep u wilt wijzigen.",
+        "menu_options": {
+          "user": "Auto en locatie",
+          "charger": "Lader en faseregeling",
+          "prices": "Dynamische prijzen",
+          "calendar": "Kalender en standaardwaarden",
+          "solar": "Zonne-overschot",
+          "preconditioning": "Voorconditionering"
+        }
+      },
+      "user": {
+        "title": "Auto en locatie",
+        "data": {
+          "car_name": "Naam van de auto",
+          "soc_sensor": "Laadstatussensor",
+          "battery_capacity_kwh": "Bruikbare batterijcapaciteit (kWh)",
+          "location_entity": "Locatie-entiteit",
+          "home_zone": "Thuiszone",
+          "connection_sensor": "Verbindingssensor (optioneel)",
+          "connected_states": "Verbonden statussen voor een statussensor",
+          "car_charge_limit_entity": "Laadlimiet van de auto (optioneel)",
+          "car_charge_timer_entity": "Laadtimer van de auto (optioneel)"
+        }
+      },
+      "charger": {
+        "title": "Lader en faseregeling",
+        "data": {
+          "charger_switch": "Laadschakelaar",
+          "charger_power_sensor": "Vermogenssensor van de lader (optioneel)",
+          "charger_current_entity": "Laadstroomentiteit (optioneel)",
+          "phases": "Aantal fasen",
+          "voltage": "Spanning (V)",
+          "charging_efficiency": "Laadrendement",
+          "phase_mode_entity": "Fasebediening (optioneel)",
+          "phase_1_value": "Waarde voor 1 fase",
+          "phase_3_value": "Waarde voor 3 fasen",
+          "stop_manual_charging": "Sta toe dat de planner handmatig gestart laden stopt"
+        }
+      },
+      "prices": {
+        "title": "Dynamische prijzen",
+        "data": {
+          "price_sensor": "Prijssensor",
+          "price_adapter": "Prijsadapter",
+          "generic_attribute": "Generieke attribuutnaam",
+          "generic_start_field": "Generiek startveld",
+          "generic_end_field": "Generiek eindveld",
+          "generic_price_field": "Generiek prijsveld",
+          "generic_price_multiplier": "Generieke prijsmultiplier",
+          "negative_price_cap_soc": "Plafond laadstatus bij negatieve prijs (%)",
+          "failsafe_safety_window_hours": "Fail-safe veiligheidsvenster bij ontbrekende prijzen (uren)",
+          "boost_target_soc": "Boost-doel laadstatus (optioneel)"
+        }
+      },
+      "calendar": {
+        "title": "Kalender en standaardwaarden",
+        "data": {
+          "calendar_entity": "Kalenderentiteit",
+          "calendar_keyword": "Trefwoordfilter (optioneel)",
+          "lookahead_days": "Aantal dagen vooruitkijken",
+          "all_day_deadline_time": "Deadlinetijd voor hele-dag-evenementen",
+          "fallback_behavior": "Terugval als er geen evenement is",
+          "fallback_min_soc": "Minimale terugval-laadstatus (%)",
+          "calendar_refresh_minutes": "Kalendervernieuwing (minuten)"
+        }
+      },
+      "solar": {
+        "title": "Zonne-overschot",
+        "data": {
+          "p1_net_power_sensor": "P1 netto vermogenssensor (optioneel)",
+          "p1_import_power_sensor": "P1 import vermogenssensor (optioneel)",
+          "p1_export_power_sensor": "P1 export vermogenssensor (optioneel)",
+          "pv_power_sensor": "PV-omvormer vermogenssensor (optioneel)",
+          "solar_start_threshold_w": "Startdrempel (W)",
+          "solar_stop_threshold_w": "Stopdrempel (W)",
+          "solar_min_on_seconds": "Minimale aan-duur (seconden)",
+          "solar_min_off_seconds": "Minimale uit-duur (seconden)",
+          "solar_smoothing_samples": "Aantal samples voor vereffening",
+          "phase_switch_cooldown_seconds": "Afkoelperiode voor fasewissel (seconden)"
+        }
+      },
+      "preconditioning": {
+        "title": "Voorconditionering",
+        "data": {
+          "precondition_entity": "Voorconditioneringsentiteit (optioneel)",
+          "precondition_lead_minutes": "Voorsprong vóór eindtijd (minuten)",
+          "precondition_keyword": "Trefwoord voor voorconditionering (optioneel)"
+        }
+      }
+    },
+    "error": {
+      "entity_not_found": "De geselecteerde entiteit bestaat niet.",
+      "invalid_domain": "De geselecteerde entiteit heeft het verkeerde domein.",
+      "entity_required": "Deze entiteit is verplicht.",
+      "already_configured": "Deze combinatie van auto en lader is al geconfigureerd."
+    }
+  },
+  "entity": {
+    "switch": {
+      "planner_enabled": { "name": "Planner ingeschakeld" },
+      "solar_surplus_enabled": { "name": "Zonne-overschot ingeschakeld" },
+      "negative_price_enabled": { "name": "Laden bij negatieve prijs ingeschakeld" },
+      "auto_raise_charge_limit": { "name": "Laadlimiet van de auto automatisch verhogen" },
+      "preconditioning_enabled": { "name": "Voorconditionering ingeschakeld" },
+      "boost": { "name": "Boost / Nu laden" }
+    },
+    "sensor": {
+      "charging_mode": {
+        "name": "Laadmodus",
+        "state": {
+          "idle": "Inactief",
+          "away": "Afwezig",
+          "unplugged": "Niet verbonden",
+          "dynamic_planned": "Dynamisch gepland",
+          "solar_surplus": "Zonne-overschot",
+          "negative_price": "Negatieve prijs",
+          "target_reached": "Doel bereikt",
+          "charger_conflict": "Laderconflict",
+          "boost": "Boost",
+          "failsafe": "Fail-safe",
+          "preconditioning": "Voorconditionering"
+        }
+      },
+      "next_departure": { "name": "Volgende vertrekdeadline" },
+      "target_soc": { "name": "Doel laadstatus" },
+      "planned_schedule": { "name": "Gepland schema" },
+      "estimated_session_cost": { "name": "Geschatte sessiekosten" },
+      "available_solar_surplus": { "name": "Beschikbaar zonne-overschot" }
+    },
+    "binary_sensor": {
+      "charge_limit_warning": { "name": "Waarschuwing laadlimiet" },
+      "car_home_and_plugged_in": { "name": "Auto thuis en verbonden" },
+      "failsafe_active": { "name": "Schemawaarschuwing" }
+    },
+    "number": {
+      "fallback_min_soc": { "name": "Minimale terugval-laadstatus" },
+      "max_charging_current": { "name": "Maximale laadstroom" },
+      "boost_target_soc": { "name": "Boost-doel laadstatus" }
+    },
+    "button": {
+      "recalculate_schedule": { "name": "Schema nu herberekenen" }
+    }
+  }
+}
