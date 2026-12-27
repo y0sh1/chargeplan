@@ -3,13 +3,16 @@
 from __future__ import annotations
 
 from datetime import datetime, timedelta, timezone
+from zoneinfo import ZoneInfo
 
 from custom_components.ev_charge_planner.price_adapters import detect_adapter, parse_prices
+from custom_components.ev_charge_planner.price_adapters.base import parse_datetime
 from custom_components.ev_charge_planner.price_adapters.generic import GenericAdapter
 from custom_components.ev_charge_planner.price_adapters.nordpool import NordPoolAdapter
 from custom_components.ev_charge_planner.price_adapters.tibber import TibberAdapter
 from custom_components.ev_charge_planner.price_adapters.zonneplan import ZonneplanAdapter
 from homeassistant.core import State
+from homeassistant.util import dt as dt_util
 
 TZ = timezone(timedelta(hours=1))
 START = datetime(2026, 6, 1, 0, 0, tzinfo=TZ)
@@ -55,6 +58,71 @@ def test_zonneplan_15_and_60_minute_scaling() -> None:
     assert len(qslots) == 4
     assert qslots[0].end - qslots[0].start == timedelta(minutes=15)
     assert qslots[0].price_eur_per_kwh == 0.1
+
+
+def test_parse_datetime_accepts_datetime_objects_and_iso_strings() -> None:
+    amsterdam = ZoneInfo("Europe/Amsterdam")
+    aware = datetime(2026, 12, 26, 21, 0, tzinfo=amsterdam)
+    parsed_object = parse_datetime(aware)
+    parsed_iso = parse_datetime(aware.isoformat())
+    assert parsed_object == parsed_iso == dt_util.as_utc(aware)
+    assert parse_datetime(None) is None
+
+
+def test_zonneplan_live_start_date_end_date_forecast() -> None:
+    amsterdam = ZoneInfo("Europe/Amsterdam")
+    first_start = datetime(2026, 12, 26, 21, 0, tzinfo=amsterdam)
+    second_start = datetime(2026, 12, 26, 21, 15, tzinfo=amsterdam)
+    third_start = datetime(2026, 12, 26, 21, 30, tzinfo=amsterdam)
+
+    live_objects = State(
+        "sensor.zonneplan_current_quarter_hourly_electricity_tariff",
+        "0.19",
+        {
+            "forecast": [
+                {
+                    "start_date": first_start,
+                    "end_date": second_start,
+                    "price_tax_included": {"amount": 1896770},
+                },
+                {
+                    "start_date": second_start,
+                    "end_date": third_start,
+                    "price_tax_included": {"amount": 1500000},
+                },
+            ]
+        },
+    )
+    object_slots = ZonneplanAdapter().parse(live_objects)
+    assert len(object_slots) == 2
+    assert object_slots[0].start == dt_util.as_utc(first_start)
+    assert object_slots[0].end == dt_util.as_utc(second_start)
+    assert object_slots[0].end - object_slots[0].start == timedelta(minutes=15)
+    assert object_slots[0].price_eur_per_kwh == 0.189677
+    assert object_slots[1].price_eur_per_kwh == 0.15
+
+    live_iso = State(
+        "sensor.zonneplan_current_quarter_hourly_electricity_tariff",
+        "0.19",
+        {
+            "forecast": [
+                {
+                    "start_date": first_start.isoformat(),
+                    "end_date": second_start.isoformat(),
+                    "price_tax_included": {"amount": 1896770},
+                },
+                {
+                    "start_date": second_start.isoformat(),
+                    "end_date": third_start.isoformat(),
+                    "price_tax_included": {"amount": 1500000},
+                },
+            ]
+        },
+    )
+    iso_slots = ZonneplanAdapter().parse(live_iso)
+    assert [(slot.start, slot.end, slot.price_eur_per_kwh) for slot in iso_slots] == [
+        (slot.start, slot.end, slot.price_eur_per_kwh) for slot in object_slots
+    ]
 
 
 def test_tibber_today_tomorrow() -> None:

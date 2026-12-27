@@ -8,7 +8,14 @@ from typing import Any
 from homeassistant.core import State
 
 from ..const import ZONNEPLAN_PRICE_SCALE
-from .base import PriceAdapter, PriceSlot, as_float, finalize_slots, parse_datetime
+from .base import (
+    PriceAdapter,
+    PriceSlot,
+    as_float,
+    finalize_slots,
+    infer_slot_end,
+    parse_datetime,
+)
 
 
 class ZonneplanAdapter(PriceAdapter):
@@ -24,24 +31,32 @@ class ZonneplanAdapter(PriceAdapter):
         if not isinstance(forecast, list) or not forecast:
             return []
 
-        parsed: list[tuple[Any, float]] = []
+        parsed: list[tuple[Any, Any, float]] = []
         for item in forecast:
             if not isinstance(item, dict):
                 continue
             start = parse_datetime(
-                item.get("datetime") or item.get("start") or item.get("from")
+                item.get("datetime")
+                or item.get("start")
+                or item.get("from")
+                or item.get("start_date")
             )
+            end = parse_datetime(item.get("end_date") or item.get("end") or item.get("to"))
             price = _extract_price(item)
             if start is None or price is None:
                 continue
-            parsed.append((start, price))
+            parsed.append((start, end, price))
 
         parsed.sort(key=lambda item: item[0])
+        default = _default_duration(parsed)
         slots: list[PriceSlot] = []
-        for index, (start, price) in enumerate(parsed):
+        for index, (start, explicit_end, price) in enumerate(parsed):
             next_start = parsed[index + 1][0] if index + 1 < len(parsed) else None
-            default = _default_duration(parsed)
-            end = next_start if next_start and next_start > start else start + default
+            end = (
+                explicit_end
+                if explicit_end is not None and explicit_end > start
+                else infer_slot_end(start, next_start, default)
+            )
             slots.append(PriceSlot(start=start, end=end, price_eur_per_kwh=price))
         return finalize_slots(slots)
 
@@ -64,7 +79,7 @@ def _extract_price(item: dict[str, Any]) -> float | None:
     return amount / ZONNEPLAN_PRICE_SCALE
 
 
-def _default_duration(parsed: list[tuple[Any, float]]) -> timedelta:
+def _default_duration(parsed: list[tuple[Any, Any, float]]) -> timedelta:
     """Infer 15-minute or 60-minute slot length from consecutive starts."""
     if len(parsed) >= 2:
         delta = parsed[1][0] - parsed[0][0]
