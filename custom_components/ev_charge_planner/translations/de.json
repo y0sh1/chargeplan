@@ -1,0 +1,405 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Elektroauto und Standort",
+        "description": "Konfiguriere das Fahrzeug, die Batterie und wie der Planer erkennt, dass das Auto zu Hause und angeschlossen ist. Ist kein Verbindungssensor gesetzt, nimmt der Planer an, dass das Auto angeschlossen ist, wenn es zu Hause ist. Deaktiviere den integrierten Lade-Timer des Fahrzeugs.",
+        "data": {
+          "car_name": "Fahrzeugname",
+          "soc_sensor": "Sensor für den Ladezustand",
+          "battery_capacity_kwh": "Nutzbare Batteriekapazität (kWh)",
+          "location_entity": "Standort-Entität",
+          "home_zone": "Heimzone",
+          "connection_sensor": "Verbindungssensor (optional)",
+          "connected_states": "Verbunden-Zustände für einen Statussensor",
+          "car_charge_limit_entity": "Entität für das Ladelimit des Fahrzeugs (optional)",
+          "car_charge_timer_entity": "Entität für den Lade-Timer des Fahrzeugs (optional)"
+        },
+        "data_description": {
+          "car_name": "Anzeigename für das Gerät und die Entitäten dieses Fahrzeugs, zum Beispiel Polestar 2.",
+          "soc_sensor": "Sensor, der den Ladezustand der Fahrzeugbatterie in Prozent meldet, zum Beispiel sensor.polestar_battery.",
+          "battery_capacity_kwh": "Nutzbare Batteriekapazität zur Schätzung der restlichen Ladeenergie und Ladezeit, zum Beispiel 60 kWh.",
+          "location_entity": "Device-Tracker- oder Person-Entität, mit der entschieden wird, ob das Auto zu Hause ist, zum Beispiel device_tracker.polestar.",
+          "home_zone": "Zone, die als Zuhause gilt; der Planer handelt nur, wenn die Standort-Entität in dieser Zone ist, typischerweise zone.home.",
+          "connection_sensor": "Optionaler Binärsensor oder Ladestatussensor, der anzeigt, dass das Auto angeschlossen ist; leer lassen, um anzunehmen, dass das Auto verbunden ist, wenn es zu Hause ist.",
+          "connected_states": "Kommagetrennte Statuswerte, die bedeuten, dass das Auto verbunden ist, wenn der Verbindungssensor ein Statussensor ist, zum Beispiel connected,charging,waiting.",
+          "car_charge_limit_entity": "Optionale Number- oder Sensor-Entität mit dem eigenen Ladelimit des Fahrzeugs, damit der Planer nicht darüber lädt, zum Beispiel number.polestar_charge_limit.",
+          "car_charge_timer_entity": "Optionaler Schalter oder Binärsensor, der eingeschaltet ist, solange der integrierte Lade-Timer des Fahrzeugs aktiv ist, damit der Planer warnen kann, dass günstige Zeitfenster blockiert sein können."
+        }
+      },
+      "charger": {
+        "title": "Ladegerät und Phasensteuerung",
+        "description": "Wähle den Ladeschalter und optionale Strom-, Leistungs- und Phasensteuerungen.",
+        "data": {
+          "charger_switch": "Ladeschalter",
+          "charger_power_sensor": "Leistungssensor des Ladegeräts (optional)",
+          "charger_current_entity": "Entität für den Ladestrom (optional)",
+          "phases": "Anzahl der Phasen",
+          "voltage": "Spannung (V)",
+          "charging_efficiency": "Ladewirkungsgrad",
+          "phase_mode_entity": "Entität für die Phasenmodus-Steuerung (optional)",
+          "phase_1_value": "Wert für 1 Phase",
+          "phase_3_value": "Wert für 3 Phasen",
+          "stop_manual_charging": "Dem Planer erlauben, manuell gestartetes Laden zu stoppen"
+        },
+        "data_description": {
+          "charger_switch": "Schalter, der das Laden an der Wallbox startet und stoppt, zum Beispiel switch.wallbox.",
+          "charger_power_sensor": "Optionaler Sensor für die aktuelle Ladeleistung in W oder kW, damit der Solarüberschuss auch die Leistung berücksichtigt, die bereits ins Auto fließt, zum Beispiel sensor.wallbox_power.",
+          "charger_current_entity": "Optionale Number-Entität, die den Ladestrom in Ampere setzt, typischerweise zwischen 6 A und 16 A.",
+          "phases": "Anzahl der Phasen, die das Ladegerät bei der Schätzung von Ladeleistung und Ladedauer verwendet, typischerweise 3.",
+          "voltage": "Netzspannung, die zusammen mit Phasen und Strom die Ladeleistung schätzt, typischerweise 230 V.",
+          "charging_efficiency": "Anteil der Netzenergie, der die Batterie erreicht, bei der Schätzung der Ladezeit, typischerweise 0,90.",
+          "phase_mode_entity": "Optionale Select-, Number-, Switch- oder Sensor-Entität, die das Ladegerät zwischen 1-phasigem und 3-phasigem Laden umschaltet.",
+          "phase_1_value": "Wert, der für 1-phasiges Laden in die Phasenmodus-Entität geschrieben wird, typischerweise 1.",
+          "phase_3_value": "Wert, der für 3-phasiges Laden in die Phasenmodus-Entität geschrieben wird, typischerweise 3.",
+          "stop_manual_charging": "Wenn aktiviert, darf der Planer eine Ladesitzung stoppen, die du selbst gestartet hast; lass die Option aus, damit er nur Laden stoppt, das der Planer selbst gestartet hat."
+        }
+      },
+      "prices": {
+        "title": "Dynamische Preise",
+        "description": "Wähle den Preissensor und den Adapter. Die Felder des generischen Adapters gelten, wenn dieser Adapter ausgewählt ist.",
+        "data": {
+          "price_sensor": "Preissensor",
+          "price_adapter": "Preisadapter",
+          "generic_attribute": "Generischer Attributname",
+          "generic_start_field": "Generisches Startfeld",
+          "generic_end_field": "Generisches Endfeld",
+          "generic_price_field": "Generisches Preisfeld",
+          "generic_price_multiplier": "Generischer Preismultiplikator",
+          "negative_price_cap_soc": "Obergrenze Ladezustand bei negativem Preis (%)",
+          "failsafe_safety_window_hours": "Fail-safe-Sicherheitsfenster bei fehlenden Preisen (Stunden)",
+          "boost_target_soc": "Boost-Ziel-Ladezustand (optional)"
+        },
+        "data_description": {
+          "price_sensor": "Sensor, der dynamische Strompreise liefert, zum Beispiel sensor.zonneplan_current_quarter_hourly_electricity_tariff.",
+          "price_adapter": "Parser für das Format des Preissensors: automatisch, Zonneplan, Tibber, Nord Pool oder generisch.",
+          "generic_attribute": "Attribut mit der Preisliste, wenn der generische Adapter ausgewählt ist, zum Beispiel forecast.",
+          "generic_start_field": "Feldname für die Startzeit jedes generischen Preiseintrags, zum Beispiel start.",
+          "generic_end_field": "Feldname für die Endzeit jedes generischen Preiseintrags, zum Beispiel end.",
+          "generic_price_field": "Feldname für den Preiswert jedes generischen Preiseintrags, zum Beispiel price.",
+          "generic_price_multiplier": "Faktor, mit dem generische Preise in Euro pro kWh umgerechnet werden, typischerweise 1,0 oder 0,01.",
+          "negative_price_cap_soc": "Höchster Ladezustand, den das Auto erreichen darf, wenn nur geladen wird, weil der Preis null oder negativ ist, typischerweise 100 %.",
+          "failsafe_safety_window_hours": "Wenn Preise so kurz vor der Frist fehlen, lädt der Planer sofort, typischerweise 6 Stunden.",
+          "boost_target_soc": "Optionaler Ladezustand, bei dem das Boost-Laden stoppt; leer lassen, um das Kalenderziel, das Fahrzeuglimit oder 100 % zu verwenden."
+        }
+      },
+      "calendar": {
+        "title": "Kalender und Standardwerte",
+        "description": "Die Endzeit des Termins ist die Frist für das Ladeziel. Ganztägige Termine verwenden die konfigurierte Fristzeit.",
+        "data": {
+          "calendar_entity": "Kalender-Entität",
+          "calendar_keyword": "Stichwortfilter (optional)",
+          "lookahead_days": "Vorschautage",
+          "all_day_deadline_time": "Fristzeit für ganztägige Termine",
+          "fallback_behavior": "Fallback, wenn kein Termin vorhanden ist",
+          "fallback_min_soc": "Minimaler Fallback-Ladezustand (%)",
+          "calendar_refresh_minutes": "Aktualisierungsintervall des Kalenders (Minuten)"
+        },
+        "data_description": {
+          "calendar_entity": "Kalender mit Ladeziel-Terminen, zum Beispiel calendar.ev_charging.",
+          "calendar_keyword": "Optionaler Text, der in der Terminübersicht stehen muss, damit dieses Auto andere Termine ignoriert, zum Beispiel EV oder Auto A.",
+          "lookahead_days": "Wie viele Tage im Voraus der Planer nach dem nächsten passenden Kalendertermin sucht, typischerweise 7.",
+          "all_day_deadline_time": "Ortszeit, die als Ladefrist für ganztägige Termine gilt, typischerweise 08:00:00.",
+          "fallback_behavior": "Was der Planer tut, wenn kein kommender Kalendertermin existiert: idle, minimum_soc oder negative_price_only.",
+          "fallback_min_soc": "Minimaler Ladezustand, den das Auto hält, wenn kein Kalendertermin existiert und das Fallback-Verhalten minimum_soc ist, typischerweise 50 %.",
+          "calendar_refresh_minutes": "Wie oft der Planer Kalendertermine neu lädt, typischerweise 15 Minuten."
+        }
+      },
+      "solar": {
+        "title": "Solarüberschuss",
+        "description": "Laden mit Solarüberschuss ist Opt-in und bleibt aus, bis du den Schalter für Solarüberschuss aktivierst. Gib einen vorzeichenbehafteten Nettoleistungssensor oder getrennte Import- und Exportsensoren an.",
+        "data": {
+          "p1_net_power_sensor": "P1-Nettoleistungssensor (optional)",
+          "p1_import_power_sensor": "P1-Importleistungssensor (optional)",
+          "p1_export_power_sensor": "P1-Exportleistungssensor (optional)",
+          "pv_power_sensor": "Leistungssensor des PV-Wechselrichters (optional)",
+          "solar_start_threshold_w": "Startschwelle (W)",
+          "solar_stop_threshold_w": "Stoppschwelle (W)",
+          "solar_min_on_seconds": "Minimale Einschaltdauer (Sekunden)",
+          "solar_min_off_seconds": "Minimale Ausschaltdauer (Sekunden)",
+          "solar_smoothing_samples": "Samples zur Glättung des Überschusses",
+          "phase_switch_cooldown_seconds": "Abkühlzeit für Phasenwechsel (Sekunden)"
+        },
+        "data_description": {
+          "p1_net_power_sensor": "Optionaler vorzeichenbehafteter P1-Nettoleistungssensor, positiv beim Import und negativ beim Export, zum Beispiel sensor.p1_net_power.",
+          "p1_import_power_sensor": "Optionaler P1-Importleistungssensor, der zusammen mit dem Exportsensor verwendet wird, wenn kein Nettoleistungssensor gesetzt ist.",
+          "p1_export_power_sensor": "Optionaler P1-Exportleistungssensor, der zusammen mit dem Importsensor verwendet wird, wenn kein Nettoleistungssensor gesetzt ist.",
+          "pv_power_sensor": "Optionaler Leistungssensor des PV-Wechselrichters, der den Solarüberschuss begrenzt; unavailable oder unknown gilt als 0 W, was nachts üblich ist.",
+          "solar_start_threshold_w": "Überschuss, der verfügbar sein muss, bevor das Laden mit Solarüberschuss startet, typischerweise 1400 W.",
+          "solar_stop_threshold_w": "Überschuss, unter dem das Laden mit Solarüberschuss stoppt, typischerweise 1200 W; dieser Wert sollte unter der Startschwelle bleiben.",
+          "solar_min_on_seconds": "Mindestzeit, die das Laden mit Solarüberschuss nach dem Start eingeschaltet bleibt, typischerweise 60 Sekunden.",
+          "solar_min_off_seconds": "Mindestzeit, die das Laden mit Solarüberschuss nach dem Stopp ausgeschaltet bleibt, typischerweise 60 Sekunden.",
+          "solar_smoothing_samples": "Anzahl der letzten Überschuss-Samples, die gemittelt werden, um Flackern zu verringern, typischerweise 3.",
+          "phase_switch_cooldown_seconds": "Mindestwartezeit zwischen dem Wechsel von 1-phasigem zu 3-phasigem Laden oder zurück, typischerweise 300 Sekunden."
+        }
+      },
+      "preconditioning": {
+        "title": "Vorkonditionierung",
+        "description": "Optionale Kabinen-Vorkonditionierung vor der Endzeit des Kalendertermins.",
+        "data": {
+          "precondition_entity": "Entität für die Vorkonditionierung (optional)",
+          "precondition_lead_minutes": "Vorlaufzeit vor Terminende (Minuten)",
+          "precondition_keyword": "Stichwort für die Vorkonditionierung (optional)"
+        },
+        "data_description": {
+          "precondition_entity": "Optionaler Schalter, Climate- oder Button-Entität zum Heizen oder Kühlen der Kabine vor der Abfahrt.",
+          "precondition_lead_minutes": "Wie viele Minuten vor der Endzeit des Kalendertermins die Vorkonditionierung starten darf, typischerweise 20.",
+          "precondition_keyword": "Optionales zusätzliches Stichwort, das zum Kalendertermin passen muss, bevor die Vorkonditionierung läuft, zum Beispiel Preheat."
+        }
+      }
+    },
+    "error": {
+      "entity_not_found": "Die ausgewählte Entität existiert nicht.",
+      "invalid_domain": "Die ausgewählte Entität hat die falsche Domäne.",
+      "entity_required": "Diese Entität ist erforderlich.",
+      "already_configured": "Diese Kombination aus Fahrzeug und Ladegerät ist bereits konfiguriert."
+    },
+    "abort": {
+      "already_configured": "Diese Kombination aus Fahrzeug und Ladegerät ist bereits konfiguriert."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Optionen von EV Charge Planner",
+        "description": "Wähle die Einstellungsgruppe, die du ändern möchtest.",
+        "menu_options": {
+          "user": "Elektroauto und Standort",
+          "charger": "Ladegerät und Phasensteuerung",
+          "prices": "Dynamische Preise",
+          "calendar": "Kalender und Standardwerte",
+          "solar": "Solarüberschuss",
+          "preconditioning": "Vorkonditionierung"
+        }
+      },
+      "user": {
+        "title": "Elektroauto und Standort",
+        "data": {
+          "car_name": "Fahrzeugname",
+          "soc_sensor": "Sensor für den Ladezustand",
+          "battery_capacity_kwh": "Nutzbare Batteriekapazität (kWh)",
+          "location_entity": "Standort-Entität",
+          "home_zone": "Heimzone",
+          "connection_sensor": "Verbindungssensor (optional)",
+          "connected_states": "Verbunden-Zustände für einen Statussensor",
+          "car_charge_limit_entity": "Entität für das Ladelimit des Fahrzeugs (optional)",
+          "car_charge_timer_entity": "Entität für den Lade-Timer des Fahrzeugs (optional)"
+        },
+        "data_description": {
+          "car_name": "Anzeigename für das Gerät und die Entitäten dieses Fahrzeugs, zum Beispiel Polestar 2.",
+          "soc_sensor": "Sensor, der den Ladezustand der Fahrzeugbatterie in Prozent meldet, zum Beispiel sensor.polestar_battery.",
+          "battery_capacity_kwh": "Nutzbare Batteriekapazität zur Schätzung der restlichen Ladeenergie und Ladezeit, zum Beispiel 60 kWh.",
+          "location_entity": "Device-Tracker- oder Person-Entität, mit der entschieden wird, ob das Auto zu Hause ist, zum Beispiel device_tracker.polestar.",
+          "home_zone": "Zone, die als Zuhause gilt; der Planer handelt nur, wenn die Standort-Entität in dieser Zone ist, typischerweise zone.home.",
+          "connection_sensor": "Optionaler Binärsensor oder Ladestatussensor, der anzeigt, dass das Auto angeschlossen ist; leer lassen, um anzunehmen, dass das Auto verbunden ist, wenn es zu Hause ist.",
+          "connected_states": "Kommagetrennte Statuswerte, die bedeuten, dass das Auto verbunden ist, wenn der Verbindungssensor ein Statussensor ist, zum Beispiel connected,charging,waiting.",
+          "car_charge_limit_entity": "Optionale Number- oder Sensor-Entität mit dem eigenen Ladelimit des Fahrzeugs, damit der Planer nicht darüber lädt, zum Beispiel number.polestar_charge_limit.",
+          "car_charge_timer_entity": "Optionaler Schalter oder Binärsensor, der eingeschaltet ist, solange der integrierte Lade-Timer des Fahrzeugs aktiv ist, damit der Planer warnen kann, dass günstige Zeitfenster blockiert sein können."
+        }
+      },
+      "charger": {
+        "title": "Ladegerät und Phasensteuerung",
+        "data": {
+          "charger_switch": "Ladeschalter",
+          "charger_power_sensor": "Leistungssensor des Ladegeräts (optional)",
+          "charger_current_entity": "Entität für den Ladestrom (optional)",
+          "phases": "Anzahl der Phasen",
+          "voltage": "Spannung (V)",
+          "charging_efficiency": "Ladewirkungsgrad",
+          "phase_mode_entity": "Entität für die Phasenmodus-Steuerung (optional)",
+          "phase_1_value": "Wert für 1 Phase",
+          "phase_3_value": "Wert für 3 Phasen",
+          "stop_manual_charging": "Dem Planer erlauben, manuell gestartetes Laden zu stoppen"
+        },
+        "data_description": {
+          "charger_switch": "Schalter, der das Laden an der Wallbox startet und stoppt, zum Beispiel switch.wallbox.",
+          "charger_power_sensor": "Optionaler Sensor für die aktuelle Ladeleistung in W oder kW, damit der Solarüberschuss auch die Leistung berücksichtigt, die bereits ins Auto fließt, zum Beispiel sensor.wallbox_power.",
+          "charger_current_entity": "Optionale Number-Entität, die den Ladestrom in Ampere setzt, typischerweise zwischen 6 A und 16 A.",
+          "phases": "Anzahl der Phasen, die das Ladegerät bei der Schätzung von Ladeleistung und Ladedauer verwendet, typischerweise 3.",
+          "voltage": "Netzspannung, die zusammen mit Phasen und Strom die Ladeleistung schätzt, typischerweise 230 V.",
+          "charging_efficiency": "Anteil der Netzenergie, der die Batterie erreicht, bei der Schätzung der Ladezeit, typischerweise 0,90.",
+          "phase_mode_entity": "Optionale Select-, Number-, Switch- oder Sensor-Entität, die das Ladegerät zwischen 1-phasigem und 3-phasigem Laden umschaltet.",
+          "phase_1_value": "Wert, der für 1-phasiges Laden in die Phasenmodus-Entität geschrieben wird, typischerweise 1.",
+          "phase_3_value": "Wert, der für 3-phasiges Laden in die Phasenmodus-Entität geschrieben wird, typischerweise 3.",
+          "stop_manual_charging": "Wenn aktiviert, darf der Planer eine Ladesitzung stoppen, die du selbst gestartet hast; lass die Option aus, damit er nur Laden stoppt, das der Planer selbst gestartet hat."
+        }
+      },
+      "prices": {
+        "title": "Dynamische Preise",
+        "data": {
+          "price_sensor": "Preissensor",
+          "price_adapter": "Preisadapter",
+          "generic_attribute": "Generischer Attributname",
+          "generic_start_field": "Generisches Startfeld",
+          "generic_end_field": "Generisches Endfeld",
+          "generic_price_field": "Generisches Preisfeld",
+          "generic_price_multiplier": "Generischer Preismultiplikator",
+          "negative_price_cap_soc": "Obergrenze Ladezustand bei negativem Preis (%)",
+          "failsafe_safety_window_hours": "Fail-safe-Sicherheitsfenster bei fehlenden Preisen (Stunden)",
+          "boost_target_soc": "Boost-Ziel-Ladezustand (optional)"
+        },
+        "data_description": {
+          "price_sensor": "Sensor, der dynamische Strompreise liefert, zum Beispiel sensor.zonneplan_current_quarter_hourly_electricity_tariff.",
+          "price_adapter": "Parser für das Format des Preissensors: automatisch, Zonneplan, Tibber, Nord Pool oder generisch.",
+          "generic_attribute": "Attribut mit der Preisliste, wenn der generische Adapter ausgewählt ist, zum Beispiel forecast.",
+          "generic_start_field": "Feldname für die Startzeit jedes generischen Preiseintrags, zum Beispiel start.",
+          "generic_end_field": "Feldname für die Endzeit jedes generischen Preiseintrags, zum Beispiel end.",
+          "generic_price_field": "Feldname für den Preiswert jedes generischen Preiseintrags, zum Beispiel price.",
+          "generic_price_multiplier": "Faktor, mit dem generische Preise in Euro pro kWh umgerechnet werden, typischerweise 1,0 oder 0,01.",
+          "negative_price_cap_soc": "Höchster Ladezustand, den das Auto erreichen darf, wenn nur geladen wird, weil der Preis null oder negativ ist, typischerweise 100 %.",
+          "failsafe_safety_window_hours": "Wenn Preise so kurz vor der Frist fehlen, lädt der Planer sofort, typischerweise 6 Stunden.",
+          "boost_target_soc": "Optionaler Ladezustand, bei dem das Boost-Laden stoppt; leer lassen, um das Kalenderziel, das Fahrzeuglimit oder 100 % zu verwenden."
+        }
+      },
+      "calendar": {
+        "title": "Kalender und Standardwerte",
+        "data": {
+          "calendar_entity": "Kalender-Entität",
+          "calendar_keyword": "Stichwortfilter (optional)",
+          "lookahead_days": "Vorschautage",
+          "all_day_deadline_time": "Fristzeit für ganztägige Termine",
+          "fallback_behavior": "Fallback, wenn kein Termin vorhanden ist",
+          "fallback_min_soc": "Minimaler Fallback-Ladezustand (%)",
+          "calendar_refresh_minutes": "Aktualisierungsintervall des Kalenders (Minuten)"
+        },
+        "data_description": {
+          "calendar_entity": "Kalender mit Ladeziel-Terminen, zum Beispiel calendar.ev_charging.",
+          "calendar_keyword": "Optionaler Text, der in der Terminübersicht stehen muss, damit dieses Auto andere Termine ignoriert, zum Beispiel EV oder Auto A.",
+          "lookahead_days": "Wie viele Tage im Voraus der Planer nach dem nächsten passenden Kalendertermin sucht, typischerweise 7.",
+          "all_day_deadline_time": "Ortszeit, die als Ladefrist für ganztägige Termine gilt, typischerweise 08:00:00.",
+          "fallback_behavior": "Was der Planer tut, wenn kein kommender Kalendertermin existiert: idle, minimum_soc oder negative_price_only.",
+          "fallback_min_soc": "Minimaler Ladezustand, den das Auto hält, wenn kein Kalendertermin existiert und das Fallback-Verhalten minimum_soc ist, typischerweise 50 %.",
+          "calendar_refresh_minutes": "Wie oft der Planer Kalendertermine neu lädt, typischerweise 15 Minuten."
+        }
+      },
+      "solar": {
+        "title": "Solarüberschuss",
+        "data": {
+          "p1_net_power_sensor": "P1-Nettoleistungssensor (optional)",
+          "p1_import_power_sensor": "P1-Importleistungssensor (optional)",
+          "p1_export_power_sensor": "P1-Exportleistungssensor (optional)",
+          "pv_power_sensor": "Leistungssensor des PV-Wechselrichters (optional)",
+          "solar_start_threshold_w": "Startschwelle (W)",
+          "solar_stop_threshold_w": "Stoppschwelle (W)",
+          "solar_min_on_seconds": "Minimale Einschaltdauer (Sekunden)",
+          "solar_min_off_seconds": "Minimale Ausschaltdauer (Sekunden)",
+          "solar_smoothing_samples": "Samples zur Glättung des Überschusses",
+          "phase_switch_cooldown_seconds": "Abkühlzeit für Phasenwechsel (Sekunden)"
+        },
+        "data_description": {
+          "p1_net_power_sensor": "Optionaler vorzeichenbehafteter P1-Nettoleistungssensor, positiv beim Import und negativ beim Export, zum Beispiel sensor.p1_net_power.",
+          "p1_import_power_sensor": "Optionaler P1-Importleistungssensor, der zusammen mit dem Exportsensor verwendet wird, wenn kein Nettoleistungssensor gesetzt ist.",
+          "p1_export_power_sensor": "Optionaler P1-Exportleistungssensor, der zusammen mit dem Importsensor verwendet wird, wenn kein Nettoleistungssensor gesetzt ist.",
+          "pv_power_sensor": "Optionaler Leistungssensor des PV-Wechselrichters, der den Solarüberschuss begrenzt; unavailable oder unknown gilt als 0 W, was nachts üblich ist.",
+          "solar_start_threshold_w": "Überschuss, der verfügbar sein muss, bevor das Laden mit Solarüberschuss startet, typischerweise 1400 W.",
+          "solar_stop_threshold_w": "Überschuss, unter dem das Laden mit Solarüberschuss stoppt, typischerweise 1200 W; dieser Wert sollte unter der Startschwelle bleiben.",
+          "solar_min_on_seconds": "Mindestzeit, die das Laden mit Solarüberschuss nach dem Start eingeschaltet bleibt, typischerweise 60 Sekunden.",
+          "solar_min_off_seconds": "Mindestzeit, die das Laden mit Solarüberschuss nach dem Stopp ausgeschaltet bleibt, typischerweise 60 Sekunden.",
+          "solar_smoothing_samples": "Anzahl der letzten Überschuss-Samples, die gemittelt werden, um Flackern zu verringern, typischerweise 3.",
+          "phase_switch_cooldown_seconds": "Mindestwartezeit zwischen dem Wechsel von 1-phasigem zu 3-phasigem Laden oder zurück, typischerweise 300 Sekunden."
+        }
+      },
+      "preconditioning": {
+        "title": "Vorkonditionierung",
+        "data": {
+          "precondition_entity": "Entität für die Vorkonditionierung (optional)",
+          "precondition_lead_minutes": "Vorlaufzeit vor Terminende (Minuten)",
+          "precondition_keyword": "Stichwort für die Vorkonditionierung (optional)"
+        },
+        "data_description": {
+          "precondition_entity": "Optionaler Schalter, Climate- oder Button-Entität zum Heizen oder Kühlen der Kabine vor der Abfahrt.",
+          "precondition_lead_minutes": "Wie viele Minuten vor der Endzeit des Kalendertermins die Vorkonditionierung starten darf, typischerweise 20.",
+          "precondition_keyword": "Optionales zusätzliches Stichwort, das zum Kalendertermin passen muss, bevor die Vorkonditionierung läuft, zum Beispiel Preheat."
+        }
+      }
+    },
+    "error": {
+      "entity_not_found": "Die ausgewählte Entität existiert nicht.",
+      "invalid_domain": "Die ausgewählte Entität hat die falsche Domäne.",
+      "entity_required": "Diese Entität ist erforderlich.",
+      "already_configured": "Diese Kombination aus Fahrzeug und Ladegerät ist bereits konfiguriert."
+    }
+  },
+  "entity": {
+    "switch": {
+      "planner_enabled": {
+        "name": "Planer aktiviert"
+      },
+      "solar_surplus_enabled": {
+        "name": "Solarüberschuss aktiviert"
+      },
+      "negative_price_enabled": {
+        "name": "Laden bei negativem Preis aktiviert"
+      },
+      "auto_raise_charge_limit": {
+        "name": "Automatisches Anheben des Fahrzeug-Ladelimits aktiviert"
+      },
+      "preconditioning_enabled": {
+        "name": "Vorkonditionierung aktiviert"
+      },
+      "boost": {
+        "name": "Boost / Jetzt laden"
+      }
+    },
+    "sensor": {
+      "charging_mode": {
+        "name": "Lademodus",
+        "state": {
+          "idle": "Inaktiv",
+          "away": "Abwesend",
+          "unplugged": "Nicht angeschlossen",
+          "dynamic_planned": "Dynamisch geplant",
+          "solar_surplus": "Solarüberschuss",
+          "negative_price": "Negativer Preis",
+          "target_reached": "Ziel erreicht",
+          "charger_conflict": "Ladegerät-Konflikt",
+          "boost": "Boost",
+          "failsafe": "Fail-safe",
+          "preconditioning": "Vorkonditionierung"
+        }
+      },
+      "next_departure": {
+        "name": "Nächste Abfahrtsfrist"
+      },
+      "target_soc": {
+        "name": "Ziel-Ladezustand"
+      },
+      "planned_schedule": {
+        "name": "Geplanter Zeitplan"
+      },
+      "estimated_session_cost": {
+        "name": "Geschätzte Sitzungskosten"
+      },
+      "available_solar_surplus": {
+        "name": "Verfügbarer Solarüberschuss"
+      }
+    },
+    "binary_sensor": {
+      "charge_limit_warning": {
+        "name": "Warnung zum Ladelimit"
+      },
+      "car_home_and_plugged_in": {
+        "name": "Auto zu Hause und angeschlossen"
+      },
+      "failsafe_active": {
+        "name": "Zeitplanwarnung"
+      }
+    },
+    "number": {
+      "fallback_min_soc": {
+        "name": "Minimaler Fallback-Ladezustand"
+      },
+      "max_charging_current": {
+        "name": "Maximaler Ladestrom"
+      },
+      "boost_target_soc": {
+        "name": "Boost-Ziel-Ladezustand"
+      }
+    },
+    "button": {
+      "recalculate_schedule": {
+        "name": "Zeitplan jetzt neu berechnen"
+      }
+    }
+  }
+}

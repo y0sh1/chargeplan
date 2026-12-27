@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Validate translation JSON files and required keys."""
+"""Validate translation JSON files against the English source."""
 
 from __future__ import annotations
 
@@ -35,6 +35,34 @@ REQUIRED_ENTITIES = {
     "number": ["fallback_min_soc", "max_charging_current", "boost_target_soc"],
     "button": ["recalculate_schedule"],
 }
+# Home Assistant hassfest language codes used by this integration.
+HASSFEST_LANGUAGES = {
+    "bg",
+    "ca",
+    "cs",
+    "da",
+    "de",
+    "el",
+    "en",
+    "es",
+    "et",
+    "fi",
+    "fr",
+    "hr",
+    "hu",
+    "it",
+    "lt",
+    "lv",
+    "nb",
+    "nl",
+    "pl",
+    "pt",
+    "ro",
+    "sk",
+    "sl",
+    "sv",
+    "uk",
+}
 
 
 def _key_paths(value: object, prefix: str = "") -> set[str]:
@@ -45,6 +73,28 @@ def _key_paths(value: object, prefix: str = "") -> set[str]:
             paths.add(path)
             paths.update(_key_paths(child, path))
     return paths
+
+
+def _leaf_strings(value: object, prefix: str = "") -> list[tuple[str, object]]:
+    leaves: list[tuple[str, object]] = []
+    if isinstance(value, dict):
+        for key, child in value.items():
+            path = f"{prefix}.{key}" if prefix else str(key)
+            leaves.extend(_leaf_strings(child, path))
+    else:
+        leaves.append((prefix, value))
+    return leaves
+
+
+def _check_non_empty_strings(name: str, data: object, errors: list[str]) -> None:
+    for path, value in _leaf_strings(data):
+        if not isinstance(value, str):
+            errors.append(f"{name} {path} is not a string")
+            continue
+        if not value.strip():
+            errors.append(f"{name} {path} is empty")
+        if value != value.strip():
+            errors.append(f"{name} {path} has leading or trailing spaces")
 
 
 def _check_step_descriptions(name: str, flow: str, steps: dict, errors: list[str]) -> None:
@@ -82,15 +132,29 @@ def _check_step_descriptions(name: str, flow: str, steps: dict, errors: list[str
             )
 
 
-def main() -> int:
+def translation_files() -> list[Path]:
+    return sorted(TRANSLATIONS.glob("*.json"))
+
+
+def validate() -> list[str]:
     errors: list[str] = []
+    files = translation_files()
+    if not files:
+        return [f"no translation JSON files found in {TRANSLATIONS}"]
+
     loaded: dict[str, dict] = {}
-    for name in ("en.json", "nl.json"):
-        path = TRANSLATIONS / name
+    for path in files:
+        name = path.name
+        language = path.stem
+        if language not in HASSFEST_LANGUAGES:
+            errors.append(f"{name} uses a language code that hassfest does not accept")
         try:
             data = json.loads(path.read_text(encoding="utf-8"))
         except Exception as err:  # noqa: BLE001
             errors.append(f"{name} is not valid JSON: {err}")
+            continue
+        if not isinstance(data, dict):
+            errors.append(f"{name} must contain a JSON object")
             continue
         loaded[name] = data
         for step in REQUIRED_STEPS:
@@ -98,20 +162,34 @@ def main() -> int:
                 errors.append(f"{name} missing config.step.{step}")
         _check_step_descriptions(name, "config", data.get("config", {}).get("step", {}), errors)
         _check_step_descriptions(name, "options", data.get("options", {}).get("step", {}), errors)
+        _check_non_empty_strings(name, data, errors)
         for platform, keys in REQUIRED_ENTITIES.items():
             entities = data.get("entity", {}).get(platform, {})
             for key in keys:
                 if key not in entities:
                     errors.append(f"{name} missing entity.{platform}.{key}")
-    if "en.json" in loaded and "nl.json" in loaded:
-        english = _key_paths(loaded["en.json"])
-        dutch = _key_paths(loaded["nl.json"])
-        missing_nl = sorted(english - dutch)
-        missing_en = sorted(dutch - english)
-        if missing_nl:
-            errors.append("nl.json missing keys: " + ", ".join(missing_nl))
-        if missing_en:
-            errors.append("en.json missing keys: " + ", ".join(missing_en))
+
+    english = loaded.get("en.json")
+    if english is None:
+        errors.append("en.json is required as the canonical translation source")
+        return errors
+
+    english_keys = _key_paths(english)
+    for name, data in loaded.items():
+        if name == "en.json":
+            continue
+        keys = _key_paths(data)
+        missing = sorted(english_keys - keys)
+        extra = sorted(keys - english_keys)
+        if missing:
+            errors.append(f"{name} missing keys: " + ", ".join(missing))
+        if extra:
+            errors.append(f"{name} extra keys: " + ", ".join(extra))
+    return errors
+
+
+def main() -> int:
+    errors = validate()
     if errors:
         print("Translation validation failed:")
         for error in errors:
