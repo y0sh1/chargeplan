@@ -1,1 +1,1 @@
-"""EV Charge Planner tests."""
+"""ChargePlan tests."""

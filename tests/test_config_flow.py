@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from custom_components.ev_charge_planner.const import DOMAIN
+from custom_components.chargeplan.const import DOMAIN
 from homeassistant import config_entries
 from homeassistant.core import HomeAssistant
 from homeassistant.data_entry_flow import FlowResultType, InvalidData

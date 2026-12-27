@@ -1,0 +1,405 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Elektromobil a umiestnenie",
+        "description": "Nastav auto, batériu a spôsob, akým plánovač zistí, že je auto doma a pripojené. Ak nie je nastavený senzor pripojenia, plánovač predpokladá, že je auto pripojené, keď je doma. Vypni vstavaný časovač nabíjania auta.",
+        "data": {
+          "car_name": "Názov auta",
+          "soc_sensor": "Senzor stavu nabitia",
+          "battery_capacity_kwh": "Využiteľná kapacita batérie (kWh)",
+          "location_entity": "Entita umiestnenia",
+          "home_zone": "Domáca zóna",
+          "connection_sensor": "Senzor pripojenia (voliteľné)",
+          "connected_states": "Stavy pripojenia pre stavový senzor",
+          "car_charge_limit_entity": "Entita limitu nabíjania auta (voliteľné)",
+          "car_charge_timer_entity": "Entita časovača nabíjania auta (voliteľné)"
+        },
+        "data_description": {
+          "car_name": "Zobrazovaný názov zariadenia a entít tohto auta, napríklad Polestar 2.",
+          "soc_sensor": "Senzor, ktorý hlási stav nabitia batérie auta v percentách, napríklad sensor.polestar_battery.",
+          "battery_capacity_kwh": "Využiteľná kapacita batérie používaná na odhad zostávajúcej energie a času nabíjania, napríklad 60 kWh.",
+          "location_entity": "Entita device tracker alebo person, podľa ktorej sa rozhoduje, či je auto doma, napríklad device_tracker.polestar.",
+          "home_zone": "Zóna, ktorá sa počíta ako domov; plánovač koná len vtedy, keď je entita umiestnenia v tejto zóne, zvyčajne zone.home.",
+          "connection_sensor": "Voliteľný binárny senzor alebo stavový senzor nabíjačky, ktorý ukazuje, že je auto zapojené; nechaj prázdne, aby sa predpokladalo, že je auto pripojené, keď je doma.",
+          "connected_states": "Stavové hodnoty oddelené čiarkou, ktoré znamenajú, že je auto pripojené, keď je senzor pripojenia stavový senzor, napríklad connected,charging,waiting.",
+          "car_charge_limit_entity": "Voliteľná entita number alebo sensor s vlastným limitom nabíjania auta, aby plánovač nenabíjal nad neho, napríklad number.polestar_charge_limit.",
+          "car_charge_timer_entity": "Voliteľný prepínač alebo binárny senzor, ktorý je zapnutý, kým je aktívny vstavaný časovač nabíjania auta, aby plánovač mohol varovať, že lacné časové okná môžu byť zablokované."
+        }
+      },
+      "charger": {
+        "title": "Nabíjačka a riadenie fáz",
+        "description": "Vyber prepínač nabíjačky a voliteľné ovládanie prúdu, výkonu a fáz.",
+        "data": {
+          "charger_switch": "Prepínač nabíjačky",
+          "charger_power_sensor": "Senzor výkonu nabíjačky (voliteľné)",
+          "charger_current_entity": "Entita nabíjacieho prúdu (voliteľné)",
+          "phases": "Počet fáz",
+          "voltage": "Napätie (V)",
+          "charging_efficiency": "Účinnosť nabíjania",
+          "phase_mode_entity": "Entita riadenia fázového režimu (voliteľné)",
+          "phase_1_value": "Hodnota pre 1 fázu",
+          "phase_3_value": "Hodnota pre 3 fázy",
+          "stop_manual_charging": "Povoliť plánovaču zastaviť nabíjanie, ktoré bolo spustené ručne"
+        },
+        "data_description": {
+          "charger_switch": "Prepínač, ktorý spúšťa a zastavuje nabíjanie na wallboxe, napríklad switch.wallbox.",
+          "charger_power_sensor": "Voliteľný senzor aktuálneho výkonu nabíjačky vo W alebo kW, aby solárny prebytok započítal aj výkon, ktorý už ide do auta, napríklad sensor.wallbox_power.",
+          "charger_current_entity": "Voliteľná entita number, ktorá nastavuje nabíjací prúd v ampéroch, zvyčajne medzi 6 A a 16 A.",
+          "phases": "Počet fáz, ktoré nabíjačka používa pri odhade výkonu a doby nabíjania, zvyčajne 3.",
+          "voltage": "Sieťové napätie používané spolu s fázami a prúdom na odhad výkonu nabíjania, zvyčajne 230 V.",
+          "charging_efficiency": "Podiel energie zo siete, ktorý sa dostane do batérie pri odhade doby nabíjania, zvyčajne 0,90.",
+          "phase_mode_entity": "Voliteľná entita select, number, switch alebo sensor, ktorá prepína nabíjačku medzi 1-fázovým a 3-fázovým nabíjaním.",
+          "phase_1_value": "Hodnota zapísaná do entity fázového režimu pre 1-fázové nabíjanie, zvyčajne 1.",
+          "phase_3_value": "Hodnota zapísaná do entity fázového režimu pre 3-fázové nabíjanie, zvyčajne 3.",
+          "stop_manual_charging": "Keď je zapnuté, plánovač môže zastaviť nabíjanie, ktoré bolo spustené ručne; nechaj vypnuté, aby zastavoval len nabíjanie, ktoré spustil plánovač."
+        }
+      },
+      "prices": {
+        "title": "Dynamické ceny",
+        "description": "Vyber senzor cien a adaptér. Polia všeobecného adaptéra sa použijú, keď je vybraný všeobecný adaptér.",
+        "data": {
+          "price_sensor": "Senzor cien",
+          "price_adapter": "Adaptér cien",
+          "generic_attribute": "Názov všeobecného atribútu",
+          "generic_start_field": "Všeobecné pole začiatku",
+          "generic_end_field": "Všeobecné pole konca",
+          "generic_price_field": "Všeobecné pole ceny",
+          "generic_price_multiplier": "Všeobecný násobiteľ ceny",
+          "negative_price_cap_soc": "Strop stavu nabitia pri zápornej cene (%)",
+          "failsafe_safety_window_hours": "Bezpečnostné okno fail-safe pri chýbajúcich cenách (hodiny)",
+          "boost_target_soc": "Cieľový stav nabitia boost (voliteľné)"
+        },
+        "data_description": {
+          "price_sensor": "Senzor, ktorý poskytuje dynamické ceny elektriny, napríklad sensor.zonneplan_current_quarter_hourly_electricity_tariff.",
+          "price_adapter": "Parser formátu senzora cien: automatický, Zonneplan, Tibber, Nord Pool alebo všeobecný.",
+          "generic_attribute": "Atribút, ktorý drží zoznam cien, keď je vybraný všeobecný adaptér, napríklad forecast.",
+          "generic_start_field": "Názov poľa času začiatku časového okna v každej všeobecnej cenovej položke, napríklad start.",
+          "generic_end_field": "Názov poľa času konca časového okna v každej všeobecnej cenovej položke, napríklad end.",
+          "generic_price_field": "Názov poľa hodnoty ceny v každej všeobecnej cenovej položke, napríklad price.",
+          "generic_price_multiplier": "Koeficient použitý na všeobecné ceny na prevod na eurá za kWh, zvyčajne 1,0 alebo 0,01.",
+          "negative_price_cap_soc": "Najvyšší stav nabitia, ktorý smie auto dosiahnuť, keď sa nabíja len preto, že je cena nulová alebo záporná, zvyčajne 100 %.",
+          "failsafe_safety_window_hours": "Ak ceny chýbajú tak blízko termínu, plánovač nabíja okamžite, zvyčajne 6 hodín.",
+          "boost_target_soc": "Voliteľný stav nabitia, pri ktorom sa boost nabíjanie zastaví; nechaj prázdne, aby sa použil cieľ z kalendára, limit auta alebo 100 %."
+        }
+      },
+      "calendar": {
+        "title": "Kalendár a predvolené hodnoty",
+        "description": "Čas konca udalosti je termín cieľa nabíjania. Celodenné udalosti používajú nastavený čas termínu.",
+        "data": {
+          "calendar_entity": "Entita kalendára",
+          "calendar_keyword": "Filter kľúčového slova (voliteľné)",
+          "lookahead_days": "Dni výhľadu",
+          "all_day_deadline_time": "Čas termínu pre celodenné udalosti",
+          "fallback_behavior": "Záložné správanie, keď neexistuje udalosť",
+          "fallback_min_soc": "Záložný minimálny stav nabitia (%)",
+          "calendar_refresh_minutes": "Interval obnovy kalendára (minúty)"
+        },
+        "data_description": {
+          "calendar_entity": "Kalendár s udalosťami cieľa nabíjania, napríklad calendar.ev_charging.",
+          "calendar_keyword": "Voliteľný text, ktorý musí byť v súhrne udalosti, aby toto auto ignorovalo ostatné udalosti, napríklad EV alebo Auto A.",
+          "lookahead_days": "Koľko dní dopredu plánovač hľadá ďalšiu zodpovedajúcu udalosť v kalendári, zvyčajne 7.",
+          "all_day_deadline_time": "Miestny čas použitý ako termín nabíjania pre celodenné udalosti, zvyčajne 08:00:00.",
+          "fallback_behavior": "Čo plánovač urobí, keď neexistuje žiadna nadchádzajúca udalosť v kalendári: idle, minimum_soc alebo negative_price_only.",
+          "fallback_min_soc": "Minimálny stav nabitia, ktorý auto udržiava, keď nie je udalosť v kalendári a záložné správanie je minimum_soc, zvyčajne 50 %.",
+          "calendar_refresh_minutes": "Ako často plánovač znova načítava udalosti kalendára, zvyčajne 15 minút."
+        }
+      },
+      "solar": {
+        "title": "Solárny prebytok",
+        "description": "Nabíjanie zo solárneho prebytku je voliteľné a zostáva vypnuté, kým nezapneš prepínač solárneho prebytku. Zadaj senzor čistého výkonu so znamienkom, alebo samostatné senzory importu a exportu.",
+        "data": {
+          "p1_net_power_sensor": "Senzor čistého výkonu P1 (voliteľné)",
+          "p1_import_power_sensor": "Senzor výkonu importu P1 (voliteľné)",
+          "p1_export_power_sensor": "Senzor výkonu exportu P1 (voliteľné)",
+          "pv_power_sensor": "Senzor výkonu striedača PV (voliteľné)",
+          "solar_start_threshold_w": "Prah štartu (W)",
+          "solar_stop_threshold_w": "Prah zastavenia (W)",
+          "solar_min_on_seconds": "Minimálna doba zapnutia (sekundy)",
+          "solar_min_off_seconds": "Minimálna doba vypnutia (sekundy)",
+          "solar_smoothing_samples": "Vzorky vyhladenia prebytku",
+          "phase_switch_cooldown_seconds": "Oneskorenie prepnutia fáz (sekundy)"
+        },
+        "data_description": {
+          "p1_net_power_sensor": "Voliteľný senzor čistého výkonu P1 so znamienkom, kladný pri importe a záporný pri exporte, napríklad sensor.p1_net_power.",
+          "p1_import_power_sensor": "Voliteľný senzor výkonu importu P1 používaný spolu so senzorom exportu, keď nie je nastavený senzor čistého výkonu.",
+          "p1_export_power_sensor": "Voliteľný senzor výkonu exportu P1 používaný spolu so senzorom importu, keď nie je nastavený senzor čistého výkonu.",
+          "pv_power_sensor": "Voliteľný senzor výkonu striedača PV, ktorý obmedzuje solárny prebytok; unavailable alebo unknown sa berie ako 0 W, čo je v noci bežné.",
+          "solar_start_threshold_w": "Prebytok, ktorý musí byť k dispozícii, než začne nabíjanie zo solárneho prebytku, zvyčajne 1400 W.",
+          "solar_stop_threshold_w": "Prebytok, pod ktorým sa nabíjanie zo solárneho prebytku zastaví, zvyčajne 1200 W; táto hodnota má zostať pod prahom štartu.",
+          "solar_min_on_seconds": "Minimálna doba, počas ktorej nabíjanie zo solárneho prebytku zostane zapnuté po štarte, zvyčajne 60 sekúnd.",
+          "solar_min_off_seconds": "Minimálna doba, počas ktorej nabíjanie zo solárneho prebytku zostane vypnuté po zastavení, zvyčajne 60 sekúnd.",
+          "solar_smoothing_samples": "Počet posledných vzoriek prebytku, ktoré sa spriemerujú, aby sa obmedzilo blikanie, zvyčajne 3.",
+          "phase_switch_cooldown_seconds": "Minimálne čakanie medzi prepnutím z 1-fázového na 3-fázové nabíjanie alebo späť, zvyčajne 300 sekúnd."
+        }
+      },
+      "preconditioning": {
+        "title": "Predkondicionovanie",
+        "description": "Voliteľné predkondicionovanie kabíny pred časom konca udalosti v kalendári.",
+        "data": {
+          "precondition_entity": "Entita predkondicionovania (voliteľné)",
+          "precondition_lead_minutes": "Predstih pred koncom udalosti (minúty)",
+          "precondition_keyword": "Kľúčové slovo predkondicionovania (voliteľné)"
+        },
+        "data_description": {
+          "precondition_entity": "Voliteľný prepínač, entita climate alebo button na vykúrenie alebo ochladenie kabíny pred odchodom.",
+          "precondition_lead_minutes": "Koľko minút pred časom konca udalosti v kalendári smie predkondicionovanie začať, zvyčajne 20.",
+          "precondition_keyword": "Voliteľné ďalšie kľúčové slovo, ktoré musí zodpovedať udalosti v kalendári, než sa predkondicionovanie spustí, napríklad Preheat."
+        }
+      }
+    },
+    "error": {
+      "entity_not_found": "Vybraná entita neexistuje.",
+      "invalid_domain": "Vybraná entita má nesprávnu doménu.",
+      "entity_required": "Táto entita je povinná.",
+      "already_configured": "Táto kombinácia auta a nabíjačky je už nastavená."
+    },
+    "abort": {
+      "already_configured": "Táto kombinácia auta a nabíjačky je už nastavená."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Možnosti ChargePlan",
+        "description": "Vyber skupinu nastavení, ktorú chceš zmeniť.",
+        "menu_options": {
+          "user": "Elektromobil a umiestnenie",
+          "charger": "Nabíjačka a riadenie fáz",
+          "prices": "Dynamické ceny",
+          "calendar": "Kalendár a predvolené hodnoty",
+          "solar": "Solárny prebytok",
+          "preconditioning": "Predkondicionovanie"
+        }
+      },
+      "user": {
+        "title": "Elektromobil a umiestnenie",
+        "data": {
+          "car_name": "Názov auta",
+          "soc_sensor": "Senzor stavu nabitia",
+          "battery_capacity_kwh": "Využiteľná kapacita batérie (kWh)",
+          "location_entity": "Entita umiestnenia",
+          "home_zone": "Domáca zóna",
+          "connection_sensor": "Senzor pripojenia (voliteľné)",
+          "connected_states": "Stavy pripojenia pre stavový senzor",
+          "car_charge_limit_entity": "Entita limitu nabíjania auta (voliteľné)",
+          "car_charge_timer_entity": "Entita časovača nabíjania auta (voliteľné)"
+        },
+        "data_description": {
+          "car_name": "Zobrazovaný názov zariadenia a entít tohto auta, napríklad Polestar 2.",
+          "soc_sensor": "Senzor, ktorý hlási stav nabitia batérie auta v percentách, napríklad sensor.polestar_battery.",
+          "battery_capacity_kwh": "Využiteľná kapacita batérie používaná na odhad zostávajúcej energie a času nabíjania, napríklad 60 kWh.",
+          "location_entity": "Entita device tracker alebo person, podľa ktorej sa rozhoduje, či je auto doma, napríklad device_tracker.polestar.",
+          "home_zone": "Zóna, ktorá sa počíta ako domov; plánovač koná len vtedy, keď je entita umiestnenia v tejto zóne, zvyčajne zone.home.",
+          "connection_sensor": "Voliteľný binárny senzor alebo stavový senzor nabíjačky, ktorý ukazuje, že je auto zapojené; nechaj prázdne, aby sa predpokladalo, že je auto pripojené, keď je doma.",
+          "connected_states": "Stavové hodnoty oddelené čiarkou, ktoré znamenajú, že je auto pripojené, keď je senzor pripojenia stavový senzor, napríklad connected,charging,waiting.",
+          "car_charge_limit_entity": "Voliteľná entita number alebo sensor s vlastným limitom nabíjania auta, aby plánovač nenabíjal nad neho, napríklad number.polestar_charge_limit.",
+          "car_charge_timer_entity": "Voliteľný prepínač alebo binárny senzor, ktorý je zapnutý, kým je aktívny vstavaný časovač nabíjania auta, aby plánovač mohol varovať, že lacné časové okná môžu byť zablokované."
+        }
+      },
+      "charger": {
+        "title": "Nabíjačka a riadenie fáz",
+        "data": {
+          "charger_switch": "Prepínač nabíjačky",
+          "charger_power_sensor": "Senzor výkonu nabíjačky (voliteľné)",
+          "charger_current_entity": "Entita nabíjacieho prúdu (voliteľné)",
+          "phases": "Počet fáz",
+          "voltage": "Napätie (V)",
+          "charging_efficiency": "Účinnosť nabíjania",
+          "phase_mode_entity": "Entita riadenia fázového režimu (voliteľné)",
+          "phase_1_value": "Hodnota pre 1 fázu",
+          "phase_3_value": "Hodnota pre 3 fázy",
+          "stop_manual_charging": "Povoliť plánovaču zastaviť nabíjanie, ktoré bolo spustené ručne"
+        },
+        "data_description": {
+          "charger_switch": "Prepínač, ktorý spúšťa a zastavuje nabíjanie na wallboxe, napríklad switch.wallbox.",
+          "charger_power_sensor": "Voliteľný senzor aktuálneho výkonu nabíjačky vo W alebo kW, aby solárny prebytok započítal aj výkon, ktorý už ide do auta, napríklad sensor.wallbox_power.",
+          "charger_current_entity": "Voliteľná entita number, ktorá nastavuje nabíjací prúd v ampéroch, zvyčajne medzi 6 A a 16 A.",
+          "phases": "Počet fáz, ktoré nabíjačka používa pri odhade výkonu a doby nabíjania, zvyčajne 3.",
+          "voltage": "Sieťové napätie používané spolu s fázami a prúdom na odhad výkonu nabíjania, zvyčajne 230 V.",
+          "charging_efficiency": "Podiel energie zo siete, ktorý sa dostane do batérie pri odhade doby nabíjania, zvyčajne 0,90.",
+          "phase_mode_entity": "Voliteľná entita select, number, switch alebo sensor, ktorá prepína nabíjačku medzi 1-fázovým a 3-fázovým nabíjaním.",
+          "phase_1_value": "Hodnota zapísaná do entity fázového režimu pre 1-fázové nabíjanie, zvyčajne 1.",
+          "phase_3_value": "Hodnota zapísaná do entity fázového režimu pre 3-fázové nabíjanie, zvyčajne 3.",
+          "stop_manual_charging": "Keď je zapnuté, plánovač môže zastaviť nabíjanie, ktoré bolo spustené ručne; nechaj vypnuté, aby zastavoval len nabíjanie, ktoré spustil plánovač."
+        }
+      },
+      "prices": {
+        "title": "Dynamické ceny",
+        "data": {
+          "price_sensor": "Senzor cien",
+          "price_adapter": "Adaptér cien",
+          "generic_attribute": "Názov všeobecného atribútu",
+          "generic_start_field": "Všeobecné pole začiatku",
+          "generic_end_field": "Všeobecné pole konca",
+          "generic_price_field": "Všeobecné pole ceny",
+          "generic_price_multiplier": "Všeobecný násobiteľ ceny",
+          "negative_price_cap_soc": "Strop stavu nabitia pri zápornej cene (%)",
+          "failsafe_safety_window_hours": "Bezpečnostné okno fail-safe pri chýbajúcich cenách (hodiny)",
+          "boost_target_soc": "Cieľový stav nabitia boost (voliteľné)"
+        },
+        "data_description": {
+          "price_sensor": "Senzor, ktorý poskytuje dynamické ceny elektriny, napríklad sensor.zonneplan_current_quarter_hourly_electricity_tariff.",
+          "price_adapter": "Parser formátu senzora cien: automatický, Zonneplan, Tibber, Nord Pool alebo všeobecný.",
+          "generic_attribute": "Atribút, ktorý drží zoznam cien, keď je vybraný všeobecný adaptér, napríklad forecast.",
+          "generic_start_field": "Názov poľa času začiatku časového okna v každej všeobecnej cenovej položke, napríklad start.",
+          "generic_end_field": "Názov poľa času konca časového okna v každej všeobecnej cenovej položke, napríklad end.",
+          "generic_price_field": "Názov poľa hodnoty ceny v každej všeobecnej cenovej položke, napríklad price.",
+          "generic_price_multiplier": "Koeficient použitý na všeobecné ceny na prevod na eurá za kWh, zvyčajne 1,0 alebo 0,01.",
+          "negative_price_cap_soc": "Najvyšší stav nabitia, ktorý smie auto dosiahnuť, keď sa nabíja len preto, že je cena nulová alebo záporná, zvyčajne 100 %.",
+          "failsafe_safety_window_hours": "Ak ceny chýbajú tak blízko termínu, plánovač nabíja okamžite, zvyčajne 6 hodín.",
+          "boost_target_soc": "Voliteľný stav nabitia, pri ktorom sa boost nabíjanie zastaví; nechaj prázdne, aby sa použil cieľ z kalendára, limit auta alebo 100 %."
+        }
+      },
+      "calendar": {
+        "title": "Kalendár a predvolené hodnoty",
+        "data": {
+          "calendar_entity": "Entita kalendára",
+          "calendar_keyword": "Filter kľúčového slova (voliteľné)",
+          "lookahead_days": "Dni výhľadu",
+          "all_day_deadline_time": "Čas termínu pre celodenné udalosti",
+          "fallback_behavior": "Záložné správanie, keď neexistuje udalosť",
+          "fallback_min_soc": "Záložný minimálny stav nabitia (%)",
+          "calendar_refresh_minutes": "Interval obnovy kalendára (minúty)"
+        },
+        "data_description": {
+          "calendar_entity": "Kalendár s udalosťami cieľa nabíjania, napríklad calendar.ev_charging.",
+          "calendar_keyword": "Voliteľný text, ktorý musí byť v súhrne udalosti, aby toto auto ignorovalo ostatné udalosti, napríklad EV alebo Auto A.",
+          "lookahead_days": "Koľko dní dopredu plánovač hľadá ďalšiu zodpovedajúcu udalosť v kalendári, zvyčajne 7.",
+          "all_day_deadline_time": "Miestny čas použitý ako termín nabíjania pre celodenné udalosti, zvyčajne 08:00:00.",
+          "fallback_behavior": "Čo plánovač urobí, keď neexistuje žiadna nadchádzajúca udalosť v kalendári: idle, minimum_soc alebo negative_price_only.",
+          "fallback_min_soc": "Minimálny stav nabitia, ktorý auto udržiava, keď nie je udalosť v kalendári a záložné správanie je minimum_soc, zvyčajne 50 %.",
+          "calendar_refresh_minutes": "Ako často plánovač znova načítava udalosti kalendára, zvyčajne 15 minút."
+        }
+      },
+      "solar": {
+        "title": "Solárny prebytok",
+        "data": {
+          "p1_net_power_sensor": "Senzor čistého výkonu P1 (voliteľné)",
+          "p1_import_power_sensor": "Senzor výkonu importu P1 (voliteľné)",
+          "p1_export_power_sensor": "Senzor výkonu exportu P1 (voliteľné)",
+          "pv_power_sensor": "Senzor výkonu striedača PV (voliteľné)",
+          "solar_start_threshold_w": "Prah štartu (W)",
+          "solar_stop_threshold_w": "Prah zastavenia (W)",
+          "solar_min_on_seconds": "Minimálna doba zapnutia (sekundy)",
+          "solar_min_off_seconds": "Minimálna doba vypnutia (sekundy)",
+          "solar_smoothing_samples": "Vzorky vyhladenia prebytku",
+          "phase_switch_cooldown_seconds": "Oneskorenie prepnutia fáz (sekundy)"
+        },
+        "data_description": {
+          "p1_net_power_sensor": "Voliteľný senzor čistého výkonu P1 so znamienkom, kladný pri importe a záporný pri exporte, napríklad sensor.p1_net_power.",
+          "p1_import_power_sensor": "Voliteľný senzor výkonu importu P1 používaný spolu so senzorom exportu, keď nie je nastavený senzor čistého výkonu.",
+          "p1_export_power_sensor": "Voliteľný senzor výkonu exportu P1 používaný spolu so senzorom importu, keď nie je nastavený senzor čistého výkonu.",
+          "pv_power_sensor": "Voliteľný senzor výkonu striedača PV, ktorý obmedzuje solárny prebytok; unavailable alebo unknown sa berie ako 0 W, čo je v noci bežné.",
+          "solar_start_threshold_w": "Prebytok, ktorý musí byť k dispozícii, než začne nabíjanie zo solárneho prebytku, zvyčajne 1400 W.",
+          "solar_stop_threshold_w": "Prebytok, pod ktorým sa nabíjanie zo solárneho prebytku zastaví, zvyčajne 1200 W; táto hodnota má zostať pod prahom štartu.",
+          "solar_min_on_seconds": "Minimálna doba, počas ktorej nabíjanie zo solárneho prebytku zostane zapnuté po štarte, zvyčajne 60 sekúnd.",
+          "solar_min_off_seconds": "Minimálna doba, počas ktorej nabíjanie zo solárneho prebytku zostane vypnuté po zastavení, zvyčajne 60 sekúnd.",
+          "solar_smoothing_samples": "Počet posledných vzoriek prebytku, ktoré sa spriemerujú, aby sa obmedzilo blikanie, zvyčajne 3.",
+          "phase_switch_cooldown_seconds": "Minimálne čakanie medzi prepnutím z 1-fázového na 3-fázové nabíjanie alebo späť, zvyčajne 300 sekúnd."
+        }
+      },
+      "preconditioning": {
+        "title": "Predkondicionovanie",
+        "data": {
+          "precondition_entity": "Entita predkondicionovania (voliteľné)",
+          "precondition_lead_minutes": "Predstih pred koncom udalosti (minúty)",
+          "precondition_keyword": "Kľúčové slovo predkondicionovania (voliteľné)"
+        },
+        "data_description": {
+          "precondition_entity": "Voliteľný prepínač, entita climate alebo button na vykúrenie alebo ochladenie kabíny pred odchodom.",
+          "precondition_lead_minutes": "Koľko minút pred časom konca udalosti v kalendári smie predkondicionovanie začať, zvyčajne 20.",
+          "precondition_keyword": "Voliteľné ďalšie kľúčové slovo, ktoré musí zodpovedať udalosti v kalendári, než sa predkondicionovanie spustí, napríklad Preheat."
+        }
+      }
+    },
+    "error": {
+      "entity_not_found": "Vybraná entita neexistuje.",
+      "invalid_domain": "Vybraná entita má nesprávnu doménu.",
+      "entity_required": "Táto entita je povinná.",
+      "already_configured": "Táto kombinácia auta a nabíjačky je už nastavená."
+    }
+  },
+  "entity": {
+    "switch": {
+      "planner_enabled": {
+        "name": "Plánovač zapnutý"
+      },
+      "solar_surplus_enabled": {
+        "name": "Solárny prebytok zapnutý"
+      },
+      "negative_price_enabled": {
+        "name": "Nabíjanie pri zápornej cene zapnuté"
+      },
+      "auto_raise_charge_limit": {
+        "name": "Automatické zvýšenie limitu nabíjania auta zapnuté"
+      },
+      "preconditioning_enabled": {
+        "name": "Predkondicionovanie zapnuté"
+      },
+      "boost": {
+        "name": "Boost / Nabiť teraz"
+      }
+    },
+    "sensor": {
+      "charging_mode": {
+        "name": "Režim nabíjania",
+        "state": {
+          "idle": "Nečinný",
+          "away": "Preč",
+          "unplugged": "Odpojený",
+          "dynamic_planned": "Dynamicky naplánované",
+          "solar_surplus": "Solárny prebytok",
+          "negative_price": "Záporná cena",
+          "target_reached": "Cieľ dosiahnutý",
+          "charger_conflict": "Konflikt nabíjačky",
+          "boost": "Boost",
+          "failsafe": "Fail-safe",
+          "preconditioning": "Predkondicionovanie"
+        }
+      },
+      "next_departure": {
+        "name": "Ďalší termín odchodu"
+      },
+      "target_soc": {
+        "name": "Cieľový stav nabitia"
+      },
+      "planned_schedule": {
+        "name": "Naplánovaný rozvrh"
+      },
+      "estimated_session_cost": {
+        "name": "Odhadované náklady relácie"
+      },
+      "available_solar_surplus": {
+        "name": "Dostupný solárny prebytok"
+      }
+    },
+    "binary_sensor": {
+      "charge_limit_warning": {
+        "name": "Varovanie limitu nabíjania"
+      },
+      "car_home_and_plugged_in": {
+        "name": "Auto doma a zapojené"
+      },
+      "failsafe_active": {
+        "name": "Varovanie rozvrhu"
+      }
+    },
+    "number": {
+      "fallback_min_soc": {
+        "name": "Záložný minimálny stav nabitia"
+      },
+      "max_charging_current": {
+        "name": "Maximálny nabíjací prúd"
+      },
+      "boost_target_soc": {
+        "name": "Cieľový stav nabitia boost"
+      }
+    },
+    "button": {
+      "recalculate_schedule": {
+        "name": "Prepočítať rozvrh teraz"
+      }
+    }
+  }
+}

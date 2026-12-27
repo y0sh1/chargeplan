@@ -8,10 +8,10 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-INTEGRATION = ROOT / "custom_components" / "ev_charge_planner"
+INTEGRATION = ROOT / "custom_components" / "chargeplan"
 
 REQUIRED_MANIFEST = {
-    "domain": "ev_charge_planner",
+    "domain": "chargeplan",
     "config_flow": True,
     "iot_class": "local_polling",
     "single_config_entry": False,
@@ -64,8 +64,8 @@ def main() -> int:
             errors.append(f"Missing required file: {path.relative_to(ROOT)}")
 
     hacs = json.loads((ROOT / "hacs.json").read_text(encoding="utf-8"))
-    if hacs.get("name") != "EV Charge Planner":
-        errors.append("hacs.json name must be 'EV Charge Planner'")
+    if hacs.get("name") != "ChargePlan":
+        errors.append("hacs.json name must be 'ChargePlan'")
     if not hacs.get("homeassistant"):
         errors.append("hacs.json must set a minimum Home Assistant version")
 

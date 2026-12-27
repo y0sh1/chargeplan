@@ -8,7 +8,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-TRANSLATIONS = ROOT / "custom_components" / "ev_charge_planner" / "translations"
+TRANSLATIONS = ROOT / "custom_components" / "chargeplan" / "translations"
 REQUIRED_STEPS = ["user", "charger", "prices", "calendar", "solar", "preconditioning"]
 REQUIRED_ENTITIES = {
     "switch": [

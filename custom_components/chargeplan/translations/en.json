@@ -1,0 +1,369 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "EV and location",
+        "description": "Configure the car, battery, and how the planner detects that the car is at home and connected. If no connection sensor is set, the planner assumes the car is connected when it is at home. Disable the car's built-in charge timer.",
+        "data": {
+          "car_name": "Car name",
+          "soc_sensor": "State of charge sensor",
+          "battery_capacity_kwh": "Usable battery capacity (kWh)",
+          "location_entity": "Location entity",
+          "home_zone": "Home zone",
+          "connection_sensor": "Connection sensor (optional)",
+          "connected_states": "Connected states for a status sensor",
+          "car_charge_limit_entity": "Car charge limit entity (optional)",
+          "car_charge_timer_entity": "Car charge timer entity (optional)"
+        },
+        "data_description": {
+          "car_name": "Display name for this car's device and entities, for example Polestar 2.",
+          "soc_sensor": "Sensor that reports the car battery state of charge in percent, for example sensor.polestar_battery.",
+          "battery_capacity_kwh": "Usable battery capacity used to estimate remaining charging energy and time, for example 60 kWh.",
+          "location_entity": "Device tracker or person entity used to decide whether the car is at home, for example device_tracker.polestar.",
+          "home_zone": "Zone that counts as home; the planner only acts when the location entity is in this zone, typically zone.home.",
+          "connection_sensor": "Optional binary sensor or charger status sensor that shows the car is plugged in; leave empty to assume the car is connected when it is at home.",
+          "connected_states": "Comma-separated status values that mean the car is connected when the connection sensor is a status sensor, for example connected,charging,waiting.",
+          "car_charge_limit_entity": "Optional number or sensor with the car's own charge limit so the planner does not charge above it, for example number.polestar_charge_limit.",
+          "car_charge_timer_entity": "Optional switch or binary sensor that is on while the car's built-in charge timer is active, so the planner can warn that cheap slots may be blocked."
+        }
+      },
+      "charger": {
+        "title": "Charger and phase control",
+        "description": "Select the charger switch and optional current, power, and phase controls.",
+        "data": {
+          "charger_switch": "Charger switch",
+          "charger_power_sensor": "Charger power sensor (optional)",
+          "charger_current_entity": "Charging current entity (optional)",
+          "phases": "Number of phases",
+          "voltage": "Voltage (V)",
+          "charging_efficiency": "Charging efficiency",
+          "phase_mode_entity": "Phase mode control entity (optional)",
+          "phase_1_value": "1-phase value",
+          "phase_3_value": "3-phase value",
+          "stop_manual_charging": "Allow the planner to stop charging that was started manually"
+        },
+        "data_description": {
+          "charger_switch": "Switch that starts and stops charging on the wallbox, for example switch.wallbox.",
+          "charger_power_sensor": "Optional sensor for current charger power in W or kW, used so solar surplus still counts power already going into the car, for example sensor.wallbox_power.",
+          "charger_current_entity": "Optional number entity that sets charging current in amperes, typically between 6 A and 16 A.",
+          "phases": "Number of phases the charger uses when estimating charging power and duration, typically 3.",
+          "voltage": "Grid voltage used with phases and current to estimate charging power, typically 230 V.",
+          "charging_efficiency": "Fraction of grid energy that reaches the battery when estimating charging time, typically 0.90.",
+          "phase_mode_entity": "Optional select, number, switch, or sensor that switches the charger between 1-phase and 3-phase charging.",
+          "phase_1_value": "Value written to the phase mode entity for 1-phase charging, typically 1.",
+          "phase_3_value": "Value written to the phase mode entity for 3-phase charging, typically 3.",
+          "stop_manual_charging": "When enabled, the planner may stop a charging session that you started yourself; leave off so it only stops charging that the planner started."
+        }
+      },
+      "prices": {
+        "title": "Dynamic prices",
+        "description": "Select the price sensor and adapter. Generic adapter fields are used when the generic adapter is selected.",
+        "data": {
+          "price_sensor": "Price sensor",
+          "price_adapter": "Price adapter",
+          "generic_attribute": "Generic attribute name",
+          "generic_start_field": "Generic start field",
+          "generic_end_field": "Generic end field",
+          "generic_price_field": "Generic price field",
+          "generic_price_multiplier": "Generic price multiplier",
+          "negative_price_cap_soc": "Negative-price cap SoC (%)",
+          "failsafe_safety_window_hours": "Fail-safe safety window for missing prices (hours)",
+          "boost_target_soc": "Boost target SoC (optional)"
+        },
+        "data_description": {
+          "price_sensor": "Sensor that provides dynamic electricity prices, for example sensor.zonneplan_current_quarter_hourly_electricity_tariff.",
+          "price_adapter": "Parser for the price sensor format: automatic, Zonneplan, Tibber, Nord Pool, or generic.",
+          "generic_attribute": "Attribute that holds the price list when the generic adapter is selected, for example forecast.",
+          "generic_start_field": "Field name for the slot start time in each generic price item, for example start.",
+          "generic_end_field": "Field name for the slot end time in each generic price item, for example end.",
+          "generic_price_field": "Field name for the price value in each generic price item, for example price.",
+          "generic_price_multiplier": "Factor applied to generic prices to convert them to euro per kWh, typically 1.0 or 0.01.",
+          "negative_price_cap_soc": "Highest state of charge the car may reach while charging only because the price is zero or negative, typically 100%.",
+          "failsafe_safety_window_hours": "If prices are missing this close to the deadline, the planner charges immediately, typically 6 hours.",
+          "boost_target_soc": "Optional state of charge at which boost charging stops; leave empty to use the calendar target, car limit, or 100%."
+        }
+      },
+      "calendar": {
+        "title": "Calendar and defaults",
+        "description": "The event end time is the charging target deadline. All-day events use the configured deadline time.",
+        "data": {
+          "calendar_entity": "Calendar entity",
+          "calendar_keyword": "Keyword filter (optional)",
+          "lookahead_days": "Look-ahead days",
+          "all_day_deadline_time": "All-day event deadline time",
+          "fallback_behavior": "Fallback when no event exists",
+          "fallback_min_soc": "Fallback minimum SoC (%)",
+          "calendar_refresh_minutes": "Calendar refresh interval (minutes)"
+        },
+        "data_description": {
+          "calendar_entity": "Calendar that holds charging target events, for example calendar.ev_charging.",
+          "calendar_keyword": "Optional text that must appear in the event summary so this car ignores other events, for example EV or Car A.",
+          "lookahead_days": "How many days ahead the planner looks for the next matching calendar event, typically 7.",
+          "all_day_deadline_time": "Local time used as the charging deadline for all-day events, typically 08:00:00.",
+          "fallback_behavior": "What the planner does when no upcoming calendar event exists: idle, minimum_soc, or negative_price_only.",
+          "fallback_min_soc": "Minimum state of charge the car keeps when there is no calendar event and fallback behavior is minimum_soc, typically 50%.",
+          "calendar_refresh_minutes": "How often the planner reloads calendar events, typically 15 minutes."
+        }
+      },
+      "solar": {
+        "title": "Solar surplus",
+        "description": "Solar charging is opt-in and stays off until you enable the solar surplus switch. Provide a signed net power sensor, or separate import and export sensors.",
+        "data": {
+          "p1_net_power_sensor": "P1 net power sensor (optional)",
+          "p1_import_power_sensor": "P1 import power sensor (optional)",
+          "p1_export_power_sensor": "P1 export power sensor (optional)",
+          "pv_power_sensor": "PV inverter power sensor (optional)",
+          "solar_start_threshold_w": "Start threshold (W)",
+          "solar_stop_threshold_w": "Stop threshold (W)",
+          "solar_min_on_seconds": "Minimum on duration (seconds)",
+          "solar_min_off_seconds": "Minimum off duration (seconds)",
+          "solar_smoothing_samples": "Surplus smoothing samples",
+          "phase_switch_cooldown_seconds": "Phase-switch cooldown (seconds)"
+        },
+        "data_description": {
+          "p1_net_power_sensor": "Optional signed P1 net power sensor, positive when importing and negative when exporting, for example sensor.p1_net_power.",
+          "p1_import_power_sensor": "Optional P1 import power sensor used together with the export sensor when no net power sensor is set.",
+          "p1_export_power_sensor": "Optional P1 export power sensor used together with the import sensor when no net power sensor is set.",
+          "pv_power_sensor": "Optional PV inverter power sensor that caps solar surplus; unavailable or unknown is treated as 0 W, which is common at night.",
+          "solar_start_threshold_w": "Surplus that must be available before solar charging starts, typically 1400 W.",
+          "solar_stop_threshold_w": "Surplus below which solar charging stops, typically 1200 W, and this value should stay below the start threshold.",
+          "solar_min_on_seconds": "Minimum time solar charging stays on after it starts, typically 60 seconds.",
+          "solar_min_off_seconds": "Minimum time solar charging stays off after it stops, typically 60 seconds.",
+          "solar_smoothing_samples": "Number of recent surplus samples averaged to reduce flicker, typically 3.",
+          "phase_switch_cooldown_seconds": "Minimum wait between switching from 1-phase to 3-phase charging or back, typically 300 seconds."
+        }
+      },
+      "preconditioning": {
+        "title": "Preconditioning",
+        "description": "Optional cabin preconditioning before the calendar event end time.",
+        "data": {
+          "precondition_entity": "Preconditioning entity (optional)",
+          "precondition_lead_minutes": "Lead time before event end (minutes)",
+          "precondition_keyword": "Preconditioning keyword (optional)"
+        },
+        "data_description": {
+          "precondition_entity": "Optional switch, climate, or button used to heat or cool the cabin before departure.",
+          "precondition_lead_minutes": "How many minutes before the calendar event end time preconditioning may start, typically 20.",
+          "precondition_keyword": "Optional extra keyword that must match the calendar event before preconditioning runs, for example Preheat."
+        }
+      }
+    },
+    "error": {
+      "entity_not_found": "The selected entity does not exist.",
+      "invalid_domain": "The selected entity has the wrong domain.",
+      "entity_required": "This entity is required.",
+      "already_configured": "This car and charger combination is already configured."
+    },
+    "abort": {
+      "already_configured": "This car and charger combination is already configured."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "ChargePlan options",
+        "description": "Choose the settings group to change.",
+        "menu_options": {
+          "user": "EV and location",
+          "charger": "Charger and phase control",
+          "prices": "Dynamic prices",
+          "calendar": "Calendar and defaults",
+          "solar": "Solar surplus",
+          "preconditioning": "Preconditioning"
+        }
+      },
+      "user": {
+        "title": "EV and location",
+        "data": {
+          "car_name": "Car name",
+          "soc_sensor": "State of charge sensor",
+          "battery_capacity_kwh": "Usable battery capacity (kWh)",
+          "location_entity": "Location entity",
+          "home_zone": "Home zone",
+          "connection_sensor": "Connection sensor (optional)",
+          "connected_states": "Connected states for a status sensor",
+          "car_charge_limit_entity": "Car charge limit entity (optional)",
+          "car_charge_timer_entity": "Car charge timer entity (optional)"
+        },
+        "data_description": {
+          "car_name": "Display name for this car's device and entities, for example Polestar 2.",
+          "soc_sensor": "Sensor that reports the car battery state of charge in percent, for example sensor.polestar_battery.",
+          "battery_capacity_kwh": "Usable battery capacity used to estimate remaining charging energy and time, for example 60 kWh.",
+          "location_entity": "Device tracker or person entity used to decide whether the car is at home, for example device_tracker.polestar.",
+          "home_zone": "Zone that counts as home; the planner only acts when the location entity is in this zone, typically zone.home.",
+          "connection_sensor": "Optional binary sensor or charger status sensor that shows the car is plugged in; leave empty to assume the car is connected when it is at home.",
+          "connected_states": "Comma-separated status values that mean the car is connected when the connection sensor is a status sensor, for example connected,charging,waiting.",
+          "car_charge_limit_entity": "Optional number or sensor with the car's own charge limit so the planner does not charge above it, for example number.polestar_charge_limit.",
+          "car_charge_timer_entity": "Optional switch or binary sensor that is on while the car's built-in charge timer is active, so the planner can warn that cheap slots may be blocked."
+        }
+      },
+      "charger": {
+        "title": "Charger and phase control",
+        "data": {
+          "charger_switch": "Charger switch",
+          "charger_power_sensor": "Charger power sensor (optional)",
+          "charger_current_entity": "Charging current entity (optional)",
+          "phases": "Number of phases",
+          "voltage": "Voltage (V)",
+          "charging_efficiency": "Charging efficiency",
+          "phase_mode_entity": "Phase mode control entity (optional)",
+          "phase_1_value": "1-phase value",
+          "phase_3_value": "3-phase value",
+          "stop_manual_charging": "Allow the planner to stop charging that was started manually"
+        },
+        "data_description": {
+          "charger_switch": "Switch that starts and stops charging on the wallbox, for example switch.wallbox.",
+          "charger_power_sensor": "Optional sensor for current charger power in W or kW, used so solar surplus still counts power already going into the car, for example sensor.wallbox_power.",
+          "charger_current_entity": "Optional number entity that sets charging current in amperes, typically between 6 A and 16 A.",
+          "phases": "Number of phases the charger uses when estimating charging power and duration, typically 3.",
+          "voltage": "Grid voltage used with phases and current to estimate charging power, typically 230 V.",
+          "charging_efficiency": "Fraction of grid energy that reaches the battery when estimating charging time, typically 0.90.",
+          "phase_mode_entity": "Optional select, number, switch, or sensor that switches the charger between 1-phase and 3-phase charging.",
+          "phase_1_value": "Value written to the phase mode entity for 1-phase charging, typically 1.",
+          "phase_3_value": "Value written to the phase mode entity for 3-phase charging, typically 3.",
+          "stop_manual_charging": "When enabled, the planner may stop a charging session that you started yourself; leave off so it only stops charging that the planner started."
+        }
+      },
+      "prices": {
+        "title": "Dynamic prices",
+        "data": {
+          "price_sensor": "Price sensor",
+          "price_adapter": "Price adapter",
+          "generic_attribute": "Generic attribute name",
+          "generic_start_field": "Generic start field",
+          "generic_end_field": "Generic end field",
+          "generic_price_field": "Generic price field",
+          "generic_price_multiplier": "Generic price multiplier",
+          "negative_price_cap_soc": "Negative-price cap SoC (%)",
+          "failsafe_safety_window_hours": "Fail-safe safety window for missing prices (hours)",
+          "boost_target_soc": "Boost target SoC (optional)"
+        },
+        "data_description": {
+          "price_sensor": "Sensor that provides dynamic electricity prices, for example sensor.zonneplan_current_quarter_hourly_electricity_tariff.",
+          "price_adapter": "Parser for the price sensor format: automatic, Zonneplan, Tibber, Nord Pool, or generic.",
+          "generic_attribute": "Attribute that holds the price list when the generic adapter is selected, for example forecast.",
+          "generic_start_field": "Field name for the slot start time in each generic price item, for example start.",
+          "generic_end_field": "Field name for the slot end time in each generic price item, for example end.",
+          "generic_price_field": "Field name for the price value in each generic price item, for example price.",
+          "generic_price_multiplier": "Factor applied to generic prices to convert them to euro per kWh, typically 1.0 or 0.01.",
+          "negative_price_cap_soc": "Highest state of charge the car may reach while charging only because the price is zero or negative, typically 100%.",
+          "failsafe_safety_window_hours": "If prices are missing this close to the deadline, the planner charges immediately, typically 6 hours.",
+          "boost_target_soc": "Optional state of charge at which boost charging stops; leave empty to use the calendar target, car limit, or 100%."
+        }
+      },
+      "calendar": {
+        "title": "Calendar and defaults",
+        "data": {
+          "calendar_entity": "Calendar entity",
+          "calendar_keyword": "Keyword filter (optional)",
+          "lookahead_days": "Look-ahead days",
+          "all_day_deadline_time": "All-day event deadline time",
+          "fallback_behavior": "Fallback when no event exists",
+          "fallback_min_soc": "Fallback minimum SoC (%)",
+          "calendar_refresh_minutes": "Calendar refresh interval (minutes)"
+        },
+        "data_description": {
+          "calendar_entity": "Calendar that holds charging target events, for example calendar.ev_charging.",
+          "calendar_keyword": "Optional text that must appear in the event summary so this car ignores other events, for example EV or Car A.",
+          "lookahead_days": "How many days ahead the planner looks for the next matching calendar event, typically 7.",
+          "all_day_deadline_time": "Local time used as the charging deadline for all-day events, typically 08:00:00.",
+          "fallback_behavior": "What the planner does when no upcoming calendar event exists: idle, minimum_soc, or negative_price_only.",
+          "fallback_min_soc": "Minimum state of charge the car keeps when there is no calendar event and fallback behavior is minimum_soc, typically 50%.",
+          "calendar_refresh_minutes": "How often the planner reloads calendar events, typically 15 minutes."
+        }
+      },
+      "solar": {
+        "title": "Solar surplus",
+        "data": {
+          "p1_net_power_sensor": "P1 net power sensor (optional)",
+          "p1_import_power_sensor": "P1 import power sensor (optional)",
+          "p1_export_power_sensor": "P1 export power sensor (optional)",
+          "pv_power_sensor": "PV inverter power sensor (optional)",
+          "solar_start_threshold_w": "Start threshold (W)",
+          "solar_stop_threshold_w": "Stop threshold (W)",
+          "solar_min_on_seconds": "Minimum on duration (seconds)",
+          "solar_min_off_seconds": "Minimum off duration (seconds)",
+          "solar_smoothing_samples": "Surplus smoothing samples",
+          "phase_switch_cooldown_seconds": "Phase-switch cooldown (seconds)"
+        },
+        "data_description": {
+          "p1_net_power_sensor": "Optional signed P1 net power sensor, positive when importing and negative when exporting, for example sensor.p1_net_power.",
+          "p1_import_power_sensor": "Optional P1 import power sensor used together with the export sensor when no net power sensor is set.",
+          "p1_export_power_sensor": "Optional P1 export power sensor used together with the import sensor when no net power sensor is set.",
+          "pv_power_sensor": "Optional PV inverter power sensor that caps solar surplus; unavailable or unknown is treated as 0 W, which is common at night.",
+          "solar_start_threshold_w": "Surplus that must be available before solar charging starts, typically 1400 W.",
+          "solar_stop_threshold_w": "Surplus below which solar charging stops, typically 1200 W, and this value should stay below the start threshold.",
+          "solar_min_on_seconds": "Minimum time solar charging stays on after it starts, typically 60 seconds.",
+          "solar_min_off_seconds": "Minimum time solar charging stays off after it stops, typically 60 seconds.",
+          "solar_smoothing_samples": "Number of recent surplus samples averaged to reduce flicker, typically 3.",
+          "phase_switch_cooldown_seconds": "Minimum wait between switching from 1-phase to 3-phase charging or back, typically 300 seconds."
+        }
+      },
+      "preconditioning": {
+        "title": "Preconditioning",
+        "data": {
+          "precondition_entity": "Preconditioning entity (optional)",
+          "precondition_lead_minutes": "Lead time before event end (minutes)",
+          "precondition_keyword": "Preconditioning keyword (optional)"
+        },
+        "data_description": {
+          "precondition_entity": "Optional switch, climate, or button used to heat or cool the cabin before departure.",
+          "precondition_lead_minutes": "How many minutes before the calendar event end time preconditioning may start, typically 20.",
+          "precondition_keyword": "Optional extra keyword that must match the calendar event before preconditioning runs, for example Preheat."
+        }
+      }
+    },
+    "error": {
+      "entity_not_found": "The selected entity does not exist.",
+      "invalid_domain": "The selected entity has the wrong domain.",
+      "entity_required": "This entity is required.",
+      "already_configured": "This car and charger combination is already configured."
+    }
+  },
+  "entity": {
+    "switch": {
+      "planner_enabled": { "name": "Planner enabled" },
+      "solar_surplus_enabled": { "name": "Solar surplus enabled" },
+      "negative_price_enabled": { "name": "Negative-price charging enabled" },
+      "auto_raise_charge_limit": { "name": "Auto-raise car charge limit enabled" },
+      "preconditioning_enabled": { "name": "Preconditioning enabled" },
+      "boost": { "name": "Boost / Charge now" }
+    },
+    "sensor": {
+      "charging_mode": {
+        "name": "Charging mode",
+        "state": {
+          "idle": "Idle",
+          "away": "Away",
+          "unplugged": "Unplugged",
+          "dynamic_planned": "Dynamic planned",
+          "solar_surplus": "Solar surplus",
+          "negative_price": "Negative price",
+          "target_reached": "Target reached",
+          "charger_conflict": "Charger conflict",
+          "boost": "Boost",
+          "failsafe": "Fail-safe",
+          "preconditioning": "Preconditioning"
+        }
+      },
+      "next_departure": { "name": "Next departure deadline" },
+      "target_soc": { "name": "Target SoC" },
+      "planned_schedule": { "name": "Planned schedule" },
+      "estimated_session_cost": { "name": "Estimated session cost" },
+      "available_solar_surplus": { "name": "Available solar surplus" }
+    },
+    "binary_sensor": {
+      "charge_limit_warning": { "name": "Charge limit warning" },
+      "car_home_and_plugged_in": { "name": "Car home and plugged in" },
+      "failsafe_active": { "name": "Schedule warning" }
+    },
+    "number": {
+      "fallback_min_soc": { "name": "Fallback minimum SoC" },
+      "max_charging_current": { "name": "Max charging current" },
+      "boost_target_soc": { "name": "Boost target SoC" }
+    },
+    "button": {
+      "recalculate_schedule": { "name": "Recalculate schedule now" }
+    }
+  }
+}

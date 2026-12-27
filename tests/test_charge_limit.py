@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from custom_components.ev_charge_planner.charge_limit import (
+from custom_components.chargeplan.charge_limit import (
     evaluate_charge_limit,
     next_valid_step,
 )

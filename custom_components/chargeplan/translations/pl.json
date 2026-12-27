@@ -1,0 +1,405 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Pojazd elektryczny i lokalizacja",
+        "description": "Skonfiguruj pojazd, akumulator oraz sposób, w jaki planer wykrywa, że samochód jest w domu i podłączony. Jeśli nie ustawiono czujnika połączenia, planer zakłada, że samochód jest podłączony, gdy jest w domu. Wyłącz wbudowany timer ładowania pojazdu.",
+        "data": {
+          "car_name": "Nazwa pojazdu",
+          "soc_sensor": "Czujnik stanu naładowania",
+          "battery_capacity_kwh": "Użyteczna pojemność akumulatora (kWh)",
+          "location_entity": "Encja lokalizacji",
+          "home_zone": "Strefa domu",
+          "connection_sensor": "Czujnik połączenia (opcjonalnie)",
+          "connected_states": "Stany połączenia dla czujnika statusu",
+          "car_charge_limit_entity": "Encja limitu ładowania pojazdu (opcjonalnie)",
+          "car_charge_timer_entity": "Encja timera ładowania pojazdu (opcjonalnie)"
+        },
+        "data_description": {
+          "car_name": "Nazwa wyświetlana urządzenia i encji tego pojazdu, na przykład Polestar 2.",
+          "soc_sensor": "Czujnik zgłaszający stan naładowania akumulatora pojazdu w procentach, na przykład sensor.polestar_battery.",
+          "battery_capacity_kwh": "Użyteczna pojemność akumulatora używana do oszacowania pozostałej energii i czasu ładowania, na przykład 60 kWh.",
+          "location_entity": "Encja device tracker lub person używana do ustalenia, czy pojazd jest w domu, na przykład device_tracker.polestar.",
+          "home_zone": "Strefa uznawana za dom; planer działa tylko wtedy, gdy encja lokalizacji znajduje się w tej strefie, zwykle zone.home.",
+          "connection_sensor": "Opcjonalny czujnik binarny lub czujnik statusu ładowarki wskazujący, że pojazd jest podłączony; pozostaw puste, aby założyć, że pojazd jest podłączony, gdy jest w domu.",
+          "connected_states": "Wartości statusu rozdzielone przecinkami oznaczające, że pojazd jest podłączony, gdy czujnik połączenia jest czujnikiem statusu, na przykład connected,charging,waiting.",
+          "car_charge_limit_entity": "Opcjonalna encja number lub sensor z własnym limitem ładowania pojazdu, aby planer nie ładował powyżej niego, na przykład number.polestar_charge_limit.",
+          "car_charge_timer_entity": "Opcjonalny przełącznik lub czujnik binarny włączony, gdy aktywny jest wbudowany timer ładowania pojazdu, aby planer mógł ostrzec, że tanie przedziały mogą być zablokowane."
+        }
+      },
+      "charger": {
+        "title": "Ładowarka i sterowanie fazami",
+        "description": "Wybierz przełącznik ładowarki oraz opcjonalne sterowanie prądem, mocą i fazami.",
+        "data": {
+          "charger_switch": "Przełącznik ładowarki",
+          "charger_power_sensor": "Czujnik mocy ładowarki (opcjonalnie)",
+          "charger_current_entity": "Encja prądu ładowania (opcjonalnie)",
+          "phases": "Liczba faz",
+          "voltage": "Napięcie (V)",
+          "charging_efficiency": "Sprawność ładowania",
+          "phase_mode_entity": "Encja sterowania trybem faz (opcjonalnie)",
+          "phase_1_value": "Wartość dla 1 fazy",
+          "phase_3_value": "Wartość dla 3 faz",
+          "stop_manual_charging": "Zezwól planerowi zatrzymać ładowanie uruchomione ręcznie"
+        },
+        "data_description": {
+          "charger_switch": "Przełącznik uruchamiający i zatrzymujący ładowanie na wallboxie, na przykład switch.wallbox.",
+          "charger_power_sensor": "Opcjonalny czujnik bieżącej mocy ładowarki w W lub kW, aby nadwyżka solarna uwzględniała moc już trafiającą do pojazdu, na przykład sensor.wallbox_power.",
+          "charger_current_entity": "Opcjonalna encja number ustawiająca prąd ładowania w amperach, zwykle od 6 A do 16 A.",
+          "phases": "Liczba faz używanych przez ładowarkę przy szacowaniu mocy i czasu ładowania, zwykle 3.",
+          "voltage": "Napięcie sieci używane wraz z fazami i prądem do oszacowania mocy ładowania, zwykle 230 V.",
+          "charging_efficiency": "Ułamek energii z sieci, który dociera do akumulatora przy szacowaniu czasu ładowania, zwykle 0,90.",
+          "phase_mode_entity": "Opcjonalna encja select, number, switch lub sensor przełączająca ładowarkę między ładowaniem 1-fazowym i 3-fazowym.",
+          "phase_1_value": "Wartość zapisywana do encji trybu faz dla ładowania 1-fazowego, zwykle 1.",
+          "phase_3_value": "Wartość zapisywana do encji trybu faz dla ładowania 3-fazowego, zwykle 3.",
+          "stop_manual_charging": "Po włączeniu planer może zatrzymać sesję ładowania uruchomioną samodzielnie; pozostaw wyłączone, aby zatrzymywał tylko ładowanie rozpoczęte przez planer."
+        }
+      },
+      "prices": {
+        "title": "Ceny dynamiczne",
+        "description": "Wybierz czujnik cen i adapter. Pola adaptera ogólnego są używane, gdy wybrano ten adapter.",
+        "data": {
+          "price_sensor": "Czujnik cen",
+          "price_adapter": "Adapter cen",
+          "generic_attribute": "Nazwa atrybutu ogólnego",
+          "generic_start_field": "Ogólne pole startu",
+          "generic_end_field": "Ogólne pole końca",
+          "generic_price_field": "Ogólne pole ceny",
+          "generic_price_multiplier": "Ogólny mnożnik ceny",
+          "negative_price_cap_soc": "Limit stanu naładowania przy cenie ujemnej (%)",
+          "failsafe_safety_window_hours": "Okno bezpieczeństwa fail-safe przy braku cen (godziny)",
+          "boost_target_soc": "Docelowy stan naładowania boost (opcjonalnie)"
+        },
+        "data_description": {
+          "price_sensor": "Czujnik dostarczający dynamiczne ceny energii elektrycznej, na przykład sensor.zonneplan_current_quarter_hourly_electricity_tariff.",
+          "price_adapter": "Parser formatu czujnika cen: automatyczny, Zonneplan, Tibber, Nord Pool lub ogólny.",
+          "generic_attribute": "Atrybut zawierający listę cen, gdy wybrano adapter ogólny, na przykład forecast.",
+          "generic_start_field": "Nazwa pola czasu rozpoczęcia każdego ogólnego elementu ceny, na przykład start.",
+          "generic_end_field": "Nazwa pola czasu zakończenia każdego ogólnego elementu ceny, na przykład end.",
+          "generic_price_field": "Nazwa pola wartości ceny każdego ogólnego elementu ceny, na przykład price.",
+          "generic_price_multiplier": "Współczynnik przeliczający ceny ogólne na euro za kWh, zwykle 1,0 lub 0,01.",
+          "negative_price_cap_soc": "Najwyższy stan naładowania, jaki pojazd może osiągnąć, gdy ładuje się tylko dlatego, że cena jest zerowa lub ujemna, zwykle 100%.",
+          "failsafe_safety_window_hours": "Jeśli ceny brakuje tak blisko terminu, planer ładuje natychmiast, zwykle 6 godzin.",
+          "boost_target_soc": "Opcjonalny stan naładowania, przy którym ładowanie boost się zatrzymuje; pozostaw puste, aby użyć celu z kalendarza, limitu pojazdu lub 100%."
+        }
+      },
+      "calendar": {
+        "title": "Kalendarz i wartości domyślne",
+        "description": "Czas zakończenia wydarzenia jest terminem celu ładowania. Wydarzenia całodniowe używają skonfigurowanej godziny terminu.",
+        "data": {
+          "calendar_entity": "Encja kalendarza",
+          "calendar_keyword": "Filtr słowa kluczowego (opcjonalnie)",
+          "lookahead_days": "Dni wyprzedzenia",
+          "all_day_deadline_time": "Godzina terminu dla wydarzeń całodniowych",
+          "fallback_behavior": "Zachowanie zapasowe, gdy nie ma wydarzenia",
+          "fallback_min_soc": "Minimalny zapasowy stan naładowania (%)",
+          "calendar_refresh_minutes": "Interwał odświeżania kalendarza (minuty)"
+        },
+        "data_description": {
+          "calendar_entity": "Kalendarz zawierający wydarzenia celu ładowania, na przykład calendar.ev_charging.",
+          "calendar_keyword": "Opcjonalny tekst, który musi wystąpić w podsumowaniu wydarzenia, aby ten pojazd ignorował inne wydarzenia, na przykład EV lub Auto A.",
+          "lookahead_days": "Ile dni naprzód planer szuka następnego pasującego wydarzenia kalendarza, zwykle 7.",
+          "all_day_deadline_time": "Czas lokalny używany jako termin ładowania dla wydarzeń całodniowych, zwykle 08:00:00.",
+          "fallback_behavior": "Co robi planer, gdy nie ma nadchodzącego wydarzenia kalendarza: idle, minimum_soc lub negative_price_only.",
+          "fallback_min_soc": "Minimalny stan naładowania utrzymywany przez pojazd, gdy nie ma wydarzenia kalendarza, a zachowanie zapasowe to minimum_soc, zwykle 50%.",
+          "calendar_refresh_minutes": "Jak często planer ponownie wczytuje wydarzenia kalendarza, zwykle 15 minut."
+        }
+      },
+      "solar": {
+        "title": "Nadwyżka solarna",
+        "description": "Ładowanie solarne jest opcjonalne i pozostaje wyłączone, dopóki nie włączysz przełącznika nadwyżki solarnej. Podaj czujnik mocy netto ze znakiem albo osobne czujniki importu i eksportu.",
+        "data": {
+          "p1_net_power_sensor": "Czujnik mocy netto P1 (opcjonalnie)",
+          "p1_import_power_sensor": "Czujnik mocy importu P1 (opcjonalnie)",
+          "p1_export_power_sensor": "Czujnik mocy eksportu P1 (opcjonalnie)",
+          "pv_power_sensor": "Czujnik mocy falownika PV (opcjonalnie)",
+          "solar_start_threshold_w": "Próg startu (W)",
+          "solar_stop_threshold_w": "Próg zatrzymania (W)",
+          "solar_min_on_seconds": "Minimalny czas włączenia (sekundy)",
+          "solar_min_off_seconds": "Minimalny czas wyłączenia (sekundy)",
+          "solar_smoothing_samples": "Próbki wygładzania nadwyżki",
+          "phase_switch_cooldown_seconds": "Czas oczekiwania przełączenia faz (sekundy)"
+        },
+        "data_description": {
+          "p1_net_power_sensor": "Opcjonalny czujnik mocy netto P1 ze znakiem, dodatni przy imporcie i ujemny przy eksporcie, na przykład sensor.p1_net_power.",
+          "p1_import_power_sensor": "Opcjonalny czujnik mocy importu P1 używany razem z czujnikiem eksportu, gdy nie ustawiono czujnika mocy netto.",
+          "p1_export_power_sensor": "Opcjonalny czujnik mocy eksportu P1 używany razem z czujnikiem importu, gdy nie ustawiono czujnika mocy netto.",
+          "pv_power_sensor": "Opcjonalny czujnik mocy falownika PV ograniczający nadwyżkę solarną; unavailable lub unknown jest traktowane jako 0 W, co jest częste w nocy.",
+          "solar_start_threshold_w": "Nadwyżka, która musi być dostępna przed startem ładowania solarnego, zwykle 1400 W.",
+          "solar_stop_threshold_w": "Nadwyżka, poniżej której ładowanie solarne się zatrzymuje, zwykle 1200 W; ta wartość powinna pozostać poniżej progu startu.",
+          "solar_min_on_seconds": "Minimalny czas, przez który ładowanie solarne pozostaje włączone po starcie, zwykle 60 sekund.",
+          "solar_min_off_seconds": "Minimalny czas, przez który ładowanie solarne pozostaje wyłączone po zatrzymaniu, zwykle 60 sekund.",
+          "solar_smoothing_samples": "Liczba ostatnich próbek nadwyżki uśrednianych w celu ograniczenia migotania, zwykle 3.",
+          "phase_switch_cooldown_seconds": "Minimalny czas oczekiwania między przełączeniem z ładowania 1-fazowego na 3-fazowe lub odwrotnie, zwykle 300 sekund."
+        }
+      },
+      "preconditioning": {
+        "title": "Wstępne przygotowanie",
+        "description": "Opcjonalne wstępne przygotowanie kabiny przed czasem zakończenia wydarzenia kalendarza.",
+        "data": {
+          "precondition_entity": "Encja wstępnego przygotowania (opcjonalnie)",
+          "precondition_lead_minutes": "Wyprzedzenie przed końcem wydarzenia (minuty)",
+          "precondition_keyword": "Słowo kluczowe wstępnego przygotowania (opcjonalnie)"
+        },
+        "data_description": {
+          "precondition_entity": "Opcjonalny przełącznik, encja climate lub button używany do ogrzania lub schłodzenia kabiny przed wyjazdem.",
+          "precondition_lead_minutes": "Ile minut przed czasem zakończenia wydarzenia kalendarza może rozpocząć się wstępne przygotowanie, zwykle 20.",
+          "precondition_keyword": "Opcjonalne dodatkowe słowo kluczowe, które musi pasować do wydarzenia kalendarza, zanim uruchomi się wstępne przygotowanie, na przykład Preheat."
+        }
+      }
+    },
+    "error": {
+      "entity_not_found": "Wybrana encja nie istnieje.",
+      "invalid_domain": "Wybrana encja ma niewłaściwą domenę.",
+      "entity_required": "Ta encja jest wymagana.",
+      "already_configured": "Ta kombinacja pojazdu i ładowarki jest już skonfigurowana."
+    },
+    "abort": {
+      "already_configured": "Ta kombinacja pojazdu i ładowarki jest już skonfigurowana."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Opcje ChargePlan",
+        "description": "Wybierz grupę ustawień do zmiany.",
+        "menu_options": {
+          "user": "Pojazd elektryczny i lokalizacja",
+          "charger": "Ładowarka i sterowanie fazami",
+          "prices": "Ceny dynamiczne",
+          "calendar": "Kalendarz i wartości domyślne",
+          "solar": "Nadwyżka solarna",
+          "preconditioning": "Wstępne przygotowanie"
+        }
+      },
+      "user": {
+        "title": "Pojazd elektryczny i lokalizacja",
+        "data": {
+          "car_name": "Nazwa pojazdu",
+          "soc_sensor": "Czujnik stanu naładowania",
+          "battery_capacity_kwh": "Użyteczna pojemność akumulatora (kWh)",
+          "location_entity": "Encja lokalizacji",
+          "home_zone": "Strefa domu",
+          "connection_sensor": "Czujnik połączenia (opcjonalnie)",
+          "connected_states": "Stany połączenia dla czujnika statusu",
+          "car_charge_limit_entity": "Encja limitu ładowania pojazdu (opcjonalnie)",
+          "car_charge_timer_entity": "Encja timera ładowania pojazdu (opcjonalnie)"
+        },
+        "data_description": {
+          "car_name": "Nazwa wyświetlana urządzenia i encji tego pojazdu, na przykład Polestar 2.",
+          "soc_sensor": "Czujnik zgłaszający stan naładowania akumulatora pojazdu w procentach, na przykład sensor.polestar_battery.",
+          "battery_capacity_kwh": "Użyteczna pojemność akumulatora używana do oszacowania pozostałej energii i czasu ładowania, na przykład 60 kWh.",
+          "location_entity": "Encja device tracker lub person używana do ustalenia, czy pojazd jest w domu, na przykład device_tracker.polestar.",
+          "home_zone": "Strefa uznawana za dom; planer działa tylko wtedy, gdy encja lokalizacji znajduje się w tej strefie, zwykle zone.home.",
+          "connection_sensor": "Opcjonalny czujnik binarny lub czujnik statusu ładowarki wskazujący, że pojazd jest podłączony; pozostaw puste, aby założyć, że pojazd jest podłączony, gdy jest w domu.",
+          "connected_states": "Wartości statusu rozdzielone przecinkami oznaczające, że pojazd jest podłączony, gdy czujnik połączenia jest czujnikiem statusu, na przykład connected,charging,waiting.",
+          "car_charge_limit_entity": "Opcjonalna encja number lub sensor z własnym limitem ładowania pojazdu, aby planer nie ładował powyżej niego, na przykład number.polestar_charge_limit.",
+          "car_charge_timer_entity": "Opcjonalny przełącznik lub czujnik binarny włączony, gdy aktywny jest wbudowany timer ładowania pojazdu, aby planer mógł ostrzec, że tanie przedziały mogą być zablokowane."
+        }
+      },
+      "charger": {
+        "title": "Ładowarka i sterowanie fazami",
+        "data": {
+          "charger_switch": "Przełącznik ładowarki",
+          "charger_power_sensor": "Czujnik mocy ładowarki (opcjonalnie)",
+          "charger_current_entity": "Encja prądu ładowania (opcjonalnie)",
+          "phases": "Liczba faz",
+          "voltage": "Napięcie (V)",
+          "charging_efficiency": "Sprawność ładowania",
+          "phase_mode_entity": "Encja sterowania trybem faz (opcjonalnie)",
+          "phase_1_value": "Wartość dla 1 fazy",
+          "phase_3_value": "Wartość dla 3 faz",
+          "stop_manual_charging": "Zezwól planerowi zatrzymać ładowanie uruchomione ręcznie"
+        },
+        "data_description": {
+          "charger_switch": "Przełącznik uruchamiający i zatrzymujący ładowanie na wallboxie, na przykład switch.wallbox.",
+          "charger_power_sensor": "Opcjonalny czujnik bieżącej mocy ładowarki w W lub kW, aby nadwyżka solarna uwzględniała moc już trafiającą do pojazdu, na przykład sensor.wallbox_power.",
+          "charger_current_entity": "Opcjonalna encja number ustawiająca prąd ładowania w amperach, zwykle od 6 A do 16 A.",
+          "phases": "Liczba faz używanych przez ładowarkę przy szacowaniu mocy i czasu ładowania, zwykle 3.",
+          "voltage": "Napięcie sieci używane wraz z fazami i prądem do oszacowania mocy ładowania, zwykle 230 V.",
+          "charging_efficiency": "Ułamek energii z sieci, który dociera do akumulatora przy szacowaniu czasu ładowania, zwykle 0,90.",
+          "phase_mode_entity": "Opcjonalna encja select, number, switch lub sensor przełączająca ładowarkę między ładowaniem 1-fazowym i 3-fazowym.",
+          "phase_1_value": "Wartość zapisywana do encji trybu faz dla ładowania 1-fazowego, zwykle 1.",
+          "phase_3_value": "Wartość zapisywana do encji trybu faz dla ładowania 3-fazowego, zwykle 3.",
+          "stop_manual_charging": "Po włączeniu planer może zatrzymać sesję ładowania uruchomioną samodzielnie; pozostaw wyłączone, aby zatrzymywał tylko ładowanie rozpoczęte przez planer."
+        }
+      },
+      "prices": {
+        "title": "Ceny dynamiczne",
+        "data": {
+          "price_sensor": "Czujnik cen",
+          "price_adapter": "Adapter cen",
+          "generic_attribute": "Nazwa atrybutu ogólnego",
+          "generic_start_field": "Ogólne pole startu",
+          "generic_end_field": "Ogólne pole końca",
+          "generic_price_field": "Ogólne pole ceny",
+          "generic_price_multiplier": "Ogólny mnożnik ceny",
+          "negative_price_cap_soc": "Limit stanu naładowania przy cenie ujemnej (%)",
+          "failsafe_safety_window_hours": "Okno bezpieczeństwa fail-safe przy braku cen (godziny)",
+          "boost_target_soc": "Docelowy stan naładowania boost (opcjonalnie)"
+        },
+        "data_description": {
+          "price_sensor": "Czujnik dostarczający dynamiczne ceny energii elektrycznej, na przykład sensor.zonneplan_current_quarter_hourly_electricity_tariff.",
+          "price_adapter": "Parser formatu czujnika cen: automatyczny, Zonneplan, Tibber, Nord Pool lub ogólny.",
+          "generic_attribute": "Atrybut zawierający listę cen, gdy wybrano adapter ogólny, na przykład forecast.",
+          "generic_start_field": "Nazwa pola czasu rozpoczęcia każdego ogólnego elementu ceny, na przykład start.",
+          "generic_end_field": "Nazwa pola czasu zakończenia każdego ogólnego elementu ceny, na przykład end.",
+          "generic_price_field": "Nazwa pola wartości ceny każdego ogólnego elementu ceny, na przykład price.",
+          "generic_price_multiplier": "Współczynnik przeliczający ceny ogólne na euro za kWh, zwykle 1,0 lub 0,01.",
+          "negative_price_cap_soc": "Najwyższy stan naładowania, jaki pojazd może osiągnąć, gdy ładuje się tylko dlatego, że cena jest zerowa lub ujemna, zwykle 100%.",
+          "failsafe_safety_window_hours": "Jeśli ceny brakuje tak blisko terminu, planer ładuje natychmiast, zwykle 6 godzin.",
+          "boost_target_soc": "Opcjonalny stan naładowania, przy którym ładowanie boost się zatrzymuje; pozostaw puste, aby użyć celu z kalendarza, limitu pojazdu lub 100%."
+        }
+      },
+      "calendar": {
+        "title": "Kalendarz i wartości domyślne",
+        "data": {
+          "calendar_entity": "Encja kalendarza",
+          "calendar_keyword": "Filtr słowa kluczowego (opcjonalnie)",
+          "lookahead_days": "Dni wyprzedzenia",
+          "all_day_deadline_time": "Godzina terminu dla wydarzeń całodniowych",
+          "fallback_behavior": "Zachowanie zapasowe, gdy nie ma wydarzenia",
+          "fallback_min_soc": "Minimalny zapasowy stan naładowania (%)",
+          "calendar_refresh_minutes": "Interwał odświeżania kalendarza (minuty)"
+        },
+        "data_description": {
+          "calendar_entity": "Kalendarz zawierający wydarzenia celu ładowania, na przykład calendar.ev_charging.",
+          "calendar_keyword": "Opcjonalny tekst, który musi wystąpić w podsumowaniu wydarzenia, aby ten pojazd ignorował inne wydarzenia, na przykład EV lub Auto A.",
+          "lookahead_days": "Ile dni naprzód planer szuka następnego pasującego wydarzenia kalendarza, zwykle 7.",
+          "all_day_deadline_time": "Czas lokalny używany jako termin ładowania dla wydarzeń całodniowych, zwykle 08:00:00.",
+          "fallback_behavior": "Co robi planer, gdy nie ma nadchodzącego wydarzenia kalendarza: idle, minimum_soc lub negative_price_only.",
+          "fallback_min_soc": "Minimalny stan naładowania utrzymywany przez pojazd, gdy nie ma wydarzenia kalendarza, a zachowanie zapasowe to minimum_soc, zwykle 50%.",
+          "calendar_refresh_minutes": "Jak często planer ponownie wczytuje wydarzenia kalendarza, zwykle 15 minut."
+        }
+      },
+      "solar": {
+        "title": "Nadwyżka solarna",
+        "data": {
+          "p1_net_power_sensor": "Czujnik mocy netto P1 (opcjonalnie)",
+          "p1_import_power_sensor": "Czujnik mocy importu P1 (opcjonalnie)",
+          "p1_export_power_sensor": "Czujnik mocy eksportu P1 (opcjonalnie)",
+          "pv_power_sensor": "Czujnik mocy falownika PV (opcjonalnie)",
+          "solar_start_threshold_w": "Próg startu (W)",
+          "solar_stop_threshold_w": "Próg zatrzymania (W)",
+          "solar_min_on_seconds": "Minimalny czas włączenia (sekundy)",
+          "solar_min_off_seconds": "Minimalny czas wyłączenia (sekundy)",
+          "solar_smoothing_samples": "Próbki wygładzania nadwyżki",
+          "phase_switch_cooldown_seconds": "Czas oczekiwania przełączenia faz (sekundy)"
+        },
+        "data_description": {
+          "p1_net_power_sensor": "Opcjonalny czujnik mocy netto P1 ze znakiem, dodatni przy imporcie i ujemny przy eksporcie, na przykład sensor.p1_net_power.",
+          "p1_import_power_sensor": "Opcjonalny czujnik mocy importu P1 używany razem z czujnikiem eksportu, gdy nie ustawiono czujnika mocy netto.",
+          "p1_export_power_sensor": "Opcjonalny czujnik mocy eksportu P1 używany razem z czujnikiem importu, gdy nie ustawiono czujnika mocy netto.",
+          "pv_power_sensor": "Opcjonalny czujnik mocy falownika PV ograniczający nadwyżkę solarną; unavailable lub unknown jest traktowane jako 0 W, co jest częste w nocy.",
+          "solar_start_threshold_w": "Nadwyżka, która musi być dostępna przed startem ładowania solarnego, zwykle 1400 W.",
+          "solar_stop_threshold_w": "Nadwyżka, poniżej której ładowanie solarne się zatrzymuje, zwykle 1200 W; ta wartość powinna pozostać poniżej progu startu.",
+          "solar_min_on_seconds": "Minimalny czas, przez który ładowanie solarne pozostaje włączone po starcie, zwykle 60 sekund.",
+          "solar_min_off_seconds": "Minimalny czas, przez który ładowanie solarne pozostaje wyłączone po zatrzymaniu, zwykle 60 sekund.",
+          "solar_smoothing_samples": "Liczba ostatnich próbek nadwyżki uśrednianych w celu ograniczenia migotania, zwykle 3.",
+          "phase_switch_cooldown_seconds": "Minimalny czas oczekiwania między przełączeniem z ładowania 1-fazowego na 3-fazowe lub odwrotnie, zwykle 300 sekund."
+        }
+      },
+      "preconditioning": {
+        "title": "Wstępne przygotowanie",
+        "data": {
+          "precondition_entity": "Encja wstępnego przygotowania (opcjonalnie)",
+          "precondition_lead_minutes": "Wyprzedzenie przed końcem wydarzenia (minuty)",
+          "precondition_keyword": "Słowo kluczowe wstępnego przygotowania (opcjonalnie)"
+        },
+        "data_description": {
+          "precondition_entity": "Opcjonalny przełącznik, encja climate lub button używany do ogrzania lub schłodzenia kabiny przed wyjazdem.",
+          "precondition_lead_minutes": "Ile minut przed czasem zakończenia wydarzenia kalendarza może rozpocząć się wstępne przygotowanie, zwykle 20.",
+          "precondition_keyword": "Opcjonalne dodatkowe słowo kluczowe, które musi pasować do wydarzenia kalendarza, zanim uruchomi się wstępne przygotowanie, na przykład Preheat."
+        }
+      }
+    },
+    "error": {
+      "entity_not_found": "Wybrana encja nie istnieje.",
+      "invalid_domain": "Wybrana encja ma niewłaściwą domenę.",
+      "entity_required": "Ta encja jest wymagana.",
+      "already_configured": "Ta kombinacja pojazdu i ładowarki jest już skonfigurowana."
+    }
+  },
+  "entity": {
+    "switch": {
+      "planner_enabled": {
+        "name": "Planer włączony"
+      },
+      "solar_surplus_enabled": {
+        "name": "Nadwyżka solarna włączona"
+      },
+      "negative_price_enabled": {
+        "name": "Ładowanie przy cenie ujemnej włączone"
+      },
+      "auto_raise_charge_limit": {
+        "name": "Automatyczne podnoszenie limitu ładowania pojazdu włączone"
+      },
+      "preconditioning_enabled": {
+        "name": "Wstępne przygotowanie włączone"
+      },
+      "boost": {
+        "name": "Boost / Ładuj teraz"
+      }
+    },
+    "sensor": {
+      "charging_mode": {
+        "name": "Tryb ładowania",
+        "state": {
+          "idle": "Bezczynny",
+          "away": "Poza domem",
+          "unplugged": "Odłączony",
+          "dynamic_planned": "Zaplanowane dynamicznie",
+          "solar_surplus": "Nadwyżka solarna",
+          "negative_price": "Cena ujemna",
+          "target_reached": "Cel osiągnięty",
+          "charger_conflict": "Konflikt ładowarki",
+          "boost": "Boost",
+          "failsafe": "Fail-safe",
+          "preconditioning": "Wstępne przygotowanie"
+        }
+      },
+      "next_departure": {
+        "name": "Następny termin wyjazdu"
+      },
+      "target_soc": {
+        "name": "Docelowy stan naładowania"
+      },
+      "planned_schedule": {
+        "name": "Zaplanowany harmonogram"
+      },
+      "estimated_session_cost": {
+        "name": "Szacowany koszt sesji"
+      },
+      "available_solar_surplus": {
+        "name": "Dostępna nadwyżka solarna"
+      }
+    },
+    "binary_sensor": {
+      "charge_limit_warning": {
+        "name": "Ostrzeżenie o limicie ładowania"
+      },
+      "car_home_and_plugged_in": {
+        "name": "Pojazd w domu i podłączony"
+      },
+      "failsafe_active": {
+        "name": "Ostrzeżenie harmonogramu"
+      }
+    },
+    "number": {
+      "fallback_min_soc": {
+        "name": "Minimalny zapasowy stan naładowania"
+      },
+      "max_charging_current": {
+        "name": "Maksymalny prąd ładowania"
+      },
+      "boost_target_soc": {
+        "name": "Docelowy stan naładowania boost"
+      }
+    },
+    "button": {
+      "recalculate_schedule": {
+        "name": "Przelicz harmonogram teraz"
+      }
+    }
+  }
+}

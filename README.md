@@ -1,8 +1,8 @@
 <div align="center">
 
-<img src="custom_components/ev_charge_planner/brand/icon.png" width="120" alt="EV Charge Planner">
+<img src="custom_components/chargeplan/brand/icon.png" width="120" alt="ChargePlan">
 
-# EV Charge Planner
+# ChargePlan
 
 **Charge your EV automatically during the cheapest dynamic-tariff quarters and on solar surplus — driven by a simple calendar event.**
 
@@ -17,14 +17,14 @@ Local Home Assistant control for any car, charger, calendar, and price sensor.
 - **Car charge-limit guard.** Respects the car’s own limit, can raise a writable limit, and warns when the calendar asks for more than the car allows.
 - **Preconditioning, boost, and fail-safe.** Warm the cabin before departure, charge now on demand, and charge immediately if the target would otherwise be missed.
 
-![How EV Charge Planner works](docs/images/how-it-works.svg)
+![How ChargePlan works](docs/images/how-it-works.svg)
 
 ![Example dynamic price schedule](docs/images/schedule-example.svg)
 
 ## Quick start
 
-1. **Install** `custom_components/ev_charge_planner` into Home Assistant (`config/custom_components/`) and restart. HACS users can install from [y0sh1/ev-charge-planner](https://github.com/y0sh1/ev-charge-planner) on GitHub.
-2. **Add the integration** in **Settings → Devices & services → Add integration → EV Charge Planner**. Create one entry per car.
+1. **Install** `custom_components/chargeplan` into Home Assistant (`config/custom_components/`) and restart. HACS users can install from [y0sh1/chargeplan](https://github.com/y0sh1/chargeplan) on GitHub.
+2. **Add the integration** in **Settings → Devices & services → Add integration → ChargePlan**. Create one entry per car.
 3. **Add a calendar event** such as `Polestar 80%`. The event end time is the departure deadline.
 
 Disable the car’s built-in charge timer. If that timer is on, the planner cannot use cheap slots or solar surplus outside the timer window.
@@ -358,8 +358,8 @@ Download diagnostics from the config entry. The dump includes merged configurati
 
 HACS installs custom integrations from GitHub:
 
-1. Add [https://github.com/y0sh1/ev-charge-planner](https://github.com/y0sh1/ev-charge-planner) as a HACS custom repository of type Integration.
-2. Or copy `custom_components/ev_charge_planner/` into `config/custom_components/` and restart Home Assistant.
+1. Add [https://github.com/y0sh1/chargeplan](https://github.com/y0sh1/chargeplan) as a HACS custom repository of type Integration.
+2. Or copy `custom_components/chargeplan/` into `config/custom_components/` and restart Home Assistant.
 
 Minimum Home Assistant version: 2024.12.0. Translations: 25 European languages (`bg`, `ca`, `cs`, `da`, `de`, `el`, `en`, `es`, `et`, `fi`, `fr`, `hr`, `hu`, `it`, `lt`, `lv`, `nb`, `nl`, `pl`, `pt`, `ro`, `sk`, `sl`, `sv`, `uk`).
 

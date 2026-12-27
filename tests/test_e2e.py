@@ -4,8 +4,8 @@ from __future__ import annotations
 
 from datetime import timedelta
 
-from custom_components.ev_charge_planner.calendar_parser import CalendarTarget
-from custom_components.ev_charge_planner.const import DOMAIN
+from custom_components.chargeplan.calendar_parser import CalendarTarget
+from custom_components.chargeplan.const import DOMAIN
 from homeassistant.core import HomeAssistant
 from homeassistant.util import dt as dt_util
 from pytest_homeassistant_custom_component.common import MockConfigEntry
