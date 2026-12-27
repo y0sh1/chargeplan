@@ -1,0 +1,187 @@
+"""Tests for the config flow and options flow."""
+
+from __future__ import annotations
+
+from custom_components.ev_charge_planner.const import DOMAIN
+from homeassistant import config_entries
+from homeassistant.core import HomeAssistant
+from homeassistant.data_entry_flow import FlowResultType, InvalidData
+from pytest_homeassistant_custom_component.common import MockConfigEntry
+
+from tests.conftest import BASE_CONFIG, async_setup_base_entities, register_core_services
+
+
+async def _complete_flow(hass: HomeAssistant, overrides: dict | None = None) -> dict:
+    data = {**BASE_CONFIG, **(overrides or {})}
+    result = await hass.config_entries.flow.async_init(
+        DOMAIN, context={"source": config_entries.SOURCE_USER}
+    )
+    assert result["type"] == FlowResultType.FORM
+    result = await hass.config_entries.flow.async_configure(
+        result["flow_id"],
+        {
+            "car_name": data["car_name"],
+            "soc_sensor": data["soc_sensor"],
+            "battery_capacity_kwh": data["battery_capacity_kwh"],
+            "location_entity": data["location_entity"],
+            "home_zone": data["home_zone"],
+            "connection_sensor": data["connection_sensor"],
+            "connected_states": "connected,charging",
+        },
+    )
+    assert result["step_id"] == "charger"
+    if result["type"] != FlowResultType.FORM:
+        return result
+    result = await hass.config_entries.flow.async_configure(
+        result["flow_id"],
+        {
+            "charger_switch": data["charger_switch"],
+            "charger_power_sensor": data["charger_power_sensor"],
+            "charger_current_entity": data["charger_current_entity"],
+            "phases": 3,
+            "voltage": 230,
+            "charging_efficiency": 0.9,
+            "phase_1_value": "1",
+            "phase_3_value": "3",
+            "stop_manual_charging": False,
+        },
+    )
+    if result["type"] != FlowResultType.FORM:
+        return result
+    assert result["step_id"] == "prices"
+    result = await hass.config_entries.flow.async_configure(
+        result["flow_id"],
+        {
+            "price_sensor": data["price_sensor"],
+            "price_adapter": "zonneplan",
+            "generic_attribute": "forecast",
+            "generic_start_field": "start",
+            "generic_end_field": "end",
+            "generic_price_field": "price",
+            "generic_price_multiplier": 1.0,
+            "negative_price_cap_soc": 100,
+            "failsafe_safety_window_hours": 6,
+            "boost_target_soc": "",
+        },
+    )
+    assert result["step_id"] == "calendar"
+    result = await hass.config_entries.flow.async_configure(
+        result["flow_id"],
+        {
+            "calendar_entity": data["calendar_entity"],
+            "calendar_keyword": data.get("calendar_keyword", ""),
+            "lookahead_days": 7,
+            "all_day_deadline_time": "08:00:00",
+            "fallback_behavior": "idle",
+            "fallback_min_soc": 50,
+            "calendar_refresh_minutes": 15,
+        },
+    )
+    assert result["step_id"] == "solar"
+    result = await hass.config_entries.flow.async_configure(
+        result["flow_id"],
+        {
+            "p1_net_power_sensor": data["p1_net_power_sensor"],
+            "solar_start_threshold_w": 1400,
+            "solar_stop_threshold_w": 1200,
+            "solar_min_on_seconds": 60,
+            "solar_min_off_seconds": 60,
+            "solar_smoothing_samples": 3,
+            "phase_switch_cooldown_seconds": 300,
+        },
+    )
+    assert result["step_id"] == "preconditioning"
+    result = await hass.config_entries.flow.async_configure(
+        result["flow_id"],
+        {
+            "precondition_lead_minutes": 20,
+            "precondition_keyword": "",
+        },
+    )
+    return result
+
+
+async def test_full_config_flow(hass: HomeAssistant) -> None:
+    register_core_services(hass)
+    await async_setup_base_entities(hass)
+    result = await _complete_flow(hass)
+    assert result["type"] == FlowResultType.CREATE_ENTRY
+    assert result["title"] == "Car A"
+    assert result["data"]["soc_sensor"] == "sensor.car_a_soc"
+
+
+async def test_two_cars_and_duplicate_rejected(hass: HomeAssistant) -> None:
+    register_core_services(hass)
+    await async_setup_base_entities(hass)
+    first = await _complete_flow(hass)
+    assert first["type"] == FlowResultType.CREATE_ENTRY
+
+    second = await _complete_flow(
+        hass,
+        {
+            "car_name": "Car B",
+            "soc_sensor": "sensor.car_b_soc",
+            "location_entity": "device_tracker.car_b",
+            "connection_sensor": "binary_sensor.car_b_plugged",
+            "calendar_keyword": "Car B",
+        },
+    )
+    assert second["type"] == FlowResultType.CREATE_ENTRY, second
+
+    duplicate = await _complete_flow(hass)
+    assert duplicate["type"] == FlowResultType.ABORT
+    assert duplicate["reason"] == "already_configured"
+
+
+async def test_invalid_domain_rejected(hass: HomeAssistant) -> None:
+    register_core_services(hass)
+    await async_setup_base_entities(hass)
+    hass.states.async_set("switch.not_a_sensor", "on")
+    result = await hass.config_entries.flow.async_init(
+        DOMAIN, context={"source": config_entries.SOURCE_USER}
+    )
+    try:
+        result = await hass.config_entries.flow.async_configure(
+            result["flow_id"],
+            {
+                "car_name": "Car A",
+                "soc_sensor": "switch.not_a_sensor",
+                "battery_capacity_kwh": 60,
+                "location_entity": "device_tracker.car_a",
+                "home_zone": "zone.home",
+            },
+        )
+    except InvalidData:
+        return
+    assert result["type"] == FlowResultType.FORM
+    assert result["errors"]["soc_sensor"] == "invalid_domain"
+
+
+async def test_options_flow_updates_settings(hass: HomeAssistant) -> None:
+    register_core_services(hass)
+    await async_setup_base_entities(hass)
+    entry = MockConfigEntry(domain=DOMAIN, title="Car A", data=BASE_CONFIG)
+    entry.add_to_hass(hass)
+    assert await hass.config_entries.async_setup(entry.entry_id)
+    await hass.async_block_till_done()
+
+    result = await hass.config_entries.options.async_init(entry.entry_id)
+    assert result["type"] == FlowResultType.MENU
+    result = await hass.config_entries.options.async_configure(
+        result["flow_id"], {"next_step_id": "calendar"}
+    )
+    result = await hass.config_entries.options.async_configure(
+        result["flow_id"],
+        {
+            "calendar_entity": "calendar.ev",
+            "calendar_keyword": "EV",
+            "lookahead_days": 5,
+            "all_day_deadline_time": "07:30:00",
+            "fallback_behavior": "minimum_soc",
+            "fallback_min_soc": 40,
+            "calendar_refresh_minutes": 10,
+        },
+    )
+    assert result["type"] == FlowResultType.CREATE_ENTRY
+    assert entry.options["lookahead_days"] == 5
+    assert entry.options["calendar_keyword"] == "EV"

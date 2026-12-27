@@ -1,0 +1,678 @@
+"""Per-car DataUpdateCoordinator and control loop."""
+
+from __future__ import annotations
+
+import logging
+from dataclasses import dataclass, field
+from datetime import datetime, timedelta
+from typing import Any
+
+from homeassistant.config_entries import ConfigEntry
+from homeassistant.core import Event, HomeAssistant, callback
+from homeassistant.helpers.event import async_track_state_change_event
+from homeassistant.helpers.update_coordinator import DataUpdateCoordinator
+from homeassistant.util import dt as dt_util
+
+from .calendar_parser import CalendarTarget, async_get_calendar_target
+from .charge_limit import evaluate_charge_limit
+from .charger_controller import (
+    ChargerController,
+    claim_charger,
+    has_conflict,
+    owns_charger,
+    release_charger,
+)
+from .const import (
+    CONF_BATTERY_CAPACITY,
+    CONF_BOOST_TARGET_SOC,
+    CONF_CALENDAR_ENTITY,
+    CONF_CALENDAR_REFRESH_MINUTES,
+    CONF_CAR_CHARGE_LIMIT_ENTITY,
+    CONF_CAR_CHARGE_TIMER_ENTITY,
+    CONF_CHARGER_CURRENT_ENTITY,
+    CONF_CHARGER_POWER_SENSOR,
+    CONF_CHARGER_SWITCH,
+    CONF_CHARGING_EFFICIENCY,
+    CONF_CONNECTED_STATES,
+    CONF_CONNECTION_SENSOR,
+    CONF_FAILSAFE_SAFETY_WINDOW_HOURS,
+    CONF_FALLBACK_BEHAVIOR,
+    CONF_FALLBACK_MIN_SOC,
+    CONF_HOME_ZONE,
+    CONF_LOCATION_ENTITY,
+    CONF_NEGATIVE_PRICE_CAP_SOC,
+    CONF_P1_EXPORT_POWER_SENSOR,
+    CONF_P1_IMPORT_POWER_SENSOR,
+    CONF_P1_NET_POWER_SENSOR,
+    CONF_PHASE_MODE_ENTITY,
+    CONF_PHASE_SWITCH_COOLDOWN_SECONDS,
+    CONF_PHASES,
+    CONF_PRECONDITION_ENTITY,
+    CONF_PRECONDITION_KEYWORD,
+    CONF_PRECONDITION_LEAD_MINUTES,
+    CONF_PRICE_SENSOR,
+    CONF_PV_POWER_SENSOR,
+    CONF_SOC_SENSOR,
+    CONF_SOLAR_MIN_OFF_SECONDS,
+    CONF_SOLAR_MIN_ON_SECONDS,
+    CONF_SOLAR_SMOOTHING_SAMPLES,
+    CONF_SOLAR_START_THRESHOLD_W,
+    CONF_SOLAR_STOP_THRESHOLD_W,
+    CONF_STOP_MANUAL_CHARGING,
+    CONF_VOLTAGE,
+    DATA_COORDINATORS,
+    DEFAULT_CALENDAR_REFRESH_MINUTES,
+    DEFAULT_CHARGING_EFFICIENCY,
+    DEFAULT_FAILSAFE_SAFETY_WINDOW_HOURS,
+    DEFAULT_FALLBACK_BEHAVIOR,
+    DEFAULT_FALLBACK_MIN_SOC,
+    DEFAULT_HOME_ZONE,
+    DEFAULT_MAX_CURRENT,
+    DEFAULT_MIN_CURRENT,
+    DEFAULT_NEGATIVE_PRICE_CAP_SOC,
+    DEFAULT_PHASE_SWITCH_COOLDOWN_SECONDS,
+    DEFAULT_PHASES,
+    DEFAULT_PRECONDITION_LEAD_MINUTES,
+    DEFAULT_SOLAR_MIN_OFF_SECONDS,
+    DEFAULT_SOLAR_MIN_ON_SECONDS,
+    DEFAULT_SOLAR_SMOOTHING_SAMPLES,
+    DEFAULT_SOLAR_START_THRESHOLD_W,
+    DEFAULT_SOLAR_STOP_THRESHOLD_W,
+    DEFAULT_VOLTAGE,
+    DOMAIN,
+    FALLBACK_MINIMUM_SOC,
+    MODE_AWAY,
+    MODE_BOOST,
+    MODE_CHARGER_CONFLICT,
+    MODE_DYNAMIC_PLANNED,
+    MODE_FAILSAFE,
+    MODE_IDLE,
+    MODE_NEGATIVE_PRICE,
+    MODE_PRECONDITIONING,
+    MODE_SOLAR_SURPLUS,
+    MODE_TARGET_REACHED,
+    MODE_UNPLUGGED,
+    UPDATE_INTERVAL,
+)
+from .helpers import merged_config, power_w, split_csv, state_float
+from .planner import (
+    apply_boost_override,
+    boost_should_stop,
+    build_plan,
+    default_boost_target,
+    resolve_effective_target,
+)
+from .preconditioning import (
+    PreconditioningController,
+    compute_window,
+    should_precondition,
+)
+from .presence import car_timer_active, is_car_connected, is_car_home
+from .price_adapters import parse_prices
+from .solar import (
+    SolarController,
+    SolarDecision,
+    apply_pv_bound,
+    evaluate_solar,
+    grid_power_w,
+    surplus_w,
+)
+
+_LOGGER = logging.getLogger(__name__)
+
+
+@dataclass
+class RuntimeSettings:
+    """Mutable settings controlled by switch and number entities."""
+
+    planner_enabled: bool = True
+    solar_enabled: bool = False
+    negative_price_enabled: bool = False
+    auto_raise_enabled: bool = False
+    preconditioning_enabled: bool = False
+    boost_enabled: bool = False
+    fallback_min_soc: float = DEFAULT_FALLBACK_MIN_SOC
+    max_current: float = DEFAULT_MAX_CURRENT
+    boost_target_soc: float | None = None
+
+
+@dataclass
+class PlannerSnapshot:
+    """Published planner state for entities and diagnostics."""
+
+    mode: str = MODE_IDLE
+    target_soc: float | None = None
+    deadline: datetime | None = None
+    planned_slots: list[dict[str, Any]] = field(default_factory=list)
+    estimated_cost: float | None = None
+    surplus_w: float | None = None
+    charge_limit_warning: bool = False
+    charge_limit_reason: str | None = None
+    home_and_plugged: bool = False
+    failsafe_active: bool = False
+    failsafe_reason: str | None = None
+    preconditioning: bool = False
+    car_timer_warning: bool = False
+    warnings: list[str] = field(default_factory=list)
+    charging: bool = False
+    adapter: str | None = None
+    calendar_summary: str | None = None
+
+
+class EvChargePlannerCoordinator(DataUpdateCoordinator[PlannerSnapshot]):
+    """Coordinate calendar, prices, solar, and charger control for one car."""
+
+    def __init__(self, hass: HomeAssistant, entry: ConfigEntry) -> None:
+        super().__init__(
+            hass,
+            _LOGGER,
+            name=f"{DOMAIN}_{entry.entry_id}",
+            update_interval=UPDATE_INTERVAL,
+            config_entry=entry,
+        )
+        self.entry = entry
+        self.settings = RuntimeSettings()
+        self.snapshot = PlannerSnapshot()
+        self._unsub_state = None
+        self._calendar_target = CalendarTarget(
+            None, None, None, None, DEFAULT_FALLBACK_BEHAVIOR, False, False
+        )
+        self._calendar_fetched_at: datetime | None = None
+        self._force_calendar = True
+        self._force_plan = True
+        self._charger = ChargerController(hass, merged_config(entry), entry.entry_id)
+        self._precondition = PreconditioningController()
+        self._solar = self._build_solar_controller()
+        self._shutting_down = False
+        config = merged_config(entry)
+        self.settings.fallback_min_soc = float(
+            config.get(CONF_FALLBACK_MIN_SOC, DEFAULT_FALLBACK_MIN_SOC)
+        )
+        self.settings.max_current = float(config.get("max_current", DEFAULT_MAX_CURRENT))
+        boost = config.get(CONF_BOOST_TARGET_SOC)
+        self.settings.boost_target_soc = float(boost) if boost not in (None, "") else None
+
+    def _build_solar_controller(self) -> SolarController:
+        config = merged_config(self.entry)
+        current_state = self.hass.states.get(config.get(CONF_CHARGER_CURRENT_ENTITY) or "")
+        min_current = DEFAULT_MIN_CURRENT
+        max_current = int(self.settings.max_current)
+        if current_state is not None:
+            min_current = int(float(current_state.attributes.get("min", DEFAULT_MIN_CURRENT)))
+            max_current = int(
+                min(
+                    float(current_state.attributes.get("max", DEFAULT_MAX_CURRENT)),
+                    self.settings.max_current,
+                )
+            )
+        return SolarController(
+            start_threshold_w=float(
+                config.get(CONF_SOLAR_START_THRESHOLD_W, DEFAULT_SOLAR_START_THRESHOLD_W)
+            ),
+            stop_threshold_w=float(
+                config.get(CONF_SOLAR_STOP_THRESHOLD_W, DEFAULT_SOLAR_STOP_THRESHOLD_W)
+            ),
+            min_on=timedelta(
+                seconds=int(config.get(CONF_SOLAR_MIN_ON_SECONDS, DEFAULT_SOLAR_MIN_ON_SECONDS))
+            ),
+            min_off=timedelta(
+                seconds=int(config.get(CONF_SOLAR_MIN_OFF_SECONDS, DEFAULT_SOLAR_MIN_OFF_SECONDS))
+            ),
+            smoothing_samples=int(
+                config.get(CONF_SOLAR_SMOOTHING_SAMPLES, DEFAULT_SOLAR_SMOOTHING_SAMPLES)
+            ),
+            voltage=float(config.get(CONF_VOLTAGE, DEFAULT_VOLTAGE)),
+            min_current=min_current,
+            max_current=max_current,
+            configured_phases=int(config.get(CONF_PHASES, DEFAULT_PHASES)),
+            phase_switch_cooldown=timedelta(
+                seconds=int(
+                    config.get(
+                        CONF_PHASE_SWITCH_COOLDOWN_SECONDS,
+                        DEFAULT_PHASE_SWITCH_COOLDOWN_SECONDS,
+                    )
+                )
+            ),
+        )
+
+    @property
+    def config(self) -> dict[str, Any]:
+        return merged_config(self.entry)
+
+    def tracked_entities(self) -> list[str]:
+        """Return entity IDs that should trigger a refresh."""
+        config = self.config
+        keys = [
+            CONF_SOC_SENSOR,
+            CONF_LOCATION_ENTITY,
+            CONF_CONNECTION_SENSOR,
+            CONF_CAR_CHARGE_LIMIT_ENTITY,
+            CONF_CAR_CHARGE_TIMER_ENTITY,
+            CONF_CHARGER_SWITCH,
+            CONF_CHARGER_POWER_SENSOR,
+            CONF_CHARGER_CURRENT_ENTITY,
+            CONF_PRICE_SENSOR,
+            CONF_CALENDAR_ENTITY,
+            CONF_P1_NET_POWER_SENSOR,
+            CONF_P1_IMPORT_POWER_SENSOR,
+            CONF_P1_EXPORT_POWER_SENSOR,
+            CONF_PV_POWER_SENSOR,
+            CONF_PRECONDITION_ENTITY,
+            CONF_PHASE_MODE_ENTITY,
+        ]
+        return [config[key] for key in keys if config.get(key)]
+
+    async def async_setup(self) -> None:
+        """Subscribe to state changes of configured entities."""
+        hass_data = self.hass.data.setdefault(DOMAIN, {})
+        hass_data.setdefault(DATA_COORDINATORS, {})[self.entry.entry_id] = self
+        entities = self.tracked_entities()
+        if entities:
+            self._unsub_state = async_track_state_change_event(
+                self.hass, entities, self._handle_state_change
+            )
+
+    async def async_shutdown_coordinator(self) -> None:
+        """Release listeners and the charger claim without changing charger state."""
+        self._shutting_down = True
+        if self._unsub_state:
+            self._unsub_state()
+            self._unsub_state = None
+        charger = self.config.get(CONF_CHARGER_SWITCH)
+        if charger:
+            release_charger(self.hass, charger, self.entry.entry_id)
+        coordinators = self.hass.data.get(DOMAIN, {}).get(DATA_COORDINATORS, {})
+        coordinators.pop(self.entry.entry_id, None)
+
+    @callback
+    def _handle_state_change(self, event: Event) -> None:
+        entity_id = event.data.get("entity_id")
+        if entity_id == self.config.get(CONF_CALENDAR_ENTITY):
+            self._force_calendar = True
+        self._force_plan = True
+        self.hass.async_create_task(self.async_request_refresh())
+
+    def request_recalculate(self) -> None:
+        """Force a new plan on the next refresh."""
+        self._force_plan = True
+        self._force_calendar = True
+
+    async def _async_update_data(self) -> PlannerSnapshot:
+        snapshot = await self._async_run_control_loop()
+        self.snapshot = snapshot
+        return snapshot
+
+    async def _async_run_control_loop(self) -> PlannerSnapshot:
+        config = self.config
+        now = dt_util.now()
+        snapshot = PlannerSnapshot()
+        self._charger.config = config
+
+        await self._async_refresh_calendar(now)
+        calendar_target = self._calendar_target
+
+        current_soc = state_float(self.hass, config.get(CONF_SOC_SENSOR))
+        at_home = is_car_home(
+            self.hass,
+            config.get(CONF_LOCATION_ENTITY),
+            config.get(CONF_HOME_ZONE, DEFAULT_HOME_ZONE),
+        )
+        connected = is_car_connected(
+            self.hass,
+            connection_sensor=config.get(CONF_CONNECTION_SENSOR),
+            connected_states=split_csv(config.get(CONF_CONNECTED_STATES)),
+            at_home=at_home,
+        )
+        snapshot.home_and_plugged = at_home and connected
+        snapshot.car_timer_warning = car_timer_active(
+            self.hass, config.get(CONF_CAR_CHARGE_TIMER_ENTITY)
+        )
+        if snapshot.car_timer_warning:
+            snapshot.warnings.append("car_charge_timer_active")
+            if not self.snapshot.car_timer_warning:
+                _LOGGER.warning(
+                    "Car charge timer %s is on; disable it so the planner can use cheap slots and solar surplus",
+                    config.get(CONF_CAR_CHARGE_TIMER_ENTITY),
+                )
+
+        charger_switch = config.get(CONF_CHARGER_SWITCH)
+        if snapshot.home_and_plugged and charger_switch:
+            claim_charger(self.hass, charger_switch, self.entry.entry_id)
+        elif charger_switch:
+            if owns_charger(self.hass, charger_switch, self.entry.entry_id) or (
+                self.entry.entry_id
+                in (self.hass.data.get(DOMAIN, {}).get("chargers", {}).get(charger_switch).claims
+                    if self.hass.data.get(DOMAIN, {}).get("chargers", {}).get(charger_switch)
+                    else set())
+            ):
+                await self._charger.async_release(stop_if_started=True)
+            else:
+                release_charger(self.hass, charger_switch, self.entry.entry_id)
+
+        conflict = bool(charger_switch and has_conflict(self.hass, charger_switch))
+        owns = bool(charger_switch and owns_charger(self.hass, charger_switch, self.entry.entry_id))
+
+        price_state = self.hass.states.get(config.get(CONF_PRICE_SENSOR) or "")
+        slots, adapter_name = parse_prices(price_state, config)
+        snapshot.adapter = adapter_name
+
+        car_limit, limit_domain, limit_min, limit_max, limit_step = self._read_car_limit()
+        calendar_soc = calendar_target.target_soc
+        fallback = config.get(CONF_FALLBACK_BEHAVIOR, DEFAULT_FALLBACK_BEHAVIOR)
+        planning_target = resolve_effective_target(
+            calendar_target=calendar_soc,
+            fallback=fallback,
+            fallback_min_soc=self.settings.fallback_min_soc,
+            current_soc=current_soc,
+        )
+        if planning_target is None and fallback == FALLBACK_MINIMUM_SOC:
+            planning_target = self.settings.fallback_min_soc
+
+        limit_decision = evaluate_charge_limit(
+            calendar_target=planning_target,
+            car_limit=car_limit,
+            entity_domain=limit_domain,
+            auto_raise=self.settings.auto_raise_enabled,
+            minimum=limit_min,
+            maximum=limit_max,
+            step=limit_step,
+        )
+        if limit_decision.raise_to is not None:
+            raised = await self._async_raise_car_limit(limit_decision.raise_to)
+            if not raised:
+                limit_decision = evaluate_charge_limit(
+                    calendar_target=planning_target,
+                    car_limit=car_limit,
+                    entity_domain=limit_domain,
+                    auto_raise=self.settings.auto_raise_enabled,
+                    minimum=limit_min,
+                    maximum=limit_max,
+                    step=limit_step,
+                    service_failed=True,
+                )
+            else:
+                car_limit = limit_decision.raise_to
+        if limit_decision.warning:
+            snapshot.charge_limit_warning = True
+            snapshot.charge_limit_reason = limit_decision.reason
+            snapshot.warnings.append(f"charge_limit:{limit_decision.reason}")
+            if (
+                not self.snapshot.charge_limit_warning
+                or self.snapshot.charge_limit_reason != limit_decision.reason
+            ):
+                _LOGGER.warning(
+                    "Calendar target %s exceeds car charge limit %s (%s); capping the effective target",
+                    planning_target,
+                    car_limit,
+                    limit_decision.reason,
+                )
+        effective_target = limit_decision.effective_target
+        snapshot.target_soc = effective_target
+        snapshot.deadline = calendar_target.deadline
+        snapshot.calendar_summary = calendar_target.summary
+
+        p_grid = grid_power_w(
+            net_w=power_w(self.hass, config.get(CONF_P1_NET_POWER_SENSOR)),
+            import_w=power_w(self.hass, config.get(CONF_P1_IMPORT_POWER_SENSOR)),
+            export_w=power_w(self.hass, config.get(CONF_P1_EXPORT_POWER_SENSOR)),
+        )
+        p_ev = power_w(self.hass, config.get(CONF_CHARGER_POWER_SENSOR)) or 0.0
+        p_pv = power_w(self.hass, config.get(CONF_PV_POWER_SENSOR))
+        self._solar.max_current = int(self.settings.max_current)
+        if self.settings.solar_enabled:
+            solar = evaluate_solar(
+                self._solar,
+                now=now,
+                p_grid=p_grid,
+                p_ev=p_ev,
+                p_pv=p_pv,
+                phase_switching=bool(config.get(CONF_PHASE_MODE_ENTITY)),
+            )
+        else:
+            raw = surplus_w(p_grid, p_ev) if p_grid is not None else 0.0
+            solar = SolarDecision(
+                should_charge=False,
+                current_a=None,
+                phases=int(config.get(CONF_PHASES, DEFAULT_PHASES)),
+                surplus_w=raw,
+                effective_surplus_w=apply_pv_bound(raw, p_pv) if p_grid is not None else 0.0,
+            )
+        snapshot.surplus_w = solar.effective_surplus_w if p_grid is not None else None
+
+        lead = timedelta(
+            minutes=int(config.get(CONF_PRECONDITION_LEAD_MINUTES, DEFAULT_PRECONDITION_LEAD_MINUTES))
+        )
+        window = compute_window(calendar_target.deadline, lead, now)
+        keyword = config.get(CONF_PRECONDITION_KEYWORD) or None
+        precondition_ok = should_precondition(
+            enabled=self.settings.preconditioning_enabled,
+            window_active=window.active,
+            keyword_configured=bool(keyword),
+            keyword_match=calendar_target.precondition_keyword_match,
+            at_home=at_home,
+            connected=connected,
+            owns_charger=owns and not conflict,
+        )
+
+        if self.settings.boost_enabled:
+            boost_target = default_boost_target(
+                self.settings.boost_target_soc,
+                effective_target,
+                car_limit,
+            )
+            if boost_should_stop(
+                connected=connected and at_home,
+                current_soc=current_soc,
+                boost_target=boost_target,
+                car_limit=car_limit,
+            ):
+                self.settings.boost_enabled = False
+
+        deadline = calendar_target.deadline
+        safety = timedelta(
+            hours=float(
+                config.get(
+                    CONF_FAILSAFE_SAFETY_WINDOW_HOURS, DEFAULT_FAILSAFE_SAFETY_WINDOW_HOURS
+                )
+            )
+        )
+        plan = build_plan(
+            now=now,
+            current_soc=current_soc,
+            target_soc=effective_target,
+            deadline=deadline,
+            slots=slots,
+            battery_kwh=float(config.get(CONF_BATTERY_CAPACITY, 0) or 0),
+            efficiency=float(config.get(CONF_CHARGING_EFFICIENCY, DEFAULT_CHARGING_EFFICIENCY)),
+            phases=int(config.get(CONF_PHASES, DEFAULT_PHASES)),
+            voltage=float(config.get(CONF_VOLTAGE, DEFAULT_VOLTAGE)),
+            max_current=float(self.settings.max_current),
+            safety_window=safety,
+            fallback=fallback,
+            negative_price_enabled=self.settings.negative_price_enabled,
+            negative_price_cap=float(
+                config.get(CONF_NEGATIVE_PRICE_CAP_SOC, DEFAULT_NEGATIVE_PRICE_CAP_SOC)
+            ),
+            car_limit=car_limit,
+        )
+        if self.settings.boost_enabled:
+            plan = apply_boost_override(plan, True)
+
+        snapshot.planned_slots = [slot.as_dict() for slot in plan.planned_slots]
+        snapshot.estimated_cost = plan.estimated_cost
+
+        mode, should_charge, current_a, phases, failsafe_reason = self._apply_priority(
+            planner_enabled=self.settings.planner_enabled,
+            conflict=conflict,
+            at_home=at_home,
+            connected=connected,
+            boost=self.settings.boost_enabled,
+            plan_mode=plan.mode,
+            plan_charge=plan.charge_now,
+            failsafe_reason=plan.failsafe_reason,
+            target_reached=effective_target is not None
+            and current_soc is not None
+            and current_soc >= effective_target,
+            solar_enabled=self.settings.solar_enabled,
+            solar_charge=solar.should_charge,
+            precondition_ok=precondition_ok,
+            max_current=self.settings.max_current,
+            solar_current=solar.current_a,
+            configured_phases=int(config.get(CONF_PHASES, DEFAULT_PHASES)),
+            solar_phases=solar.phases,
+        )
+
+        snapshot.mode = mode
+        snapshot.failsafe_active = mode == MODE_FAILSAFE
+        snapshot.failsafe_reason = failsafe_reason if snapshot.failsafe_active else None
+        snapshot.charging = should_charge
+        if precondition_ok and mode in {
+            MODE_BOOST,
+            MODE_FAILSAFE,
+            MODE_DYNAMIC_PLANNED,
+            MODE_NEGATIVE_PRICE,
+            MODE_SOLAR_SURPLUS,
+            MODE_PRECONDITIONING,
+        }:
+            snapshot.preconditioning = True
+            if mode != MODE_PRECONDITIONING:
+                snapshot.warnings.append("preconditioning")
+
+        if snapshot.failsafe_active and (
+            not self.snapshot.failsafe_active
+            or self.snapshot.failsafe_reason != snapshot.failsafe_reason
+        ):
+            _LOGGER.warning("Fail-safe charging active: %s", snapshot.failsafe_reason)
+
+        allow_commands = (
+            self.settings.planner_enabled
+            and not conflict
+            and at_home
+            and connected
+            and owns
+            and not self._shutting_down
+        )
+        if allow_commands:
+            await self._charger.async_apply(
+                should_charge=should_charge,
+                current_a=current_a,
+                phases=phases,
+                stop_manual=bool(config.get(CONF_STOP_MANUAL_CHARGING, False)),
+                allow_commands=True,
+            )
+            if precondition_ok:
+                await self._precondition.async_start(
+                    self.hass,
+                    config.get(CONF_PRECONDITION_ENTITY),
+                    window.end,
+                )
+            else:
+                await self._precondition.async_stop(
+                    self.hass, config.get(CONF_PRECONDITION_ENTITY)
+                )
+        elif not precondition_ok:
+            await self._precondition.async_stop(
+                self.hass, config.get(CONF_PRECONDITION_ENTITY)
+            )
+
+        self._force_plan = False
+        return snapshot
+
+    def _apply_priority(
+        self,
+        *,
+        planner_enabled: bool,
+        conflict: bool,
+        at_home: bool,
+        connected: bool,
+        boost: bool,
+        plan_mode: str,
+        plan_charge: bool,
+        failsafe_reason: str | None,
+        target_reached: bool,
+        solar_enabled: bool,
+        solar_charge: bool,
+        precondition_ok: bool,
+        max_current: float,
+        solar_current: int | None,
+        configured_phases: int,
+        solar_phases: int,
+    ) -> tuple[str, bool, float | None, int | None, str | None]:
+        """Apply README section 3 priority order."""
+        full_phases = 3 if configured_phases >= 3 else configured_phases
+        if not planner_enabled:
+            return MODE_IDLE, False, None, None, None
+        if conflict:
+            return MODE_CHARGER_CONFLICT, False, None, None, None
+        if not at_home:
+            return MODE_AWAY, False, None, None, None
+        if not connected:
+            return MODE_UNPLUGGED, False, None, None, None
+        if boost:
+            return MODE_BOOST, True, max_current, full_phases, None
+        if plan_mode == MODE_FAILSAFE:
+            return MODE_FAILSAFE, True, max_current, full_phases, failsafe_reason
+        if target_reached:
+            if precondition_ok:
+                return MODE_PRECONDITIONING, True, max_current, full_phases, None
+            return MODE_TARGET_REACHED, False, None, None, None
+        if plan_mode == MODE_DYNAMIC_PLANNED and plan_charge:
+            return MODE_DYNAMIC_PLANNED, True, max_current, full_phases, None
+        if plan_mode == MODE_NEGATIVE_PRICE and plan_charge:
+            return MODE_NEGATIVE_PRICE, True, max_current, full_phases, None
+        if solar_enabled and solar_charge:
+            return MODE_SOLAR_SURPLUS, True, float(solar_current or max_current), solar_phases, None
+        if precondition_ok:
+            return MODE_PRECONDITIONING, True, max_current, full_phases, None
+        return MODE_IDLE, False, None, None, None
+
+    async def _async_refresh_calendar(self, now: datetime) -> None:
+        interval = timedelta(
+            minutes=int(
+                self.config.get(CONF_CALENDAR_REFRESH_MINUTES, DEFAULT_CALENDAR_REFRESH_MINUTES)
+            )
+        )
+        if (
+            not self._force_calendar
+            and self._calendar_fetched_at is not None
+            and now - self._calendar_fetched_at < interval
+        ):
+            return
+        target = await async_get_calendar_target(self.hass, self.config, now)
+        if target is not None:
+            self._calendar_target = target
+            self._calendar_fetched_at = now
+            self._force_calendar = False
+
+    def _read_car_limit(self) -> tuple[float | None, str | None, float, float, float]:
+        entity_id = self.config.get(CONF_CAR_CHARGE_LIMIT_ENTITY)
+        if not entity_id:
+            return None, None, 0.0, 100.0, 1.0
+        state = self.hass.states.get(entity_id)
+        if state is None:
+            return None, None, 0.0, 100.0, 1.0
+        try:
+            value = float(state.state)
+        except (TypeError, ValueError):
+            return None, None, 0.0, 100.0, 1.0
+        domain = entity_id.split(".", 1)[0]
+        minimum = float(state.attributes.get("min", 0))
+        maximum = float(state.attributes.get("max", 100))
+        step = float(state.attributes.get("step", 1))
+        return value, domain, minimum, maximum, step
+
+    async def _async_raise_car_limit(self, value: float) -> bool:
+        entity_id = self.config.get(CONF_CAR_CHARGE_LIMIT_ENTITY)
+        if not entity_id or not entity_id.startswith("number."):
+            return False
+        try:
+            await self.hass.services.async_call(
+                "number",
+                "set_value",
+                {"entity_id": entity_id, "value": value},
+                blocking=True,
+            )
+            return True
+        except Exception:  # noqa: BLE001
+            _LOGGER.warning("Failed to raise car charge limit %s", entity_id, exc_info=True)
+            return False

@@ -443,3 +443,47 @@ These milestones are tracked as GitLab issues in this project. The issue numbers
 9. Coordinator integration, entities, and diagnostics.
 10. End-to-end tests, HACS / hassfest validation, and user documentation.
 11. Phase 2: Lovelace card.
+
+---
+
+## 11. User documentation
+
+### Installation
+
+HACS installs custom integrations from GitHub. This project is developed on GitLab, so use one of these options:
+
+1. **GitHub mirror:** mirror this repository to GitHub and add that mirror as a HACS custom repository of type Integration.
+2. **Manual install:** copy `custom_components/ev_charge_planner/` into the Home Assistant `config/custom_components/` directory and restart Home Assistant.
+
+After installation, add the integration from **Settings → Devices & services → Add integration → EV Charge Planner**. Create one config entry per car.
+
+### Configuration
+
+The config flow has six steps:
+
+1. EV and location: car name, SoC sensor, usable battery capacity, location entity, home zone, optional connection sensor, optional car charge limit, optional car charge timer.
+2. Charger and phase control: charger switch, optional power and current entities, phases, voltage, efficiency, optional phase-mode control.
+3. Dynamic prices: price sensor, adapter, negative-price cap, fail-safe safety window, optional boost target.
+4. Calendar and defaults: calendar entity, optional keyword, look-ahead, all-day deadline time, fallback behavior.
+5. Solar surplus: P1 net power or import/export sensors, optional PV sensor, hysteresis, phase-switch cooldown.
+6. Preconditioning: optional switch, climate, or button entity, lead time, optional keyword.
+
+Disable the car's built-in charge timer. If that timer is on, the planner cannot use cheap slots or solar surplus outside the timer window.
+
+If no connection sensor is configured, the planner assumes the car is connected whenever it is at home.
+
+### Entities
+
+Each car gets one device with:
+
+- Switches: Planner enabled, Solar surplus enabled, Negative-price charging enabled, Auto-raise car charge limit enabled, Preconditioning enabled, Boost / Charge now.
+- Sensors: Charging mode, Next departure deadline, Target SoC, Planned schedule, Estimated session cost, Available solar surplus.
+- Binary sensors: Charge limit warning, Car home and plugged in, Schedule warning.
+- Numbers: Fallback minimum SoC, Max charging current, Boost target SoC.
+- Button: Recalculate schedule now.
+
+The charging target deadline is the calendar event **end time**. All-day events use the configured deadline time, default 08:00.
+
+### Multiple cars
+
+Create one config entry per car. Two cars may share one charger switch. A car that is away or unplugged stays passive and does not turn the shared charger off. If two cars claim the same charger at once, both entries enter `charger_conflict` and send no charger commands until only one claim remains.
