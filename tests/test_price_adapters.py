@@ -5,12 +5,12 @@ from __future__ import annotations
 from datetime import datetime, timedelta, timezone
 from zoneinfo import ZoneInfo
 
-from custom_components.ev_charge_planner.price_adapters import detect_adapter, parse_prices
-from custom_components.ev_charge_planner.price_adapters.base import parse_datetime
-from custom_components.ev_charge_planner.price_adapters.generic import GenericAdapter
-from custom_components.ev_charge_planner.price_adapters.nordpool import NordPoolAdapter
-from custom_components.ev_charge_planner.price_adapters.tibber import TibberAdapter
-from custom_components.ev_charge_planner.price_adapters.zonneplan import ZonneplanAdapter
+from custom_components.chargeplan.price_adapters import detect_adapter, parse_prices
+from custom_components.chargeplan.price_adapters.base import parse_datetime
+from custom_components.chargeplan.price_adapters.generic import GenericAdapter
+from custom_components.chargeplan.price_adapters.nordpool import NordPoolAdapter
+from custom_components.chargeplan.price_adapters.tibber import TibberAdapter
+from custom_components.chargeplan.price_adapters.zonneplan import ZonneplanAdapter
 from homeassistant.core import State
 from homeassistant.util import dt as dt_util
 

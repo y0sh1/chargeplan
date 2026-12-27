@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from custom_components.ev_charge_planner.presence import (
+from custom_components.chargeplan.presence import (
     car_timer_active,
     is_car_connected,
     is_car_home,

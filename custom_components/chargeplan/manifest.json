@@ -1,0 +1,13 @@
+{
+  "domain": "chargeplan",
+  "name": "ChargePlan",
+  "categories": ["energy.ev_charging"],
+  "codeowners": ["@y0sh1"],
+  "config_flow": true,
+  "documentation": "https://github.com/y0sh1/chargeplan",
+  "iot_class": "local_polling",
+  "issue_tracker": "https://github.com/y0sh1/chargeplan/issues",
+  "requirements": [],
+  "single_config_entry": false,
+  "version": "0.1.0"
+}

@@ -1,5 +1,5 @@
 [project]
-name = "ev-charge-planner"
+name = "chargeplan"
 version = "0.1.0"
 description = "Home Assistant HACS custom integration for smart EV charging"
 requires-python = ">=3.12"

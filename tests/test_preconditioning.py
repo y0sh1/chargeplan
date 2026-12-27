@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from datetime import UTC, datetime, timedelta
 
-from custom_components.ev_charge_planner.preconditioning import (
+from custom_components.chargeplan.preconditioning import (
     PreconditioningController,
     compute_window,
     should_precondition,

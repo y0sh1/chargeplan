@@ -1,0 +1,405 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "EV un atrašanās vieta",
+        "description": "Iestati automašīnu, akumulatoru un to, kā plānotājs nosaka, ka auto ir mājās un pievienots. Ja savienojuma sensors nav iestatīts, plānotājs pieņem, ka auto ir pievienots, kad tas ir mājās. Izslēdz auto iebūvēto uzlādes taimeri.",
+        "data": {
+          "car_name": "Auto nosaukums",
+          "soc_sensor": "Uzlādes līmeņa sensors",
+          "battery_capacity_kwh": "Izmantojamā akumulatora ietilpība (kWh)",
+          "location_entity": "Atrašanās vietas vienība",
+          "home_zone": "Mājas zona",
+          "connection_sensor": "Savienojuma sensors (neobligāti)",
+          "connected_states": "Pievienotie stāvokļi statusa sensoram",
+          "car_charge_limit_entity": "Auto uzlādes limita vienība (neobligāti)",
+          "car_charge_timer_entity": "Auto uzlādes taimera vienība (neobligāti)"
+        },
+        "data_description": {
+          "car_name": "Šī auto ierīces un vienību attēlojamais nosaukums, piemēram, Polestar 2.",
+          "soc_sensor": "Sensors, kas ziņo auto akumulatora uzlādes līmeni procentos, piemēram, sensor.polestar_battery.",
+          "battery_capacity_kwh": "Izmantojamā akumulatora ietilpība, ar ko novērtē atlikušo uzlādes enerģiju un laiku, piemēram, 60 kWh.",
+          "location_entity": "Vienība device tracker vai person, ar ko nosaka, vai auto ir mājās, piemēram, device_tracker.polestar.",
+          "home_zone": "Zona, kas tiek uzskatīta par mājām; plānotājs darbojas tikai tad, ja atrašanās vietas vienība ir šajā zonā, parasti zone.home.",
+          "connection_sensor": "Neobligāts binārais sensors vai lādētāja statusa sensors, kas rāda, ka auto ir pievienots; atstāj tukšu, lai pieņemtu, ka auto ir pievienots, kad tas ir mājās.",
+          "connected_states": "Ar komatiem atdalītas statusa vērtības, kas nozīmē, ka auto ir pievienots, ja savienojuma sensors ir statusa sensors, piemēram, connected,charging,waiting.",
+          "car_charge_limit_entity": "Neobligāta vienība number vai sensor ar auto paša uzlādes limitu, lai plānotājs nelādētu virs tā, piemēram, number.polestar_charge_limit.",
+          "car_charge_timer_entity": "Neobligāts slēdzis vai binārais sensors, kas ir ieslēgts, kamēr auto iebūvētais uzlādes taimeris ir aktīvs, lai plānotājs varētu brīdināt, ka lētie laika posmi var būt bloķēti."
+        }
+      },
+      "charger": {
+        "title": "Lādētājs un fāžu vadība",
+        "description": "Izvēlies lādētāja slēdzi un neobligāto strāvas, jaudas un fāžu vadību.",
+        "data": {
+          "charger_switch": "Lādētāja slēdzis",
+          "charger_power_sensor": "Lādētāja jaudas sensors (neobligāti)",
+          "charger_current_entity": "Uzlādes strāvas vienība (neobligāti)",
+          "phases": "Fāžu skaits",
+          "voltage": "Spriegums (V)",
+          "charging_efficiency": "Uzlādes efektivitāte",
+          "phase_mode_entity": "Fāžu režīma vadības vienība (neobligāti)",
+          "phase_1_value": "1 fāzes vērtība",
+          "phase_3_value": "3 fāžu vērtība",
+          "stop_manual_charging": "Atļaut plānotājam apturēt manuāli sāktu uzlādi"
+        },
+        "data_description": {
+          "charger_switch": "Slēdzis, kas sāk un aptur uzlādi wallbox ierīcē, piemēram, switch.wallbox.",
+          "charger_power_sensor": "Neobligāts sensors pašreizējai lādētāja jaudai W vai kW, lai saules pārpalikums joprojām ņemtu vērā jaudu, kas jau iet uz auto, piemēram, sensor.wallbox_power.",
+          "charger_current_entity": "Neobligāta vienība number, kas iestata uzlādes strāvu ampēros, parasti no 6 A līdz 16 A.",
+          "phases": "Fāžu skaits, ko lādētājs izmanto, novērtējot uzlādes jaudu un ilgumu, parasti 3.",
+          "voltage": "Tīkla spriegums, ko kopā ar fāzēm un strāvu izmanto uzlādes jaudas novērtēšanai, parasti 230 V.",
+          "charging_efficiency": "Tīkla enerģijas daļa, kas sasniedz akumulatoru, novērtējot uzlādes laiku, parasti 0,90.",
+          "phase_mode_entity": "Neobligāta vienība select, number, switch vai sensor, kas pārslēdz lādētāju starp 1 fāzes un 3 fāžu uzlādi.",
+          "phase_1_value": "Vērtība, kas tiek ierakstīta fāžu režīma vienībā 1 fāzes uzlādei, parasti 1.",
+          "phase_3_value": "Vērtība, kas tiek ierakstīta fāžu režīma vienībā 3 fāžu uzlādei, parasti 3.",
+          "stop_manual_charging": "Ja tas ir ieslēgts, plānotājs var apturēt uzlādes sesiju, ko sāki pats; atstāj izslēgtu, lai tas apturētu tikai uzlādi, ko sāka pats plānotājs."
+        }
+      },
+      "prices": {
+        "title": "Dinamiskās cenas",
+        "description": "Izvēlies cenu sensoru un adapteri. Vispārīgā adaptera lauki tiek izmantoti, kad ir izvēlēts vispārīgais adapteris.",
+        "data": {
+          "price_sensor": "Cenu sensors",
+          "price_adapter": "Cenu adapteris",
+          "generic_attribute": "Vispārīgā atribūta nosaukums",
+          "generic_start_field": "Vispārīgais sākuma lauks",
+          "generic_end_field": "Vispārīgais beigu lauks",
+          "generic_price_field": "Vispārīgais cenas lauks",
+          "generic_price_multiplier": "Vispārīgais cenas reizinātājs",
+          "negative_price_cap_soc": "Uzlādes līmeņa griesti pie negatīvas cenas (%)",
+          "failsafe_safety_window_hours": "Fail-safe drošības logs trūkstošām cenām (stundas)",
+          "boost_target_soc": "Boost mērķa uzlādes līmenis (neobligāti)"
+        },
+        "data_description": {
+          "price_sensor": "Sensors, kas nodrošina dinamiskās elektroenerģijas cenas, piemēram, sensor.zonneplan_current_quarter_hourly_electricity_tariff.",
+          "price_adapter": "Cenu sensora formāta parsētājs: automātisks, Zonneplan, Tibber, Nord Pool vai vispārīgs.",
+          "generic_attribute": "Atribūts, kas satur cenu sarakstu, kad ir izvēlēts vispārīgais adapteris, piemēram, forecast.",
+          "generic_start_field": "Lauka nosaukums katra vispārīgā cenas ieraksta laika posma sākumam, piemēram, start.",
+          "generic_end_field": "Lauka nosaukums katra vispārīgā cenas ieraksta laika posma beigām, piemēram, end.",
+          "generic_price_field": "Lauka nosaukums katra vispārīgā cenas ieraksta cenas vērtībai, piemēram, price.",
+          "generic_price_multiplier": "Koeficients, ko piemēro vispārīgajām cenām, lai tās pārvērstu eiro par kWh, parasti 1,0 vai 0,01.",
+          "negative_price_cap_soc": "Augstākais uzlādes līmenis, ko auto drīkst sasniegt, ja lādē tikai tāpēc, ka cena ir nulle vai negatīva, parasti 100%.",
+          "failsafe_safety_window_hours": "Ja cenas trūkst tik tuvu termiņam, plānotājs lādē uzreiz, parasti 6 stundas.",
+          "boost_target_soc": "Neobligāts uzlādes līmenis, pie kura boost uzlāde apstājas; atstāj tukšu, lai izmantotu kalendāra mērķi, auto limitu vai 100%."
+        }
+      },
+      "calendar": {
+        "title": "Kalendārs un noklusējumi",
+        "description": "Notikuma beigu laiks ir uzlādes mērķa termiņš. Visas dienas notikumi izmanto iestatīto termiņa laiku.",
+        "data": {
+          "calendar_entity": "Kalendāra vienība",
+          "calendar_keyword": "Atslēgvārda filtrs (neobligāti)",
+          "lookahead_days": "Dienas uz priekšu",
+          "all_day_deadline_time": "Visas dienas notikuma termiņa laiks",
+          "fallback_behavior": "Rezerves darbība, ja nav notikuma",
+          "fallback_min_soc": "Rezerves minimālais uzlādes līmenis (%)",
+          "calendar_refresh_minutes": "Kalendāra atsvaidzināšanas intervāls (minūtes)"
+        },
+        "data_description": {
+          "calendar_entity": "Kalendārs, kurā ir uzlādes mērķa notikumi, piemēram, calendar.ev_charging.",
+          "calendar_keyword": "Neobligāts teksts, kam jāparādās notikuma kopsavilkumā, lai šis auto ignorētu citus notikumus, piemēram, EV vai Auto A.",
+          "lookahead_days": "Cik dienas uz priekšu plānotājs meklē nākamo atbilstošo kalendāra notikumu, parasti 7.",
+          "all_day_deadline_time": "Vietējais laiks, ko izmanto kā uzlādes termiņu visas dienas notikumiem, parasti 08:00:00.",
+          "fallback_behavior": "Ko plānotājs dara, ja nav gaidāma kalendāra notikuma: idle, minimum_soc vai negative_price_only.",
+          "fallback_min_soc": "Minimālais uzlādes līmenis, ko auto uztur, ja nav kalendāra notikuma un rezerves darbība ir minimum_soc, parasti 50%.",
+          "calendar_refresh_minutes": "Cik bieži plānotājs no jauna ielādē kalendāra notikumus, parasti 15 minūtes."
+        }
+      },
+      "solar": {
+        "title": "Saules pārpalikums",
+        "description": "Saules uzlāde ir jāieslēdz pašam un paliek izslēgta, līdz ieslēdz saules pārpalikuma slēdzi. Norādi zīmētu neto jaudas sensoru vai atsevišķus importa un eksporta sensorus.",
+        "data": {
+          "p1_net_power_sensor": "P1 neto jaudas sensors (neobligāti)",
+          "p1_import_power_sensor": "P1 importa jaudas sensors (neobligāti)",
+          "p1_export_power_sensor": "P1 eksporta jaudas sensors (neobligāti)",
+          "pv_power_sensor": "PV invertora jaudas sensors (neobligāti)",
+          "solar_start_threshold_w": "Sākuma slieksnis (W)",
+          "solar_stop_threshold_w": "Apturēšanas slieksnis (W)",
+          "solar_min_on_seconds": "Minimālais ieslēgšanas ilgums (sekundes)",
+          "solar_min_off_seconds": "Minimālais izslēgšanas ilgums (sekundes)",
+          "solar_smoothing_samples": "Pārpalikuma izlīdzināšanas paraugi",
+          "phase_switch_cooldown_seconds": "Fāžu pārslēgšanas gaidīšanas laiks (sekundes)"
+        },
+        "data_description": {
+          "p1_net_power_sensor": "Neobligāts zīmēts P1 neto jaudas sensors, pozitīvs importējot un negatīvs eksportējot, piemēram, sensor.p1_net_power.",
+          "p1_import_power_sensor": "Neobligāts P1 importa jaudas sensors, ko izmanto kopā ar eksporta sensoru, ja neto jaudas sensors nav iestatīts.",
+          "p1_export_power_sensor": "Neobligāts P1 eksporta jaudas sensors, ko izmanto kopā ar importa sensoru, ja neto jaudas sensors nav iestatīts.",
+          "pv_power_sensor": "Neobligāts PV invertora jaudas sensors, kas ierobežo saules pārpalikumu; unavailable vai unknown tiek uzskatīts par 0 W, kas naktī ir ierasts.",
+          "solar_start_threshold_w": "Pārpalikums, kam jābūt pieejamam, pirms sākas saules uzlāde, parasti 1400 W.",
+          "solar_stop_threshold_w": "Pārpalikums, zem kura saules uzlāde apstājas, parasti 1200 W, un šai vērtībai jāpaliek zem sākuma sliekšņa.",
+          "solar_min_on_seconds": "Minimālais laiks, cik ilgi saules uzlāde paliek ieslēgta pēc sākuma, parasti 60 sekundes.",
+          "solar_min_off_seconds": "Minimālais laiks, cik ilgi saules uzlāde paliek izslēgta pēc apturēšanas, parasti 60 sekundes.",
+          "solar_smoothing_samples": "Nesenāko pārpalikuma paraugu skaits, ko vidējo, lai mazinātu mirgošanu, parasti 3.",
+          "phase_switch_cooldown_seconds": "Minimālā gaidīšana starp pārslēgšanos no 1 fāzes uz 3 fāžu uzlādi vai atpakaļ, parasti 300 sekundes."
+        }
+      },
+      "preconditioning": {
+        "title": "Iepriekšēja sagatavošana",
+        "description": "Neobligāta salona iepriekšēja sagatavošana pirms kalendāra notikuma beigu laika.",
+        "data": {
+          "precondition_entity": "Iepriekšējās sagatavošanas vienība (neobligāti)",
+          "precondition_lead_minutes": "Priekšlaiks pirms notikuma beigām (minūtes)",
+          "precondition_keyword": "Iepriekšējās sagatavošanas atslēgvārds (neobligāti)"
+        },
+        "data_description": {
+          "precondition_entity": "Neobligāts slēdzis, vienība climate vai button, ko izmanto salona sildīšanai vai dzesēšanai pirms izbraukšanas.",
+          "precondition_lead_minutes": "Cik minūtes pirms kalendāra notikuma beigu laika drīkst sākties iepriekšēja sagatavošana, parasti 20.",
+          "precondition_keyword": "Neobligāts papildu atslēgvārds, kam jāsakrīt ar kalendāra notikumu, pirms sākas iepriekšēja sagatavošana, piemēram, Preheat."
+        }
+      }
+    },
+    "error": {
+      "entity_not_found": "Izvēlētā vienība neeksistē.",
+      "invalid_domain": "Izvēlētajai vienībai ir nepareizs domēns.",
+      "entity_required": "Šī vienība ir obligāta.",
+      "already_configured": "Šī auto un lādētāja kombinācija jau ir konfigurēta."
+    },
+    "abort": {
+      "already_configured": "Šī auto un lādētāja kombinācija jau ir konfigurēta."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "ChargePlan opcijas",
+        "description": "Izvēlies iestatījumu grupu, ko mainīt.",
+        "menu_options": {
+          "user": "EV un atrašanās vieta",
+          "charger": "Lādētājs un fāžu vadība",
+          "prices": "Dinamiskās cenas",
+          "calendar": "Kalendārs un noklusējumi",
+          "solar": "Saules pārpalikums",
+          "preconditioning": "Iepriekšēja sagatavošana"
+        }
+      },
+      "user": {
+        "title": "EV un atrašanās vieta",
+        "data": {
+          "car_name": "Auto nosaukums",
+          "soc_sensor": "Uzlādes līmeņa sensors",
+          "battery_capacity_kwh": "Izmantojamā akumulatora ietilpība (kWh)",
+          "location_entity": "Atrašanās vietas vienība",
+          "home_zone": "Mājas zona",
+          "connection_sensor": "Savienojuma sensors (neobligāti)",
+          "connected_states": "Pievienotie stāvokļi statusa sensoram",
+          "car_charge_limit_entity": "Auto uzlādes limita vienība (neobligāti)",
+          "car_charge_timer_entity": "Auto uzlādes taimera vienība (neobligāti)"
+        },
+        "data_description": {
+          "car_name": "Šī auto ierīces un vienību attēlojamais nosaukums, piemēram, Polestar 2.",
+          "soc_sensor": "Sensors, kas ziņo auto akumulatora uzlādes līmeni procentos, piemēram, sensor.polestar_battery.",
+          "battery_capacity_kwh": "Izmantojamā akumulatora ietilpība, ar ko novērtē atlikušo uzlādes enerģiju un laiku, piemēram, 60 kWh.",
+          "location_entity": "Vienība device tracker vai person, ar ko nosaka, vai auto ir mājās, piemēram, device_tracker.polestar.",
+          "home_zone": "Zona, kas tiek uzskatīta par mājām; plānotājs darbojas tikai tad, ja atrašanās vietas vienība ir šajā zonā, parasti zone.home.",
+          "connection_sensor": "Neobligāts binārais sensors vai lādētāja statusa sensors, kas rāda, ka auto ir pievienots; atstāj tukšu, lai pieņemtu, ka auto ir pievienots, kad tas ir mājās.",
+          "connected_states": "Ar komatiem atdalītas statusa vērtības, kas nozīmē, ka auto ir pievienots, ja savienojuma sensors ir statusa sensors, piemēram, connected,charging,waiting.",
+          "car_charge_limit_entity": "Neobligāta vienība number vai sensor ar auto paša uzlādes limitu, lai plānotājs nelādētu virs tā, piemēram, number.polestar_charge_limit.",
+          "car_charge_timer_entity": "Neobligāts slēdzis vai binārais sensors, kas ir ieslēgts, kamēr auto iebūvētais uzlādes taimeris ir aktīvs, lai plānotājs varētu brīdināt, ka lētie laika posmi var būt bloķēti."
+        }
+      },
+      "charger": {
+        "title": "Lādētājs un fāžu vadība",
+        "data": {
+          "charger_switch": "Lādētāja slēdzis",
+          "charger_power_sensor": "Lādētāja jaudas sensors (neobligāti)",
+          "charger_current_entity": "Uzlādes strāvas vienība (neobligāti)",
+          "phases": "Fāžu skaits",
+          "voltage": "Spriegums (V)",
+          "charging_efficiency": "Uzlādes efektivitāte",
+          "phase_mode_entity": "Fāžu režīma vadības vienība (neobligāti)",
+          "phase_1_value": "1 fāzes vērtība",
+          "phase_3_value": "3 fāžu vērtība",
+          "stop_manual_charging": "Atļaut plānotājam apturēt manuāli sāktu uzlādi"
+        },
+        "data_description": {
+          "charger_switch": "Slēdzis, kas sāk un aptur uzlādi wallbox ierīcē, piemēram, switch.wallbox.",
+          "charger_power_sensor": "Neobligāts sensors pašreizējai lādētāja jaudai W vai kW, lai saules pārpalikums joprojām ņemtu vērā jaudu, kas jau iet uz auto, piemēram, sensor.wallbox_power.",
+          "charger_current_entity": "Neobligāta vienība number, kas iestata uzlādes strāvu ampēros, parasti no 6 A līdz 16 A.",
+          "phases": "Fāžu skaits, ko lādētājs izmanto, novērtējot uzlādes jaudu un ilgumu, parasti 3.",
+          "voltage": "Tīkla spriegums, ko kopā ar fāzēm un strāvu izmanto uzlādes jaudas novērtēšanai, parasti 230 V.",
+          "charging_efficiency": "Tīkla enerģijas daļa, kas sasniedz akumulatoru, novērtējot uzlādes laiku, parasti 0,90.",
+          "phase_mode_entity": "Neobligāta vienība select, number, switch vai sensor, kas pārslēdz lādētāju starp 1 fāzes un 3 fāžu uzlādi.",
+          "phase_1_value": "Vērtība, kas tiek ierakstīta fāžu režīma vienībā 1 fāzes uzlādei, parasti 1.",
+          "phase_3_value": "Vērtība, kas tiek ierakstīta fāžu režīma vienībā 3 fāžu uzlādei, parasti 3.",
+          "stop_manual_charging": "Ja tas ir ieslēgts, plānotājs var apturēt uzlādes sesiju, ko sāki pats; atstāj izslēgtu, lai tas apturētu tikai uzlādi, ko sāka pats plānotājs."
+        }
+      },
+      "prices": {
+        "title": "Dinamiskās cenas",
+        "data": {
+          "price_sensor": "Cenu sensors",
+          "price_adapter": "Cenu adapteris",
+          "generic_attribute": "Vispārīgā atribūta nosaukums",
+          "generic_start_field": "Vispārīgais sākuma lauks",
+          "generic_end_field": "Vispārīgais beigu lauks",
+          "generic_price_field": "Vispārīgais cenas lauks",
+          "generic_price_multiplier": "Vispārīgais cenas reizinātājs",
+          "negative_price_cap_soc": "Uzlādes līmeņa griesti pie negatīvas cenas (%)",
+          "failsafe_safety_window_hours": "Fail-safe drošības logs trūkstošām cenām (stundas)",
+          "boost_target_soc": "Boost mērķa uzlādes līmenis (neobligāti)"
+        },
+        "data_description": {
+          "price_sensor": "Sensors, kas nodrošina dinamiskās elektroenerģijas cenas, piemēram, sensor.zonneplan_current_quarter_hourly_electricity_tariff.",
+          "price_adapter": "Cenu sensora formāta parsētājs: automātisks, Zonneplan, Tibber, Nord Pool vai vispārīgs.",
+          "generic_attribute": "Atribūts, kas satur cenu sarakstu, kad ir izvēlēts vispārīgais adapteris, piemēram, forecast.",
+          "generic_start_field": "Lauka nosaukums katra vispārīgā cenas ieraksta laika posma sākumam, piemēram, start.",
+          "generic_end_field": "Lauka nosaukums katra vispārīgā cenas ieraksta laika posma beigām, piemēram, end.",
+          "generic_price_field": "Lauka nosaukums katra vispārīgā cenas ieraksta cenas vērtībai, piemēram, price.",
+          "generic_price_multiplier": "Koeficients, ko piemēro vispārīgajām cenām, lai tās pārvērstu eiro par kWh, parasti 1,0 vai 0,01.",
+          "negative_price_cap_soc": "Augstākais uzlādes līmenis, ko auto drīkst sasniegt, ja lādē tikai tāpēc, ka cena ir nulle vai negatīva, parasti 100%.",
+          "failsafe_safety_window_hours": "Ja cenas trūkst tik tuvu termiņam, plānotājs lādē uzreiz, parasti 6 stundas.",
+          "boost_target_soc": "Neobligāts uzlādes līmenis, pie kura boost uzlāde apstājas; atstāj tukšu, lai izmantotu kalendāra mērķi, auto limitu vai 100%."
+        }
+      },
+      "calendar": {
+        "title": "Kalendārs un noklusējumi",
+        "data": {
+          "calendar_entity": "Kalendāra vienība",
+          "calendar_keyword": "Atslēgvārda filtrs (neobligāti)",
+          "lookahead_days": "Dienas uz priekšu",
+          "all_day_deadline_time": "Visas dienas notikuma termiņa laiks",
+          "fallback_behavior": "Rezerves darbība, ja nav notikuma",
+          "fallback_min_soc": "Rezerves minimālais uzlādes līmenis (%)",
+          "calendar_refresh_minutes": "Kalendāra atsvaidzināšanas intervāls (minūtes)"
+        },
+        "data_description": {
+          "calendar_entity": "Kalendārs, kurā ir uzlādes mērķa notikumi, piemēram, calendar.ev_charging.",
+          "calendar_keyword": "Neobligāts teksts, kam jāparādās notikuma kopsavilkumā, lai šis auto ignorētu citus notikumus, piemēram, EV vai Auto A.",
+          "lookahead_days": "Cik dienas uz priekšu plānotājs meklē nākamo atbilstošo kalendāra notikumu, parasti 7.",
+          "all_day_deadline_time": "Vietējais laiks, ko izmanto kā uzlādes termiņu visas dienas notikumiem, parasti 08:00:00.",
+          "fallback_behavior": "Ko plānotājs dara, ja nav gaidāma kalendāra notikuma: idle, minimum_soc vai negative_price_only.",
+          "fallback_min_soc": "Minimālais uzlādes līmenis, ko auto uztur, ja nav kalendāra notikuma un rezerves darbība ir minimum_soc, parasti 50%.",
+          "calendar_refresh_minutes": "Cik bieži plānotājs no jauna ielādē kalendāra notikumus, parasti 15 minūtes."
+        }
+      },
+      "solar": {
+        "title": "Saules pārpalikums",
+        "data": {
+          "p1_net_power_sensor": "P1 neto jaudas sensors (neobligāti)",
+          "p1_import_power_sensor": "P1 importa jaudas sensors (neobligāti)",
+          "p1_export_power_sensor": "P1 eksporta jaudas sensors (neobligāti)",
+          "pv_power_sensor": "PV invertora jaudas sensors (neobligāti)",
+          "solar_start_threshold_w": "Sākuma slieksnis (W)",
+          "solar_stop_threshold_w": "Apturēšanas slieksnis (W)",
+          "solar_min_on_seconds": "Minimālais ieslēgšanas ilgums (sekundes)",
+          "solar_min_off_seconds": "Minimālais izslēgšanas ilgums (sekundes)",
+          "solar_smoothing_samples": "Pārpalikuma izlīdzināšanas paraugi",
+          "phase_switch_cooldown_seconds": "Fāžu pārslēgšanas gaidīšanas laiks (sekundes)"
+        },
+        "data_description": {
+          "p1_net_power_sensor": "Neobligāts zīmēts P1 neto jaudas sensors, pozitīvs importējot un negatīvs eksportējot, piemēram, sensor.p1_net_power.",
+          "p1_import_power_sensor": "Neobligāts P1 importa jaudas sensors, ko izmanto kopā ar eksporta sensoru, ja neto jaudas sensors nav iestatīts.",
+          "p1_export_power_sensor": "Neobligāts P1 eksporta jaudas sensors, ko izmanto kopā ar importa sensoru, ja neto jaudas sensors nav iestatīts.",
+          "pv_power_sensor": "Neobligāts PV invertora jaudas sensors, kas ierobežo saules pārpalikumu; unavailable vai unknown tiek uzskatīts par 0 W, kas naktī ir ierasts.",
+          "solar_start_threshold_w": "Pārpalikums, kam jābūt pieejamam, pirms sākas saules uzlāde, parasti 1400 W.",
+          "solar_stop_threshold_w": "Pārpalikums, zem kura saules uzlāde apstājas, parasti 1200 W, un šai vērtībai jāpaliek zem sākuma sliekšņa.",
+          "solar_min_on_seconds": "Minimālais laiks, cik ilgi saules uzlāde paliek ieslēgta pēc sākuma, parasti 60 sekundes.",
+          "solar_min_off_seconds": "Minimālais laiks, cik ilgi saules uzlāde paliek izslēgta pēc apturēšanas, parasti 60 sekundes.",
+          "solar_smoothing_samples": "Nesenāko pārpalikuma paraugu skaits, ko vidējo, lai mazinātu mirgošanu, parasti 3.",
+          "phase_switch_cooldown_seconds": "Minimālā gaidīšana starp pārslēgšanos no 1 fāzes uz 3 fāžu uzlādi vai atpakaļ, parasti 300 sekundes."
+        }
+      },
+      "preconditioning": {
+        "title": "Iepriekšēja sagatavošana",
+        "data": {
+          "precondition_entity": "Iepriekšējās sagatavošanas vienība (neobligāti)",
+          "precondition_lead_minutes": "Priekšlaiks pirms notikuma beigām (minūtes)",
+          "precondition_keyword": "Iepriekšējās sagatavošanas atslēgvārds (neobligāti)"
+        },
+        "data_description": {
+          "precondition_entity": "Neobligāts slēdzis, vienība climate vai button, ko izmanto salona sildīšanai vai dzesēšanai pirms izbraukšanas.",
+          "precondition_lead_minutes": "Cik minūtes pirms kalendāra notikuma beigu laika drīkst sākties iepriekšēja sagatavošana, parasti 20.",
+          "precondition_keyword": "Neobligāts papildu atslēgvārds, kam jāsakrīt ar kalendāra notikumu, pirms sākas iepriekšēja sagatavošana, piemēram, Preheat."
+        }
+      }
+    },
+    "error": {
+      "entity_not_found": "Izvēlētā vienība neeksistē.",
+      "invalid_domain": "Izvēlētajai vienībai ir nepareizs domēns.",
+      "entity_required": "Šī vienība ir obligāta.",
+      "already_configured": "Šī auto un lādētāja kombinācija jau ir konfigurēta."
+    }
+  },
+  "entity": {
+    "switch": {
+      "planner_enabled": {
+        "name": "Plānotājs ieslēgts"
+      },
+      "solar_surplus_enabled": {
+        "name": "Saules pārpalikums ieslēgts"
+      },
+      "negative_price_enabled": {
+        "name": "Uzlāde pie negatīvas cenas ieslēgta"
+      },
+      "auto_raise_charge_limit": {
+        "name": "Auto uzlādes limita automātiska paaugstināšana ieslēgta"
+      },
+      "preconditioning_enabled": {
+        "name": "Iepriekšēja sagatavošana ieslēgta"
+      },
+      "boost": {
+        "name": "Boost / Lādēt tagad"
+      }
+    },
+    "sensor": {
+      "charging_mode": {
+        "name": "Uzlādes režīms",
+        "state": {
+          "idle": "Dīkstāvē",
+          "away": "Prombūtnē",
+          "unplugged": "Atvienots",
+          "dynamic_planned": "Dinamiski plānots",
+          "solar_surplus": "Saules pārpalikums",
+          "negative_price": "Negatīva cena",
+          "target_reached": "Mērķis sasniegts",
+          "charger_conflict": "Lādētāja konflikts",
+          "boost": "Boost",
+          "failsafe": "Fail-safe",
+          "preconditioning": "Iepriekšēja sagatavošana"
+        }
+      },
+      "next_departure": {
+        "name": "Nākamais izbraukšanas termiņš"
+      },
+      "target_soc": {
+        "name": "Mērķa uzlādes līmenis"
+      },
+      "planned_schedule": {
+        "name": "Plānotais grafiks"
+      },
+      "estimated_session_cost": {
+        "name": "Aptuvenās sesijas izmaksas"
+      },
+      "available_solar_surplus": {
+        "name": "Pieejamais saules pārpalikums"
+      }
+    },
+    "binary_sensor": {
+      "charge_limit_warning": {
+        "name": "Uzlādes limita brīdinājums"
+      },
+      "car_home_and_plugged_in": {
+        "name": "Auto mājās un pievienots"
+      },
+      "failsafe_active": {
+        "name": "Grafika brīdinājums"
+      }
+    },
+    "number": {
+      "fallback_min_soc": {
+        "name": "Rezerves minimālais uzlādes līmenis"
+      },
+      "max_charging_current": {
+        "name": "Maksimālā uzlādes strāva"
+      },
+      "boost_target_soc": {
+        "name": "Boost mērķa uzlādes līmenis"
+      }
+    },
+    "button": {
+      "recalculate_schedule": {
+        "name": "Pārrēķināt grafiku tagad"
+      }
+    }
+  }
+}

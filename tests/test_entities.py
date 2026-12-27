@@ -2,8 +2,8 @@
 
 from __future__ import annotations
 
-from custom_components.ev_charge_planner.const import DOMAIN
-from custom_components.ev_charge_planner.diagnostics import (
+from custom_components.chargeplan.const import DOMAIN
+from custom_components.chargeplan.diagnostics import (
     async_get_config_entry_diagnostics,
 )
 from homeassistant.core import HomeAssistant

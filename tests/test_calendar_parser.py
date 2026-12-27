@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from datetime import datetime, timedelta, timezone
 
-from custom_components.ev_charge_planner.calendar_parser import (
+from custom_components.chargeplan.calendar_parser import (
     parse_target_soc,
     select_calendar_target,
 )

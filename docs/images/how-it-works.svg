@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" width="1120" height="520" viewBox="0 0 1120 520" role="img" aria-labelledby="title desc">
-  <title id="title">How EV Charge Planner works</title>
-  <desc id="desc">Calendar, prices, solar, and car state flow into EV Charge Planner, which charges in cheap slots, follows solar surplus, and has the car warm at departure.</desc>
+  <title id="title">How ChargePlan works</title>
+  <desc id="desc">Calendar, prices, solar, and car state flow into ChargePlan, which charges in cheap slots, follows solar surplus, and has the car warm at departure.</desc>
   <defs>
     <linearGradient id="centerGlow" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0%" stop-color="#10B981" stop-opacity="0.28"/>
@@ -81,7 +81,7 @@
   <rect x="432" y="148" width="256" height="300" rx="18" fill="#162032"/>
   <circle cx="560" cy="214" r="42" fill="#0B1220" stroke="#10B981" stroke-width="2"/>
   <path d="M564 190 L544 216 H558 L556 238 L576 212 H562 Z" fill="#38BDF8"/>
-  <text x="560" y="278" text-anchor="middle" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="20" font-weight="700" fill="#F8FAFC">EV Charge Planner</text>
+  <text x="560" y="278" text-anchor="middle" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="20" font-weight="700" fill="#F8FAFC">ChargePlan</text>
   <text x="560" y="304" text-anchor="middle" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="13" fill="#94A3B8">Local Home Assistant logic</text>
 
   <g font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="13" fill="#F8FAFC">

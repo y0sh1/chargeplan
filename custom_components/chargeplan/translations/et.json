@@ -1,0 +1,405 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "EV ja asukoht",
+        "description": "Seadista auto, aku ja see, kuidas planeerija tuvastab, et auto on kodus ja ühendatud. Kui ühendusandurit pole määratud, eeldab planeerija, et auto on ühendatud, kui see on kodus. Lülita auto sisseehitatud laadimistaimer välja.",
+        "data": {
+          "car_name": "Auto nimi",
+          "soc_sensor": "Laadimisastme andur",
+          "battery_capacity_kwh": "Kasutatav aku mahutavus (kWh)",
+          "location_entity": "Asukoha olem",
+          "home_zone": "Kodu tsoon",
+          "connection_sensor": "Ühendusandur (valikuline)",
+          "connected_states": "Ühendatud olekud olekuanduri jaoks",
+          "car_charge_limit_entity": "Auto laadimispiirangu olem (valikuline)",
+          "car_charge_timer_entity": "Auto laadimistaimeri olem (valikuline)"
+        },
+        "data_description": {
+          "car_name": "Selle auto seadme ja olemite kuvanimi, näiteks Polestar 2.",
+          "soc_sensor": "Andur, mis teatab auto aku laadimisastme protsentides, näiteks sensor.polestar_battery.",
+          "battery_capacity_kwh": "Kasutatav aku mahutavus, millega hinnatakse järelejäänud laadimisenergiat ja -aega, näiteks 60 kWh.",
+          "location_entity": "Olem device tracker või person, millega otsustatakse, kas auto on kodus, näiteks device_tracker.polestar.",
+          "home_zone": "Tsoon, mis loetakse koduks; planeerija tegutseb ainult siis, kui asukoha olem on selles tsoonis, tavaliselt zone.home.",
+          "connection_sensor": "Valikuline binaarandur või laadija olekuandur, mis näitab, et auto on ühendatud; jäta tühjaks, et eeldada, et auto on ühendatud, kui see on kodus.",
+          "connected_states": "Komadega eraldatud olekuväärtused, mis tähendavad, et auto on ühendatud, kui ühendusandur on olekuandur, näiteks connected,charging,waiting.",
+          "car_charge_limit_entity": "Valikuline olem number või sensor auto enda laadimispiiranguga, et planeerija ei laeks sellest kõrgemale, näiteks number.polestar_charge_limit.",
+          "car_charge_timer_entity": "Valikuline lüliti või binaarandur, mis on sees, kuni auto sisseehitatud laadimistaimer on aktiivne, et planeerija saaks hoiatada, et odavad ajavahemikud võivad olla blokeeritud."
+        }
+      },
+      "charger": {
+        "title": "Laadija ja faasijuhtimine",
+        "description": "Vali laadija lüliti ning valikulised voolu, võimsuse ja faasi juhtnupud.",
+        "data": {
+          "charger_switch": "Laadija lüliti",
+          "charger_power_sensor": "Laadija võimsusandur (valikuline)",
+          "charger_current_entity": "Laadimisvoolu olem (valikuline)",
+          "phases": "Faaside arv",
+          "voltage": "Pinge (V)",
+          "charging_efficiency": "Laadimise kasutegur",
+          "phase_mode_entity": "Faasirežiimi juhtimise olem (valikuline)",
+          "phase_1_value": "1-faasiline väärtus",
+          "phase_3_value": "3-faasiline väärtus",
+          "stop_manual_charging": "Luba planeerijal peatada käsitsi alustatud laadimine"
+        },
+        "data_description": {
+          "charger_switch": "Lüliti, mis käivitab ja peatab laadimise wallboxil, näiteks switch.wallbox.",
+          "charger_power_sensor": "Valikuline andur laadija praeguse võimsuse kohta ühikutes W või kW, et päikeseenergia ülejääk arvestaks ka juba autosse minevat võimsust, näiteks sensor.wallbox_power.",
+          "charger_current_entity": "Valikuline olem number, mis määrab laadimisvoolu amprites, tavaliselt vahemikus 6 A kuni 16 A.",
+          "phases": "Faaside arv, mida laadija kasutab laadimisvõimsuse ja kestuse hindamisel, tavaliselt 3.",
+          "voltage": "Võrgupinge, mida kasutatakse koos faaside ja vooluga laadimisvõimsuse hindamiseks, tavaliselt 230 V.",
+          "charging_efficiency": "Osa võrguenergiast, mis jõuab akuni laadimisaja hindamisel, tavaliselt 0,90.",
+          "phase_mode_entity": "Valikuline olem select, number, switch või sensor, mis lülitab laadija 1-faasilise ja 3-faasilise laadimise vahel.",
+          "phase_1_value": "Väärtus, mis kirjutatakse faasirežiimi olemisse 1-faasilise laadimise jaoks, tavaliselt 1.",
+          "phase_3_value": "Väärtus, mis kirjutatakse faasirežiimi olemisse 3-faasilise laadimise jaoks, tavaliselt 3.",
+          "stop_manual_charging": "Kui see on lubatud, võib planeerija peatada laadimisseansi, mille sa ise alustasid; jäta välja, et ta peataks ainult laadimise, mille planeerija ise alustas."
+        }
+      },
+      "prices": {
+        "title": "Dünaamilised hinnad",
+        "description": "Vali hinnaandur ja adapter. Üldise adapteri välju kasutatakse siis, kui valitud on üldine adapter.",
+        "data": {
+          "price_sensor": "Hinnaandur",
+          "price_adapter": "Hinnaadapter",
+          "generic_attribute": "Üldise atribuudi nimi",
+          "generic_start_field": "Üldine algusväli",
+          "generic_end_field": "Üldine lõpuväli",
+          "generic_price_field": "Üldine hinnaväli",
+          "generic_price_multiplier": "Üldine hinna kordaja",
+          "negative_price_cap_soc": "Laadimisastme ülempiir negatiivse hinna korral (%)",
+          "failsafe_safety_window_hours": "Fail-safe turvaaken puuduvate hindade korral (tunnid)",
+          "boost_target_soc": "Boost-laadimise sihtlaadimisaste (valikuline)"
+        },
+        "data_description": {
+          "price_sensor": "Andur, mis pakub dünaamilisi elektrihindu, näiteks sensor.zonneplan_current_quarter_hourly_electricity_tariff.",
+          "price_adapter": "Hinnaanduri vormingu parser: automaatne, Zonneplan, Tibber, Nord Pool või üldine.",
+          "generic_attribute": "Atribuut, mis hoiab hinnakirja, kui valitud on üldine adapter, näiteks forecast.",
+          "generic_start_field": "Välja nimi iga üldise hinnaelemendi ajavahemiku algusaja jaoks, näiteks start.",
+          "generic_end_field": "Välja nimi iga üldise hinnaelemendi ajavahemiku lõpuaja jaoks, näiteks end.",
+          "generic_price_field": "Välja nimi iga üldise hinnaelemendi hinnaväärtuse jaoks, näiteks price.",
+          "generic_price_multiplier": "Tegur, mida rakendatakse üldistele hindadele, et teisendada need eurodeks kWh kohta, tavaliselt 1,0 või 0,01.",
+          "negative_price_cap_soc": "Kõrgeim laadimisaste, milleni auto tohib jõuda, kui laetakse ainult seetõttu, et hind on null või negatiivne, tavaliselt 100%.",
+          "failsafe_safety_window_hours": "Kui hinnad puuduvad nii lähedal tähtajale, laadib planeerija kohe, tavaliselt 6 tundi.",
+          "boost_target_soc": "Valikuline laadimisaste, mille juures boost-laadimine peatub; jäta tühjaks, et kasutada kalendri sihti, auto piirangut või 100%."
+        }
+      },
+      "calendar": {
+        "title": "Kalender ja vaikeväärtused",
+        "description": "Sündmuse lõpuaeg on laadimise sihi tähtaeg. Kogu päeva sündmused kasutavad seadistatud tähtaja kellaaega.",
+        "data": {
+          "calendar_entity": "Kalendri olem",
+          "calendar_keyword": "Märksõnafilter (valikuline)",
+          "lookahead_days": "Ettevaatamise päevad",
+          "all_day_deadline_time": "Kogu päeva sündmuse tähtaja kellaaeg",
+          "fallback_behavior": "Varukäitumine, kui sündmust pole",
+          "fallback_min_soc": "Varu minimaalne laadimisaste (%)",
+          "calendar_refresh_minutes": "Kalendri värskendamise intervall (minutid)"
+        },
+        "data_description": {
+          "calendar_entity": "Kalender, mis sisaldab laadimise sihtsündmusi, näiteks calendar.ev_charging.",
+          "calendar_keyword": "Valikuline tekst, mis peab esinema sündmuse kokkuvõttes, et see auto ignoreeriks teisi sündmusi, näiteks EV või Auto A.",
+          "lookahead_days": "Mitu päeva ette planeerija otsib järgmist sobivat kalendrisündmust, tavaliselt 7.",
+          "all_day_deadline_time": "Kohalik kellaaeg, mida kasutatakse laadimise tähtajana kogu päeva sündmuste jaoks, tavaliselt 08:00:00.",
+          "fallback_behavior": "Mida planeerija teeb, kui eelseisvat kalendrisündmust pole: idle, minimum_soc või negative_price_only.",
+          "fallback_min_soc": "Minimaalne laadimisaste, mida auto hoiab, kui kalendrisündmust pole ja varukäitumine on minimum_soc, tavaliselt 50%.",
+          "calendar_refresh_minutes": "Kui sageli planeerija kalendrisündmused uuesti laadib, tavaliselt 15 minutit."
+        }
+      },
+      "solar": {
+        "title": "Päikeseenergia ülejääk",
+        "description": "Päikeselaadimine on valikuline ja jääb välja, kuni lülitad sisse päikeseenergia ülejäägi lüliti. Anna märgiga netovõimsuse andur või eraldi impordi- ja ekspordiandurid.",
+        "data": {
+          "p1_net_power_sensor": "P1 netovõimsuse andur (valikuline)",
+          "p1_import_power_sensor": "P1 impordivõimsuse andur (valikuline)",
+          "p1_export_power_sensor": "P1 ekspordivõimsuse andur (valikuline)",
+          "pv_power_sensor": "PV-inverteri võimsusandur (valikuline)",
+          "solar_start_threshold_w": "Käivituslävi (W)",
+          "solar_stop_threshold_w": "Peatumislävi (W)",
+          "solar_min_on_seconds": "Minimaalne sisselülitatud kestus (sekundid)",
+          "solar_min_off_seconds": "Minimaalne väljalülitatud kestus (sekundid)",
+          "solar_smoothing_samples": "Ülejäägi silumise näidised",
+          "phase_switch_cooldown_seconds": "Faasivahetuse ooteaeg (sekundid)"
+        },
+        "data_description": {
+          "p1_net_power_sensor": "Valikuline märgiga P1 netovõimsuse andur, positiivne importimisel ja negatiivne eksportimisel, näiteks sensor.p1_net_power.",
+          "p1_import_power_sensor": "Valikuline P1 impordivõimsuse andur, mida kasutatakse koos ekspordianduriga, kui netovõimsuse andurit pole määratud.",
+          "p1_export_power_sensor": "Valikuline P1 ekspordivõimsuse andur, mida kasutatakse koos impordianduriga, kui netovõimsuse andurit pole määratud.",
+          "pv_power_sensor": "Valikuline PV-inverteri võimsusandur, mis piirab päikeseenergia ülejääki; unavailable või unknown käsitletakse kui 0 W, mis on öösel tavaline.",
+          "solar_start_threshold_w": "Ülejääk, mis peab olema saadaval enne päikeselaadimise algust, tavaliselt 1400 W.",
+          "solar_stop_threshold_w": "Ülejääk, millest allpool päikeselaadimine peatub, tavaliselt 1200 W, ja see väärtus peaks jääma käivituslävest madalamale.",
+          "solar_min_on_seconds": "Minimaalne aeg, mille jooksul päikeselaadimine jääb pärast käivitumist sisse, tavaliselt 60 sekundit.",
+          "solar_min_off_seconds": "Minimaalne aeg, mille jooksul päikeselaadimine jääb pärast peatumist välja, tavaliselt 60 sekundit.",
+          "solar_smoothing_samples": "Hiljutiste ülejääginäidiste arv, mida keskmistatakse vilkumise vähendamiseks, tavaliselt 3.",
+          "phase_switch_cooldown_seconds": "Minimaalne ooteaeg 1-faasiliselt 3-faasilisele laadimisele või tagasi lülitumise vahel, tavaliselt 300 sekundit."
+        }
+      },
+      "preconditioning": {
+        "title": "Eelkonditsioneerimine",
+        "description": "Valikuline salongi eelkonditsioneerimine enne kalendrisündmuse lõpuaega.",
+        "data": {
+          "precondition_entity": "Eelkonditsioneerimise olem (valikuline)",
+          "precondition_lead_minutes": "Etteteatamisaeg enne sündmuse lõppu (minutid)",
+          "precondition_keyword": "Eelkonditsioneerimise märksõna (valikuline)"
+        },
+        "data_description": {
+          "precondition_entity": "Valikuline lüliti, olem climate või button, mida kasutatakse salongi soojendamiseks või jahutamiseks enne väljasõitu.",
+          "precondition_lead_minutes": "Mitu minutit enne kalendrisündmuse lõpuaega võib eelkonditsioneerimine alata, tavaliselt 20.",
+          "precondition_keyword": "Valikuline lisamärksõna, mis peab kalendrisündmusega kattuma enne eelkonditsioneerimise käivitumist, näiteks Preheat."
+        }
+      }
+    },
+    "error": {
+      "entity_not_found": "Valitud olemit pole olemas.",
+      "invalid_domain": "Valitud olemil on vale domeen.",
+      "entity_required": "See olem on kohustuslik.",
+      "already_configured": "See auto ja laadija kombinatsioon on juba seadistatud."
+    },
+    "abort": {
+      "already_configured": "See auto ja laadija kombinatsioon on juba seadistatud."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "ChargePlani valikud",
+        "description": "Vali seadete rühm, mida muuta.",
+        "menu_options": {
+          "user": "EV ja asukoht",
+          "charger": "Laadija ja faasijuhtimine",
+          "prices": "Dünaamilised hinnad",
+          "calendar": "Kalender ja vaikeväärtused",
+          "solar": "Päikeseenergia ülejääk",
+          "preconditioning": "Eelkonditsioneerimine"
+        }
+      },
+      "user": {
+        "title": "EV ja asukoht",
+        "data": {
+          "car_name": "Auto nimi",
+          "soc_sensor": "Laadimisastme andur",
+          "battery_capacity_kwh": "Kasutatav aku mahutavus (kWh)",
+          "location_entity": "Asukoha olem",
+          "home_zone": "Kodu tsoon",
+          "connection_sensor": "Ühendusandur (valikuline)",
+          "connected_states": "Ühendatud olekud olekuanduri jaoks",
+          "car_charge_limit_entity": "Auto laadimispiirangu olem (valikuline)",
+          "car_charge_timer_entity": "Auto laadimistaimeri olem (valikuline)"
+        },
+        "data_description": {
+          "car_name": "Selle auto seadme ja olemite kuvanimi, näiteks Polestar 2.",
+          "soc_sensor": "Andur, mis teatab auto aku laadimisastme protsentides, näiteks sensor.polestar_battery.",
+          "battery_capacity_kwh": "Kasutatav aku mahutavus, millega hinnatakse järelejäänud laadimisenergiat ja -aega, näiteks 60 kWh.",
+          "location_entity": "Olem device tracker või person, millega otsustatakse, kas auto on kodus, näiteks device_tracker.polestar.",
+          "home_zone": "Tsoon, mis loetakse koduks; planeerija tegutseb ainult siis, kui asukoha olem on selles tsoonis, tavaliselt zone.home.",
+          "connection_sensor": "Valikuline binaarandur või laadija olekuandur, mis näitab, et auto on ühendatud; jäta tühjaks, et eeldada, et auto on ühendatud, kui see on kodus.",
+          "connected_states": "Komadega eraldatud olekuväärtused, mis tähendavad, et auto on ühendatud, kui ühendusandur on olekuandur, näiteks connected,charging,waiting.",
+          "car_charge_limit_entity": "Valikuline olem number või sensor auto enda laadimispiiranguga, et planeerija ei laeks sellest kõrgemale, näiteks number.polestar_charge_limit.",
+          "car_charge_timer_entity": "Valikuline lüliti või binaarandur, mis on sees, kuni auto sisseehitatud laadimistaimer on aktiivne, et planeerija saaks hoiatada, et odavad ajavahemikud võivad olla blokeeritud."
+        }
+      },
+      "charger": {
+        "title": "Laadija ja faasijuhtimine",
+        "data": {
+          "charger_switch": "Laadija lüliti",
+          "charger_power_sensor": "Laadija võimsusandur (valikuline)",
+          "charger_current_entity": "Laadimisvoolu olem (valikuline)",
+          "phases": "Faaside arv",
+          "voltage": "Pinge (V)",
+          "charging_efficiency": "Laadimise kasutegur",
+          "phase_mode_entity": "Faasirežiimi juhtimise olem (valikuline)",
+          "phase_1_value": "1-faasiline väärtus",
+          "phase_3_value": "3-faasiline väärtus",
+          "stop_manual_charging": "Luba planeerijal peatada käsitsi alustatud laadimine"
+        },
+        "data_description": {
+          "charger_switch": "Lüliti, mis käivitab ja peatab laadimise wallboxil, näiteks switch.wallbox.",
+          "charger_power_sensor": "Valikuline andur laadija praeguse võimsuse kohta ühikutes W või kW, et päikeseenergia ülejääk arvestaks ka juba autosse minevat võimsust, näiteks sensor.wallbox_power.",
+          "charger_current_entity": "Valikuline olem number, mis määrab laadimisvoolu amprites, tavaliselt vahemikus 6 A kuni 16 A.",
+          "phases": "Faaside arv, mida laadija kasutab laadimisvõimsuse ja kestuse hindamisel, tavaliselt 3.",
+          "voltage": "Võrgupinge, mida kasutatakse koos faaside ja vooluga laadimisvõimsuse hindamiseks, tavaliselt 230 V.",
+          "charging_efficiency": "Osa võrguenergiast, mis jõuab akuni laadimisaja hindamisel, tavaliselt 0,90.",
+          "phase_mode_entity": "Valikuline olem select, number, switch või sensor, mis lülitab laadija 1-faasilise ja 3-faasilise laadimise vahel.",
+          "phase_1_value": "Väärtus, mis kirjutatakse faasirežiimi olemisse 1-faasilise laadimise jaoks, tavaliselt 1.",
+          "phase_3_value": "Väärtus, mis kirjutatakse faasirežiimi olemisse 3-faasilise laadimise jaoks, tavaliselt 3.",
+          "stop_manual_charging": "Kui see on lubatud, võib planeerija peatada laadimisseansi, mille sa ise alustasid; jäta välja, et ta peataks ainult laadimise, mille planeerija ise alustas."
+        }
+      },
+      "prices": {
+        "title": "Dünaamilised hinnad",
+        "data": {
+          "price_sensor": "Hinnaandur",
+          "price_adapter": "Hinnaadapter",
+          "generic_attribute": "Üldise atribuudi nimi",
+          "generic_start_field": "Üldine algusväli",
+          "generic_end_field": "Üldine lõpuväli",
+          "generic_price_field": "Üldine hinnaväli",
+          "generic_price_multiplier": "Üldine hinna kordaja",
+          "negative_price_cap_soc": "Laadimisastme ülempiir negatiivse hinna korral (%)",
+          "failsafe_safety_window_hours": "Fail-safe turvaaken puuduvate hindade korral (tunnid)",
+          "boost_target_soc": "Boost-laadimise sihtlaadimisaste (valikuline)"
+        },
+        "data_description": {
+          "price_sensor": "Andur, mis pakub dünaamilisi elektrihindu, näiteks sensor.zonneplan_current_quarter_hourly_electricity_tariff.",
+          "price_adapter": "Hinnaanduri vormingu parser: automaatne, Zonneplan, Tibber, Nord Pool või üldine.",
+          "generic_attribute": "Atribuut, mis hoiab hinnakirja, kui valitud on üldine adapter, näiteks forecast.",
+          "generic_start_field": "Välja nimi iga üldise hinnaelemendi ajavahemiku algusaja jaoks, näiteks start.",
+          "generic_end_field": "Välja nimi iga üldise hinnaelemendi ajavahemiku lõpuaja jaoks, näiteks end.",
+          "generic_price_field": "Välja nimi iga üldise hinnaelemendi hinnaväärtuse jaoks, näiteks price.",
+          "generic_price_multiplier": "Tegur, mida rakendatakse üldistele hindadele, et teisendada need eurodeks kWh kohta, tavaliselt 1,0 või 0,01.",
+          "negative_price_cap_soc": "Kõrgeim laadimisaste, milleni auto tohib jõuda, kui laetakse ainult seetõttu, et hind on null või negatiivne, tavaliselt 100%.",
+          "failsafe_safety_window_hours": "Kui hinnad puuduvad nii lähedal tähtajale, laadib planeerija kohe, tavaliselt 6 tundi.",
+          "boost_target_soc": "Valikuline laadimisaste, mille juures boost-laadimine peatub; jäta tühjaks, et kasutada kalendri sihti, auto piirangut või 100%."
+        }
+      },
+      "calendar": {
+        "title": "Kalender ja vaikeväärtused",
+        "data": {
+          "calendar_entity": "Kalendri olem",
+          "calendar_keyword": "Märksõnafilter (valikuline)",
+          "lookahead_days": "Ettevaatamise päevad",
+          "all_day_deadline_time": "Kogu päeva sündmuse tähtaja kellaaeg",
+          "fallback_behavior": "Varukäitumine, kui sündmust pole",
+          "fallback_min_soc": "Varu minimaalne laadimisaste (%)",
+          "calendar_refresh_minutes": "Kalendri värskendamise intervall (minutid)"
+        },
+        "data_description": {
+          "calendar_entity": "Kalender, mis sisaldab laadimise sihtsündmusi, näiteks calendar.ev_charging.",
+          "calendar_keyword": "Valikuline tekst, mis peab esinema sündmuse kokkuvõttes, et see auto ignoreeriks teisi sündmusi, näiteks EV või Auto A.",
+          "lookahead_days": "Mitu päeva ette planeerija otsib järgmist sobivat kalendrisündmust, tavaliselt 7.",
+          "all_day_deadline_time": "Kohalik kellaaeg, mida kasutatakse laadimise tähtajana kogu päeva sündmuste jaoks, tavaliselt 08:00:00.",
+          "fallback_behavior": "Mida planeerija teeb, kui eelseisvat kalendrisündmust pole: idle, minimum_soc või negative_price_only.",
+          "fallback_min_soc": "Minimaalne laadimisaste, mida auto hoiab, kui kalendrisündmust pole ja varukäitumine on minimum_soc, tavaliselt 50%.",
+          "calendar_refresh_minutes": "Kui sageli planeerija kalendrisündmused uuesti laadib, tavaliselt 15 minutit."
+        }
+      },
+      "solar": {
+        "title": "Päikeseenergia ülejääk",
+        "data": {
+          "p1_net_power_sensor": "P1 netovõimsuse andur (valikuline)",
+          "p1_import_power_sensor": "P1 impordivõimsuse andur (valikuline)",
+          "p1_export_power_sensor": "P1 ekspordivõimsuse andur (valikuline)",
+          "pv_power_sensor": "PV-inverteri võimsusandur (valikuline)",
+          "solar_start_threshold_w": "Käivituslävi (W)",
+          "solar_stop_threshold_w": "Peatumislävi (W)",
+          "solar_min_on_seconds": "Minimaalne sisselülitatud kestus (sekundid)",
+          "solar_min_off_seconds": "Minimaalne väljalülitatud kestus (sekundid)",
+          "solar_smoothing_samples": "Ülejäägi silumise näidised",
+          "phase_switch_cooldown_seconds": "Faasivahetuse ooteaeg (sekundid)"
+        },
+        "data_description": {
+          "p1_net_power_sensor": "Valikuline märgiga P1 netovõimsuse andur, positiivne importimisel ja negatiivne eksportimisel, näiteks sensor.p1_net_power.",
+          "p1_import_power_sensor": "Valikuline P1 impordivõimsuse andur, mida kasutatakse koos ekspordianduriga, kui netovõimsuse andurit pole määratud.",
+          "p1_export_power_sensor": "Valikuline P1 ekspordivõimsuse andur, mida kasutatakse koos impordianduriga, kui netovõimsuse andurit pole määratud.",
+          "pv_power_sensor": "Valikuline PV-inverteri võimsusandur, mis piirab päikeseenergia ülejääki; unavailable või unknown käsitletakse kui 0 W, mis on öösel tavaline.",
+          "solar_start_threshold_w": "Ülejääk, mis peab olema saadaval enne päikeselaadimise algust, tavaliselt 1400 W.",
+          "solar_stop_threshold_w": "Ülejääk, millest allpool päikeselaadimine peatub, tavaliselt 1200 W, ja see väärtus peaks jääma käivituslävest madalamale.",
+          "solar_min_on_seconds": "Minimaalne aeg, mille jooksul päikeselaadimine jääb pärast käivitumist sisse, tavaliselt 60 sekundit.",
+          "solar_min_off_seconds": "Minimaalne aeg, mille jooksul päikeselaadimine jääb pärast peatumist välja, tavaliselt 60 sekundit.",
+          "solar_smoothing_samples": "Hiljutiste ülejääginäidiste arv, mida keskmistatakse vilkumise vähendamiseks, tavaliselt 3.",
+          "phase_switch_cooldown_seconds": "Minimaalne ooteaeg 1-faasiliselt 3-faasilisele laadimisele või tagasi lülitumise vahel, tavaliselt 300 sekundit."
+        }
+      },
+      "preconditioning": {
+        "title": "Eelkonditsioneerimine",
+        "data": {
+          "precondition_entity": "Eelkonditsioneerimise olem (valikuline)",
+          "precondition_lead_minutes": "Etteteatamisaeg enne sündmuse lõppu (minutid)",
+          "precondition_keyword": "Eelkonditsioneerimise märksõna (valikuline)"
+        },
+        "data_description": {
+          "precondition_entity": "Valikuline lüliti, olem climate või button, mida kasutatakse salongi soojendamiseks või jahutamiseks enne väljasõitu.",
+          "precondition_lead_minutes": "Mitu minutit enne kalendrisündmuse lõpuaega võib eelkonditsioneerimine alata, tavaliselt 20.",
+          "precondition_keyword": "Valikuline lisamärksõna, mis peab kalendrisündmusega kattuma enne eelkonditsioneerimise käivitumist, näiteks Preheat."
+        }
+      }
+    },
+    "error": {
+      "entity_not_found": "Valitud olemit pole olemas.",
+      "invalid_domain": "Valitud olemil on vale domeen.",
+      "entity_required": "See olem on kohustuslik.",
+      "already_configured": "See auto ja laadija kombinatsioon on juba seadistatud."
+    }
+  },
+  "entity": {
+    "switch": {
+      "planner_enabled": {
+        "name": "Planeerija lubatud"
+      },
+      "solar_surplus_enabled": {
+        "name": "Päikeseenergia ülejääk lubatud"
+      },
+      "negative_price_enabled": {
+        "name": "Laadimine negatiivse hinnaga lubatud"
+      },
+      "auto_raise_charge_limit": {
+        "name": "Auto laadimispiirangu automaatne tõstmine lubatud"
+      },
+      "preconditioning_enabled": {
+        "name": "Eelkonditsioneerimine lubatud"
+      },
+      "boost": {
+        "name": "Boost / Laadi kohe"
+      }
+    },
+    "sensor": {
+      "charging_mode": {
+        "name": "Laadimisrežiim",
+        "state": {
+          "idle": "Ootel",
+          "away": "Eemal",
+          "unplugged": "Ühendamata",
+          "dynamic_planned": "Dünaamiliselt planeeritud",
+          "solar_surplus": "Päikeseenergia ülejääk",
+          "negative_price": "Negatiivne hind",
+          "target_reached": "Siht saavutatud",
+          "charger_conflict": "Laadija konflikt",
+          "boost": "Boost",
+          "failsafe": "Fail-safe",
+          "preconditioning": "Eelkonditsioneerimine"
+        }
+      },
+      "next_departure": {
+        "name": "Järgmine väljasõidu tähtaeg"
+      },
+      "target_soc": {
+        "name": "Sihtlaadimisaste"
+      },
+      "planned_schedule": {
+        "name": "Planeeritud ajakava"
+      },
+      "estimated_session_cost": {
+        "name": "Hinnanguline seansi maksumus"
+      },
+      "available_solar_surplus": {
+        "name": "Saadaolev päikeseenergia ülejääk"
+      }
+    },
+    "binary_sensor": {
+      "charge_limit_warning": {
+        "name": "Laadimispiirangu hoiatus"
+      },
+      "car_home_and_plugged_in": {
+        "name": "Auto kodus ja ühendatud"
+      },
+      "failsafe_active": {
+        "name": "Ajakava hoiatus"
+      }
+    },
+    "number": {
+      "fallback_min_soc": {
+        "name": "Varu minimaalne laadimisaste"
+      },
+      "max_charging_current": {
+        "name": "Maksimaalne laadimisvool"
+      },
+      "boost_target_soc": {
+        "name": "Boost-laadimise sihtlaadimisaste"
+      }
+    },
+    "button": {
+      "recalculate_schedule": {
+        "name": "Arvuta ajakava kohe ümber"
+      }
+    }
+  }
+}

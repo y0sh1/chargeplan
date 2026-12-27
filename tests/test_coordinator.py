@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from datetime import timedelta
 
-from custom_components.ev_charge_planner.const import DOMAIN
+from custom_components.chargeplan.const import DOMAIN
 from homeassistant.core import HomeAssistant
 from homeassistant.util import dt as dt_util
 from pytest_homeassistant_custom_component.common import MockConfigEntry
@@ -61,7 +61,7 @@ async def test_boost_failsafe_and_preconditioning_modes(hass: HomeAssistant) -> 
     coordinator._force_calendar = True
     # Replace calendar service response by refreshing after monkeypatching fetch.
     async def _target(*args, **kwargs):
-        from custom_components.ev_charge_planner.calendar_parser import CalendarTarget
+        from custom_components.chargeplan.calendar_parser import CalendarTarget
 
         return CalendarTarget(
             90,
@@ -88,7 +88,7 @@ async def test_boost_failsafe_and_preconditioning_modes(hass: HomeAssistant) -> 
     hass.states.async_set("sensor.car_a_soc", "90")
     coordinator._calendar_target = await _target()
     # Move deadline so we are inside the 20 minute window and target is reached.
-    from custom_components.ev_charge_planner.calendar_parser import CalendarTarget
+    from custom_components.chargeplan.calendar_parser import CalendarTarget
 
     coordinator._calendar_target = CalendarTarget(
         90,

@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from custom_components.ev_charge_planner.charger_controller import (
+from custom_components.chargeplan.charger_controller import (
     ChargerController,
     claim_charger,
     has_conflict,

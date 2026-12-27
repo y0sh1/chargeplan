@@ -1,0 +1,405 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Véhicule électrique et emplacement",
+        "description": "Configurez le véhicule, la batterie et la façon dont le planificateur détecte que la voiture est à domicile et branchée. Si aucun capteur de connexion n’est défini, le planificateur suppose que la voiture est branchée lorsqu’elle est à domicile. Désactivez le minuteur de charge intégré du véhicule.",
+        "data": {
+          "car_name": "Nom du véhicule",
+          "soc_sensor": "Capteur d’état de charge",
+          "battery_capacity_kwh": "Capacité utile de la batterie (kWh)",
+          "location_entity": "Entité de localisation",
+          "home_zone": "Zone domicile",
+          "connection_sensor": "Capteur de connexion (facultatif)",
+          "connected_states": "États connectés pour un capteur d’état",
+          "car_charge_limit_entity": "Entité de limite de charge du véhicule (facultatif)",
+          "car_charge_timer_entity": "Entité de minuteur de charge du véhicule (facultatif)"
+        },
+        "data_description": {
+          "car_name": "Nom affiché de l’appareil et des entités de ce véhicule, par exemple Polestar 2.",
+          "soc_sensor": "Capteur qui indique l’état de charge de la batterie du véhicule en pourcentage, par exemple sensor.polestar_battery.",
+          "battery_capacity_kwh": "Capacité utile de la batterie utilisée pour estimer l’énergie et le temps de charge restants, par exemple 60 kWh.",
+          "location_entity": "Entité device tracker ou person utilisée pour déterminer si le véhicule est à domicile, par exemple device_tracker.polestar.",
+          "home_zone": "Zone considérée comme le domicile ; le planificateur n’agit que lorsque l’entité de localisation se trouve dans cette zone, en général zone.home.",
+          "connection_sensor": "Capteur binaire ou capteur d’état du chargeur facultatif indiquant que le véhicule est branché ; laissez vide pour supposer que le véhicule est connecté lorsqu’il est à domicile.",
+          "connected_states": "Valeurs d’état séparées par des virgules qui signifient que le véhicule est connecté lorsque le capteur de connexion est un capteur d’état, par exemple connected,charging,waiting.",
+          "car_charge_limit_entity": "Entité number ou sensor facultative avec la limite de charge propre au véhicule, afin que le planificateur ne charge pas au-delà, par exemple number.polestar_charge_limit.",
+          "car_charge_timer_entity": "Interrupteur ou capteur binaire facultatif activé tant que le minuteur de charge intégré du véhicule est actif, afin que le planificateur puisse avertir que les créneaux bon marché peuvent être bloqués."
+        }
+      },
+      "charger": {
+        "title": "Chargeur et contrôle des phases",
+        "description": "Sélectionnez l’interrupteur du chargeur et les commandes facultatives de courant, de puissance et de phases.",
+        "data": {
+          "charger_switch": "Interrupteur du chargeur",
+          "charger_power_sensor": "Capteur de puissance du chargeur (facultatif)",
+          "charger_current_entity": "Entité de courant de charge (facultatif)",
+          "phases": "Nombre de phases",
+          "voltage": "Tension (V)",
+          "charging_efficiency": "Rendement de charge",
+          "phase_mode_entity": "Entité de contrôle du mode de phase (facultatif)",
+          "phase_1_value": "Valeur monophasée",
+          "phase_3_value": "Valeur triphasée",
+          "stop_manual_charging": "Autoriser le planificateur à arrêter une charge démarrée manuellement"
+        },
+        "data_description": {
+          "charger_switch": "Interrupteur qui démarre et arrête la charge sur la wallbox, par exemple switch.wallbox.",
+          "charger_power_sensor": "Capteur facultatif de la puissance actuelle du chargeur en W ou kW, afin que le surplus solaire tienne compte de la puissance déjà envoyée au véhicule, par exemple sensor.wallbox_power.",
+          "charger_current_entity": "Entité number facultative qui définit le courant de charge en ampères, en général entre 6 A et 16 A.",
+          "phases": "Nombre de phases utilisées par le chargeur pour estimer la puissance et la durée de charge, en général 3.",
+          "voltage": "Tension du réseau utilisée avec les phases et le courant pour estimer la puissance de charge, en général 230 V.",
+          "charging_efficiency": "Fraction de l’énergie du réseau qui atteint la batterie lors de l’estimation du temps de charge, en général 0,90.",
+          "phase_mode_entity": "Entité select, number, switch ou sensor facultative qui bascule le chargeur entre la charge monophasée et triphasée.",
+          "phase_1_value": "Valeur écrite dans l’entité de mode de phase pour la charge monophasée, en général 1.",
+          "phase_3_value": "Valeur écrite dans l’entité de mode de phase pour la charge triphasée, en général 3.",
+          "stop_manual_charging": "Si cette option est activée, le planificateur peut arrêter une session de charge que vous avez démarrée vous-même ; laissez-la désactivée pour qu’il n’arrête que la charge qu’il a lui-même démarrée."
+        }
+      },
+      "prices": {
+        "title": "Prix dynamiques",
+        "description": "Sélectionnez le capteur de prix et l’adaptateur. Les champs de l’adaptateur générique s’appliquent lorsque cet adaptateur est sélectionné.",
+        "data": {
+          "price_sensor": "Capteur de prix",
+          "price_adapter": "Adaptateur de prix",
+          "generic_attribute": "Nom d’attribut générique",
+          "generic_start_field": "Champ de début générique",
+          "generic_end_field": "Champ de fin générique",
+          "generic_price_field": "Champ de prix générique",
+          "generic_price_multiplier": "Multiplicateur de prix générique",
+          "negative_price_cap_soc": "Plafond d’état de charge en prix négatif (%)",
+          "failsafe_safety_window_hours": "Fenêtre de sécurité fail-safe en cas de prix manquants (heures)",
+          "boost_target_soc": "État de charge cible du boost (facultatif)"
+        },
+        "data_description": {
+          "price_sensor": "Capteur qui fournit les prix dynamiques de l’électricité, par exemple sensor.zonneplan_current_quarter_hourly_electricity_tariff.",
+          "price_adapter": "Analyseur du format du capteur de prix : automatique, Zonneplan, Tibber, Nord Pool ou générique.",
+          "generic_attribute": "Attribut qui contient la liste des prix lorsque l’adaptateur générique est sélectionné, par exemple forecast.",
+          "generic_start_field": "Nom du champ de l’heure de début de chaque élément de prix générique, par exemple start.",
+          "generic_end_field": "Nom du champ de l’heure de fin de chaque élément de prix générique, par exemple end.",
+          "generic_price_field": "Nom du champ de la valeur de prix de chaque élément de prix générique, par exemple price.",
+          "generic_price_multiplier": "Facteur appliqué aux prix génériques pour les convertir en euros par kWh, en général 1,0 ou 0,01.",
+          "negative_price_cap_soc": "État de charge maximal que le véhicule peut atteindre lorsqu’il ne charge que parce que le prix est nul ou négatif, en général 100 %.",
+          "failsafe_safety_window_hours": "Si les prix manquent aussi près de l’échéance, le planificateur charge immédiatement, en général 6 heures.",
+          "boost_target_soc": "État de charge facultatif auquel la charge boost s’arrête ; laissez vide pour utiliser la cible du calendrier, la limite du véhicule ou 100 %."
+        }
+      },
+      "calendar": {
+        "title": "Calendrier et valeurs par défaut",
+        "description": "L’heure de fin de l’événement est l’échéance de la cible de charge. Les événements sur toute la journée utilisent l’heure d’échéance configurée.",
+        "data": {
+          "calendar_entity": "Entité de calendrier",
+          "calendar_keyword": "Filtre par mot-clé (facultatif)",
+          "lookahead_days": "Jours d’anticipation",
+          "all_day_deadline_time": "Heure d’échéance des événements sur toute la journée",
+          "fallback_behavior": "Repli lorsqu’aucun événement n’existe",
+          "fallback_min_soc": "État de charge minimal de repli (%)",
+          "calendar_refresh_minutes": "Intervalle d’actualisation du calendrier (minutes)"
+        },
+        "data_description": {
+          "calendar_entity": "Calendrier qui contient les événements de cible de charge, par exemple calendar.ev_charging.",
+          "calendar_keyword": "Texte facultatif qui doit apparaître dans le résumé de l’événement afin que ce véhicule ignore les autres événements, par exemple EV ou Voiture A.",
+          "lookahead_days": "Nombre de jours à l’avance pendant lesquels le planificateur cherche le prochain événement de calendrier correspondant, en général 7.",
+          "all_day_deadline_time": "Heure locale utilisée comme échéance de charge pour les événements sur toute la journée, en général 08:00:00.",
+          "fallback_behavior": "Comportement du planificateur lorsqu’aucun événement de calendrier à venir n’existe : idle, minimum_soc ou negative_price_only.",
+          "fallback_min_soc": "État de charge minimal que le véhicule conserve lorsqu’il n’y a pas d’événement de calendrier et que le comportement de repli est minimum_soc, en général 50 %.",
+          "calendar_refresh_minutes": "Fréquence à laquelle le planificateur recharge les événements du calendrier, en général 15 minutes."
+        }
+      },
+      "solar": {
+        "title": "Surplus solaire",
+        "description": "La charge solaire est optionnelle et reste désactivée tant que vous n’activez pas l’interrupteur de surplus solaire. Indiquez un capteur de puissance nette signée, ou des capteurs d’import et d’export séparés.",
+        "data": {
+          "p1_net_power_sensor": "Capteur de puissance nette P1 (facultatif)",
+          "p1_import_power_sensor": "Capteur de puissance d’import P1 (facultatif)",
+          "p1_export_power_sensor": "Capteur de puissance d’export P1 (facultatif)",
+          "pv_power_sensor": "Capteur de puissance de l’onduleur PV (facultatif)",
+          "solar_start_threshold_w": "Seuil de démarrage (W)",
+          "solar_stop_threshold_w": "Seuil d’arrêt (W)",
+          "solar_min_on_seconds": "Durée minimale d’activation (secondes)",
+          "solar_min_off_seconds": "Durée minimale de désactivation (secondes)",
+          "solar_smoothing_samples": "Échantillons de lissage du surplus",
+          "phase_switch_cooldown_seconds": "Temporisation de changement de phase (secondes)"
+        },
+        "data_description": {
+          "p1_net_power_sensor": "Capteur facultatif de puissance nette P1 signée, positif à l’import et négatif à l’export, par exemple sensor.p1_net_power.",
+          "p1_import_power_sensor": "Capteur facultatif de puissance d’import P1 utilisé avec le capteur d’export lorsqu’aucun capteur de puissance nette n’est défini.",
+          "p1_export_power_sensor": "Capteur facultatif de puissance d’export P1 utilisé avec le capteur d’import lorsqu’aucun capteur de puissance nette n’est défini.",
+          "pv_power_sensor": "Capteur facultatif de puissance de l’onduleur PV qui plafonne le surplus solaire ; unavailable ou unknown est traité comme 0 W, ce qui est courant la nuit.",
+          "solar_start_threshold_w": "Surplus qui doit être disponible avant le démarrage de la charge solaire, en général 1400 W.",
+          "solar_stop_threshold_w": "Surplus en dessous duquel la charge solaire s’arrête, en général 1200 W ; cette valeur doit rester inférieure au seuil de démarrage.",
+          "solar_min_on_seconds": "Durée minimale pendant laquelle la charge solaire reste active après son démarrage, en général 60 secondes.",
+          "solar_min_off_seconds": "Durée minimale pendant laquelle la charge solaire reste inactive après son arrêt, en général 60 secondes.",
+          "solar_smoothing_samples": "Nombre d’échantillons de surplus récents moyennés pour réduire le clignotement, en général 3.",
+          "phase_switch_cooldown_seconds": "Attente minimale entre le passage de la charge monophasée à triphasée ou inversement, en général 300 secondes."
+        }
+      },
+      "preconditioning": {
+        "title": "Préconditionnement",
+        "description": "Préconditionnement facultatif de l’habitacle avant l’heure de fin de l’événement du calendrier.",
+        "data": {
+          "precondition_entity": "Entité de préconditionnement (facultatif)",
+          "precondition_lead_minutes": "Délai avant la fin de l’événement (minutes)",
+          "precondition_keyword": "Mot-clé de préconditionnement (facultatif)"
+        },
+        "data_description": {
+          "precondition_entity": "Interrupteur, entité climate ou button facultatif utilisé pour chauffer ou refroidir l’habitacle avant le départ.",
+          "precondition_lead_minutes": "Nombre de minutes avant l’heure de fin de l’événement du calendrier auxquelles le préconditionnement peut démarrer, en général 20.",
+          "precondition_keyword": "Mot-clé supplémentaire facultatif qui doit correspondre à l’événement du calendrier avant le préconditionnement, par exemple Preheat."
+        }
+      }
+    },
+    "error": {
+      "entity_not_found": "L’entité sélectionnée n’existe pas.",
+      "invalid_domain": "L’entité sélectionnée a le mauvais domaine.",
+      "entity_required": "Cette entité est obligatoire.",
+      "already_configured": "Cette combinaison de véhicule et de chargeur est déjà configurée."
+    },
+    "abort": {
+      "already_configured": "Cette combinaison de véhicule et de chargeur est déjà configurée."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Options de ChargePlan",
+        "description": "Choisissez le groupe de paramètres à modifier.",
+        "menu_options": {
+          "user": "Véhicule électrique et emplacement",
+          "charger": "Chargeur et contrôle des phases",
+          "prices": "Prix dynamiques",
+          "calendar": "Calendrier et valeurs par défaut",
+          "solar": "Surplus solaire",
+          "preconditioning": "Préconditionnement"
+        }
+      },
+      "user": {
+        "title": "Véhicule électrique et emplacement",
+        "data": {
+          "car_name": "Nom du véhicule",
+          "soc_sensor": "Capteur d’état de charge",
+          "battery_capacity_kwh": "Capacité utile de la batterie (kWh)",
+          "location_entity": "Entité de localisation",
+          "home_zone": "Zone domicile",
+          "connection_sensor": "Capteur de connexion (facultatif)",
+          "connected_states": "États connectés pour un capteur d’état",
+          "car_charge_limit_entity": "Entité de limite de charge du véhicule (facultatif)",
+          "car_charge_timer_entity": "Entité de minuteur de charge du véhicule (facultatif)"
+        },
+        "data_description": {
+          "car_name": "Nom affiché de l’appareil et des entités de ce véhicule, par exemple Polestar 2.",
+          "soc_sensor": "Capteur qui indique l’état de charge de la batterie du véhicule en pourcentage, par exemple sensor.polestar_battery.",
+          "battery_capacity_kwh": "Capacité utile de la batterie utilisée pour estimer l’énergie et le temps de charge restants, par exemple 60 kWh.",
+          "location_entity": "Entité device tracker ou person utilisée pour déterminer si le véhicule est à domicile, par exemple device_tracker.polestar.",
+          "home_zone": "Zone considérée comme le domicile ; le planificateur n’agit que lorsque l’entité de localisation se trouve dans cette zone, en général zone.home.",
+          "connection_sensor": "Capteur binaire ou capteur d’état du chargeur facultatif indiquant que le véhicule est branché ; laissez vide pour supposer que le véhicule est connecté lorsqu’il est à domicile.",
+          "connected_states": "Valeurs d’état séparées par des virgules qui signifient que le véhicule est connecté lorsque le capteur de connexion est un capteur d’état, par exemple connected,charging,waiting.",
+          "car_charge_limit_entity": "Entité number ou sensor facultative avec la limite de charge propre au véhicule, afin que le planificateur ne charge pas au-delà, par exemple number.polestar_charge_limit.",
+          "car_charge_timer_entity": "Interrupteur ou capteur binaire facultatif activé tant que le minuteur de charge intégré du véhicule est actif, afin que le planificateur puisse avertir que les créneaux bon marché peuvent être bloqués."
+        }
+      },
+      "charger": {
+        "title": "Chargeur et contrôle des phases",
+        "data": {
+          "charger_switch": "Interrupteur du chargeur",
+          "charger_power_sensor": "Capteur de puissance du chargeur (facultatif)",
+          "charger_current_entity": "Entité de courant de charge (facultatif)",
+          "phases": "Nombre de phases",
+          "voltage": "Tension (V)",
+          "charging_efficiency": "Rendement de charge",
+          "phase_mode_entity": "Entité de contrôle du mode de phase (facultatif)",
+          "phase_1_value": "Valeur monophasée",
+          "phase_3_value": "Valeur triphasée",
+          "stop_manual_charging": "Autoriser le planificateur à arrêter une charge démarrée manuellement"
+        },
+        "data_description": {
+          "charger_switch": "Interrupteur qui démarre et arrête la charge sur la wallbox, par exemple switch.wallbox.",
+          "charger_power_sensor": "Capteur facultatif de la puissance actuelle du chargeur en W ou kW, afin que le surplus solaire tienne compte de la puissance déjà envoyée au véhicule, par exemple sensor.wallbox_power.",
+          "charger_current_entity": "Entité number facultative qui définit le courant de charge en ampères, en général entre 6 A et 16 A.",
+          "phases": "Nombre de phases utilisées par le chargeur pour estimer la puissance et la durée de charge, en général 3.",
+          "voltage": "Tension du réseau utilisée avec les phases et le courant pour estimer la puissance de charge, en général 230 V.",
+          "charging_efficiency": "Fraction de l’énergie du réseau qui atteint la batterie lors de l’estimation du temps de charge, en général 0,90.",
+          "phase_mode_entity": "Entité select, number, switch ou sensor facultative qui bascule le chargeur entre la charge monophasée et triphasée.",
+          "phase_1_value": "Valeur écrite dans l’entité de mode de phase pour la charge monophasée, en général 1.",
+          "phase_3_value": "Valeur écrite dans l’entité de mode de phase pour la charge triphasée, en général 3.",
+          "stop_manual_charging": "Si cette option est activée, le planificateur peut arrêter une session de charge que vous avez démarrée vous-même ; laissez-la désactivée pour qu’il n’arrête que la charge qu’il a lui-même démarrée."
+        }
+      },
+      "prices": {
+        "title": "Prix dynamiques",
+        "data": {
+          "price_sensor": "Capteur de prix",
+          "price_adapter": "Adaptateur de prix",
+          "generic_attribute": "Nom d’attribut générique",
+          "generic_start_field": "Champ de début générique",
+          "generic_end_field": "Champ de fin générique",
+          "generic_price_field": "Champ de prix générique",
+          "generic_price_multiplier": "Multiplicateur de prix générique",
+          "negative_price_cap_soc": "Plafond d’état de charge en prix négatif (%)",
+          "failsafe_safety_window_hours": "Fenêtre de sécurité fail-safe en cas de prix manquants (heures)",
+          "boost_target_soc": "État de charge cible du boost (facultatif)"
+        },
+        "data_description": {
+          "price_sensor": "Capteur qui fournit les prix dynamiques de l’électricité, par exemple sensor.zonneplan_current_quarter_hourly_electricity_tariff.",
+          "price_adapter": "Analyseur du format du capteur de prix : automatique, Zonneplan, Tibber, Nord Pool ou générique.",
+          "generic_attribute": "Attribut qui contient la liste des prix lorsque l’adaptateur générique est sélectionné, par exemple forecast.",
+          "generic_start_field": "Nom du champ de l’heure de début de chaque élément de prix générique, par exemple start.",
+          "generic_end_field": "Nom du champ de l’heure de fin de chaque élément de prix générique, par exemple end.",
+          "generic_price_field": "Nom du champ de la valeur de prix de chaque élément de prix générique, par exemple price.",
+          "generic_price_multiplier": "Facteur appliqué aux prix génériques pour les convertir en euros par kWh, en général 1,0 ou 0,01.",
+          "negative_price_cap_soc": "État de charge maximal que le véhicule peut atteindre lorsqu’il ne charge que parce que le prix est nul ou négatif, en général 100 %.",
+          "failsafe_safety_window_hours": "Si les prix manquent aussi près de l’échéance, le planificateur charge immédiatement, en général 6 heures.",
+          "boost_target_soc": "État de charge facultatif auquel la charge boost s’arrête ; laissez vide pour utiliser la cible du calendrier, la limite du véhicule ou 100 %."
+        }
+      },
+      "calendar": {
+        "title": "Calendrier et valeurs par défaut",
+        "data": {
+          "calendar_entity": "Entité de calendrier",
+          "calendar_keyword": "Filtre par mot-clé (facultatif)",
+          "lookahead_days": "Jours d’anticipation",
+          "all_day_deadline_time": "Heure d’échéance des événements sur toute la journée",
+          "fallback_behavior": "Repli lorsqu’aucun événement n’existe",
+          "fallback_min_soc": "État de charge minimal de repli (%)",
+          "calendar_refresh_minutes": "Intervalle d’actualisation du calendrier (minutes)"
+        },
+        "data_description": {
+          "calendar_entity": "Calendrier qui contient les événements de cible de charge, par exemple calendar.ev_charging.",
+          "calendar_keyword": "Texte facultatif qui doit apparaître dans le résumé de l’événement afin que ce véhicule ignore les autres événements, par exemple EV ou Voiture A.",
+          "lookahead_days": "Nombre de jours à l’avance pendant lesquels le planificateur cherche le prochain événement de calendrier correspondant, en général 7.",
+          "all_day_deadline_time": "Heure locale utilisée comme échéance de charge pour les événements sur toute la journée, en général 08:00:00.",
+          "fallback_behavior": "Comportement du planificateur lorsqu’aucun événement de calendrier à venir n’existe : idle, minimum_soc ou negative_price_only.",
+          "fallback_min_soc": "État de charge minimal que le véhicule conserve lorsqu’il n’y a pas d’événement de calendrier et que le comportement de repli est minimum_soc, en général 50 %.",
+          "calendar_refresh_minutes": "Fréquence à laquelle le planificateur recharge les événements du calendrier, en général 15 minutes."
+        }
+      },
+      "solar": {
+        "title": "Surplus solaire",
+        "data": {
+          "p1_net_power_sensor": "Capteur de puissance nette P1 (facultatif)",
+          "p1_import_power_sensor": "Capteur de puissance d’import P1 (facultatif)",
+          "p1_export_power_sensor": "Capteur de puissance d’export P1 (facultatif)",
+          "pv_power_sensor": "Capteur de puissance de l’onduleur PV (facultatif)",
+          "solar_start_threshold_w": "Seuil de démarrage (W)",
+          "solar_stop_threshold_w": "Seuil d’arrêt (W)",
+          "solar_min_on_seconds": "Durée minimale d’activation (secondes)",
+          "solar_min_off_seconds": "Durée minimale de désactivation (secondes)",
+          "solar_smoothing_samples": "Échantillons de lissage du surplus",
+          "phase_switch_cooldown_seconds": "Temporisation de changement de phase (secondes)"
+        },
+        "data_description": {
+          "p1_net_power_sensor": "Capteur facultatif de puissance nette P1 signée, positif à l’import et négatif à l’export, par exemple sensor.p1_net_power.",
+          "p1_import_power_sensor": "Capteur facultatif de puissance d’import P1 utilisé avec le capteur d’export lorsqu’aucun capteur de puissance nette n’est défini.",
+          "p1_export_power_sensor": "Capteur facultatif de puissance d’export P1 utilisé avec le capteur d’import lorsqu’aucun capteur de puissance nette n’est défini.",
+          "pv_power_sensor": "Capteur facultatif de puissance de l’onduleur PV qui plafonne le surplus solaire ; unavailable ou unknown est traité comme 0 W, ce qui est courant la nuit.",
+          "solar_start_threshold_w": "Surplus qui doit être disponible avant le démarrage de la charge solaire, en général 1400 W.",
+          "solar_stop_threshold_w": "Surplus en dessous duquel la charge solaire s’arrête, en général 1200 W ; cette valeur doit rester inférieure au seuil de démarrage.",
+          "solar_min_on_seconds": "Durée minimale pendant laquelle la charge solaire reste active après son démarrage, en général 60 secondes.",
+          "solar_min_off_seconds": "Durée minimale pendant laquelle la charge solaire reste inactive après son arrêt, en général 60 secondes.",
+          "solar_smoothing_samples": "Nombre d’échantillons de surplus récents moyennés pour réduire le clignotement, en général 3.",
+          "phase_switch_cooldown_seconds": "Attente minimale entre le passage de la charge monophasée à triphasée ou inversement, en général 300 secondes."
+        }
+      },
+      "preconditioning": {
+        "title": "Préconditionnement",
+        "data": {
+          "precondition_entity": "Entité de préconditionnement (facultatif)",
+          "precondition_lead_minutes": "Délai avant la fin de l’événement (minutes)",
+          "precondition_keyword": "Mot-clé de préconditionnement (facultatif)"
+        },
+        "data_description": {
+          "precondition_entity": "Interrupteur, entité climate ou button facultatif utilisé pour chauffer ou refroidir l’habitacle avant le départ.",
+          "precondition_lead_minutes": "Nombre de minutes avant l’heure de fin de l’événement du calendrier auxquelles le préconditionnement peut démarrer, en général 20.",
+          "precondition_keyword": "Mot-clé supplémentaire facultatif qui doit correspondre à l’événement du calendrier avant le préconditionnement, par exemple Preheat."
+        }
+      }
+    },
+    "error": {
+      "entity_not_found": "L’entité sélectionnée n’existe pas.",
+      "invalid_domain": "L’entité sélectionnée a le mauvais domaine.",
+      "entity_required": "Cette entité est obligatoire.",
+      "already_configured": "Cette combinaison de véhicule et de chargeur est déjà configurée."
+    }
+  },
+  "entity": {
+    "switch": {
+      "planner_enabled": {
+        "name": "Planificateur activé"
+      },
+      "solar_surplus_enabled": {
+        "name": "Surplus solaire activé"
+      },
+      "negative_price_enabled": {
+        "name": "Charge à prix négatif activée"
+      },
+      "auto_raise_charge_limit": {
+        "name": "Augmentation automatique de la limite de charge du véhicule activée"
+      },
+      "preconditioning_enabled": {
+        "name": "Préconditionnement activé"
+      },
+      "boost": {
+        "name": "Boost / Charger maintenant"
+      }
+    },
+    "sensor": {
+      "charging_mode": {
+        "name": "Mode de charge",
+        "state": {
+          "idle": "Inactif",
+          "away": "Absent",
+          "unplugged": "Débranché",
+          "dynamic_planned": "Planifié dynamiquement",
+          "solar_surplus": "Surplus solaire",
+          "negative_price": "Prix négatif",
+          "target_reached": "Cible atteinte",
+          "charger_conflict": "Conflit de chargeur",
+          "boost": "Boost",
+          "failsafe": "Fail-safe",
+          "preconditioning": "Préconditionnement"
+        }
+      },
+      "next_departure": {
+        "name": "Prochaine échéance de départ"
+      },
+      "target_soc": {
+        "name": "État de charge cible"
+      },
+      "planned_schedule": {
+        "name": "Planning prévu"
+      },
+      "estimated_session_cost": {
+        "name": "Coût estimé de la session"
+      },
+      "available_solar_surplus": {
+        "name": "Surplus solaire disponible"
+      }
+    },
+    "binary_sensor": {
+      "charge_limit_warning": {
+        "name": "Avertissement de limite de charge"
+      },
+      "car_home_and_plugged_in": {
+        "name": "Véhicule à domicile et branché"
+      },
+      "failsafe_active": {
+        "name": "Avertissement de planning"
+      }
+    },
+    "number": {
+      "fallback_min_soc": {
+        "name": "État de charge minimal de repli"
+      },
+      "max_charging_current": {
+        "name": "Courant de charge maximal"
+      },
+      "boost_target_soc": {
+        "name": "État de charge cible du boost"
+      }
+    },
+    "button": {
+      "recalculate_schedule": {
+        "name": "Recalculer le planning maintenant"
+      }
+    }
+  }
+}

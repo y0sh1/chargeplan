@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from datetime import UTC, datetime, timedelta
 
-from custom_components.ev_charge_planner.planner import (
+from custom_components.chargeplan.planner import (
     apply_boost_override,
     boost_should_stop,
     build_plan,
@@ -13,7 +13,7 @@ from custom_components.ev_charge_planner.planner import (
     select_cheapest_slots,
     slots_needed,
 )
-from custom_components.ev_charge_planner.price_adapters.base import PriceSlot
+from custom_components.chargeplan.price_adapters.base import PriceSlot
 
 TZ = UTC
 NOW = datetime(2026, 6, 1, 10, 0, tzinfo=TZ)

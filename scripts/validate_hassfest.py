@@ -8,7 +8,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-INTEGRATION = ROOT / "custom_components" / "ev_charge_planner"
+INTEGRATION = ROOT / "custom_components" / "chargeplan"
 
 
 def main() -> int:

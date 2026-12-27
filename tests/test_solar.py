@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from datetime import UTC, datetime, timedelta
 
-from custom_components.ev_charge_planner.solar import (
+from custom_components.chargeplan.solar import (
     SolarController,
     apply_pv_bound,
     charging_current_a,

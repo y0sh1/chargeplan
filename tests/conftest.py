@@ -1,4 +1,4 @@
-"""Shared fixtures for EV Charge Planner tests."""
+"""Shared fixtures for ChargePlan tests."""
 
 from __future__ import annotations
 
@@ -8,7 +8,7 @@ from datetime import datetime, timedelta
 from typing import Any
 
 import pytest
-from custom_components.ev_charge_planner.const import DOMAIN
+from custom_components.chargeplan.const import DOMAIN
 from homeassistant.components.button import ButtonEntity
 from homeassistant.components.climate import ClimateEntity
 from homeassistant.components.climate.const import ClimateEntityFeature, HVACMode
