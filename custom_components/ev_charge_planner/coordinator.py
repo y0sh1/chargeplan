@@ -417,7 +417,14 @@ class EvChargePlannerCoordinator(DataUpdateCoordinator[PlannerSnapshot]):
             export_w=power_w(self.hass, config.get(CONF_P1_EXPORT_POWER_SENSOR)),
         )
         p_ev = power_w(self.hass, config.get(CONF_CHARGER_POWER_SENSOR)) or 0.0
-        p_pv = power_w(self.hass, config.get(CONF_PV_POWER_SENSOR))
+        pv_sensor = config.get(CONF_PV_POWER_SENSOR)
+        if pv_sensor:
+            # Night-time inverters often go unavailable; treat that as 0 W production.
+            p_pv = power_w(self.hass, pv_sensor)
+            if p_pv is None:
+                p_pv = 0.0
+        else:
+            p_pv = None
         self._solar.max_current = int(self.settings.max_current)
         if self.settings.solar_enabled:
             solar = evaluate_solar(

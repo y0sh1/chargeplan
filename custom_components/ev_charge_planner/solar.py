@@ -66,14 +66,13 @@ def grid_power_w(
 
 def surplus_w(p_grid: float, p_ev: float) -> float:
     """Available surplus: exporting plus power already going into the car."""
-    return (-p_grid) + p_ev
+    return max(0.0, (-p_grid) + p_ev)
 
 
 def apply_pv_bound(surplus: float, p_pv: float | None) -> float:
     """Cap surplus by PV production when a PV sensor is configured."""
-    if p_pv is None:
-        return surplus
-    return min(surplus, p_pv)
+    bounded = surplus if p_pv is None else min(surplus, p_pv)
+    return max(0.0, bounded)
 
 
 def charging_current_a(
@@ -136,7 +135,7 @@ def evaluate_solar(
     raw = surplus_w(p_grid, p_ev)
     effective = apply_pv_bound(raw, p_pv)
     controller._samples.append(effective)
-    smoothed = sum(controller._samples) / len(controller._samples)
+    smoothed = max(0.0, sum(controller._samples) / len(controller._samples))
 
     phases = controller.current_phases
     if phase_switching:

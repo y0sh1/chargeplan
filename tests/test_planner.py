@@ -157,3 +157,103 @@ def test_failsafe_insufficient_time_and_missing_prices() -> None:
     )
     assert missing_outside.mode != "failsafe"
     assert missing_outside.charge_now is False
+    assert missing_outside.planned_slots == []
+
+
+def _partial_plan_kwargs(**overrides):
+    values = {
+        "now": NOW,
+        "current_soc": 70,
+        "target_soc": 80,
+        "deadline": NOW + timedelta(days=5),
+        "slots": _slots([0.05, 0.40, 0.30, 0.10, 0.50, 0.20, 0.22, 0.18]),
+        "battery_kwh": 10,
+        "efficiency": 1.0,
+        "phases": 1,
+        "voltage": 230,
+        "max_current": 16,
+        "safety_window": timedelta(hours=6),
+    }
+    values.update(overrides)
+    return values
+
+
+def test_partial_prices_plan_cheapest_known_slots_and_charge_now() -> None:
+    plan = build_plan(**_partial_plan_kwargs())
+    assert plan.prices_cover_deadline is False
+    assert plan.planned_slots
+    assert plan.estimated_cost is not None
+    assert plan.slots_needed >= 1
+    assert len(plan.planned_slots) == min(plan.slots_needed, 8)
+    assert plan.planned_slots[0].price_eur_per_kwh == 0.05
+    assert plan.mode == "dynamic_planned"
+    assert plan.charge_now is True
+    assert plan.failsafe_reason is None
+
+
+def test_partial_prices_plan_waits_for_later_cheap_slot() -> None:
+    plan = build_plan(
+        **_partial_plan_kwargs(slots=_slots([0.50, 0.40, 0.30, 0.05, 0.45, 0.42, 0.41, 0.39]))
+    )
+    assert plan.prices_cover_deadline is False
+    assert plan.planned_slots
+    assert all(slot.start > NOW for slot in plan.planned_slots)
+    assert min(slot.price_eur_per_kwh for slot in plan.planned_slots) == 0.05
+    assert plan.mode == "idle"
+    assert plan.charge_now is False
+    assert plan.failsafe_reason is None
+
+
+def test_partial_prices_inside_safety_window_still_failsafe() -> None:
+    plan = build_plan(
+        **_partial_plan_kwargs(
+            current_soc=40,
+            deadline=NOW + timedelta(hours=3),
+            slots=_slots([0.20, 0.10]),
+            battery_kwh=20,
+        )
+    )
+    assert plan.prices_cover_deadline is False
+    assert plan.mode == "failsafe"
+    assert plan.failsafe_reason == "missing_prices"
+    assert plan.charge_now is True
+
+
+def test_partial_prices_use_all_known_slots_when_more_are_needed() -> None:
+    plan = build_plan(
+        **_partial_plan_kwargs(
+            current_soc=20,
+            target_soc=90,
+            slots=_slots([0.40, 0.10, 0.30, 0.05]),
+            battery_kwh=60,
+            efficiency=0.9,
+            phases=3,
+            voltage=230,
+            max_current=16,
+        )
+    )
+    assert plan.prices_cover_deadline is False
+    assert plan.slots_needed > len(plan.planned_slots)
+    assert len(plan.planned_slots) == 4
+    assert plan.mode == "dynamic_planned"
+    assert plan.charge_now is True
+    assert plan.failsafe_reason is None
+
+
+def test_full_coverage_remaining_shorter_than_duration_still_failsafe() -> None:
+    plan = build_plan(
+        now=NOW,
+        current_soc=20,
+        target_soc=90,
+        deadline=NOW + timedelta(hours=4),
+        slots=_slots([0.20, 0.10, 0.30, 0.40]),
+        battery_kwh=60,
+        efficiency=0.9,
+        phases=3,
+        voltage=230,
+        max_current=16,
+        safety_window=timedelta(hours=6),
+    )
+    assert plan.mode == "failsafe"
+    assert plan.failsafe_reason == "insufficient_time"
+    assert plan.charge_now is True

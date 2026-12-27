@@ -261,7 +261,7 @@ def build_plan(
     covers = prices_cover_deadline(slots, now, cover_end) if slots else False
     result.prices_cover_deadline = covers
 
-    if not slots or not covers:
+    if not slots or not usable:
         if deadline is not None and remaining is not None and remaining <= safety_window:
             result.mode = MODE_FAILSAFE
             result.charge_now = True
@@ -276,6 +276,33 @@ def build_plan(
         ):
             result.mode = MODE_NEGATIVE_PRICE
             result.charge_now = True
+        return result
+
+    if not covers:
+        if deadline is not None and remaining is not None and remaining <= safety_window:
+            result.mode = MODE_FAILSAFE
+            result.charge_now = True
+            result.failsafe_reason = FAILSAFE_MISSING_PRICES
+            return result
+        # Plan against the prices we already know until a wider window arrives.
+        chosen = select_cheapest_slots(usable, min(needed, len(usable)))
+        result.planned_slots = chosen
+        result.estimated_cost = estimate_cost(chosen, power_kw)
+        current = next((slot for slot in chosen if slot.start <= now < slot.end), None)
+        if current is not None:
+            result.mode = MODE_DYNAMIC_PLANNED
+            result.charge_now = True
+            return result
+        if (
+            negative_price_enabled
+            and price_now is not None
+            and price_now <= 0
+            and current_soc < (cap if cap is not None else target_soc)
+        ):
+            result.mode = MODE_NEGATIVE_PRICE
+            result.charge_now = True
+            return result
+        result.mode = MODE_IDLE
         return result
 
     if needed > len(usable):

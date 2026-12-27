@@ -143,7 +143,8 @@ During a planned slot, the planner turns the charger on. Outside planned slots, 
 - **Optional PV inverter power sensor (`P_pv`)** as an upper bound:
   `effective_surplus_w = min(surplus_w, P_pv)`
   This prevents charging from other sources that make the grid power negative.
-- If `effective_surplus_w` is negative, there is no surplus. On a charger that supports phase switching, the planner can still charge on 1 phase when the surplus is above the 1-phase minimum.
+  When the PV sensor is configured but `unavailable` or `unknown` (common at night when the inverter is asleep), `P_pv` is treated as `0 W`, so surplus is capped at `0 W`. The cap is skipped only when no PV sensor is configured.
+- Available surplus is never negative: grid import is reported as `0 W`. On a charger that supports phase switching, the planner can still charge on 1 phase when the surplus is above the 1-phase minimum.
 - **Hysteresis** prevents relay chatter:
   - start threshold (W) and stop threshold (W),
   - minimum on duration and minimum off duration,
@@ -188,7 +189,8 @@ The fail-safe makes sure the car reaches its target even when the cheap-slot pla
 
 - **Insufficient time:** if the remaining time before the calendar event end time is less than the charging time still needed to reach the effective target SoC, the planner charges immediately at full configured power.
 - **Missing prices:** if dynamic price data is unavailable or does not cover the time until the deadline, and the time until the deadline is within a configurable safety window (default 6 hours), the planner charges immediately at full configured power.
-- Outside the safety window, missing prices do not trigger the fail-safe. The planner waits for prices and recalculates when they arrive.
+- Outside the safety window, if some prices are already known, the planner selects the cheapest slots from that known window and charges during those slots. When later day-ahead prices arrive, the planner recalculates across the wider window.
+- Outside the safety window, if no usable prices are known, the planner waits for prices and recalculates when they arrive.
 - The charging mode is `failsafe` while the fail-safe is active.
 - The `binary_sensor` "Schedule warning" (`failsafe_active`) turns on, with the reason in the attribute `reason` (`insufficient_time` or `missing_prices`). The planner also logs a warning.
 - The fail-safe stops when the target SoC is reached, the car is unplugged, or the condition that triggered it clears (for example prices arrive and the cheap-slot plan is feasible again).
