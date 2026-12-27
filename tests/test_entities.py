@@ -44,6 +44,10 @@ async def test_entities_created_and_diagnostics(hass: HomeAssistant) -> None:
     for entity_id in expected:
         assert hass.states.get(entity_id) is not None, entity_id
 
+    surplus = hass.states.get("sensor.car_a_available_solar_surplus")
+    assert surplus is not None
+    assert float(surplus.state) == 0.0
+
     diagnostics = await async_get_config_entry_diagnostics(hass, entry)
     assert diagnostics["entry"]["data"]["car_name"] == "Car A"
     assert "planner" in diagnostics

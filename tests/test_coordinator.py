@@ -113,3 +113,40 @@ async def test_planner_disabled_sends_no_commands(hass: HomeAssistant) -> None:
     await coordinator.async_refresh()
     assert coordinator.data.mode == "idle"
     assert "switch.wallbox" not in calls["switch_on"]
+
+
+async def test_import_surplus_sensor_is_zero(hass: HomeAssistant) -> None:
+    _, coordinator, _, _ = await _setup_entry(hass, events=[])
+    hass.states.async_set("sensor.p1_net", "12270", {"unit_of_measurement": "W"})
+    await coordinator.async_refresh()
+    assert coordinator.data.surplus_w == 0.0
+    surplus = hass.states.get("sensor.car_a_available_solar_surplus")
+    assert surplus is not None
+    assert float(surplus.state) == 0.0
+
+
+async def test_unavailable_pv_caps_surplus_at_zero(hass: HomeAssistant) -> None:
+    data = {**BASE_CONFIG, "pv_power_sensor": "sensor.pv_power"}
+    now = dt_util.now()
+    register_core_services(hass, events=[])
+    await async_setup_base_entities(hass, now=now)
+    hass.states.async_set("sensor.p1_net", "-2500", {"unit_of_measurement": "W"})
+    hass.states.async_set("sensor.pv_power", "unavailable", {"unit_of_measurement": "W"})
+    entry = MockConfigEntry(domain=DOMAIN, title="Car A", data=data)
+    entry.add_to_hass(hass)
+    assert await hass.config_entries.async_setup(entry.entry_id)
+    await hass.async_block_till_done()
+    coordinator = hass.data[DOMAIN]["coordinators"][entry.entry_id]
+    await coordinator.async_refresh()
+    assert coordinator.data.surplus_w == 0.0
+
+    hass.states.async_set("sensor.pv_power", "unknown", {"unit_of_measurement": "W"})
+    await coordinator.async_refresh()
+    assert coordinator.data.surplus_w == 0.0
+
+
+async def test_missing_pv_sensor_does_not_cap_export_surplus(hass: HomeAssistant) -> None:
+    _, coordinator, _, _ = await _setup_entry(hass, events=[])
+    hass.states.async_set("sensor.p1_net", "-2500", {"unit_of_measurement": "W"})
+    await coordinator.async_refresh()
+    assert coordinator.data.surplus_w == 2500.0

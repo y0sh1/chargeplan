@@ -143,7 +143,8 @@ During a planned slot, the planner turns the charger on. Outside planned slots, 
 - **Optional PV inverter power sensor (`P_pv`)** as an upper bound:
   `effective_surplus_w = min(surplus_w, P_pv)`
   This prevents charging from other sources that make the grid power negative.
-- If `effective_surplus_w` is negative, there is no surplus. On a charger that supports phase switching, the planner can still charge on 1 phase when the surplus is above the 1-phase minimum.
+  When the PV sensor is configured but `unavailable` or `unknown` (common at night when the inverter is asleep), `P_pv` is treated as `0 W`, so surplus is capped at `0 W`. The cap is skipped only when no PV sensor is configured.
+- Available surplus is never negative: grid import is reported as `0 W`. On a charger that supports phase switching, the planner can still charge on 1 phase when the surplus is above the 1-phase minimum.
 - **Hysteresis** prevents relay chatter:
   - start threshold (W) and stop threshold (W),
   - minimum on duration and minimum off duration,
