@@ -52,7 +52,7 @@
           "phase_mode_entity": "Voliteľná entita select, number, switch alebo sensor, ktorá prepína nabíjačku medzi 1-fázovým a 3-fázovým nabíjaním.",
           "phase_1_value": "Hodnota zapísaná do entity fázového režimu pre 1-fázové nabíjanie, zvyčajne 1.",
           "phase_3_value": "Hodnota zapísaná do entity fázového režimu pre 3-fázové nabíjanie, zvyčajne 3.",
-          "stop_manual_charging": "Keď je zapnuté, plánovač môže zastaviť nabíjanie, ktoré bolo spustené ručne; nechaj vypnuté, aby zastavoval len nabíjanie, ktoré spustil plánovač."
+          "stop_manual_charging": "Predvolene zapnuté. Mnohé nabíjačky bez RFID alebo autorizácie, napríklad Zaptec Go alebo Easee, začnú nabíjať automaticky po pripojení auta. Nechaj túto možnosť zapnutú, aby ChargePlan pozastavil tieto a manuálne spustené nabíjania mimo naplánovaných časov nabíjania. Vypni ju, aby sa zastavilo iba nabíjanie spustené ChargePlanom. Na okamžité nabíjanie môžeš vždy použiť **Boost / Nabiť teraz**."
         }
       },
       "prices": {
@@ -221,7 +221,7 @@
           "phase_mode_entity": "Voliteľná entita select, number, switch alebo sensor, ktorá prepína nabíjačku medzi 1-fázovým a 3-fázovým nabíjaním.",
           "phase_1_value": "Hodnota zapísaná do entity fázového režimu pre 1-fázové nabíjanie, zvyčajne 1.",
           "phase_3_value": "Hodnota zapísaná do entity fázového režimu pre 3-fázové nabíjanie, zvyčajne 3.",
-          "stop_manual_charging": "Keď je zapnuté, plánovač môže zastaviť nabíjanie, ktoré bolo spustené ručne; nechaj vypnuté, aby zastavoval len nabíjanie, ktoré spustil plánovač."
+          "stop_manual_charging": "Predvolene zapnuté. Mnohé nabíjačky bez RFID alebo autorizácie, napríklad Zaptec Go alebo Easee, začnú nabíjať automaticky po pripojení auta. Nechaj túto možnosť zapnutú, aby ChargePlan pozastavil tieto a manuálne spustené nabíjania mimo naplánovaných časov nabíjania. Vypni ju, aby sa zastavilo iba nabíjanie spustené ChargePlanom. Na okamžité nabíjanie môžeš vždy použiť **Boost / Nabiť teraz**."
         }
       },
       "prices": {

@@ -52,7 +52,7 @@
           "phase_mode_entity": "Volitelná entita select, number, switch nebo sensor, která přepíná nabíječku mezi 1fázovým a 3fázovým nabíjením.",
           "phase_1_value": "Hodnota zapsaná do entity fázového režimu pro 1fázové nabíjení, obvykle 1.",
           "phase_3_value": "Hodnota zapsaná do entity fázového režimu pro 3fázové nabíjení, obvykle 3.",
-          "stop_manual_charging": "Když je zapnuto, plánovač může zastavit nabíjení, které bylo spuštěno ručně; nech vypnuté, aby zastavoval jen nabíjení, které spustil plánovač."
+          "stop_manual_charging": "Ve výchozím nastavení zapnuto. Mnoho nabíječek bez RFID nebo autorizace, například Zaptec Go nebo Easee, začne nabíjet automaticky po připojení auta. Nech tuto možnost zapnutou, aby ChargePlan pozastavil tato i ručně spuštěná nabíjení mimo naplánované časy nabíjení. Pokud ji vypneš, zastaví pouze nabíjení spuštěné ChargePlanem. Pro okamžité nabíjení můžeš vždy použít **Boost / Nabít teď**."
         }
       },
       "prices": {
@@ -221,7 +221,7 @@
           "phase_mode_entity": "Volitelná entita select, number, switch nebo sensor, která přepíná nabíječku mezi 1fázovým a 3fázovým nabíjením.",
           "phase_1_value": "Hodnota zapsaná do entity fázového režimu pro 1fázové nabíjení, obvykle 1.",
           "phase_3_value": "Hodnota zapsaná do entity fázového režimu pro 3fázové nabíjení, obvykle 3.",
-          "stop_manual_charging": "Když je zapnuto, plánovač může zastavit nabíjení, které bylo spuštěno ručně; nech vypnuté, aby zastavoval jen nabíjení, které spustil plánovač."
+          "stop_manual_charging": "Ve výchozím nastavení zapnuto. Mnoho nabíječek bez RFID nebo autorizace, například Zaptec Go nebo Easee, začne nabíjet automaticky po připojení auta. Nech tuto možnost zapnutou, aby ChargePlan pozastavil tato i ručně spuštěná nabíjení mimo naplánované časy nabíjení. Pokud ji vypneš, zastaví pouze nabíjení spuštěné ChargePlanem. Pro okamžité nabíjení můžeš vždy použít **Boost / Nabít teď**."
         }
       },
       "prices": {

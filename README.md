@@ -152,7 +152,7 @@ The flow validates that selected entities exist and have the expected domain. It
 | Charging efficiency | yes | Default 0.90. |
 | Phase mode control entity | no | `select.*`, `number.*`, `switch.*`, or `sensor.*`. |
 | 1-phase value / 3-phase value | no | Defaults `1` and `3`. |
-| Allow the planner to stop charging that was started manually | no | Default off. |
+| Allow the planner to stop charging that was started manually | no | Default on. Pauses chargers that start automatically when plugged in, such as Zaptec Go or Easee, outside planned charging slots. **Boost / Charge now** overrides this to charge immediately. |
 
 ### 3. Dynamic prices
 
@@ -269,7 +269,7 @@ The coordinator evaluates state on every relevant change and at least once per m
 
 The deadline plan takes priority over solar-only charging when the calendar target would otherwise be missed.
 
-The planner only stops charging that it started itself, unless **Allow the planner to stop charging that was started manually** is enabled. On unload or Home Assistant shutdown, it releases the charger claim and does not change the charger state.
+**Allow the planner to stop charging that was started manually** (`stop_manual_charging`) is enabled by default. ChargePlan therefore pauses chargers that start automatically when plugged in, such as Zaptec Go or Easee, as well as manually started charging, outside planned charging slots. **Boost / Charge now** overrides this setting and charges immediately. Disable the option if ChargePlan should only stop charging that it started itself. On unload or Home Assistant shutdown, it releases the charger claim and does not change the charger state.
 
 </details>
 

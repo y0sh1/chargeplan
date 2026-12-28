@@ -52,7 +52,7 @@
           "phase_mode_entity": "Opcjonalna encja select, number, switch lub sensor przełączająca ładowarkę między ładowaniem 1-fazowym i 3-fazowym.",
           "phase_1_value": "Wartość zapisywana do encji trybu faz dla ładowania 1-fazowego, zwykle 1.",
           "phase_3_value": "Wartość zapisywana do encji trybu faz dla ładowania 3-fazowego, zwykle 3.",
-          "stop_manual_charging": "Po włączeniu planer może zatrzymać sesję ładowania uruchomioną samodzielnie; pozostaw wyłączone, aby zatrzymywał tylko ładowanie rozpoczęte przez planer."
+          "stop_manual_charging": "Domyślnie włączone. Wiele ładowarek bez RFID lub autoryzacji, takich jak Zaptec Go lub Easee, rozpoczyna ładowanie automatycznie po podłączeniu samochodu. Pozostaw tę opcję włączoną, aby ChargePlan wstrzymywał te sesje oraz sesje rozpoczęte ręcznie poza zaplanowanymi godzinami ładowania. Wyłącz ją, aby zatrzymywać tylko ładowanie rozpoczęte przez ChargePlan. Zawsze możesz użyć **Boost / Ładuj teraz**, aby rozpocząć ładowanie natychmiast."
         }
       },
       "prices": {
@@ -221,7 +221,7 @@
           "phase_mode_entity": "Opcjonalna encja select, number, switch lub sensor przełączająca ładowarkę między ładowaniem 1-fazowym i 3-fazowym.",
           "phase_1_value": "Wartość zapisywana do encji trybu faz dla ładowania 1-fazowego, zwykle 1.",
           "phase_3_value": "Wartość zapisywana do encji trybu faz dla ładowania 3-fazowego, zwykle 3.",
-          "stop_manual_charging": "Po włączeniu planer może zatrzymać sesję ładowania uruchomioną samodzielnie; pozostaw wyłączone, aby zatrzymywał tylko ładowanie rozpoczęte przez planer."
+          "stop_manual_charging": "Domyślnie włączone. Wiele ładowarek bez RFID lub autoryzacji, takich jak Zaptec Go lub Easee, rozpoczyna ładowanie automatycznie po podłączeniu samochodu. Pozostaw tę opcję włączoną, aby ChargePlan wstrzymywał te sesje oraz sesje rozpoczęte ręcznie poza zaplanowanymi godzinami ładowania. Wyłącz ją, aby zatrzymywać tylko ładowanie rozpoczęte przez ChargePlan. Zawsze możesz użyć **Boost / Ładuj teraz**, aby rozpocząć ładowanie natychmiast."
         }
       },
       "prices": {

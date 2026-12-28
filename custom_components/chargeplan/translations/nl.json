@@ -52,7 +52,7 @@
           "phase_mode_entity": "Optionele select-, number-, switch- of sensor-entiteit waarmee de lader tussen 1-fase- en 3-faseladen wisselt.",
           "phase_1_value": "Waarde die naar de fasebediening wordt geschreven voor laden op 1 fase, meestal 1.",
           "phase_3_value": "Waarde die naar de fasebediening wordt geschreven voor laden op 3 fasen, meestal 3.",
-          "stop_manual_charging": "Als dit aan staat, mag de planner een laadsessie stoppen die u zelf startte; laat uit zodat hij alleen laden stopt dat de planner zelf startte."
+          "stop_manual_charging": "Standaard ingeschakeld. Veel laders zonder RFID of autorisatie, zoals Zaptec Go of Easee, beginnen automatisch met laden wanneer u de auto aansluit. Laat deze optie ingeschakeld zodat ChargePlan deze laadsessies en handmatig gestarte laadsessies buiten de geplande laaduren pauzeert. Schakel de optie uit om alleen het laden te stoppen dat ChargePlan zelf heeft gestart. U kunt altijd **Boost / Nu laden** gebruiken om direct te laden."
         }
       },
       "prices": {
@@ -221,7 +221,7 @@
           "phase_mode_entity": "Optionele select-, number-, switch- of sensor-entiteit waarmee de lader tussen 1-fase- en 3-faseladen wisselt.",
           "phase_1_value": "Waarde die naar de fasebediening wordt geschreven voor laden op 1 fase, meestal 1.",
           "phase_3_value": "Waarde die naar de fasebediening wordt geschreven voor laden op 3 fasen, meestal 3.",
-          "stop_manual_charging": "Als dit aan staat, mag de planner een laadsessie stoppen die u zelf startte; laat uit zodat hij alleen laden stopt dat de planner zelf startte."
+          "stop_manual_charging": "Standaard ingeschakeld. Veel laders zonder RFID of autorisatie, zoals Zaptec Go of Easee, beginnen automatisch met laden wanneer u de auto aansluit. Laat deze optie ingeschakeld zodat ChargePlan deze laadsessies en handmatig gestarte laadsessies buiten de geplande laaduren pauzeert. Schakel de optie uit om alleen het laden te stoppen dat ChargePlan zelf heeft gestart. U kunt altijd **Boost / Nu laden** gebruiken om direct te laden."
         }
       },
       "prices": {

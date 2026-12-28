@@ -52,7 +52,7 @@
           "phase_mode_entity": "Valgfri select-, number-, switch- eller sensorentitet som veksler laderen mellom 1-fase- og 3-faselading.",
           "phase_1_value": "Verdi som skrives til fasemodusentiteten for 1-faselading, vanligvis 1.",
           "phase_3_value": "Verdi som skrives til fasemodusentiteten for 3-faselading, vanligvis 3.",
-          "stop_manual_charging": "Når det er aktivert, kan planleggeren stoppe en ladeøkt som du startet selv; la det være av slik at den bare stopper lading som planleggeren startet."
+          "stop_manual_charging": "Aktivert som standard. Mange ladere uten RFID eller autorisasjon, som Zaptec Go eller Easee, begynner å lade automatisk når du kobler til bilen. La dette alternativet være aktivert, slik at ChargePlan setter disse ladeøktene og manuelt startede ladeøkter på pause utenfor de planlagte ladetidene. Deaktiver det for bare å stoppe lading som ChargePlan selv har startet. Du kan alltid bruke **Boost / Lad nå** for å lade med en gang."
         }
       },
       "prices": {
@@ -221,7 +221,7 @@
           "phase_mode_entity": "Valgfri select-, number-, switch- eller sensorentitet som veksler laderen mellom 1-fase- og 3-faselading.",
           "phase_1_value": "Verdi som skrives til fasemodusentiteten for 1-faselading, vanligvis 1.",
           "phase_3_value": "Verdi som skrives til fasemodusentiteten for 3-faselading, vanligvis 3.",
-          "stop_manual_charging": "Når det er aktivert, kan planleggeren stoppe en ladeøkt som du startet selv; la det være av slik at den bare stopper lading som planleggeren startet."
+          "stop_manual_charging": "Aktivert som standard. Mange ladere uten RFID eller autorisasjon, som Zaptec Go eller Easee, begynner å lade automatisk når du kobler til bilen. La dette alternativet være aktivert, slik at ChargePlan setter disse ladeøktene og manuelt startede ladeøkter på pause utenfor de planlagte ladetidene. Deaktiver det for bare å stoppe lading som ChargePlan selv har startet. Du kan alltid bruke **Boost / Lad nå** for å lade med en gang."
         }
       },
       "prices": {

@@ -78,6 +78,7 @@ from .const import (
     DEFAULT_SOLAR_SMOOTHING_SAMPLES,
     DEFAULT_SOLAR_START_THRESHOLD_W,
     DEFAULT_SOLAR_STOP_THRESHOLD_W,
+    DEFAULT_STOP_MANUAL_CHARGING,
     DEFAULT_VOLTAGE,
     DOMAIN,
     FALLBACK_MINIMUM_SOC,
@@ -564,7 +565,7 @@ class ChargePlanCoordinator(DataUpdateCoordinator[PlannerSnapshot]):
                 should_charge=should_charge,
                 current_a=current_a,
                 phases=phases,
-                stop_manual=bool(config.get(CONF_STOP_MANUAL_CHARGING, False)),
+                stop_manual=bool(config.get(CONF_STOP_MANUAL_CHARGING, DEFAULT_STOP_MANUAL_CHARGING)),
                 allow_commands=True,
             )
             if precondition_ok:

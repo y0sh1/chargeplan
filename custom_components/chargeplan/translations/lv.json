@@ -52,7 +52,7 @@
           "phase_mode_entity": "Neobligāta vienība select, number, switch vai sensor, kas pārslēdz lādētāju starp 1 fāzes un 3 fāžu uzlādi.",
           "phase_1_value": "Vērtība, kas tiek ierakstīta fāžu režīma vienībā 1 fāzes uzlādei, parasti 1.",
           "phase_3_value": "Vērtība, kas tiek ierakstīta fāžu režīma vienībā 3 fāžu uzlādei, parasti 3.",
-          "stop_manual_charging": "Ja tas ir ieslēgts, plānotājs var apturēt uzlādes sesiju, ko sāki pats; atstāj izslēgtu, lai tas apturētu tikai uzlādi, ko sāka pats plānotājs."
+          "stop_manual_charging": "Pēc noklusējuma ieslēgts. Daudzas uzlādes ierīces bez RFID vai autorizācijas, piemēram, Zaptec Go vai Easee, automātiski sāk uzlādi, kad pievieno automašīnu. Atstāj šo opciju ieslēgtu, lai ChargePlan apturētu šīs un manuāli sāktās uzlādes sesijas ārpus plānotajiem uzlādes laikiem. Izslēdz to, lai apturētu tikai ChargePlan sākto uzlādi. Lai sāktu uzlādi nekavējoties, vienmēr vari izmantot **Boost / Lādēt tagad**."
         }
       },
       "prices": {
@@ -221,7 +221,7 @@
           "phase_mode_entity": "Neobligāta vienība select, number, switch vai sensor, kas pārslēdz lādētāju starp 1 fāzes un 3 fāžu uzlādi.",
           "phase_1_value": "Vērtība, kas tiek ierakstīta fāžu režīma vienībā 1 fāzes uzlādei, parasti 1.",
           "phase_3_value": "Vērtība, kas tiek ierakstīta fāžu režīma vienībā 3 fāžu uzlādei, parasti 3.",
-          "stop_manual_charging": "Ja tas ir ieslēgts, plānotājs var apturēt uzlādes sesiju, ko sāki pats; atstāj izslēgtu, lai tas apturētu tikai uzlādi, ko sāka pats plānotājs."
+          "stop_manual_charging": "Pēc noklusējuma ieslēgts. Daudzas uzlādes ierīces bez RFID vai autorizācijas, piemēram, Zaptec Go vai Easee, automātiski sāk uzlādi, kad pievieno automašīnu. Atstāj šo opciju ieslēgtu, lai ChargePlan apturētu šīs un manuāli sāktās uzlādes sesijas ārpus plānotajiem uzlādes laikiem. Izslēdz to, lai apturētu tikai ChargePlan sākto uzlādi. Lai sāktu uzlādi nekavējoties, vienmēr vari izmantot **Boost / Lādēt tagad**."
         }
       },
       "prices": {

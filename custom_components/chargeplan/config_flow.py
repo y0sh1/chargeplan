@@ -79,6 +79,7 @@ from .const import (
     DEFAULT_SOLAR_SMOOTHING_SAMPLES,
     DEFAULT_SOLAR_START_THRESHOLD_W,
     DEFAULT_SOLAR_STOP_THRESHOLD_W,
+    DEFAULT_STOP_MANUAL_CHARGING,
     DEFAULT_VOLTAGE,
     DOMAIN,
     FALLBACK_BEHAVIORS,
@@ -185,7 +186,7 @@ def charger_schema(defaults: dict[str, Any] | None = None) -> vol.Schema:
             ): str,
             vol.Optional(
                 CONF_STOP_MANUAL_CHARGING,
-                default=defaults.get(CONF_STOP_MANUAL_CHARGING, False),
+                default=defaults.get(CONF_STOP_MANUAL_CHARGING, DEFAULT_STOP_MANUAL_CHARGING),
             ): bool,
         }
     )

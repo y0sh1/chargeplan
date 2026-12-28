@@ -52,7 +52,7 @@
           "phase_mode_entity": "Optionale Select-, Number-, Switch- oder Sensor-Entität, die das Ladegerät zwischen 1-phasigem und 3-phasigem Laden umschaltet.",
           "phase_1_value": "Wert, der für 1-phasiges Laden in die Phasenmodus-Entität geschrieben wird, typischerweise 1.",
           "phase_3_value": "Wert, der für 3-phasiges Laden in die Phasenmodus-Entität geschrieben wird, typischerweise 3.",
-          "stop_manual_charging": "Wenn aktiviert, darf der Planer eine Ladesitzung stoppen, die du selbst gestartet hast; lass die Option aus, damit er nur Laden stoppt, das der Planer selbst gestartet hat."
+          "stop_manual_charging": "Standardmäßig aktiviert. Viele Ladegeräte ohne RFID oder Autorisierung, wie Zaptec Go oder Easee, beginnen beim Anschließen des Autos automatisch mit dem Laden. Lass diese Option aktiviert, damit ChargePlan diese und manuell gestartete Ladesitzungen außerhalb der geplanten Ladezeiten pausiert. Deaktiviere sie, damit nur das von ChargePlan gestartete Laden gestoppt wird. Mit **Boost / Jetzt laden** kannst du jederzeit sofort laden."
         }
       },
       "prices": {
@@ -221,7 +221,7 @@
           "phase_mode_entity": "Optionale Select-, Number-, Switch- oder Sensor-Entität, die das Ladegerät zwischen 1-phasigem und 3-phasigem Laden umschaltet.",
           "phase_1_value": "Wert, der für 1-phasiges Laden in die Phasenmodus-Entität geschrieben wird, typischerweise 1.",
           "phase_3_value": "Wert, der für 3-phasiges Laden in die Phasenmodus-Entität geschrieben wird, typischerweise 3.",
-          "stop_manual_charging": "Wenn aktiviert, darf der Planer eine Ladesitzung stoppen, die du selbst gestartet hast; lass die Option aus, damit er nur Laden stoppt, das der Planer selbst gestartet hat."
+          "stop_manual_charging": "Standardmäßig aktiviert. Viele Ladegeräte ohne RFID oder Autorisierung, wie Zaptec Go oder Easee, beginnen beim Anschließen des Autos automatisch mit dem Laden. Lass diese Option aktiviert, damit ChargePlan diese und manuell gestartete Ladesitzungen außerhalb der geplanten Ladezeiten pausiert. Deaktiviere sie, damit nur das von ChargePlan gestartete Laden gestoppt wird. Mit **Boost / Jetzt laden** kannst du jederzeit sofort laden."
         }
       },
       "prices": {

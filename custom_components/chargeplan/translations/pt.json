@@ -52,7 +52,7 @@
           "phase_mode_entity": "Entidade select, number, switch ou sensor opcional que muda o carregador entre carregamento monofásico e trifásico.",
           "phase_1_value": "Valor escrito na entidade de modo de fase para carregamento monofásico, normalmente 1.",
           "phase_3_value": "Valor escrito na entidade de modo de fase para carregamento trifásico, normalmente 3.",
-          "stop_manual_charging": "Quando ativado, o planeador pode parar uma sessão de carregamento que iniciou; deixe desativado para que só pare o carregamento iniciado pelo próprio planeador."
+          "stop_manual_charging": "Ativado por predefinição. Muitos carregadores sem RFID ou autorização, como Zaptec Go ou Easee, começam a carregar automaticamente quando liga o carro. Mantenha esta opção ativada para que o ChargePlan pause estas sessões e as sessões iniciadas manualmente fora dos períodos de carregamento planeados. Desative-a para parar apenas o carregamento iniciado pelo ChargePlan. Pode sempre utilizar **Boost / Carregar agora** para carregar imediatamente."
         }
       },
       "prices": {
@@ -221,7 +221,7 @@
           "phase_mode_entity": "Entidade select, number, switch ou sensor opcional que muda o carregador entre carregamento monofásico e trifásico.",
           "phase_1_value": "Valor escrito na entidade de modo de fase para carregamento monofásico, normalmente 1.",
           "phase_3_value": "Valor escrito na entidade de modo de fase para carregamento trifásico, normalmente 3.",
-          "stop_manual_charging": "Quando ativado, o planeador pode parar uma sessão de carregamento que iniciou; deixe desativado para que só pare o carregamento iniciado pelo próprio planeador."
+          "stop_manual_charging": "Ativado por predefinição. Muitos carregadores sem RFID ou autorização, como Zaptec Go ou Easee, começam a carregar automaticamente quando liga o carro. Mantenha esta opção ativada para que o ChargePlan pause estas sessões e as sessões iniciadas manualmente fora dos períodos de carregamento planeados. Desative-a para parar apenas o carregamento iniciado pelo ChargePlan. Pode sempre utilizar **Boost / Carregar agora** para carregar imediatamente."
         }
       },
       "prices": {

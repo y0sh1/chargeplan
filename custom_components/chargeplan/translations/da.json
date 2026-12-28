@@ -52,7 +52,7 @@
           "phase_mode_entity": "Valgfri select-, number-, switch- eller sensorentitet, der skifter laderen mellem 1-faset og 3-faset opladning.",
           "phase_1_value": "Værdi, der skrives til faseentiteten for 1-faset opladning, typisk 1.",
           "phase_3_value": "Værdi, der skrives til faseentiteten for 3-faset opladning, typisk 3.",
-          "stop_manual_charging": "Når det er aktiveret, må planlæggeren stoppe en ladesession, som du selv startede; lad det være slået fra, så den kun stopper opladning, som planlæggeren selv startede."
+          "stop_manual_charging": "Aktiveret som standard. Mange ladere uden RFID eller godkendelse, f.eks. Zaptec Go eller Easee, begynder automatisk at lade, når du tilslutter bilen. Lad denne indstilling være aktiveret, så ChargePlan sætter disse ladesessioner og manuelt startede ladesessioner på pause uden for de planlagte ladetider. Deaktiver den for kun at stoppe opladning, som ChargePlan selv har startet. Du kan altid bruge **Boost / Lad nu** for at lade med det samme."
         }
       },
       "prices": {
@@ -221,7 +221,7 @@
           "phase_mode_entity": "Valgfri select-, number-, switch- eller sensorentitet, der skifter laderen mellem 1-faset og 3-faset opladning.",
           "phase_1_value": "Værdi, der skrives til faseentiteten for 1-faset opladning, typisk 1.",
           "phase_3_value": "Værdi, der skrives til faseentiteten for 3-faset opladning, typisk 3.",
-          "stop_manual_charging": "Når det er aktiveret, må planlæggeren stoppe en ladesession, som du selv startede; lad det være slået fra, så den kun stopper opladning, som planlæggeren selv startede."
+          "stop_manual_charging": "Aktiveret som standard. Mange ladere uden RFID eller godkendelse, f.eks. Zaptec Go eller Easee, begynder automatisk at lade, når du tilslutter bilen. Lad denne indstilling være aktiveret, så ChargePlan sætter disse ladesessioner og manuelt startede ladesessioner på pause uden for de planlagte ladetider. Deaktiver den for kun at stoppe opladning, som ChargePlan selv har startet. Du kan altid bruge **Boost / Lad nu** for at lade med det samme."
         }
       },
       "prices": {

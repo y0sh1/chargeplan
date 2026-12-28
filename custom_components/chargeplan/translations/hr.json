@@ -52,7 +52,7 @@
           "phase_mode_entity": "Neobavezni select, number, switch ili sensor koji prebacuje punjač između jednofaznog i trofaznog punjenja.",
           "phase_1_value": "Vrijednost koja se upisuje u entitet načina faza za jednofazno punjenje, obično 1.",
           "phase_3_value": "Vrijednost koja se upisuje u entitet načina faza za trofazno punjenje, obično 3.",
-          "stop_manual_charging": "Kad je uključeno, planer može zaustaviti sesiju punjenja koju si sam pokrenuo; ostavi isključeno kako bi zaustavljao samo punjenje koje je pokrenuo planer."
+          "stop_manual_charging": "Zadano uključeno. Mnogi punjači bez RFID-a ili autorizacije, kao što su Zaptec Go ili Easee, automatski počinju puniti kada priključiš automobil. Ostavi ovu opciju uključenom kako bi ChargePlan pauzirao te i ručno pokrenute sesije punjenja izvan planiranih termina punjenja. Isključi je da bi se zaustavljalo samo punjenje koje je pokrenuo ChargePlan. Uvijek možeš koristiti **Boost / Puni sada** za trenutačno punjenje."
         }
       },
       "prices": {
@@ -221,7 +221,7 @@
           "phase_mode_entity": "Neobavezni select, number, switch ili sensor koji prebacuje punjač između jednofaznog i trofaznog punjenja.",
           "phase_1_value": "Vrijednost koja se upisuje u entitet načina faza za jednofazno punjenje, obično 1.",
           "phase_3_value": "Vrijednost koja se upisuje u entitet načina faza za trofazno punjenje, obično 3.",
-          "stop_manual_charging": "Kad je uključeno, planer može zaustaviti sesiju punjenja koju si sam pokrenuo; ostavi isključeno kako bi zaustavljao samo punjenje koje je pokrenuo planer."
+          "stop_manual_charging": "Zadano uključeno. Mnogi punjači bez RFID-a ili autorizacije, kao što su Zaptec Go ili Easee, automatski počinju puniti kada priključiš automobil. Ostavi ovu opciju uključenom kako bi ChargePlan pauzirao te i ručno pokrenute sesije punjenja izvan planiranih termina punjenja. Isključi je da bi se zaustavljalo samo punjenje koje je pokrenuo ChargePlan. Uvijek možeš koristiti **Boost / Puni sada** za trenutačno punjenje."
         }
       },
       "prices": {

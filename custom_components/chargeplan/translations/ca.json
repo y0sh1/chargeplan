@@ -52,7 +52,7 @@
           "phase_mode_entity": "Entitat select, number, switch o sensor opcional que canvia el carregador entre càrrega monofàsica i trifàsica.",
           "phase_1_value": "Valor escrit a l'entitat de mode de fase per a càrrega monofàsica, normalment 1.",
           "phase_3_value": "Valor escrit a l'entitat de mode de fase per a càrrega trifàsica, normalment 3.",
-          "stop_manual_charging": "Si està activat, el planificador pot aturar una sessió de càrrega que hagis iniciat tu; deixa'l desactivat perquè només aturi la càrrega que va iniciar el mateix planificador."
+          "stop_manual_charging": "Activat per defecte. Molts carregadors sense RFID ni autorització, com ara Zaptec Go o Easee, comencen a carregar automàticament quan connectes el cotxe. Mantén aquesta opció activada perquè ChargePlan pausi aquestes sessions i les que hagis iniciat manualment fora dels horaris de càrrega planificats. Desactiva-la perquè només aturi la càrrega iniciada per ChargePlan. Sempre pots utilitzar **Boost / Carregar ara** per carregar immediatament."
         }
       },
       "prices": {
@@ -221,7 +221,7 @@
           "phase_mode_entity": "Entitat select, number, switch o sensor opcional que canvia el carregador entre càrrega monofàsica i trifàsica.",
           "phase_1_value": "Valor escrit a l'entitat de mode de fase per a càrrega monofàsica, normalment 1.",
           "phase_3_value": "Valor escrit a l'entitat de mode de fase per a càrrega trifàsica, normalment 3.",
-          "stop_manual_charging": "Si està activat, el planificador pot aturar una sessió de càrrega que hagis iniciat tu; deixa'l desactivat perquè només aturi la càrrega que va iniciar el mateix planificador."
+          "stop_manual_charging": "Activat per defecte. Molts carregadors sense RFID ni autorització, com ara Zaptec Go o Easee, comencen a carregar automàticament quan connectes el cotxe. Mantén aquesta opció activada perquè ChargePlan pausi aquestes sessions i les que hagis iniciat manualment fora dels horaris de càrrega planificats. Desactiva-la perquè només aturi la càrrega iniciada per ChargePlan. Sempre pots utilitzar **Boost / Carregar ara** per carregar immediatament."
         }
       },
       "prices": {

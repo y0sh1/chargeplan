@@ -52,7 +52,7 @@
           "phase_mode_entity": "Nebūtinas objektas select, number, switch arba sensor, kuris perjungia įkroviklį tarp 1 fazės ir 3 fazių įkrovimo.",
           "phase_1_value": "Reikšmė, įrašoma į fazių režimo objektą 1 fazės įkrovimui, paprastai 1.",
           "phase_3_value": "Reikšmė, įrašoma į fazių režimo objektą 3 fazių įkrovimui, paprastai 3.",
-          "stop_manual_charging": "Kai įjungta, planuoklis gali sustabdyti įkrovimo seansą, kurį pradėjai pats; palik išjungtą, kad jis stabdytų tik įkrovimą, kurį pradėjo pats planuoklis."
+          "stop_manual_charging": "Pagal numatytuosius nustatymus įjungta. Daugelis įkroviklių be RFID ar autorizacijos, pavyzdžiui, Zaptec Go arba Easee, prijungus automobilį automatiškai pradeda įkrauti. Palik šią parinktį įjungtą, kad ChargePlan pristabdytų šiuos ir rankiniu būdu pradėtus įkrovimo seansus ne suplanuotu įkrovimo metu. Išjunk ją, kad būtų stabdomas tik ChargePlan pradėtas įkrovimas. Norėdamas iš karto įkrauti, visada gali naudoti **Boost / Įkrauti dabar**."
         }
       },
       "prices": {
@@ -221,7 +221,7 @@
           "phase_mode_entity": "Nebūtinas objektas select, number, switch arba sensor, kuris perjungia įkroviklį tarp 1 fazės ir 3 fazių įkrovimo.",
           "phase_1_value": "Reikšmė, įrašoma į fazių režimo objektą 1 fazės įkrovimui, paprastai 1.",
           "phase_3_value": "Reikšmė, įrašoma į fazių režimo objektą 3 fazių įkrovimui, paprastai 3.",
-          "stop_manual_charging": "Kai įjungta, planuoklis gali sustabdyti įkrovimo seansą, kurį pradėjai pats; palik išjungtą, kad jis stabdytų tik įkrovimą, kurį pradėjo pats planuoklis."
+          "stop_manual_charging": "Pagal numatytuosius nustatymus įjungta. Daugelis įkroviklių be RFID ar autorizacijos, pavyzdžiui, Zaptec Go arba Easee, prijungus automobilį automatiškai pradeda įkrauti. Palik šią parinktį įjungtą, kad ChargePlan pristabdytų šiuos ir rankiniu būdu pradėtus įkrovimo seansus ne suplanuotu įkrovimo metu. Išjunk ją, kad būtų stabdomas tik ChargePlan pradėtas įkrovimas. Norėdamas iš karto įkrauti, visada gali naudoti **Boost / Įkrauti dabar**."
         }
       },
       "prices": {
