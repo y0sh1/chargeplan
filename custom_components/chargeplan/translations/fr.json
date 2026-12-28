@@ -52,7 +52,7 @@
           "phase_mode_entity": "Entité select, number, switch ou sensor facultative qui bascule le chargeur entre la charge monophasée et triphasée.",
           "phase_1_value": "Valeur écrite dans l’entité de mode de phase pour la charge monophasée, en général 1.",
           "phase_3_value": "Valeur écrite dans l’entité de mode de phase pour la charge triphasée, en général 3.",
-          "stop_manual_charging": "Si cette option est activée, le planificateur peut arrêter une session de charge que vous avez démarrée vous-même ; laissez-la désactivée pour qu’il n’arrête que la charge qu’il a lui-même démarrée."
+          "stop_manual_charging": "Activé par défaut. De nombreuses bornes sans RFID ni autorisation, comme Zaptec Go ou Easee, commencent automatiquement à charger lorsque vous branchez la voiture. Laissez cette option activée pour que ChargePlan mette en pause ces sessions et celles que vous avez démarrées manuellement en dehors des créneaux de charge prévus. Désactivez-la pour n’arrêter que la charge démarrée par ChargePlan. Vous pouvez toujours utiliser **Boost / Charger maintenant** pour charger immédiatement."
         }
       },
       "prices": {
@@ -221,7 +221,7 @@
           "phase_mode_entity": "Entité select, number, switch ou sensor facultative qui bascule le chargeur entre la charge monophasée et triphasée.",
           "phase_1_value": "Valeur écrite dans l’entité de mode de phase pour la charge monophasée, en général 1.",
           "phase_3_value": "Valeur écrite dans l’entité de mode de phase pour la charge triphasée, en général 3.",
-          "stop_manual_charging": "Si cette option est activée, le planificateur peut arrêter une session de charge que vous avez démarrée vous-même ; laissez-la désactivée pour qu’il n’arrête que la charge qu’il a lui-même démarrée."
+          "stop_manual_charging": "Activé par défaut. De nombreuses bornes sans RFID ni autorisation, comme Zaptec Go ou Easee, commencent automatiquement à charger lorsque vous branchez la voiture. Laissez cette option activée pour que ChargePlan mette en pause ces sessions et celles que vous avez démarrées manuellement en dehors des créneaux de charge prévus. Désactivez-la pour n’arrêter que la charge démarrée par ChargePlan. Vous pouvez toujours utiliser **Boost / Charger maintenant** pour charger immédiatement."
         }
       },
       "prices": {

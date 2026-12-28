@@ -52,7 +52,7 @@
           "phase_mode_entity": "Izbirni select, number, switch ali sensor, ki preklaplja polnilnik med 1-faznim in 3-faznim polnjenjem.",
           "phase_1_value": "Vrednost, zapisana v entiteto načina faz za 1-fazno polnjenje, običajno 1.",
           "phase_3_value": "Vrednost, zapisana v entiteto načina faz za 3-fazno polnjenje, običajno 3.",
-          "stop_manual_charging": "Ko je vklopljeno, lahko načrtovalnik ustavi sejo polnjenja, ki si jo zagnal sam; pusti izklopljeno, da ustavlja samo polnjenje, ki ga je zagnal načrtovalnik."
+          "stop_manual_charging": "Privzeto vklopljeno. Številni polnilniki brez RFID ali avtorizacije, kot sta Zaptec Go ali Easee, samodejno začnejo polniti, ko priklopiš avto. Pusti to možnost vklopljeno, da ChargePlan zunaj načrtovanih časov polnjenja začasno ustavi te in ročno začete seje polnjenja. Izklopi jo, da ustavi samo polnjenje, ki ga je začel ChargePlan. Za takojšnje polnjenje lahko vedno uporabiš **Boost / Polni zdaj**."
         }
       },
       "prices": {
@@ -221,7 +221,7 @@
           "phase_mode_entity": "Izbirni select, number, switch ali sensor, ki preklaplja polnilnik med 1-faznim in 3-faznim polnjenjem.",
           "phase_1_value": "Vrednost, zapisana v entiteto načina faz za 1-fazno polnjenje, običajno 1.",
           "phase_3_value": "Vrednost, zapisana v entiteto načina faz za 3-fazno polnjenje, običajno 3.",
-          "stop_manual_charging": "Ko je vklopljeno, lahko načrtovalnik ustavi sejo polnjenja, ki si jo zagnal sam; pusti izklopljeno, da ustavlja samo polnjenje, ki ga je zagnal načrtovalnik."
+          "stop_manual_charging": "Privzeto vklopljeno. Številni polnilniki brez RFID ali avtorizacije, kot sta Zaptec Go ali Easee, samodejno začnejo polniti, ko priklopiš avto. Pusti to možnost vklopljeno, da ChargePlan zunaj načrtovanih časov polnjenja začasno ustavi te in ročno začete seje polnjenja. Izklopi jo, da ustavi samo polnjenje, ki ga je začel ChargePlan. Za takojšnje polnjenje lahko vedno uporabiš **Boost / Polni zdaj**."
         }
       },
       "prices": {

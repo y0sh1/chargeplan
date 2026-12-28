@@ -52,7 +52,7 @@
           "phase_mode_entity": "Entitate select, number, switch sau sensor opțională care comută încărcătorul între încărcarea pe 1 fază și pe 3 faze.",
           "phase_1_value": "Valoare scrisă în entitatea de mod de fază pentru încărcarea pe 1 fază, de obicei 1.",
           "phase_3_value": "Valoare scrisă în entitatea de mod de fază pentru încărcarea pe 3 faze, de obicei 3.",
-          "stop_manual_charging": "Când este activat, planificatorul poate opri o sesiune de încărcare pe care ai pornit-o tu; lasă dezactivat ca să oprească doar încărcarea pornită de planificator."
+          "stop_manual_charging": "Activat în mod implicit. Multe încărcătoare fără RFID sau autorizare, precum Zaptec Go sau Easee, încep automat încărcarea când conectezi mașina. Lasă această opțiune activată pentru ca ChargePlan să suspende aceste sesiuni și sesiunile pornite manual în afara intervalelor de încărcare planificate. Dezactiveaz-o pentru a opri doar încărcarea pornită de ChargePlan. Poți folosi oricând **Boost / Încarcă acum** pentru a încărca imediat."
         }
       },
       "prices": {
@@ -221,7 +221,7 @@
           "phase_mode_entity": "Entitate select, number, switch sau sensor opțională care comută încărcătorul între încărcarea pe 1 fază și pe 3 faze.",
           "phase_1_value": "Valoare scrisă în entitatea de mod de fază pentru încărcarea pe 1 fază, de obicei 1.",
           "phase_3_value": "Valoare scrisă în entitatea de mod de fază pentru încărcarea pe 3 faze, de obicei 3.",
-          "stop_manual_charging": "Când este activat, planificatorul poate opri o sesiune de încărcare pe care ai pornit-o tu; lasă dezactivat ca să oprească doar încărcarea pornită de planificator."
+          "stop_manual_charging": "Activat în mod implicit. Multe încărcătoare fără RFID sau autorizare, precum Zaptec Go sau Easee, încep automat încărcarea când conectezi mașina. Lasă această opțiune activată pentru ca ChargePlan să suspende aceste sesiuni și sesiunile pornite manual în afara intervalelor de încărcare planificate. Dezactiveaz-o pentru a opri doar încărcarea pornită de ChargePlan. Poți folosi oricând **Boost / Încarcă acum** pentru a încărca imediat."
         }
       },
       "prices": {

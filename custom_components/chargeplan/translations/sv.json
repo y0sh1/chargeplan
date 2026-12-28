@@ -52,7 +52,7 @@
           "phase_mode_entity": "Valfri select-, number-, switch- eller sensorentitet som växlar laddaren mellan 1-fas- och 3-fasladdning.",
           "phase_1_value": "Värde som skrivs till faslägesentiteten för 1-fasladdning, vanligtvis 1.",
           "phase_3_value": "Värde som skrivs till faslägesentiteten för 3-fasladdning, vanligtvis 3.",
-          "stop_manual_charging": "När det är aktiverat får planeraren stoppa en laddsession som du själv startade; lämna avstängt så att den bara stoppar laddning som planeraren själv startade."
+          "stop_manual_charging": "Aktiverat som standard. Många laddare utan RFID eller auktorisering, till exempel Zaptec Go eller Easee, börjar ladda automatiskt när du ansluter bilen. Låt det här alternativet vara aktiverat så att ChargePlan pausar dessa och manuellt startade laddsessioner utanför de planerade laddtiderna. Inaktivera det för att bara stoppa laddning som ChargePlan själv har startat. Du kan alltid använda **Boost / Ladda nu** för att ladda direkt."
         }
       },
       "prices": {
@@ -221,7 +221,7 @@
           "phase_mode_entity": "Valfri select-, number-, switch- eller sensorentitet som växlar laddaren mellan 1-fas- och 3-fasladdning.",
           "phase_1_value": "Värde som skrivs till faslägesentiteten för 1-fasladdning, vanligtvis 1.",
           "phase_3_value": "Värde som skrivs till faslägesentiteten för 3-fasladdning, vanligtvis 3.",
-          "stop_manual_charging": "När det är aktiverat får planeraren stoppa en laddsession som du själv startade; lämna avstängt så att den bara stoppar laddning som planeraren själv startade."
+          "stop_manual_charging": "Aktiverat som standard. Många laddare utan RFID eller auktorisering, till exempel Zaptec Go eller Easee, börjar ladda automatiskt när du ansluter bilen. Låt det här alternativet vara aktiverat så att ChargePlan pausar dessa och manuellt startade laddsessioner utanför de planerade laddtiderna. Inaktivera det för att bara stoppa laddning som ChargePlan själv har startat. Du kan alltid använda **Boost / Ladda nu** för att ladda direkt."
         }
       },
       "prices": {

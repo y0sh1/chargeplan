@@ -52,7 +52,7 @@
           "phase_mode_entity": "Valikuline olem select, number, switch või sensor, mis lülitab laadija 1-faasilise ja 3-faasilise laadimise vahel.",
           "phase_1_value": "Väärtus, mis kirjutatakse faasirežiimi olemisse 1-faasilise laadimise jaoks, tavaliselt 1.",
           "phase_3_value": "Väärtus, mis kirjutatakse faasirežiimi olemisse 3-faasilise laadimise jaoks, tavaliselt 3.",
-          "stop_manual_charging": "Kui see on lubatud, võib planeerija peatada laadimisseansi, mille sa ise alustasid; jäta välja, et ta peataks ainult laadimise, mille planeerija ise alustas."
+          "stop_manual_charging": "Vaikimisi lubatud. Paljud RFID- või autoriseerimiseta laadijad, näiteks Zaptec Go või Easee, alustavad auto ühendamisel automaatselt laadimist. Jäta see valik lubatuks, et ChargePlan peataks need ja käsitsi alustatud laadimisseansid väljaspool planeeritud laadimisaegu. Keela see, et peatada ainult ChargePlani alustatud laadimine. Kohe laadimiseks saad alati kasutada valikut **Boost / Laadi kohe**."
         }
       },
       "prices": {
@@ -221,7 +221,7 @@
           "phase_mode_entity": "Valikuline olem select, number, switch või sensor, mis lülitab laadija 1-faasilise ja 3-faasilise laadimise vahel.",
           "phase_1_value": "Väärtus, mis kirjutatakse faasirežiimi olemisse 1-faasilise laadimise jaoks, tavaliselt 1.",
           "phase_3_value": "Väärtus, mis kirjutatakse faasirežiimi olemisse 3-faasilise laadimise jaoks, tavaliselt 3.",
-          "stop_manual_charging": "Kui see on lubatud, võib planeerija peatada laadimisseansi, mille sa ise alustasid; jäta välja, et ta peataks ainult laadimise, mille planeerija ise alustas."
+          "stop_manual_charging": "Vaikimisi lubatud. Paljud RFID- või autoriseerimiseta laadijad, näiteks Zaptec Go või Easee, alustavad auto ühendamisel automaatselt laadimist. Jäta see valik lubatuks, et ChargePlan peataks need ja käsitsi alustatud laadimisseansid väljaspool planeeritud laadimisaegu. Keela see, et peatada ainult ChargePlani alustatud laadimine. Kohe laadimiseks saad alati kasutada valikut **Boost / Laadi kohe**."
         }
       },
       "prices": {

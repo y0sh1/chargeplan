@@ -52,7 +52,7 @@
           "phase_mode_entity": "Valinnainen select-, number-, switch- tai sensor-entiteetti, joka vaihtaa laturin 1-vaiheisen ja 3-vaiheisen latauksen välillä.",
           "phase_1_value": "Arvo, joka kirjoitetaan vaihetilaentiteettiin 1-vaiheista latausta varten, yleensä 1.",
           "phase_3_value": "Arvo, joka kirjoitetaan vaihetilaentiteettiin 3-vaiheista latausta varten, yleensä 3.",
-          "stop_manual_charging": "Kun tämä on käytössä, suunnittelija saa pysäyttää latausistunnon, jonka aloitit itse; jätä pois päältä, jotta se pysäyttää vain latauksen, jonka suunnittelija itse aloitti."
+          "stop_manual_charging": "Oletusarvoisesti käytössä. Monet latausasemat, joissa ei ole RFID-tunnistusta tai valtuutusta, kuten Zaptec Go tai Easee, aloittavat latauksen automaattisesti, kun kytket auton. Pidä tämä asetus käytössä, jotta ChargePlan keskeyttää nämä ja käsin aloitetut latausistunnot suunniteltujen latausaikojen ulkopuolella. Poista asetus käytöstä, jos haluat pysäyttää vain ChargePlanin aloittaman latauksen. Voit aina aloittaa latauksen heti valinnalla **Boost / Lataa nyt**."
         }
       },
       "prices": {
@@ -221,7 +221,7 @@
           "phase_mode_entity": "Valinnainen select-, number-, switch- tai sensor-entiteetti, joka vaihtaa laturin 1-vaiheisen ja 3-vaiheisen latauksen välillä.",
           "phase_1_value": "Arvo, joka kirjoitetaan vaihetilaentiteettiin 1-vaiheista latausta varten, yleensä 1.",
           "phase_3_value": "Arvo, joka kirjoitetaan vaihetilaentiteettiin 3-vaiheista latausta varten, yleensä 3.",
-          "stop_manual_charging": "Kun tämä on käytössä, suunnittelija saa pysäyttää latausistunnon, jonka aloitit itse; jätä pois päältä, jotta se pysäyttää vain latauksen, jonka suunnittelija itse aloitti."
+          "stop_manual_charging": "Oletusarvoisesti käytössä. Monet latausasemat, joissa ei ole RFID-tunnistusta tai valtuutusta, kuten Zaptec Go tai Easee, aloittavat latauksen automaattisesti, kun kytket auton. Pidä tämä asetus käytössä, jotta ChargePlan keskeyttää nämä ja käsin aloitetut latausistunnot suunniteltujen latausaikojen ulkopuolella. Poista asetus käytöstä, jos haluat pysäyttää vain ChargePlanin aloittaman latauksen. Voit aina aloittaa latauksen heti valinnalla **Boost / Lataa nyt**."
         }
       },
       "prices": {

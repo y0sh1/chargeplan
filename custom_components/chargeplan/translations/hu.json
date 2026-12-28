@@ -52,7 +52,7 @@
           "phase_mode_entity": "Opcionális select, number, switch vagy sensor entitás, amely a töltőt 1 fázisú és 3 fázisú töltés között váltja.",
           "phase_1_value": "A fázismód entitásra írt érték 1 fázisú töltéshez, jellemzően 1.",
           "phase_3_value": "A fázismód entitásra írt érték 3 fázisú töltéshez, jellemzően 3.",
-          "stop_manual_charging": "Ha be van kapcsolva, a tervező leállíthat egy olyan töltési munkamenetet, amelyet te magad indítottál; hagyd kikapcsolva, hogy csak a tervező által indított töltést állítsa le."
+          "stop_manual_charging": "Alapértelmezés szerint bekapcsolva. Sok RFID vagy engedélyezés nélküli töltő, például a Zaptec Go vagy az Easee, automatikusan elkezdi a töltést az autó csatlakoztatásakor. Hagyd bekapcsolva ezt a beállítást, hogy a ChargePlan a tervezett töltési időszakokon kívül szüneteltesse ezeket és a kézzel indított töltéseket. Kapcsold ki, ha csak a ChargePlan által indított töltést szeretnéd leállítani. Azonnali töltéshez bármikor használhatod a **Boost / Töltés most** kapcsolót."
         }
       },
       "prices": {
@@ -221,7 +221,7 @@
           "phase_mode_entity": "Opcionális select, number, switch vagy sensor entitás, amely a töltőt 1 fázisú és 3 fázisú töltés között váltja.",
           "phase_1_value": "A fázismód entitásra írt érték 1 fázisú töltéshez, jellemzően 1.",
           "phase_3_value": "A fázismód entitásra írt érték 3 fázisú töltéshez, jellemzően 3.",
-          "stop_manual_charging": "Ha be van kapcsolva, a tervező leállíthat egy olyan töltési munkamenetet, amelyet te magad indítottál; hagyd kikapcsolva, hogy csak a tervező által indított töltést állítsa le."
+          "stop_manual_charging": "Alapértelmezés szerint bekapcsolva. Sok RFID vagy engedélyezés nélküli töltő, például a Zaptec Go vagy az Easee, automatikusan elkezdi a töltést az autó csatlakoztatásakor. Hagyd bekapcsolva ezt a beállítást, hogy a ChargePlan a tervezett töltési időszakokon kívül szüneteltesse ezeket és a kézzel indított töltéseket. Kapcsold ki, ha csak a ChargePlan által indított töltést szeretnéd leállítani. Azonnali töltéshez bármikor használhatod a **Boost / Töltés most** kapcsolót."
         }
       },
       "prices": {

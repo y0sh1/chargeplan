@@ -52,7 +52,7 @@
           "phase_mode_entity": "Entità select, number, switch o sensor facoltativa che commuta il caricatore tra ricarica monofase e trifase.",
           "phase_1_value": "Valore scritto nell’entità della modalità di fase per la ricarica monofase, in genere 1.",
           "phase_3_value": "Valore scritto nell’entità della modalità di fase per la ricarica trifase, in genere 3.",
-          "stop_manual_charging": "Se attivo, il pianificatore può interrompere una sessione di ricarica avviata da te; lascialo disattivato affinché interrompa solo la ricarica avviata dal pianificatore stesso."
+          "stop_manual_charging": "Attivo per impostazione predefinita. Molti caricabatterie senza RFID o autorizzazione, come Zaptec Go o Easee, iniziano automaticamente la ricarica quando colleghi l'auto. Mantieni attiva questa opzione affinché ChargePlan metta in pausa queste sessioni e quelle avviate manualmente al di fuori delle fasce di ricarica pianificate. Disattivala per interrompere solo la ricarica avviata da ChargePlan. Puoi sempre usare **Boost / Ricarica ora** per ricaricare subito."
         }
       },
       "prices": {
@@ -221,7 +221,7 @@
           "phase_mode_entity": "Entità select, number, switch o sensor facoltativa che commuta il caricatore tra ricarica monofase e trifase.",
           "phase_1_value": "Valore scritto nell’entità della modalità di fase per la ricarica monofase, in genere 1.",
           "phase_3_value": "Valore scritto nell’entità della modalità di fase per la ricarica trifase, in genere 3.",
-          "stop_manual_charging": "Se attivo, il pianificatore può interrompere una sessione di ricarica avviata da te; lascialo disattivato affinché interrompa solo la ricarica avviata dal pianificatore stesso."
+          "stop_manual_charging": "Attivo per impostazione predefinita. Molti caricabatterie senza RFID o autorizzazione, come Zaptec Go o Easee, iniziano automaticamente la ricarica quando colleghi l'auto. Mantieni attiva questa opzione affinché ChargePlan metta in pausa queste sessioni e quelle avviate manualmente al di fuori delle fasce di ricarica pianificate. Disattivala per interrompere solo la ricarica avviata da ChargePlan. Puoi sempre usare **Boost / Ricarica ora** per ricaricare subito."
         }
       },
       "prices": {

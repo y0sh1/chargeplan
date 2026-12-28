@@ -52,7 +52,7 @@
           "phase_mode_entity": "Optional select, number, switch, or sensor that switches the charger between 1-phase and 3-phase charging.",
           "phase_1_value": "Value written to the phase mode entity for 1-phase charging, typically 1.",
           "phase_3_value": "Value written to the phase mode entity for 3-phase charging, typically 3.",
-          "stop_manual_charging": "When enabled, the planner may stop a charging session that you started yourself; leave off so it only stops charging that the planner started."
+          "stop_manual_charging": "Enabled by default. Many chargers without RFID or authorization, such as Zaptec Go or Easee, start charging automatically when you plug in. Keep this enabled so ChargePlan pauses these sessions, and sessions you started manually, outside planned charging slots. Disable it to stop only charging that ChargePlan started. You can always use **Boost / Charge now** to charge immediately."
         }
       },
       "prices": {
@@ -221,7 +221,7 @@
           "phase_mode_entity": "Optional select, number, switch, or sensor that switches the charger between 1-phase and 3-phase charging.",
           "phase_1_value": "Value written to the phase mode entity for 1-phase charging, typically 1.",
           "phase_3_value": "Value written to the phase mode entity for 3-phase charging, typically 3.",
-          "stop_manual_charging": "When enabled, the planner may stop a charging session that you started yourself; leave off so it only stops charging that the planner started."
+          "stop_manual_charging": "Enabled by default. Many chargers without RFID or authorization, such as Zaptec Go or Easee, start charging automatically when you plug in. Keep this enabled so ChargePlan pauses these sessions, and sessions you started manually, outside planned charging slots. Disable it to stop only charging that ChargePlan started. You can always use **Boost / Charge now** to charge immediately."
         }
       },
       "prices": {
