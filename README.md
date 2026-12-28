@@ -8,6 +8,16 @@
 
 Local Home Assistant control for any car, charger, calendar, and price sensor.
 
+<p align="center">
+  <a href="https://github.com/y0sh1/chargeplan/releases"><img src="https://img.shields.io/github/v/release/y0sh1/chargeplan" alt="GitHub Release"></a>
+  <a href="https://github.com/y0sh1/chargeplan/actions/workflows/validate.yml"><img src="https://github.com/y0sh1/chargeplan/actions/workflows/validate.yml/badge.svg" alt="Validate"></a>
+  <a href="https://hacs.xyz/"><img src="https://img.shields.io/badge/HACS-Custom-41BDF5.svg" alt="HACS Custom"></a>
+</p>
+
+<p align="center">
+  <a href="https://my.home-assistant.io/redirect/hacs_repository/?owner=y0sh1&amp;repository=chargeplan&amp;category=integration"><img src="https://my.home-assistant.io/badges/hacs_repository.svg" alt="Open your Home Assistant instance and open a repository inside the Home Assistant Community Store."></a>
+</p>
+
 </div>
 
 - **Calendar-driven target SoC.** Put the percentage in the event title. The event **end time** is the departure deadline.
