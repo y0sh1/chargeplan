@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+### Changed
+
+- Rewrote the non-English translations so they read naturally for Home Assistant users. Keys and placeholders are unchanged.
+
 ## 0.2.0 - 2026-12-29
 
 ### Added

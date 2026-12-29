@@ -2,112 +2,112 @@
   "config": {
     "step": {
       "user": {
-        "title": "EV ir vieta",
-        "description": "Nustatyk automobilį, akumuliatorių ir tai, kaip planuoklis aptinka, kad automobilis yra namuose ir prijungtas. Jei prijungimo jutiklis nenustatytas, planuoklis laiko, kad automobilis prijungtas, kai jis yra namuose. Išjunk automobilio įmontuotą įkrovimo laikmatį.",
+        "title": "Automobilis ir vieta",
+        "description": "Nustatyk automobilį, akumuliatorių ir tai, kaip planuoklis mato, kad automobilis yra namuose ir prijungtas. Jei prijungimo jutiklio nėra, planuoklis laiko, kad automobilis prijungtas, kai jis namuose. Išjunk automobilio įmontuotą įkrovimo grafiką.",
         "data": {
           "car_name": "Automobilio pavadinimas",
           "soc_sensor": "Įkrovos lygio jutiklis",
           "battery_capacity_kwh": "Naudingoji akumuliatoriaus talpa (kWh)",
-          "location_entity": "Vietos objektas",
+          "location_entity": "Vietos subjektas",
           "home_zone": "Namų zona",
           "connection_sensor": "Prijungimo jutiklis (nebūtina)",
-          "connected_states": "Prijungtos būsenos būsenos jutikliui",
-          "car_charge_limit_entity": "Automobilio įkrovimo ribos objektas (nebūtina)",
-          "car_charge_timer_entity": "Automobilio įkrovimo laikmačio objektas (nebūtina)"
+          "connected_states": "Būsenos, kurios reiškia prijungimą",
+          "car_charge_limit_entity": "Automobilio įkrovimo riba (nebūtina)",
+          "car_charge_timer_entity": "Automobilio įkrovimo grafikas (nebūtina)"
         },
         "data_description": {
-          "car_name": "Šio automobilio įrenginio ir objektų rodomas pavadinimas, pavyzdžiui, Polestar 2.",
-          "soc_sensor": "Jutiklis, kuris praneša automobilio akumuliatoriaus įkrovos lygį procentais, pavyzdžiui, sensor.polestar_battery.",
-          "battery_capacity_kwh": "Naudingoji akumuliatoriaus talpa, pagal kurią įvertinama likusi įkrovimo energija ir laikas, pavyzdžiui, 60 kWh.",
-          "location_entity": "Objektas device tracker arba person, pagal kurį nustatoma, ar automobilis yra namuose, pavyzdžiui, device_tracker.polestar.",
-          "home_zone": "Zona, kuri laikoma namais; planuoklis veikia tik tada, kai vietos objektas yra šioje zonoje, paprastai zone.home.",
-          "connection_sensor": "Nebūtinas dvejetainis jutiklis arba įkroviklio būsenos jutiklis, rodantis, kad automobilis prijungtas; palik tuščią, kad būtų laikoma, jog automobilis prijungtas, kai jis yra namuose.",
-          "connected_states": "Kableliais atskirtos būsenos reikšmės, reiškiančios, kad automobilis prijungtas, kai prijungimo jutiklis yra būsenos jutiklis, pavyzdžiui, connected,charging,waiting.",
-          "car_charge_limit_entity": "Nebūtinas objektas number arba sensor su automobilio paties įkrovimo riba, kad planuoklis nekrautų virš jos, pavyzdžiui, number.polestar_charge_limit.",
-          "car_charge_timer_entity": "Nebūtinas jungiklis arba dvejetainis jutiklis, kuris įjungtas, kol veikia automobilio įmontuotas įkrovimo laikmatis, kad planuoklis galėtų įspėti, jog pigūs laikotarpiai gali būti užblokuoti."
+          "car_name": "Šio automobilio įrenginio ir subjektų rodomas pavadinimas, pavyzdžiui, Polestar 2.",
+          "soc_sensor": "Jutiklis, kuris rodo automobilio akumuliatoriaus įkrovos lygį procentais, pavyzdžiui, sensor.polestar_battery.",
+          "battery_capacity_kwh": "Naudingoji akumuliatoriaus talpa, pagal kurią skaičiuojama likusi įkrovimo energija ir laikas, pavyzdžiui, 60 kWh.",
+          "location_entity": "Prietaiso sekimo priemonė arba asmuo, pagal kurį planuoklis sprendžia, ar automobilis namuose, pavyzdžiui, device_tracker.polestar.",
+          "home_zone": "Zona, kuri laikoma namais. Planuoklis veikia tik tada, kai vietos subjektas yra šioje zonoje, paprastai zone.home.",
+          "connection_sensor": "Nebūtinas dvejetainis jutiklis arba įkroviklio būsenos jutiklis, kuris rodo, kad automobilis prijungtas. Palik tuščią, kad būtų laikoma, jog automobilis prijungtas, kai jis namuose.",
+          "connected_states": "Kableliais atskirtos būsenos reikšmės, kurios reiškia, kad automobilis prijungtas, kai prijungimo jutiklis yra būsenos jutiklis, pavyzdžiui, connected,charging,waiting.",
+          "car_charge_limit_entity": "Nebūtinas number arba sensor subjektas su automobilio įkrovimo riba, kad planuoklis nekrautų virš jos, pavyzdžiui, number.polestar_charge_limit.",
+          "car_charge_timer_entity": "Nebūtinas jungiklis arba dvejetainis jutiklis, kuris įjungtas, kol veikia automobilio įmontuotas įkrovimo grafikas. Tada planuoklis gali įspėti, kad pigūs laikai gali būti užblokuoti."
         }
       },
       "charger": {
-        "title": "Įkroviklis ir fazių valdymas",
+        "title": "Įkroviklis ir fazės",
         "description": "Pasirink įkroviklio jungiklį ir nebūtiną srovės, galios bei fazių valdymą.",
         "data": {
           "charger_switch": "Įkroviklio jungiklis",
           "charger_power_sensor": "Įkroviklio galios jutiklis (nebūtina)",
-          "charger_current_entity": "Įkrovimo srovės objektas (nebūtina)",
+          "charger_current_entity": "Įkrovimo srovės subjektas (nebūtina)",
           "phases": "Fazių skaičius",
           "voltage": "Įtampa (V)",
-          "charging_efficiency": "Įkrovimo efektyvumas",
-          "phase_mode_entity": "Fazių režimo valdymo objektas (nebūtina)",
-          "phase_1_value": "1 fazės reikšmė",
-          "phase_3_value": "3 fazių reikšmė",
-          "stop_manual_charging": "Leisti planuokliui sustabdyti rankiniu būdu pradėtą įkrovimą"
+          "charging_efficiency": "Įkrovimo naudingumas",
+          "phase_mode_entity": "Fazių režimo valdymas (nebūtina)",
+          "phase_1_value": "Reikšmė 1 fazei",
+          "phase_3_value": "Reikšmė 3 fazėms",
+          "stop_manual_charging": "Leisti planuokliui stabdyti rankiniu būdu pradėtą įkrovimą"
         },
         "data_description": {
-          "charger_switch": "Jungiklis, kuris pradeda ir sustabdo įkrovimą wallbox įrenginyje, pavyzdžiui, switch.wallbox.",
-          "charger_power_sensor": "Nebūtinas jutiklis dabartinei įkroviklio galiai W arba kW, kad saulės perteklius vis tiek įskaitytų galią, kuri jau eina į automobilį, pavyzdžiui, sensor.wallbox_power.",
-          "charger_current_entity": "Nebūtinas objektas number, kuris nustato įkrovimo srovę amperais, paprastai nuo 6 A iki 16 A.",
-          "phases": "Fazių skaičius, kurį įkroviklis naudoja vertindamas įkrovimo galią ir trukmę, paprastai 3.",
-          "voltage": "Tinklo įtampa, naudojama kartu su fazėmis ir srove įkrovimo galiai įvertinti, paprastai 230 V.",
-          "charging_efficiency": "Tinklo energijos dalis, pasiekianti akumuliatorių vertinant įkrovimo laiką, paprastai 0,90.",
-          "phase_mode_entity": "Nebūtinas objektas select, number, switch arba sensor, kuris perjungia įkroviklį tarp 1 fazės ir 3 fazių įkrovimo.",
-          "phase_1_value": "Reikšmė, įrašoma į fazių režimo objektą 1 fazės įkrovimui, paprastai 1.",
-          "phase_3_value": "Reikšmė, įrašoma į fazių režimo objektą 3 fazių įkrovimui, paprastai 3.",
-          "stop_manual_charging": "Pagal numatytuosius nustatymus įjungta. Daugelis įkroviklių be RFID ar autorizacijos, pavyzdžiui, Zaptec Go arba Easee, prijungus automobilį automatiškai pradeda įkrauti. Palik šią parinktį įjungtą, kad ChargePlan pristabdytų šiuos ir rankiniu būdu pradėtus įkrovimo seansus ne suplanuotu įkrovimo metu. Išjunk ją, kad būtų stabdomas tik ChargePlan pradėtas įkrovimas. Norėdamas iš karto įkrauti, visada gali naudoti **Boost / Įkrauti dabar**."
+          "charger_switch": "Jungiklis, kuriuo planuoklis pradeda ir stabdo įkrovimą įkroviklyje, pavyzdžiui, switch.wallbox.",
+          "charger_power_sensor": "Nebūtinas jutiklis dabartinei įkroviklio galiai W arba kW. Taip saulės perteklius įskaito ir galią, kuri jau eina į automobilį, pavyzdžiui, sensor.wallbox_power.",
+          "charger_current_entity": "Nebūtinas number subjektas, kuris nustato įkrovimo srovę amperais, paprastai nuo 6 A iki 16 A.",
+          "phases": "Fazių skaičius, pagal kurį planuoklis skaičiuoja įkrovimo galią ir trukmę, paprastai 3.",
+          "voltage": "Tinklo įtampa, kuri kartu su fazėmis ir srove naudojama įkrovimo galiai skaičiuoti, paprastai 230 V.",
+          "charging_efficiency": "Tinklo energijos dalis, kuri pasiekia akumuliatorių, skaičiuojant įkrovimo laiką, paprastai 0,90.",
+          "phase_mode_entity": "Nebūtinas select, number, switch arba sensor subjektas, kuris perjungia įkroviklį tarp 1 fazės ir 3 fazių įkrovimo.",
+          "phase_1_value": "Reikšmė, įrašoma į fazių režimą 1 fazės įkrovimui, paprastai 1.",
+          "phase_3_value": "Reikšmė, įrašoma į fazių režimą 3 fazių įkrovimui, paprastai 3.",
+          "stop_manual_charging": "Įjungta pagal numatymą. Daugelis įkroviklių be RFID ar leidimo, pavyzdžiui, Zaptec Go arba Easee, pradeda krauti iškart prijungus automobilį. Palik tai įjungta, kad ChargePlan pristabdytų šiuos ir rankiniu būdu pradėtus seansus ne suplanuotu įkrovimo metu. Išjunk, jei planuoklis turi stabdyti tik ChargePlan pradėtą įkrovimą. Su **Įkrauti dabar** visada gali krauti iškart."
         }
       },
       "prices": {
         "title": "Dinaminės kainos",
-        "description": "Pasirink kainų jutiklį ir adapterį. Bendrojo adapterio laukai naudojami, kai pasirinktas bendrasis adapteris.",
+        "description": "Pasirink kainų jutiklį ir tai, kaip kainos nuskaitomos. Bendrojo adapterio laukai galioja tik pasirinkus šį adapterį.",
         "data": {
           "price_sensor": "Kainų jutiklis",
           "price_adapter": "Kainų adapteris",
           "generic_attribute": "Bendrojo atributo pavadinimas",
-          "generic_start_field": "Bendrasis pradžios laukas",
-          "generic_end_field": "Bendrasis pabaigos laukas",
-          "generic_price_field": "Bendrasis kainos laukas",
-          "generic_price_multiplier": "Bendrasis kainos daugiklis",
-          "negative_price_cap_soc": "Įkrovos lygio riba esant neigiamai kainai (%)",
-          "failsafe_safety_window_hours": "Fail-safe saugos langas trūkstant kainų (valandos)",
-          "boost_target_soc": "Boost tikslinis įkrovos lygis (nebūtina)"
+          "generic_start_field": "Pradžios laiko laukas",
+          "generic_end_field": "Pabaigos laiko laukas",
+          "generic_price_field": "Kainos laukas",
+          "generic_price_multiplier": "Daugiklis bendrosioms kainoms",
+          "negative_price_cap_soc": "Aukščiausias įkrovos lygis esant neigiamai kainai (%)",
+          "failsafe_safety_window_hours": "Atsarginis įkrovimas, kai trūksta kainų (valandos)",
+          "boost_target_soc": "Tikslinis įkrovos lygis kraunant dabar (nebūtina)"
         },
         "data_description": {
-          "price_sensor": "Jutiklis, teikiantis dinamines elektros kainas, pavyzdžiui, sensor.zonneplan_current_quarter_hourly_electricity_tariff.",
-          "price_adapter": "Kainų jutiklio formato analizatorius: automatinis, Zonneplan, Tibber, Nord Pool arba bendrasis.",
-          "generic_attribute": "Atributas, kuriame yra kainų sąrašas, kai pasirinktas bendrasis adapteris, pavyzdžiui, forecast.",
-          "generic_start_field": "Lauko pavadinimas kiekvieno bendrojo kainos įrašo laikotarpio pradžiai, pavyzdžiui, start.",
-          "generic_end_field": "Lauko pavadinimas kiekvieno bendrojo kainos įrašo laikotarpio pabaigai, pavyzdžiui, end.",
-          "generic_price_field": "Lauko pavadinimas kiekvieno bendrojo kainos įrašo kainos reikšmei, pavyzdžiui, price.",
-          "generic_price_multiplier": "Koeficientas, taikomas bendrosioms kainoms, kad jos būtų paverstos eurais už kWh, paprastai 1,0 arba 0,01.",
-          "negative_price_cap_soc": "Aukščiausias įkrovos lygis, kurį automobilis gali pasiekti, kai kraunama tik todėl, kad kaina yra nulis arba neigiama, paprastai 100 %.",
+          "price_sensor": "Jutiklis su dinaminėmis elektros kainomis, pavyzdžiui, sensor.zonneplan_current_quarter_hourly_electricity_tariff.",
+          "price_adapter": "Būdas nuskaityti kainų jutiklio formatą: automatiškai, Zonneplan, Tibber, Nord Pool arba bendrai.",
+          "generic_attribute": "Atributas su kainų sąrašu, kai pasirinktas bendrasis adapteris, pavyzdžiui, forecast.",
+          "generic_start_field": "Lauko pavadinimas pradžios laikui kiekviename bendrajame kainos įraše, pavyzdžiui, start.",
+          "generic_end_field": "Lauko pavadinimas pabaigos laikui kiekviename bendrajame kainos įraše, pavyzdžiui, end.",
+          "generic_price_field": "Lauko pavadinimas kainai kiekviename bendrajame kainos įraše, pavyzdžiui, price.",
+          "generic_price_multiplier": "Koeficientas bendrosioms kainoms perskaičiuoti į eurus už kWh, paprastai 1,0 arba 0,01.",
+          "negative_price_cap_soc": "Aukščiausias įkrovos lygis, kurį automobilis gali pasiekti, kai krauna tik todėl, kad kaina yra nulis arba neigiama, paprastai 100 %.",
           "failsafe_safety_window_hours": "Jei kainų trūksta taip arti termino, planuoklis krauna iškart, paprastai 6 valandas.",
-          "boost_target_soc": "Nebūtinas įkrovos lygis, kuriam esant boost įkrovimas sustoja; palik tuščią, kad būtų naudojamas kalendoriaus tikslas, automobilio riba arba 100 %."
+          "boost_target_soc": "Nebūtinas įkrovos lygis, kuriame įkrovimas dabar baigiasi. Palik tuščią, kad būtų naudojamas kalendoriaus tikslas, automobilio riba arba 100 %."
         }
       },
       "calendar": {
         "title": "Kalendorius ir numatytosios reikšmės",
-        "description": "Įvykio pabaigos laikas yra įkrovimo tikslo terminas. Visos dienos įvykiai naudoja nustatytą termino laiką.",
+        "description": "Įvykio pabaigos laikas yra terminas, iki kurio automobilis turi būti įkrautas. Visos dienos įvykiai naudoja nustatytą laiką.",
         "data": {
-          "calendar_entity": "Kalendoriaus objektas",
+          "calendar_entity": "Kalendoriaus subjektas",
           "calendar_keyword": "Raktažodžio filtras (nebūtina)",
           "lookahead_days": "Dienos į priekį",
-          "all_day_deadline_time": "Visos dienos įvykio termino laikas",
-          "fallback_behavior": "Atsarginis veiksmas, kai nėra įvykio",
-          "fallback_min_soc": "Atsarginis minimalus įkrovos lygis (%)",
-          "calendar_refresh_minutes": "Kalendoriaus atnaujinimo intervalas (minutės)"
+          "all_day_deadline_time": "Termino laikas visos dienos įvykiams",
+          "fallback_behavior": "Ką daryti, kai nėra įvykio",
+          "fallback_min_soc": "Mažiausias įkrovos lygis be įvykio (%)",
+          "calendar_refresh_minutes": "Kalendoriaus atnaujinimas (minutės)"
         },
         "data_description": {
-          "calendar_entity": "Kalendorius, kuriame yra įkrovimo tikslo įvykiai, pavyzdžiui, calendar.ev_charging.",
-          "calendar_keyword": "Nebūtinas tekstas, kuris turi būti įvykio santraukoje, kad šis automobilis ignoruotų kitus įvykius, pavyzdžiui, EV arba Auto A.",
+          "calendar_entity": "Kalendorius su įkrovimo tikslo įvykiais, pavyzdžiui, calendar.ev_charging.",
+          "calendar_keyword": "Nebūtinas tekstas, kuris turi būti įvykio pavadinime, kad šis automobilis nepaisytų kitų įvykių, pavyzdžiui, EV arba Automobilis A.",
           "lookahead_days": "Kiek dienų į priekį planuoklis ieško kito tinkamo kalendoriaus įvykio, paprastai 7.",
-          "all_day_deadline_time": "Vietinis laikas, naudojamas kaip įkrovimo terminas visos dienos įvykiams, paprastai 08:00:00.",
+          "all_day_deadline_time": "Vietinis laikas, kuris yra įkrovimo terminas visos dienos įvykiams, paprastai 08:00:00.",
           "fallback_behavior": "Ką planuoklis daro, kai nėra artėjančio kalendoriaus įvykio: idle, minimum_soc arba negative_price_only.",
-          "fallback_min_soc": "Minimalus įkrovos lygis, kurį automobilis išlaiko, kai nėra kalendoriaus įvykio ir atsarginis veiksmas yra minimum_soc, paprastai 50 %.",
+          "fallback_min_soc": "Mažiausias įkrovos lygis, kurį automobilis palaiko, kai nėra kalendoriaus įvykio ir veikimas yra minimum_soc, paprastai 50 %.",
           "calendar_refresh_minutes": "Kaip dažnai planuoklis iš naujo įkelia kalendoriaus įvykius, paprastai 15 minučių."
         }
       },
       "solar": {
         "title": "Saulės perteklius",
-        "description": "Saulės įkrovimas įjungiamas pasirinktinai ir lieka išjungtas, kol įjungsi saulės pertekliaus jungiklį. Nurodyk ženklintą grynosios galios jutiklį arba atskirus importo ir eksporto jutiklius.",
+        "description": "Įkrovimas iš saulės pertekliaus išjungtas, kol įjungsi saulės pertekliaus jungiklį. Nurodyk grynosios galios jutiklį su ženklu arba atskirus importo ir eksporto jutiklius.",
         "data": {
           "p1_net_power_sensor": "P1 grynosios galios jutiklis (nebūtina)",
           "p1_import_power_sensor": "P1 importo galios jutiklis (nebūtina)",
@@ -115,134 +115,134 @@
           "pv_power_sensor": "PV inverterio galios jutiklis (nebūtina)",
           "solar_start_threshold_w": "Pradžios slenkstis (W)",
           "solar_stop_threshold_w": "Sustabdymo slenkstis (W)",
-          "solar_min_on_seconds": "Minimali įjungimo trukmė (sekundės)",
-          "solar_min_off_seconds": "Minimali išjungimo trukmė (sekundės)",
-          "solar_smoothing_samples": "Pertekliaus glodinimo pavyzdžiai",
-          "phase_switch_cooldown_seconds": "Fazių perjungimo laukimo laikas (sekundės)"
+          "solar_min_on_seconds": "Mažiausias įjungimo laikas (sekundės)",
+          "solar_min_off_seconds": "Mažiausias išjungimo laikas (sekundės)",
+          "solar_smoothing_samples": "Matavimai pertekliui išlyginti",
+          "phase_switch_cooldown_seconds": "Laukimas keičiant fazes (sekundės)"
         },
         "data_description": {
-          "p1_net_power_sensor": "Nebūtinas ženklintas P1 grynosios galios jutiklis, teigiamas importuojant ir neigiamas eksportuojant, pavyzdžiui, sensor.p1_net_power.",
-          "p1_import_power_sensor": "Nebūtinas P1 importo galios jutiklis, naudojamas kartu su eksporto jutikliu, kai grynosios galios jutiklis nenustatytas.",
-          "p1_export_power_sensor": "Nebūtinas P1 eksporto galios jutiklis, naudojamas kartu su importo jutikliu, kai grynosios galios jutiklis nenustatytas.",
-          "pv_power_sensor": "Nebūtinas PV inverterio galios jutiklis, ribojantis saulės perteklių; unavailable arba unknown laikoma 0 W, o tai naktį įprasta.",
-          "solar_start_threshold_w": "Perteklius, kuris turi būti prieinamas prieš pradedant saulės įkrovimą, paprastai 1400 W.",
-          "solar_stop_threshold_w": "Perteklius, žemiau kurio saulės įkrovimas sustoja, paprastai 1200 W, ir ši reikšmė turi likti žemiau pradžios slenksčio.",
-          "solar_min_on_seconds": "Minimalus laikas, kurį saulės įkrovimas lieka įjungtas po pradžios, paprastai 60 sekundžių.",
-          "solar_min_off_seconds": "Minimalus laikas, kurį saulės įkrovimas lieka išjungtas po sustabdymo, paprastai 60 sekundžių.",
-          "solar_smoothing_samples": "Naujausių pertekliaus pavyzdžių skaičius, kurių vidurkis skaičiuojamas mirgėjimui sumažinti, paprastai 3.",
-          "phase_switch_cooldown_seconds": "Minimalus laukimas tarp perjungimo iš 1 fazės į 3 fazių įkrovimą arba atgal, paprastai 300 sekundžių."
+          "p1_net_power_sensor": "Nebūtinas P1 grynosios galios jutiklis su ženklu: teigiamas importuojant, neigiamas eksportuojant, pavyzdžiui, sensor.p1_net_power.",
+          "p1_import_power_sensor": "Nebūtinas P1 importo galios jutiklis kartu su eksporto jutikliu, kai nėra grynosios galios jutiklio.",
+          "p1_export_power_sensor": "Nebūtinas P1 eksporto galios jutiklis kartu su importo jutikliu, kai nėra grynosios galios jutiklio.",
+          "pv_power_sensor": "Nebūtinas PV inverterio galios jutiklis, kuris riboja saulės perteklių. Nepasiekiama arba nežinoma laikoma 0 W, o tai naktį įprasta.",
+          "solar_start_threshold_w": "Perteklius, kuris turi būti, prieš pradedant įkrovimą iš saulės, paprastai 1400 W.",
+          "solar_stop_threshold_w": "Perteklius, žemiau kurio įkrovimas iš saulės sustoja, paprastai 1200 W. Ši reikšmė turi likti mažesnė už pradžios slenkstį.",
+          "solar_min_on_seconds": "Mažiausias laikas, kurį įkrovimas iš saulės lieka įjungtas po pradžios, paprastai 60 sekundžių.",
+          "solar_min_off_seconds": "Mažiausias laikas, kurį įkrovimas iš saulės lieka išjungtas po sustabdymo, paprastai 60 sekundžių.",
+          "solar_smoothing_samples": "Naujausių pertekliaus matavimų skaičius, kuris vidurkinamas, kad įkrovimas nuolat neįsijungtų ir neišsijungtų, paprastai 3.",
+          "phase_switch_cooldown_seconds": "Mažiausias laukimas perjungiant iš 1 fazės į 3 fazių įkrovimą arba atgal, paprastai 300 sekundžių."
         }
       },
       "preconditioning": {
-        "title": "Išankstinis paruošimas",
-        "description": "Nebūtinas salono išankstinis paruošimas prieš kalendoriaus įvykio pabaigos laiką.",
+        "title": "Salono paruošimas",
+        "description": "Nebūtinas salono šildymas arba vėsinimas prieš kalendoriaus įvykio pabaigos laiką.",
         "data": {
-          "precondition_entity": "Išankstinio paruošimo objektas (nebūtina)",
-          "precondition_lead_minutes": "Išankstinis laikas prieš įvykio pabaigą (minutės)",
+          "precondition_entity": "Salono paruošimo subjektas (nebūtina)",
+          "precondition_lead_minutes": "Laikas prieš įvykio pabaigą (minutės)",
           "precondition_hvac_mode": "Klimato režimas",
-          "precondition_keyword": "Išankstinio paruošimo raktažodis (nebūtina)"
+          "precondition_keyword": "Salono paruošimo raktažodis (nebūtina)"
         },
         "data_description": {
-          "precondition_entity": "Nebūtinas jungiklis, objektas climate arba button, naudojamas salonui šildyti arba vėsinti prieš išvykimą.",
-          "precondition_lead_minutes": "Kiek minučių prieš kalendoriaus įvykio pabaigos laiką gali prasidėti išankstinis paruošimas, paprastai 20.",
-          "precondition_hvac_mode": "Kaip ChargePlan paleidžia climate objektą. turn_on naudoja climate.turn_on. Kitos reikšmės nustato tą HVAC režimą, jei objektas jį palaiko.",
-          "precondition_keyword": "Nebūtinas papildomas raktažodis, kuris turi atitikti kalendoriaus įvykį prieš pradedant išankstinį paruošimą, pavyzdžiui, Preheat."
+          "precondition_entity": "Nebūtinas jungiklis, termostatas arba mygtukas salonui pašildyti arba atvėsinti prieš išvykimą.",
+          "precondition_lead_minutes": "Kiek minučių prieš kalendoriaus įvykio pabaigos laiką gali prasidėti salono paruošimas, paprastai 20.",
+          "precondition_hvac_mode": "Kaip ChargePlan paleidžia termostatą. turn_on naudoja climate.turn_on. Kitos reikšmės nustato tą HVAC režimą, jei termostatas jį palaiko.",
+          "precondition_keyword": "Nebūtinas papildomas raktažodis, kuris turi atitikti kalendoriaus įvykį prieš pradedant salono paruošimą, pavyzdžiui, Preheat."
         }
       },
       "top_off": {
         "title": "Atidėtas papildymas",
         "data": {
           "top_off_hold_soc": "Laikymo lygis (%)",
-          "top_off_min_lead_minutes": "Minimalus papildymo pradžios laikas (minutės)",
-          "top_off_taper_start_soc": "Taper pradžios SoC (%)",
-          "top_off_taper_power_factor": "Taper galios koeficientas",
+          "top_off_min_lead_minutes": "Mažiausias laikas papildymui (minutės)",
+          "top_off_taper_start_soc": "Lėtesnio įkrovimo pradžia (%)",
+          "top_off_taper_power_factor": "Galios koeficientas lėtesnio įkrovimo metu",
           "top_off_ready_before_minutes": "Paruošta prieš išvykimą (minutės)"
         },
         "data_description": {
-          "top_off_hold_soc": "Įkrovos lygis, kurį ChargePlan pasiekia pirmiausia, kai atidėtas papildymas įjungtas ir kalendoriaus tikslas yra aukštesnis, paprastai 80 %.",
-          "top_off_min_lead_minutes": "Vėliausia papildymo lango pradžia prieš įvykio pabaigą, paprastai 45. Langas prasideda anksčiau, jei likusiam įkrovimui reikia daugiau laiko.",
-          "top_off_taper_start_soc": "Įkrovos lygis, virš kurio manoma, kad įkrovimas sulėtėja akumuliatoriaus viršuje, paprastai 90 %.",
-          "top_off_taper_power_factor": "Visos įkrovimo galios dalis virš taper pradžios vertinant papildymo ir fail-safe laiką, paprastai 0,5.",
-          "top_off_ready_before_minutes": "Kiek minučių prieš įvykio pabaigą papildymas turi būti baigtas. Pradžia yra terminas minus ši atsarga minus įvertintas įkrovimo laikas su taper, ir niekada vėliau nei minimalus pradžios laikas. Numatyta 30, intervalas 0-120."
+          "top_off_hold_soc": "Įkrovos lygis, kurį ChargePlan pasiekia pirmiausia, kai atidėtas papildymas įjungtas ir kalendoriaus tikslas aukštesnis, paprastai 80 %.",
+          "top_off_min_lead_minutes": "Vėliausia papildymo lango pradžia prieš kalendoriaus įvykio pabaigą, paprastai 45. Langas prasideda anksčiau, jei likusiam įkrovimui reikia daugiau laiko.",
+          "top_off_taper_start_soc": "Įkrovos lygis, virš kurio laikoma, kad įkrovimas sulėtėja beveik pilname akumuliatoriuje, paprastai 90 %.",
+          "top_off_taper_power_factor": "Visos įkrovimo galios dalis virš lėtesnio įkrovimo pradžios, naudojama papildymo ir atsarginio įkrovimo laikui skaičiuoti, paprastai 0,5.",
+          "top_off_ready_before_minutes": "Kiek minučių prieš kalendoriaus įvykio pabaigą papildymas turi būti baigtas. Pradžia yra terminas minus ši atsarga minus įvertintas įkrovimo laikas su lėtesniu įkrovimu, ir niekada vėliau nei mažiausias laikas papildymui. Numatyta 30, intervalas 0-120."
         },
-        "description": "Pasirenkama akumuliatoriaus priežiūra: pirmiausia įkrauti tik iki laikymo lygio, tada papildyti prieš pat išvykimą."
+        "description": "Nebūtina akumuliatoriaus priežiūra: pirmiausia krauk tik iki laikymo lygio, o papildyk prieš pat išvykimą."
       }
     },
     "error": {
-      "entity_not_found": "Pasirinktas objektas neegzistuoja.",
-      "invalid_domain": "Pasirinkto objekto domenas neteisingas.",
-      "entity_required": "Šis objektas yra privalomas.",
-      "already_configured": "Šis automobilio ir įkroviklio derinys jau sukonfigūruotas."
+      "entity_not_found": "Pasirinkto subjekto nėra.",
+      "invalid_domain": "Pasirinkto subjekto domenas netinkamas.",
+      "entity_required": "Šis subjektas privalomas.",
+      "already_configured": "Šis automobilio ir įkroviklio derinys jau nustatytas."
     },
     "abort": {
-      "already_configured": "Šis automobilio ir įkroviklio derinys jau sukonfigūruotas."
+      "already_configured": "Šis automobilio ir įkroviklio derinys jau nustatytas."
     }
   },
   "options": {
     "step": {
       "init": {
         "title": "ChargePlan parinktys",
-        "description": "Pasirink nustatymų grupę, kurią nori keisti.",
+        "description": "Pasirink, kurią nustatymų grupę nori keisti.",
         "menu_options": {
-          "user": "EV ir vieta",
-          "charger": "Įkroviklis ir fazių valdymas",
+          "user": "Automobilis ir vieta",
+          "charger": "Įkroviklis ir fazės",
           "prices": "Dinaminės kainos",
           "calendar": "Kalendorius ir numatytosios reikšmės",
           "solar": "Saulės perteklius",
-          "preconditioning": "Išankstinis paruošimas",
+          "preconditioning": "Salono paruošimas",
           "top_off": "Atidėtas papildymas"
         }
       },
       "user": {
-        "title": "EV ir vieta",
+        "title": "Automobilis ir vieta",
         "data": {
           "car_name": "Automobilio pavadinimas",
           "soc_sensor": "Įkrovos lygio jutiklis",
           "battery_capacity_kwh": "Naudingoji akumuliatoriaus talpa (kWh)",
-          "location_entity": "Vietos objektas",
+          "location_entity": "Vietos subjektas",
           "home_zone": "Namų zona",
           "connection_sensor": "Prijungimo jutiklis (nebūtina)",
-          "connected_states": "Prijungtos būsenos būsenos jutikliui",
-          "car_charge_limit_entity": "Automobilio įkrovimo ribos objektas (nebūtina)",
-          "car_charge_timer_entity": "Automobilio įkrovimo laikmačio objektas (nebūtina)"
+          "connected_states": "Būsenos, kurios reiškia prijungimą",
+          "car_charge_limit_entity": "Automobilio įkrovimo riba (nebūtina)",
+          "car_charge_timer_entity": "Automobilio įkrovimo grafikas (nebūtina)"
         },
         "data_description": {
-          "car_name": "Šio automobilio įrenginio ir objektų rodomas pavadinimas, pavyzdžiui, Polestar 2.",
-          "soc_sensor": "Jutiklis, kuris praneša automobilio akumuliatoriaus įkrovos lygį procentais, pavyzdžiui, sensor.polestar_battery.",
-          "battery_capacity_kwh": "Naudingoji akumuliatoriaus talpa, pagal kurią įvertinama likusi įkrovimo energija ir laikas, pavyzdžiui, 60 kWh.",
-          "location_entity": "Objektas device tracker arba person, pagal kurį nustatoma, ar automobilis yra namuose, pavyzdžiui, device_tracker.polestar.",
-          "home_zone": "Zona, kuri laikoma namais; planuoklis veikia tik tada, kai vietos objektas yra šioje zonoje, paprastai zone.home.",
-          "connection_sensor": "Nebūtinas dvejetainis jutiklis arba įkroviklio būsenos jutiklis, rodantis, kad automobilis prijungtas; palik tuščią, kad būtų laikoma, jog automobilis prijungtas, kai jis yra namuose.",
-          "connected_states": "Kableliais atskirtos būsenos reikšmės, reiškiančios, kad automobilis prijungtas, kai prijungimo jutiklis yra būsenos jutiklis, pavyzdžiui, connected,charging,waiting.",
-          "car_charge_limit_entity": "Nebūtinas objektas number arba sensor su automobilio paties įkrovimo riba, kad planuoklis nekrautų virš jos, pavyzdžiui, number.polestar_charge_limit.",
-          "car_charge_timer_entity": "Nebūtinas jungiklis arba dvejetainis jutiklis, kuris įjungtas, kol veikia automobilio įmontuotas įkrovimo laikmatis, kad planuoklis galėtų įspėti, jog pigūs laikotarpiai gali būti užblokuoti."
+          "car_name": "Šio automobilio įrenginio ir subjektų rodomas pavadinimas, pavyzdžiui, Polestar 2.",
+          "soc_sensor": "Jutiklis, kuris rodo automobilio akumuliatoriaus įkrovos lygį procentais, pavyzdžiui, sensor.polestar_battery.",
+          "battery_capacity_kwh": "Naudingoji akumuliatoriaus talpa, pagal kurią skaičiuojama likusi įkrovimo energija ir laikas, pavyzdžiui, 60 kWh.",
+          "location_entity": "Prietaiso sekimo priemonė arba asmuo, pagal kurį planuoklis sprendžia, ar automobilis namuose, pavyzdžiui, device_tracker.polestar.",
+          "home_zone": "Zona, kuri laikoma namais. Planuoklis veikia tik tada, kai vietos subjektas yra šioje zonoje, paprastai zone.home.",
+          "connection_sensor": "Nebūtinas dvejetainis jutiklis arba įkroviklio būsenos jutiklis, kuris rodo, kad automobilis prijungtas. Palik tuščią, kad būtų laikoma, jog automobilis prijungtas, kai jis namuose.",
+          "connected_states": "Kableliais atskirtos būsenos reikšmės, kurios reiškia, kad automobilis prijungtas, kai prijungimo jutiklis yra būsenos jutiklis, pavyzdžiui, connected,charging,waiting.",
+          "car_charge_limit_entity": "Nebūtinas number arba sensor subjektas su automobilio įkrovimo riba, kad planuoklis nekrautų virš jos, pavyzdžiui, number.polestar_charge_limit.",
+          "car_charge_timer_entity": "Nebūtinas jungiklis arba dvejetainis jutiklis, kuris įjungtas, kol veikia automobilio įmontuotas įkrovimo grafikas. Tada planuoklis gali įspėti, kad pigūs laikai gali būti užblokuoti."
         }
       },
       "charger": {
-        "title": "Įkroviklis ir fazių valdymas",
+        "title": "Įkroviklis ir fazės",
         "data": {
           "charger_switch": "Įkroviklio jungiklis",
           "charger_power_sensor": "Įkroviklio galios jutiklis (nebūtina)",
-          "charger_current_entity": "Įkrovimo srovės objektas (nebūtina)",
+          "charger_current_entity": "Įkrovimo srovės subjektas (nebūtina)",
           "phases": "Fazių skaičius",
           "voltage": "Įtampa (V)",
-          "charging_efficiency": "Įkrovimo efektyvumas",
-          "phase_mode_entity": "Fazių režimo valdymo objektas (nebūtina)",
-          "phase_1_value": "1 fazės reikšmė",
-          "phase_3_value": "3 fazių reikšmė",
-          "stop_manual_charging": "Leisti planuokliui sustabdyti rankiniu būdu pradėtą įkrovimą"
+          "charging_efficiency": "Įkrovimo naudingumas",
+          "phase_mode_entity": "Fazių režimo valdymas (nebūtina)",
+          "phase_1_value": "Reikšmė 1 fazei",
+          "phase_3_value": "Reikšmė 3 fazėms",
+          "stop_manual_charging": "Leisti planuokliui stabdyti rankiniu būdu pradėtą įkrovimą"
         },
         "data_description": {
-          "charger_switch": "Jungiklis, kuris pradeda ir sustabdo įkrovimą wallbox įrenginyje, pavyzdžiui, switch.wallbox.",
-          "charger_power_sensor": "Nebūtinas jutiklis dabartinei įkroviklio galiai W arba kW, kad saulės perteklius vis tiek įskaitytų galią, kuri jau eina į automobilį, pavyzdžiui, sensor.wallbox_power.",
-          "charger_current_entity": "Nebūtinas objektas number, kuris nustato įkrovimo srovę amperais, paprastai nuo 6 A iki 16 A.",
-          "phases": "Fazių skaičius, kurį įkroviklis naudoja vertindamas įkrovimo galią ir trukmę, paprastai 3.",
-          "voltage": "Tinklo įtampa, naudojama kartu su fazėmis ir srove įkrovimo galiai įvertinti, paprastai 230 V.",
-          "charging_efficiency": "Tinklo energijos dalis, pasiekianti akumuliatorių vertinant įkrovimo laiką, paprastai 0,90.",
-          "phase_mode_entity": "Nebūtinas objektas select, number, switch arba sensor, kuris perjungia įkroviklį tarp 1 fazės ir 3 fazių įkrovimo.",
-          "phase_1_value": "Reikšmė, įrašoma į fazių režimo objektą 1 fazės įkrovimui, paprastai 1.",
-          "phase_3_value": "Reikšmė, įrašoma į fazių režimo objektą 3 fazių įkrovimui, paprastai 3.",
-          "stop_manual_charging": "Pagal numatytuosius nustatymus įjungta. Daugelis įkroviklių be RFID ar autorizacijos, pavyzdžiui, Zaptec Go arba Easee, prijungus automobilį automatiškai pradeda įkrauti. Palik šią parinktį įjungtą, kad ChargePlan pristabdytų šiuos ir rankiniu būdu pradėtus įkrovimo seansus ne suplanuotu įkrovimo metu. Išjunk ją, kad būtų stabdomas tik ChargePlan pradėtas įkrovimas. Norėdamas iš karto įkrauti, visada gali naudoti **Boost / Įkrauti dabar**."
+          "charger_switch": "Jungiklis, kuriuo planuoklis pradeda ir stabdo įkrovimą įkroviklyje, pavyzdžiui, switch.wallbox.",
+          "charger_power_sensor": "Nebūtinas jutiklis dabartinei įkroviklio galiai W arba kW. Taip saulės perteklius įskaito ir galią, kuri jau eina į automobilį, pavyzdžiui, sensor.wallbox_power.",
+          "charger_current_entity": "Nebūtinas number subjektas, kuris nustato įkrovimo srovę amperais, paprastai nuo 6 A iki 16 A.",
+          "phases": "Fazių skaičius, pagal kurį planuoklis skaičiuoja įkrovimo galią ir trukmę, paprastai 3.",
+          "voltage": "Tinklo įtampa, kuri kartu su fazėmis ir srove naudojama įkrovimo galiai skaičiuoti, paprastai 230 V.",
+          "charging_efficiency": "Tinklo energijos dalis, kuri pasiekia akumuliatorių, skaičiuojant įkrovimo laiką, paprastai 0,90.",
+          "phase_mode_entity": "Nebūtinas select, number, switch arba sensor subjektas, kuris perjungia įkroviklį tarp 1 fazės ir 3 fazių įkrovimo.",
+          "phase_1_value": "Reikšmė, įrašoma į fazių režimą 1 fazės įkrovimui, paprastai 1.",
+          "phase_3_value": "Reikšmė, įrašoma į fazių režimą 3 fazių įkrovimui, paprastai 3.",
+          "stop_manual_charging": "Įjungta pagal numatymą. Daugelis įkroviklių be RFID ar leidimo, pavyzdžiui, Zaptec Go arba Easee, pradeda krauti iškart prijungus automobilį. Palik tai įjungta, kad ChargePlan pristabdytų šiuos ir rankiniu būdu pradėtus seansus ne suplanuotu įkrovimo metu. Išjunk, jei planuoklis turi stabdyti tik ChargePlan pradėtą įkrovimą. Su **Įkrauti dabar** visada gali krauti iškart."
         }
       },
       "prices": {
@@ -251,45 +251,45 @@
           "price_sensor": "Kainų jutiklis",
           "price_adapter": "Kainų adapteris",
           "generic_attribute": "Bendrojo atributo pavadinimas",
-          "generic_start_field": "Bendrasis pradžios laukas",
-          "generic_end_field": "Bendrasis pabaigos laukas",
-          "generic_price_field": "Bendrasis kainos laukas",
-          "generic_price_multiplier": "Bendrasis kainos daugiklis",
-          "negative_price_cap_soc": "Įkrovos lygio riba esant neigiamai kainai (%)",
-          "failsafe_safety_window_hours": "Fail-safe saugos langas trūkstant kainų (valandos)",
-          "boost_target_soc": "Boost tikslinis įkrovos lygis (nebūtina)"
+          "generic_start_field": "Pradžios laiko laukas",
+          "generic_end_field": "Pabaigos laiko laukas",
+          "generic_price_field": "Kainos laukas",
+          "generic_price_multiplier": "Daugiklis bendrosioms kainoms",
+          "negative_price_cap_soc": "Aukščiausias įkrovos lygis esant neigiamai kainai (%)",
+          "failsafe_safety_window_hours": "Atsarginis įkrovimas, kai trūksta kainų (valandos)",
+          "boost_target_soc": "Tikslinis įkrovos lygis kraunant dabar (nebūtina)"
         },
         "data_description": {
-          "price_sensor": "Jutiklis, teikiantis dinamines elektros kainas, pavyzdžiui, sensor.zonneplan_current_quarter_hourly_electricity_tariff.",
-          "price_adapter": "Kainų jutiklio formato analizatorius: automatinis, Zonneplan, Tibber, Nord Pool arba bendrasis.",
-          "generic_attribute": "Atributas, kuriame yra kainų sąrašas, kai pasirinktas bendrasis adapteris, pavyzdžiui, forecast.",
-          "generic_start_field": "Lauko pavadinimas kiekvieno bendrojo kainos įrašo laikotarpio pradžiai, pavyzdžiui, start.",
-          "generic_end_field": "Lauko pavadinimas kiekvieno bendrojo kainos įrašo laikotarpio pabaigai, pavyzdžiui, end.",
-          "generic_price_field": "Lauko pavadinimas kiekvieno bendrojo kainos įrašo kainos reikšmei, pavyzdžiui, price.",
-          "generic_price_multiplier": "Koeficientas, taikomas bendrosioms kainoms, kad jos būtų paverstos eurais už kWh, paprastai 1,0 arba 0,01.",
-          "negative_price_cap_soc": "Aukščiausias įkrovos lygis, kurį automobilis gali pasiekti, kai kraunama tik todėl, kad kaina yra nulis arba neigiama, paprastai 100 %.",
+          "price_sensor": "Jutiklis su dinaminėmis elektros kainomis, pavyzdžiui, sensor.zonneplan_current_quarter_hourly_electricity_tariff.",
+          "price_adapter": "Būdas nuskaityti kainų jutiklio formatą: automatiškai, Zonneplan, Tibber, Nord Pool arba bendrai.",
+          "generic_attribute": "Atributas su kainų sąrašu, kai pasirinktas bendrasis adapteris, pavyzdžiui, forecast.",
+          "generic_start_field": "Lauko pavadinimas pradžios laikui kiekviename bendrajame kainos įraše, pavyzdžiui, start.",
+          "generic_end_field": "Lauko pavadinimas pabaigos laikui kiekviename bendrajame kainos įraše, pavyzdžiui, end.",
+          "generic_price_field": "Lauko pavadinimas kainai kiekviename bendrajame kainos įraše, pavyzdžiui, price.",
+          "generic_price_multiplier": "Koeficientas bendrosioms kainoms perskaičiuoti į eurus už kWh, paprastai 1,0 arba 0,01.",
+          "negative_price_cap_soc": "Aukščiausias įkrovos lygis, kurį automobilis gali pasiekti, kai krauna tik todėl, kad kaina yra nulis arba neigiama, paprastai 100 %.",
           "failsafe_safety_window_hours": "Jei kainų trūksta taip arti termino, planuoklis krauna iškart, paprastai 6 valandas.",
-          "boost_target_soc": "Nebūtinas įkrovos lygis, kuriam esant boost įkrovimas sustoja; palik tuščią, kad būtų naudojamas kalendoriaus tikslas, automobilio riba arba 100 %."
+          "boost_target_soc": "Nebūtinas įkrovos lygis, kuriame įkrovimas dabar baigiasi. Palik tuščią, kad būtų naudojamas kalendoriaus tikslas, automobilio riba arba 100 %."
         }
       },
       "calendar": {
         "title": "Kalendorius ir numatytosios reikšmės",
         "data": {
-          "calendar_entity": "Kalendoriaus objektas",
+          "calendar_entity": "Kalendoriaus subjektas",
           "calendar_keyword": "Raktažodžio filtras (nebūtina)",
           "lookahead_days": "Dienos į priekį",
-          "all_day_deadline_time": "Visos dienos įvykio termino laikas",
-          "fallback_behavior": "Atsarginis veiksmas, kai nėra įvykio",
-          "fallback_min_soc": "Atsarginis minimalus įkrovos lygis (%)",
-          "calendar_refresh_minutes": "Kalendoriaus atnaujinimo intervalas (minutės)"
+          "all_day_deadline_time": "Termino laikas visos dienos įvykiams",
+          "fallback_behavior": "Ką daryti, kai nėra įvykio",
+          "fallback_min_soc": "Mažiausias įkrovos lygis be įvykio (%)",
+          "calendar_refresh_minutes": "Kalendoriaus atnaujinimas (minutės)"
         },
         "data_description": {
-          "calendar_entity": "Kalendorius, kuriame yra įkrovimo tikslo įvykiai, pavyzdžiui, calendar.ev_charging.",
-          "calendar_keyword": "Nebūtinas tekstas, kuris turi būti įvykio santraukoje, kad šis automobilis ignoruotų kitus įvykius, pavyzdžiui, EV arba Auto A.",
+          "calendar_entity": "Kalendorius su įkrovimo tikslo įvykiais, pavyzdžiui, calendar.ev_charging.",
+          "calendar_keyword": "Nebūtinas tekstas, kuris turi būti įvykio pavadinime, kad šis automobilis nepaisytų kitų įvykių, pavyzdžiui, EV arba Automobilis A.",
           "lookahead_days": "Kiek dienų į priekį planuoklis ieško kito tinkamo kalendoriaus įvykio, paprastai 7.",
-          "all_day_deadline_time": "Vietinis laikas, naudojamas kaip įkrovimo terminas visos dienos įvykiams, paprastai 08:00:00.",
+          "all_day_deadline_time": "Vietinis laikas, kuris yra įkrovimo terminas visos dienos įvykiams, paprastai 08:00:00.",
           "fallback_behavior": "Ką planuoklis daro, kai nėra artėjančio kalendoriaus įvykio: idle, minimum_soc arba negative_price_only.",
-          "fallback_min_soc": "Minimalus įkrovos lygis, kurį automobilis išlaiko, kai nėra kalendoriaus įvykio ir atsarginis veiksmas yra minimum_soc, paprastai 50 %.",
+          "fallback_min_soc": "Mažiausias įkrovos lygis, kurį automobilis palaiko, kai nėra kalendoriaus įvykio ir veikimas yra minimum_soc, paprastai 50 %.",
           "calendar_refresh_minutes": "Kaip dažnai planuoklis iš naujo įkelia kalendoriaus įvykius, paprastai 15 minučių."
         }
       },
@@ -302,62 +302,62 @@
           "pv_power_sensor": "PV inverterio galios jutiklis (nebūtina)",
           "solar_start_threshold_w": "Pradžios slenkstis (W)",
           "solar_stop_threshold_w": "Sustabdymo slenkstis (W)",
-          "solar_min_on_seconds": "Minimali įjungimo trukmė (sekundės)",
-          "solar_min_off_seconds": "Minimali išjungimo trukmė (sekundės)",
-          "solar_smoothing_samples": "Pertekliaus glodinimo pavyzdžiai",
-          "phase_switch_cooldown_seconds": "Fazių perjungimo laukimo laikas (sekundės)"
+          "solar_min_on_seconds": "Mažiausias įjungimo laikas (sekundės)",
+          "solar_min_off_seconds": "Mažiausias išjungimo laikas (sekundės)",
+          "solar_smoothing_samples": "Matavimai pertekliui išlyginti",
+          "phase_switch_cooldown_seconds": "Laukimas keičiant fazes (sekundės)"
         },
         "data_description": {
-          "p1_net_power_sensor": "Nebūtinas ženklintas P1 grynosios galios jutiklis, teigiamas importuojant ir neigiamas eksportuojant, pavyzdžiui, sensor.p1_net_power.",
-          "p1_import_power_sensor": "Nebūtinas P1 importo galios jutiklis, naudojamas kartu su eksporto jutikliu, kai grynosios galios jutiklis nenustatytas.",
-          "p1_export_power_sensor": "Nebūtinas P1 eksporto galios jutiklis, naudojamas kartu su importo jutikliu, kai grynosios galios jutiklis nenustatytas.",
-          "pv_power_sensor": "Nebūtinas PV inverterio galios jutiklis, ribojantis saulės perteklių; unavailable arba unknown laikoma 0 W, o tai naktį įprasta.",
-          "solar_start_threshold_w": "Perteklius, kuris turi būti prieinamas prieš pradedant saulės įkrovimą, paprastai 1400 W.",
-          "solar_stop_threshold_w": "Perteklius, žemiau kurio saulės įkrovimas sustoja, paprastai 1200 W, ir ši reikšmė turi likti žemiau pradžios slenksčio.",
-          "solar_min_on_seconds": "Minimalus laikas, kurį saulės įkrovimas lieka įjungtas po pradžios, paprastai 60 sekundžių.",
-          "solar_min_off_seconds": "Minimalus laikas, kurį saulės įkrovimas lieka išjungtas po sustabdymo, paprastai 60 sekundžių.",
-          "solar_smoothing_samples": "Naujausių pertekliaus pavyzdžių skaičius, kurių vidurkis skaičiuojamas mirgėjimui sumažinti, paprastai 3.",
-          "phase_switch_cooldown_seconds": "Minimalus laukimas tarp perjungimo iš 1 fazės į 3 fazių įkrovimą arba atgal, paprastai 300 sekundžių."
+          "p1_net_power_sensor": "Nebūtinas P1 grynosios galios jutiklis su ženklu: teigiamas importuojant, neigiamas eksportuojant, pavyzdžiui, sensor.p1_net_power.",
+          "p1_import_power_sensor": "Nebūtinas P1 importo galios jutiklis kartu su eksporto jutikliu, kai nėra grynosios galios jutiklio.",
+          "p1_export_power_sensor": "Nebūtinas P1 eksporto galios jutiklis kartu su importo jutikliu, kai nėra grynosios galios jutiklio.",
+          "pv_power_sensor": "Nebūtinas PV inverterio galios jutiklis, kuris riboja saulės perteklių. Nepasiekiama arba nežinoma laikoma 0 W, o tai naktį įprasta.",
+          "solar_start_threshold_w": "Perteklius, kuris turi būti, prieš pradedant įkrovimą iš saulės, paprastai 1400 W.",
+          "solar_stop_threshold_w": "Perteklius, žemiau kurio įkrovimas iš saulės sustoja, paprastai 1200 W. Ši reikšmė turi likti mažesnė už pradžios slenkstį.",
+          "solar_min_on_seconds": "Mažiausias laikas, kurį įkrovimas iš saulės lieka įjungtas po pradžios, paprastai 60 sekundžių.",
+          "solar_min_off_seconds": "Mažiausias laikas, kurį įkrovimas iš saulės lieka išjungtas po sustabdymo, paprastai 60 sekundžių.",
+          "solar_smoothing_samples": "Naujausių pertekliaus matavimų skaičius, kuris vidurkinamas, kad įkrovimas nuolat neįsijungtų ir neišsijungtų, paprastai 3.",
+          "phase_switch_cooldown_seconds": "Mažiausias laukimas perjungiant iš 1 fazės į 3 fazių įkrovimą arba atgal, paprastai 300 sekundžių."
         }
       },
       "preconditioning": {
-        "title": "Išankstinis paruošimas",
+        "title": "Salono paruošimas",
         "data": {
-          "precondition_entity": "Išankstinio paruošimo objektas (nebūtina)",
-          "precondition_lead_minutes": "Išankstinis laikas prieš įvykio pabaigą (minutės)",
+          "precondition_entity": "Salono paruošimo subjektas (nebūtina)",
+          "precondition_lead_minutes": "Laikas prieš įvykio pabaigą (minutės)",
           "precondition_hvac_mode": "Klimato režimas",
-          "precondition_keyword": "Išankstinio paruošimo raktažodis (nebūtina)"
+          "precondition_keyword": "Salono paruošimo raktažodis (nebūtina)"
         },
         "data_description": {
-          "precondition_entity": "Nebūtinas jungiklis, objektas climate arba button, naudojamas salonui šildyti arba vėsinti prieš išvykimą.",
-          "precondition_lead_minutes": "Kiek minučių prieš kalendoriaus įvykio pabaigos laiką gali prasidėti išankstinis paruošimas, paprastai 20.",
-          "precondition_hvac_mode": "Kaip ChargePlan paleidžia climate objektą. turn_on naudoja climate.turn_on. Kitos reikšmės nustato tą HVAC režimą, jei objektas jį palaiko.",
-          "precondition_keyword": "Nebūtinas papildomas raktažodis, kuris turi atitikti kalendoriaus įvykį prieš pradedant išankstinį paruošimą, pavyzdžiui, Preheat."
+          "precondition_entity": "Nebūtinas jungiklis, termostatas arba mygtukas salonui pašildyti arba atvėsinti prieš išvykimą.",
+          "precondition_lead_minutes": "Kiek minučių prieš kalendoriaus įvykio pabaigos laiką gali prasidėti salono paruošimas, paprastai 20.",
+          "precondition_hvac_mode": "Kaip ChargePlan paleidžia termostatą. turn_on naudoja climate.turn_on. Kitos reikšmės nustato tą HVAC režimą, jei termostatas jį palaiko.",
+          "precondition_keyword": "Nebūtinas papildomas raktažodis, kuris turi atitikti kalendoriaus įvykį prieš pradedant salono paruošimą, pavyzdžiui, Preheat."
         }
       },
       "top_off": {
         "title": "Atidėtas papildymas",
         "data": {
           "top_off_hold_soc": "Laikymo lygis (%)",
-          "top_off_min_lead_minutes": "Minimalus papildymo pradžios laikas (minutės)",
-          "top_off_taper_start_soc": "Taper pradžios SoC (%)",
-          "top_off_taper_power_factor": "Taper galios koeficientas",
+          "top_off_min_lead_minutes": "Mažiausias laikas papildymui (minutės)",
+          "top_off_taper_start_soc": "Lėtesnio įkrovimo pradžia (%)",
+          "top_off_taper_power_factor": "Galios koeficientas lėtesnio įkrovimo metu",
           "top_off_ready_before_minutes": "Paruošta prieš išvykimą (minutės)"
         },
         "data_description": {
-          "top_off_hold_soc": "Įkrovos lygis, kurį ChargePlan pasiekia pirmiausia, kai atidėtas papildymas įjungtas ir kalendoriaus tikslas yra aukštesnis, paprastai 80 %.",
-          "top_off_min_lead_minutes": "Vėliausia papildymo lango pradžia prieš įvykio pabaigą, paprastai 45. Langas prasideda anksčiau, jei likusiam įkrovimui reikia daugiau laiko.",
-          "top_off_taper_start_soc": "Įkrovos lygis, virš kurio manoma, kad įkrovimas sulėtėja akumuliatoriaus viršuje, paprastai 90 %.",
-          "top_off_taper_power_factor": "Visos įkrovimo galios dalis virš taper pradžios vertinant papildymo ir fail-safe laiką, paprastai 0,5.",
-          "top_off_ready_before_minutes": "Kiek minučių prieš įvykio pabaigą papildymas turi būti baigtas. Pradžia yra terminas minus ši atsarga minus įvertintas įkrovimo laikas su taper, ir niekada vėliau nei minimalus pradžios laikas. Numatyta 30, intervalas 0-120."
+          "top_off_hold_soc": "Įkrovos lygis, kurį ChargePlan pasiekia pirmiausia, kai atidėtas papildymas įjungtas ir kalendoriaus tikslas aukštesnis, paprastai 80 %.",
+          "top_off_min_lead_minutes": "Vėliausia papildymo lango pradžia prieš kalendoriaus įvykio pabaigą, paprastai 45. Langas prasideda anksčiau, jei likusiam įkrovimui reikia daugiau laiko.",
+          "top_off_taper_start_soc": "Įkrovos lygis, virš kurio laikoma, kad įkrovimas sulėtėja beveik pilname akumuliatoriuje, paprastai 90 %.",
+          "top_off_taper_power_factor": "Visos įkrovimo galios dalis virš lėtesnio įkrovimo pradžios, naudojama papildymo ir atsarginio įkrovimo laikui skaičiuoti, paprastai 0,5.",
+          "top_off_ready_before_minutes": "Kiek minučių prieš kalendoriaus įvykio pabaigą papildymas turi būti baigtas. Pradžia yra terminas minus ši atsarga minus įvertintas įkrovimo laikas su lėtesniu įkrovimu, ir niekada vėliau nei mažiausias laikas papildymui. Numatyta 30, intervalas 0-120."
         }
       }
     },
     "error": {
-      "entity_not_found": "Pasirinktas objektas neegzistuoja.",
-      "invalid_domain": "Pasirinkto objekto domenas neteisingas.",
-      "entity_required": "Šis objektas yra privalomas.",
-      "already_configured": "Šis automobilio ir įkroviklio derinys jau sukonfigūruotas."
+      "entity_not_found": "Pasirinkto subjekto nėra.",
+      "invalid_domain": "Pasirinkto subjekto domenas netinkamas.",
+      "entity_required": "Šis subjektas privalomas.",
+      "already_configured": "Šis automobilio ir įkroviklio derinys jau nustatytas."
     }
   },
   "entity": {
@@ -366,22 +366,22 @@
         "name": "Planuoklis įjungtas"
       },
       "solar_surplus_enabled": {
-        "name": "Saulės perteklius įjungtas"
+        "name": "Įkrovimas iš saulės pertekliaus įjungtas"
       },
       "negative_price_enabled": {
         "name": "Įkrovimas esant neigiamai kainai įjungtas"
       },
       "auto_raise_charge_limit": {
-        "name": "Automatinis automobilio įkrovimo ribos didinimas įjungtas"
+        "name": "Automatiškai kelti automobilio įkrovimo ribą"
       },
       "preconditioning_enabled": {
-        "name": "Išankstinis paruošimas įjungtas"
+        "name": "Salono paruošimas įjungtas"
       },
       "delayed_top_off_enabled": {
         "name": "Atidėtas papildymas įjungtas"
       },
       "boost": {
-        "name": "Boost / Įkrauti dabar"
+        "name": "Įkrauti dabar"
       }
     },
     "sensor": {
@@ -390,15 +390,15 @@
         "state": {
           "idle": "Laukia",
           "away": "Išvykęs",
-          "unplugged": "Atjungtas",
-          "dynamic_planned": "Dinamiškai suplanuota",
+          "unplugged": "Neprijungtas",
+          "dynamic_planned": "Suplanuota pagal kainą",
           "solar_surplus": "Saulės perteklius",
           "negative_price": "Neigiama kaina",
           "target_reached": "Tikslas pasiektas",
-          "charger_conflict": "Įkroviklio konfliktas",
-          "boost": "Boost",
-          "failsafe": "Fail-safe",
-          "preconditioning": "Išankstinis paruošimas",
+          "charger_conflict": "Konfliktas su įkrovikliu",
+          "boost": "Įkrauti dabar",
+          "failsafe": "Atsarginis įkrovimas",
+          "preconditioning": "Salono paruošimas",
           "holding": "Laikymas",
           "top_off": "Papildymas"
         }
@@ -413,15 +413,15 @@
         "name": "Suplanuotas grafikas"
       },
       "estimated_session_cost": {
-        "name": "Numatoma seanso kaina"
+        "name": "Numatoma įkrovimo kaina"
       },
       "available_solar_surplus": {
-        "name": "Prieinamas saulės perteklius"
+        "name": "Turimas saulės perteklius"
       }
     },
     "binary_sensor": {
       "charge_limit_warning": {
-        "name": "Įkrovimo ribos įspėjimas"
+        "name": "Įspėjimas dėl įkrovimo ribos"
       },
       "car_home_and_plugged_in": {
         "name": "Automobilis namuose ir prijungtas"
@@ -432,13 +432,13 @@
     },
     "number": {
       "fallback_min_soc": {
-        "name": "Atsarginis minimalus įkrovos lygis"
+        "name": "Mažiausias įkrovos lygis be įvykio"
       },
       "max_charging_current": {
         "name": "Didžiausia įkrovimo srovė"
       },
       "boost_target_soc": {
-        "name": "Boost tikslinis įkrovos lygis"
+        "name": "Tikslinis įkrovos lygis kraunant dabar"
       }
     },
     "button": {
@@ -449,19 +449,19 @@
   },
   "issues": {
     "delayed_top_off_available": {
-      "title": "Atidėtas papildymas galimas įrenginiui {name}",
+      "title": "Atidėtas papildymas galimas: {name}",
       "fix_flow": {
         "step": {
           "init": {
             "title": "Atidėtas papildymas",
-            "description": "ChargePlan pirmiausia gali įkrauti iki žemesnio lygio ir aukštesnį kalendoriaus tikslą užbaigti prieš pat išvykimą. Įjunkite dabar, nustatykite laikymo lygį arba nepaisykite šio pranešimo ir sukonfigūruokite vėliau parinktyse.",
+            "description": "ChargePlan pirmiausia gali įkrauti iki žemesnio įkrovos lygio ir užbaigti aukštesnį kalendoriaus tikslą prieš pat išvykimą. Įjunk tai dabar, nustatyk laikymo lygį arba nepaisyk šio pranešimo ir nustatyk vėliau parinktyse.",
             "data": {
               "enable_delayed_top_off": "Įjungti atidėtą papildymą",
               "top_off_hold_soc": "Laikymo lygis (%)"
             },
             "data_description": {
-              "enable_delayed_top_off": "Įjunkite šio automobilio jungiklį Atidėtas papildymas įjungtas.",
-              "top_off_hold_soc": "Įkrovos lygis, kurį ChargePlan pasiekia pirmiausia, kai kalendoriaus tikslas yra aukštesnis, paprastai 80 %."
+              "enable_delayed_top_off": "Įjunk šio automobilio jungiklį Atidėtas papildymas įjungtas.",
+              "top_off_hold_soc": "Įkrovos lygis, kurį ChargePlan pasiekia pirmiausia, kai kalendoriaus tikslas aukštesnis, paprastai 80 %."
             }
           }
         }

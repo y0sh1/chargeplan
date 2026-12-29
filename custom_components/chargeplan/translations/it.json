@@ -2,180 +2,180 @@
   "config": {
     "step": {
       "user": {
-        "title": "Veicolo elettrico e posizione",
-        "description": "Configura il veicolo, la batteria e il modo in cui il pianificatore rileva che l’auto è a casa e collegata. Se non è impostato un sensore di connessione, il pianificatore presume che l’auto sia collegata quando è a casa. Disattiva il timer di ricarica integrato del veicolo.",
+        "title": "Auto e posizione",
+        "description": "Indica l'auto, la batteria e come il pianificatore capisce che l'auto è a casa e collegata. Senza un sensore di collegamento, il pianificatore dà per scontato che l'auto sia collegata quando è a casa. Disattiva il temporizzatore di ricarica integrato dell'auto.",
         "data": {
-          "car_name": "Nome del veicolo",
-          "soc_sensor": "Sensore dello stato di carica",
+          "car_name": "Nome dell'auto",
+          "soc_sensor": "Sensore del livello di carica",
           "battery_capacity_kwh": "Capacità utile della batteria (kWh)",
           "location_entity": "Entità di posizione",
           "home_zone": "Zona casa",
-          "connection_sensor": "Sensore di connessione (facoltativo)",
-          "connected_states": "Stati connessi per un sensore di stato",
-          "car_charge_limit_entity": "Entità del limite di carica del veicolo (facoltativo)",
-          "car_charge_timer_entity": "Entità del timer di ricarica del veicolo (facoltativo)"
+          "connection_sensor": "Sensore di collegamento (facoltativo)",
+          "connected_states": "Stati che indicano il collegamento",
+          "car_charge_limit_entity": "Limite di carica dell'auto (facoltativo)",
+          "car_charge_timer_entity": "Temporizzatore di ricarica dell'auto (facoltativo)"
         },
         "data_description": {
-          "car_name": "Nome visualizzato del dispositivo e delle entità di questo veicolo, ad esempio Polestar 2.",
-          "soc_sensor": "Sensore che riporta lo stato di carica della batteria del veicolo in percentuale, ad esempio sensor.polestar_battery.",
-          "battery_capacity_kwh": "Capacità utile della batteria usata per stimare l’energia e il tempo di ricarica rimanenti, ad esempio 60 kWh.",
-          "location_entity": "Entità device tracker o person usata per stabilire se il veicolo è a casa, ad esempio device_tracker.polestar.",
-          "home_zone": "Zona considerata casa; il pianificatore agisce solo quando l’entità di posizione si trova in questa zona, in genere zone.home.",
-          "connection_sensor": "Sensore binario o sensore di stato del caricatore facoltativo che indica che il veicolo è collegato; lascia vuoto per presumere che il veicolo sia connesso quando è a casa.",
-          "connected_states": "Valori di stato separati da virgola che indicano che il veicolo è connesso quando il sensore di connessione è un sensore di stato, ad esempio connected,charging,waiting.",
-          "car_charge_limit_entity": "Entità number o sensor facoltativa con il limite di carica proprio del veicolo, così il pianificatore non carica oltre, ad esempio number.polestar_charge_limit.",
-          "car_charge_timer_entity": "Interruttore o sensore binario facoltativo attivo mentre il timer di ricarica integrato del veicolo è in funzione, così il pianificatore può avvisare che le fasce economiche potrebbero essere bloccate."
+          "car_name": "Nome visualizzato del dispositivo e delle entità di questa auto, ad esempio Polestar 2.",
+          "soc_sensor": "Sensore che indica il livello di carica della batteria in percentuale, ad esempio sensor.polestar_battery.",
+          "battery_capacity_kwh": "Capacità utile della batteria per stimare l'energia e il tempo di ricarica rimanenti, ad esempio 60 kWh.",
+          "location_entity": "Localizzatore di dispositivo o persona con cui il pianificatore decide se l'auto è a casa, ad esempio device_tracker.polestar.",
+          "home_zone": "Zona che conta come casa. Il pianificatore agisce solo se l'entità di posizione è in questa zona, di solito zone.home.",
+          "connection_sensor": "Sensore binario o sensore di stato della colonnina facoltativo che indica che l'auto è collegata. Lascialo vuoto per dare per scontato che l'auto sia collegata quando è a casa.",
+          "connected_states": "Valori di stato separati da virgole che indicano che l'auto è collegata quando il sensore di collegamento è un sensore di stato, ad esempio connected,charging,waiting.",
+          "car_charge_limit_entity": "Entità number o sensor facoltativa con il limite di carica dell'auto, così il pianificatore non carica oltre, ad esempio number.polestar_charge_limit.",
+          "car_charge_timer_entity": "Interruttore o sensore binario facoltativo acceso mentre è attivo il temporizzatore di ricarica dell'auto. Così il pianificatore può avvisare che le ore economiche potrebbero essere bloccate."
         }
       },
       "charger": {
-        "title": "Caricatore e controllo delle fasi",
-        "description": "Seleziona l’interruttore del caricatore e i controlli facoltativi di corrente, potenza e fasi.",
+        "title": "Colonnina e fasi",
+        "description": "Scegli l'interruttore della colonnina e i controlli facoltativi di corrente, potenza e fasi.",
         "data": {
-          "charger_switch": "Interruttore del caricatore",
-          "charger_power_sensor": "Sensore di potenza del caricatore (facoltativo)",
+          "charger_switch": "Interruttore della colonnina",
+          "charger_power_sensor": "Sensore di potenza della colonnina (facoltativo)",
           "charger_current_entity": "Entità della corrente di ricarica (facoltativo)",
           "phases": "Numero di fasi",
           "voltage": "Tensione (V)",
-          "charging_efficiency": "Efficienza di ricarica",
-          "phase_mode_entity": "Entità di controllo della modalità di fase (facoltativo)",
-          "phase_1_value": "Valore monofase",
-          "phase_3_value": "Valore trifase",
-          "stop_manual_charging": "Consenti al pianificatore di interrompere una ricarica avviata manualmente"
+          "charging_efficiency": "Rendimento di ricarica",
+          "phase_mode_entity": "Controllo della modalità di fase (facoltativo)",
+          "phase_1_value": "Valore per 1 fase",
+          "phase_3_value": "Valore per 3 fasi",
+          "stop_manual_charging": "Consenti al pianificatore di interrompere una ricarica avviata a mano"
         },
         "data_description": {
-          "charger_switch": "Interruttore che avvia e interrompe la ricarica sulla wallbox, ad esempio switch.wallbox.",
-          "charger_power_sensor": "Sensore facoltativo della potenza attuale del caricatore in W o kW, così il surplus solare tiene conto anche della potenza già inviata al veicolo, ad esempio sensor.wallbox_power.",
-          "charger_current_entity": "Entità number facoltativa che imposta la corrente di ricarica in ampere, in genere tra 6 A e 16 A.",
-          "phases": "Numero di fasi usate dal caricatore per stimare potenza e durata della ricarica, in genere 3.",
-          "voltage": "Tensione di rete usata insieme a fasi e corrente per stimare la potenza di ricarica, in genere 230 V.",
-          "charging_efficiency": "Frazione dell’energia di rete che raggiunge la batteria nella stima del tempo di ricarica, in genere 0,90.",
-          "phase_mode_entity": "Entità select, number, switch o sensor facoltativa che commuta il caricatore tra ricarica monofase e trifase.",
-          "phase_1_value": "Valore scritto nell’entità della modalità di fase per la ricarica monofase, in genere 1.",
-          "phase_3_value": "Valore scritto nell’entità della modalità di fase per la ricarica trifase, in genere 3.",
-          "stop_manual_charging": "Attivo per impostazione predefinita. Molti caricabatterie senza RFID o autorizzazione, come Zaptec Go o Easee, iniziano automaticamente la ricarica quando colleghi l'auto. Mantieni attiva questa opzione affinché ChargePlan metta in pausa queste sessioni e quelle avviate manualmente al di fuori delle fasce di ricarica pianificate. Disattivala per interrompere solo la ricarica avviata da ChargePlan. Puoi sempre usare **Boost / Ricarica ora** per ricaricare subito."
+          "charger_switch": "Interruttore con cui il pianificatore avvia e interrompe la ricarica sulla colonnina, ad esempio switch.wallbox.",
+          "charger_power_sensor": "Sensore facoltativo della potenza attuale della colonnina in W o kW. Così l'eccedenza solare conta anche la potenza che sta già andando all'auto, ad esempio sensor.wallbox_power.",
+          "charger_current_entity": "Entità number facoltativa che imposta la corrente di ricarica in ampere, di solito tra 6 A e 16 A.",
+          "phases": "Numero di fasi usato per stimare potenza e durata della ricarica, di solito 3.",
+          "voltage": "Tensione di rete usata insieme a fasi e corrente per stimare la potenza di ricarica, di solito 230 V.",
+          "charging_efficiency": "Parte dell'energia di rete che arriva alla batteria, usata per stimare il tempo di ricarica, di solito 0,90.",
+          "phase_mode_entity": "Entità select, number, switch o sensor facoltativa che passa la colonnina dalla ricarica monofase a quella trifase.",
+          "phase_1_value": "Valore scritto nella modalità di fase per la ricarica monofase, di solito 1.",
+          "phase_3_value": "Valore scritto nella modalità di fase per la ricarica trifase, di solito 3.",
+          "stop_manual_charging": "Attivo per impostazione predefinita. Molte colonnine senza RFID né autorizzazione, come Zaptec Go o Easee, iniziano a ricaricare appena colleghi l'auto. Lascialo attivo così ChargePlan mette in pausa queste sessioni, e quelle avviate a mano, fuori dalle ore previste. Disattivalo se il pianificatore deve interrompere solo la ricarica avviata da ChargePlan. Puoi sempre usare **Ricarica ora** per ricaricare subito."
         }
       },
       "prices": {
         "title": "Prezzi dinamici",
-        "description": "Seleziona il sensore dei prezzi e l’adattatore. I campi dell’adattatore generico si usano quando è selezionato quell’adattatore.",
+        "description": "Scegli il sensore dei prezzi e come leggerli. I campi dell'adattatore generico si usano solo se scegli quell'adattatore.",
         "data": {
           "price_sensor": "Sensore dei prezzi",
           "price_adapter": "Adattatore dei prezzi",
-          "generic_attribute": "Nome attributo generico",
-          "generic_start_field": "Campo di inizio generico",
-          "generic_end_field": "Campo di fine generico",
-          "generic_price_field": "Campo prezzo generico",
-          "generic_price_multiplier": "Moltiplicatore di prezzo generico",
-          "negative_price_cap_soc": "Tetto dello stato di carica a prezzo negativo (%)",
-          "failsafe_safety_window_hours": "Finestra di sicurezza fail-safe per prezzi mancanti (ore)",
-          "boost_target_soc": "Stato di carica obiettivo del boost (facoltativo)"
+          "generic_attribute": "Nome dell'attributo generico",
+          "generic_start_field": "Campo di inizio",
+          "generic_end_field": "Campo di fine",
+          "generic_price_field": "Campo del prezzo",
+          "generic_price_multiplier": "Moltiplicatore dei prezzi generici",
+          "negative_price_cap_soc": "Livello di carica massimo a prezzo negativo (%)",
+          "failsafe_safety_window_hours": "Ricarica di emergenza se mancano i prezzi (ore)",
+          "boost_target_soc": "Livello di carica obiettivo per ricarica ora (facoltativo)"
         },
         "data_description": {
-          "price_sensor": "Sensore che fornisce i prezzi dinamici dell’elettricità, ad esempio sensor.zonneplan_current_quarter_hourly_electricity_tariff.",
-          "price_adapter": "Parser del formato del sensore dei prezzi: automatico, Zonneplan, Tibber, Nord Pool o generico.",
-          "generic_attribute": "Attributo che contiene l’elenco dei prezzi quando è selezionato l’adattatore generico, ad esempio forecast.",
-          "generic_start_field": "Nome del campo dell’ora di inizio di ogni voce di prezzo generica, ad esempio start.",
-          "generic_end_field": "Nome del campo dell’ora di fine di ogni voce di prezzo generica, ad esempio end.",
-          "generic_price_field": "Nome del campo del valore di prezzo di ogni voce di prezzo generica, ad esempio price.",
-          "generic_price_multiplier": "Fattore applicato ai prezzi generici per convertirli in euro per kWh, in genere 1,0 o 0,01.",
-          "negative_price_cap_soc": "Stato di carica massimo che il veicolo può raggiungere quando ricarica solo perché il prezzo è zero o negativo, in genere 100%.",
-          "failsafe_safety_window_hours": "Se i prezzi mancano così vicino alla scadenza, il pianificatore ricarica subito, in genere 6 ore.",
-          "boost_target_soc": "Stato di carica facoltativo al quale si interrompe la ricarica boost; lascia vuoto per usare l’obiettivo del calendario, il limite del veicolo o il 100%."
+          "price_sensor": "Sensore con i prezzi dinamici dell'elettricità, ad esempio sensor.zonneplan_current_quarter_hourly_electricity_tariff.",
+          "price_adapter": "Modo di leggere il formato del sensore dei prezzi: automatico, Zonneplan, Tibber, Nord Pool o generico.",
+          "generic_attribute": "Attributo con l'elenco dei prezzi quando è scelto l'adattatore generico, ad esempio forecast.",
+          "generic_start_field": "Nome del campo di inizio in ogni prezzo generico, ad esempio start.",
+          "generic_end_field": "Nome del campo di fine in ogni prezzo generico, ad esempio end.",
+          "generic_price_field": "Nome del campo del prezzo in ogni prezzo generico, ad esempio price.",
+          "generic_price_multiplier": "Fattore per convertire i prezzi generici in euro per kWh, di solito 1,0 o 0,01.",
+          "negative_price_cap_soc": "Livello di carica più alto che l'auto può raggiungere quando ricarica solo perché il prezzo è zero o negativo, di solito 100%.",
+          "failsafe_safety_window_hours": "Se i prezzi mancano così vicino alla scadenza, il pianificatore ricarica subito, di solito 6 ore.",
+          "boost_target_soc": "Livello di carica facoltativo a cui si ferma la ricarica ora. Lascialo vuoto per usare l'obiettivo del calendario, il limite dell'auto o il 100%."
         }
       },
       "calendar": {
         "title": "Calendario e valori predefiniti",
-        "description": "L’ora di fine dell’evento è la scadenza dell’obiettivo di ricarica. Gli eventi di tutto il giorno usano l’ora di scadenza configurata.",
+        "description": "L'ora di fine dell'evento è la scadenza entro cui l'auto deve essere carica. Gli eventi di tutto il giorno usano l'ora impostata.",
         "data": {
           "calendar_entity": "Entità calendario",
           "calendar_keyword": "Filtro per parola chiave (facoltativo)",
           "lookahead_days": "Giorni di anticipo",
-          "all_day_deadline_time": "Ora di scadenza per eventi di tutto il giorno",
-          "fallback_behavior": "Ripiego quando non esiste alcun evento",
-          "fallback_min_soc": "Stato di carica minimo di ripiego (%)",
-          "calendar_refresh_minutes": "Intervallo di aggiornamento del calendario (minuti)"
+          "all_day_deadline_time": "Ora di scadenza degli eventi di tutto il giorno",
+          "fallback_behavior": "Cosa fare se non c'è un evento",
+          "fallback_min_soc": "Livello di carica minimo senza evento (%)",
+          "calendar_refresh_minutes": "Aggiornamento del calendario (minuti)"
         },
         "data_description": {
-          "calendar_entity": "Calendario che contiene gli eventi obiettivo di ricarica, ad esempio calendar.ev_charging.",
-          "calendar_keyword": "Testo facoltativo che deve comparire nel riepilogo dell’evento affinché questo veicolo ignori gli altri eventi, ad esempio EV o Auto A.",
-          "lookahead_days": "Quanti giorni in anticipo il pianificatore cerca il prossimo evento di calendario corrispondente, in genere 7.",
-          "all_day_deadline_time": "Ora locale usata come scadenza di ricarica per gli eventi di tutto il giorno, in genere 08:00:00.",
-          "fallback_behavior": "Cosa fa il pianificatore quando non esiste un evento di calendario imminente: idle, minimum_soc o negative_price_only.",
-          "fallback_min_soc": "Stato di carica minimo che il veicolo mantiene quando non c’è un evento di calendario e il comportamento di ripiego è minimum_soc, in genere 50%.",
-          "calendar_refresh_minutes": "Con quale frequenza il pianificatore ricarica gli eventi del calendario, in genere 15 minuti."
+          "calendar_entity": "Calendario con gli eventi dell'obiettivo di ricarica, ad esempio calendar.ev_charging.",
+          "calendar_keyword": "Testo facoltativo che deve comparire nel titolo dell'evento, così questa auto ignora gli altri, ad esempio EV o Auto A.",
+          "lookahead_days": "Quanti giorni in avanti il pianificatore cerca il prossimo evento corrispondente, di solito 7.",
+          "all_day_deadline_time": "Ora locale usata come scadenza di ricarica per gli eventi di tutto il giorno, di solito 08:00:00.",
+          "fallback_behavior": "Cosa fa il pianificatore se non c'è un evento imminente: idle, minimum_soc o negative_price_only.",
+          "fallback_min_soc": "Livello di carica minimo che l'auto mantiene se non c'è un evento e il comportamento è minimum_soc, di solito 50%.",
+          "calendar_refresh_minutes": "Ogni quanto il pianificatore ricarica gli eventi del calendario, di solito 15 minuti."
         }
       },
       "solar": {
-        "title": "Surplus solare",
-        "description": "La ricarica solare è facoltativa e resta disattivata finché non abiliti l’interruttore del surplus solare. Indica un sensore di potenza netta con segno, oppure sensori di importazione ed esportazione separati.",
+        "title": "Eccedenza solare",
+        "description": "La ricarica con eccedenza solare resta spenta finché non attivi l'interruttore dell'eccedenza solare. Indica un sensore di potenza netta con segno, oppure sensori separati di prelievo e immissione.",
         "data": {
           "p1_net_power_sensor": "Sensore di potenza netta P1 (facoltativo)",
-          "p1_import_power_sensor": "Sensore di potenza di importazione P1 (facoltativo)",
-          "p1_export_power_sensor": "Sensore di potenza di esportazione P1 (facoltativo)",
-          "pv_power_sensor": "Sensore di potenza dell’inverter FV (facoltativo)",
+          "p1_import_power_sensor": "Sensore di potenza prelevata P1 (facoltativo)",
+          "p1_export_power_sensor": "Sensore di potenza immessa P1 (facoltativo)",
+          "pv_power_sensor": "Sensore di potenza dell'inverter PV (facoltativo)",
           "solar_start_threshold_w": "Soglia di avvio (W)",
           "solar_stop_threshold_w": "Soglia di arresto (W)",
-          "solar_min_on_seconds": "Durata minima di accensione (secondi)",
-          "solar_min_off_seconds": "Durata minima di spegnimento (secondi)",
-          "solar_smoothing_samples": "Campioni di livellamento del surplus",
-          "phase_switch_cooldown_seconds": "Tempo di attesa del cambio di fase (secondi)"
+          "solar_min_on_seconds": "Tempo minimo acceso (secondi)",
+          "solar_min_off_seconds": "Tempo minimo spento (secondi)",
+          "solar_smoothing_samples": "Campioni per mediare l'eccedenza",
+          "phase_switch_cooldown_seconds": "Attesa al cambio di fase (secondi)"
         },
         "data_description": {
-          "p1_net_power_sensor": "Sensore facoltativo di potenza netta P1 con segno, positivo in importazione e negativo in esportazione, ad esempio sensor.p1_net_power.",
-          "p1_import_power_sensor": "Sensore facoltativo di potenza di importazione P1 usato insieme al sensore di esportazione quando non è impostato un sensore di potenza netta.",
-          "p1_export_power_sensor": "Sensore facoltativo di potenza di esportazione P1 usato insieme al sensore di importazione quando non è impostato un sensore di potenza netta.",
-          "pv_power_sensor": "Sensore facoltativo di potenza dell’inverter FV che limita il surplus solare; unavailable o unknown viene trattato come 0 W, cosa comune di notte.",
-          "solar_start_threshold_w": "Surplus che deve essere disponibile prima dell’avvio della ricarica solare, in genere 1400 W.",
-          "solar_stop_threshold_w": "Surplus sotto il quale la ricarica solare si interrompe, in genere 1200 W; questo valore deve restare sotto la soglia di avvio.",
-          "solar_min_on_seconds": "Tempo minimo in cui la ricarica solare resta attiva dopo l’avvio, in genere 60 secondi.",
-          "solar_min_off_seconds": "Tempo minimo in cui la ricarica solare resta disattivata dopo l’arresto, in genere 60 secondi.",
-          "solar_smoothing_samples": "Numero di campioni recenti di surplus mediati per ridurre lo sfarfallio, in genere 3.",
-          "phase_switch_cooldown_seconds": "Attesa minima tra il passaggio dalla ricarica monofase a quella trifase o viceversa, in genere 300 secondi."
+          "p1_net_power_sensor": "Sensore facoltativo di potenza netta P1 con segno: positivo in prelievo, negativo in immissione, ad esempio sensor.p1_net_power.",
+          "p1_import_power_sensor": "Sensore facoltativo di potenza prelevata P1, usato insieme al sensore di immissione se non c'è un sensore di potenza netta.",
+          "p1_export_power_sensor": "Sensore facoltativo di potenza immessa P1, usato insieme al sensore di prelievo se non c'è un sensore di potenza netta.",
+          "pv_power_sensor": "Sensore facoltativo di potenza dell'inverter PV che limita l'eccedenza solare. Non disponibile o sconosciuto conta come 0 W, cosa frequente di notte.",
+          "solar_start_threshold_w": "Eccedenza che deve essere disponibile prima di avviare la ricarica solare, di solito 1400 W.",
+          "solar_stop_threshold_w": "Eccedenza sotto la quale la ricarica solare si ferma, di solito 1200 W. Questo valore deve restare sotto la soglia di avvio.",
+          "solar_min_on_seconds": "Tempo minimo in cui la ricarica solare resta accesa dopo l'avvio, di solito 60 secondi.",
+          "solar_min_off_seconds": "Tempo minimo in cui la ricarica solare resta spenta dopo l'arresto, di solito 60 secondi.",
+          "solar_smoothing_samples": "Numero di campioni recenti di eccedenza mediati per evitare accensioni e spegnimenti continui, di solito 3.",
+          "phase_switch_cooldown_seconds": "Attesa minima tra il passaggio da ricarica monofase a trifase o viceversa, di solito 300 secondi."
         }
       },
       "preconditioning": {
-        "title": "Precondizionamento",
-        "description": "Precondizionamento facoltativo dell’abitacolo prima dell’ora di fine dell’evento del calendario.",
+        "title": "Preparazione dell'abitacolo",
+        "description": "Riscaldare o raffreddare l'abitacolo, se vuoi, prima dell'ora di fine dell'evento.",
         "data": {
-          "precondition_entity": "Entità di precondizionamento (facoltativo)",
-          "precondition_lead_minutes": "Anticipo prima della fine dell’evento (minuti)",
+          "precondition_entity": "Entità per preparare l'abitacolo (facoltativo)",
+          "precondition_lead_minutes": "Anticipo prima della fine dell'evento (minuti)",
           "precondition_hvac_mode": "Modalità clima",
-          "precondition_keyword": "Parola chiave di precondizionamento (facoltativo)"
+          "precondition_keyword": "Parola chiave per preparare l'abitacolo (facoltativo)"
         },
         "data_description": {
-          "precondition_entity": "Interruttore, entità climate o button facoltativo usato per riscaldare o raffreddare l’abitacolo prima della partenza.",
-          "precondition_lead_minutes": "Quanti minuti prima dell’ora di fine dell’evento del calendario può iniziare il precondizionamento, in genere 20.",
-          "precondition_hvac_mode": "Come ChargePlan avvia un'entità climate. turn_on usa climate.turn_on. Gli altri valori impostano quella modalità HVAC se l'entità la supporta.",
-          "precondition_keyword": "Parola chiave aggiuntiva facoltativa che deve corrispondere all’evento del calendario prima che parta il precondizionamento, ad esempio Preheat."
+          "precondition_entity": "Interruttore, termostato o pulsante facoltativo per riscaldare o raffreddare l'abitacolo prima della partenza.",
+          "precondition_lead_minutes": "Quanti minuti prima della fine dell'evento può partire la preparazione dell'abitacolo, di solito 20.",
+          "precondition_hvac_mode": "Come ChargePlan avvia un termostato. turn_on usa climate.turn_on. Gli altri valori impostano quella modalità HVAC se il termostato la supporta.",
+          "precondition_keyword": "Parola chiave facoltativa che deve corrispondere all'evento prima di preparare l'abitacolo, ad esempio Preheat."
         }
       },
       "top_off": {
-        "title": "Rabbocco ritardato",
+        "title": "Ricarica finale differita",
         "data": {
           "top_off_hold_soc": "Livello di mantenimento (%)",
-          "top_off_min_lead_minutes": "Anticipo minimo rabbocco (minuti)",
-          "top_off_taper_start_soc": "SoC di inizio taper (%)",
-          "top_off_taper_power_factor": "Fattore di potenza taper",
+          "top_off_min_lead_minutes": "Tempo minimo per la ricarica finale (minuti)",
+          "top_off_taper_start_soc": "Inizio della ricarica più lenta (%)",
+          "top_off_taper_power_factor": "Fattore di potenza nella ricarica più lenta",
           "top_off_ready_before_minutes": "Pronto prima della partenza (minuti)"
         },
         "data_description": {
-          "top_off_hold_soc": "Stato di carica che ChargePlan raggiunge per primo quando il rabbocco ritardato è attivo e l'obiettivo del calendario è più alto, di solito 80%.",
-          "top_off_min_lead_minutes": "Avvio più tardi della finestra di rabbocco prima della fine dell'evento, di solito 45. La finestra inizia prima se la carica rimanente richiede più tempo.",
-          "top_off_taper_start_soc": "Stato di carica oltre il quale si assume che la carica rallenti verso la parte alta della batteria, di solito 90%.",
-          "top_off_taper_power_factor": "Frazione della potenza di carica piena usata sopra l'inizio del taper per stimare rabbocco e fail-safe, di solito 0,5.",
-          "top_off_ready_before_minutes": "Quanti minuti prima della fine dell'evento il rabbocco deve essere finito. L'inizio è la scadenza meno questo margine meno il tempo di carica stimato con taper, e mai più tardi dell'anticipo minimo. Predefinito 30, intervallo 0-120."
+          "top_off_hold_soc": "Livello di carica che ChargePlan raggiunge per primo quando la ricarica finale differita è attiva e l'obiettivo del calendario è più alto, di solito 80%.",
+          "top_off_min_lead_minutes": "Avvio più tardi della finestra di ricarica finale prima della fine dell'evento, di solito 45. La finestra parte prima se la carica rimanente richiede più tempo.",
+          "top_off_taper_start_soc": "Livello di carica oltre il quale si considera che la ricarica rallenti vicino al massimo della batteria, di solito 90%.",
+          "top_off_taper_power_factor": "Parte della potenza di ricarica piena oltre l'inizio della ricarica più lenta, usata per stimare il tempo di ricarica finale e di emergenza, di solito 0,5.",
+          "top_off_ready_before_minutes": "Quanti minuti prima della fine dell'evento deve essere finita la ricarica finale. L'avvio è la scadenza meno questo margine meno il tempo di ricarica stimato con la ricarica più lenta, e mai più tardi del tempo minimo. Predefinito 30, intervallo 0-120."
         },
-        "description": "Cura opzionale della batteria: caricare prima solo fino al livello di mantenimento, poi rabboccare poco prima della partenza."
+        "description": "Cura facoltativa della batteria: ricarica prima solo fino al livello di mantenimento e completa il resto poco prima della partenza."
       }
     },
     "error": {
-      "entity_not_found": "L’entità selezionata non esiste.",
-      "invalid_domain": "L’entità selezionata ha il dominio sbagliato.",
+      "entity_not_found": "L'entità selezionata non esiste.",
+      "invalid_domain": "L'entità selezionata non appartiene al dominio corretto.",
       "entity_required": "Questa entità è obbligatoria.",
-      "already_configured": "Questa combinazione di veicolo e caricatore è già configurata."
+      "already_configured": "Questa combinazione di auto e colonnina è già configurata."
     },
     "abort": {
-      "already_configured": "Questa combinazione di veicolo e caricatore è già configurata."
+      "already_configured": "Questa combinazione di auto e colonnina è già configurata."
     }
   },
   "options": {
@@ -184,65 +184,65 @@
         "title": "Opzioni di ChargePlan",
         "description": "Scegli il gruppo di impostazioni da modificare.",
         "menu_options": {
-          "user": "Veicolo elettrico e posizione",
-          "charger": "Caricatore e controllo delle fasi",
+          "user": "Auto e posizione",
+          "charger": "Colonnina e fasi",
           "prices": "Prezzi dinamici",
           "calendar": "Calendario e valori predefiniti",
-          "solar": "Surplus solare",
-          "preconditioning": "Precondizionamento",
-          "top_off": "Rabbocco ritardato"
+          "solar": "Eccedenza solare",
+          "preconditioning": "Preparazione dell'abitacolo",
+          "top_off": "Ricarica finale differita"
         }
       },
       "user": {
-        "title": "Veicolo elettrico e posizione",
+        "title": "Auto e posizione",
         "data": {
-          "car_name": "Nome del veicolo",
-          "soc_sensor": "Sensore dello stato di carica",
+          "car_name": "Nome dell'auto",
+          "soc_sensor": "Sensore del livello di carica",
           "battery_capacity_kwh": "Capacità utile della batteria (kWh)",
           "location_entity": "Entità di posizione",
           "home_zone": "Zona casa",
-          "connection_sensor": "Sensore di connessione (facoltativo)",
-          "connected_states": "Stati connessi per un sensore di stato",
-          "car_charge_limit_entity": "Entità del limite di carica del veicolo (facoltativo)",
-          "car_charge_timer_entity": "Entità del timer di ricarica del veicolo (facoltativo)"
+          "connection_sensor": "Sensore di collegamento (facoltativo)",
+          "connected_states": "Stati che indicano il collegamento",
+          "car_charge_limit_entity": "Limite di carica dell'auto (facoltativo)",
+          "car_charge_timer_entity": "Temporizzatore di ricarica dell'auto (facoltativo)"
         },
         "data_description": {
-          "car_name": "Nome visualizzato del dispositivo e delle entità di questo veicolo, ad esempio Polestar 2.",
-          "soc_sensor": "Sensore che riporta lo stato di carica della batteria del veicolo in percentuale, ad esempio sensor.polestar_battery.",
-          "battery_capacity_kwh": "Capacità utile della batteria usata per stimare l’energia e il tempo di ricarica rimanenti, ad esempio 60 kWh.",
-          "location_entity": "Entità device tracker o person usata per stabilire se il veicolo è a casa, ad esempio device_tracker.polestar.",
-          "home_zone": "Zona considerata casa; il pianificatore agisce solo quando l’entità di posizione si trova in questa zona, in genere zone.home.",
-          "connection_sensor": "Sensore binario o sensore di stato del caricatore facoltativo che indica che il veicolo è collegato; lascia vuoto per presumere che il veicolo sia connesso quando è a casa.",
-          "connected_states": "Valori di stato separati da virgola che indicano che il veicolo è connesso quando il sensore di connessione è un sensore di stato, ad esempio connected,charging,waiting.",
-          "car_charge_limit_entity": "Entità number o sensor facoltativa con il limite di carica proprio del veicolo, così il pianificatore non carica oltre, ad esempio number.polestar_charge_limit.",
-          "car_charge_timer_entity": "Interruttore o sensore binario facoltativo attivo mentre il timer di ricarica integrato del veicolo è in funzione, così il pianificatore può avvisare che le fasce economiche potrebbero essere bloccate."
+          "car_name": "Nome visualizzato del dispositivo e delle entità di questa auto, ad esempio Polestar 2.",
+          "soc_sensor": "Sensore che indica il livello di carica della batteria in percentuale, ad esempio sensor.polestar_battery.",
+          "battery_capacity_kwh": "Capacità utile della batteria per stimare l'energia e il tempo di ricarica rimanenti, ad esempio 60 kWh.",
+          "location_entity": "Localizzatore di dispositivo o persona con cui il pianificatore decide se l'auto è a casa, ad esempio device_tracker.polestar.",
+          "home_zone": "Zona che conta come casa. Il pianificatore agisce solo se l'entità di posizione è in questa zona, di solito zone.home.",
+          "connection_sensor": "Sensore binario o sensore di stato della colonnina facoltativo che indica che l'auto è collegata. Lascialo vuoto per dare per scontato che l'auto sia collegata quando è a casa.",
+          "connected_states": "Valori di stato separati da virgole che indicano che l'auto è collegata quando il sensore di collegamento è un sensore di stato, ad esempio connected,charging,waiting.",
+          "car_charge_limit_entity": "Entità number o sensor facoltativa con il limite di carica dell'auto, così il pianificatore non carica oltre, ad esempio number.polestar_charge_limit.",
+          "car_charge_timer_entity": "Interruttore o sensore binario facoltativo acceso mentre è attivo il temporizzatore di ricarica dell'auto. Così il pianificatore può avvisare che le ore economiche potrebbero essere bloccate."
         }
       },
       "charger": {
-        "title": "Caricatore e controllo delle fasi",
+        "title": "Colonnina e fasi",
         "data": {
-          "charger_switch": "Interruttore del caricatore",
-          "charger_power_sensor": "Sensore di potenza del caricatore (facoltativo)",
+          "charger_switch": "Interruttore della colonnina",
+          "charger_power_sensor": "Sensore di potenza della colonnina (facoltativo)",
           "charger_current_entity": "Entità della corrente di ricarica (facoltativo)",
           "phases": "Numero di fasi",
           "voltage": "Tensione (V)",
-          "charging_efficiency": "Efficienza di ricarica",
-          "phase_mode_entity": "Entità di controllo della modalità di fase (facoltativo)",
-          "phase_1_value": "Valore monofase",
-          "phase_3_value": "Valore trifase",
-          "stop_manual_charging": "Consenti al pianificatore di interrompere una ricarica avviata manualmente"
+          "charging_efficiency": "Rendimento di ricarica",
+          "phase_mode_entity": "Controllo della modalità di fase (facoltativo)",
+          "phase_1_value": "Valore per 1 fase",
+          "phase_3_value": "Valore per 3 fasi",
+          "stop_manual_charging": "Consenti al pianificatore di interrompere una ricarica avviata a mano"
         },
         "data_description": {
-          "charger_switch": "Interruttore che avvia e interrompe la ricarica sulla wallbox, ad esempio switch.wallbox.",
-          "charger_power_sensor": "Sensore facoltativo della potenza attuale del caricatore in W o kW, così il surplus solare tiene conto anche della potenza già inviata al veicolo, ad esempio sensor.wallbox_power.",
-          "charger_current_entity": "Entità number facoltativa che imposta la corrente di ricarica in ampere, in genere tra 6 A e 16 A.",
-          "phases": "Numero di fasi usate dal caricatore per stimare potenza e durata della ricarica, in genere 3.",
-          "voltage": "Tensione di rete usata insieme a fasi e corrente per stimare la potenza di ricarica, in genere 230 V.",
-          "charging_efficiency": "Frazione dell’energia di rete che raggiunge la batteria nella stima del tempo di ricarica, in genere 0,90.",
-          "phase_mode_entity": "Entità select, number, switch o sensor facoltativa che commuta il caricatore tra ricarica monofase e trifase.",
-          "phase_1_value": "Valore scritto nell’entità della modalità di fase per la ricarica monofase, in genere 1.",
-          "phase_3_value": "Valore scritto nell’entità della modalità di fase per la ricarica trifase, in genere 3.",
-          "stop_manual_charging": "Attivo per impostazione predefinita. Molti caricabatterie senza RFID o autorizzazione, come Zaptec Go o Easee, iniziano automaticamente la ricarica quando colleghi l'auto. Mantieni attiva questa opzione affinché ChargePlan metta in pausa queste sessioni e quelle avviate manualmente al di fuori delle fasce di ricarica pianificate. Disattivala per interrompere solo la ricarica avviata da ChargePlan. Puoi sempre usare **Boost / Ricarica ora** per ricaricare subito."
+          "charger_switch": "Interruttore con cui il pianificatore avvia e interrompe la ricarica sulla colonnina, ad esempio switch.wallbox.",
+          "charger_power_sensor": "Sensore facoltativo della potenza attuale della colonnina in W o kW. Così l'eccedenza solare conta anche la potenza che sta già andando all'auto, ad esempio sensor.wallbox_power.",
+          "charger_current_entity": "Entità number facoltativa che imposta la corrente di ricarica in ampere, di solito tra 6 A e 16 A.",
+          "phases": "Numero di fasi usato per stimare potenza e durata della ricarica, di solito 3.",
+          "voltage": "Tensione di rete usata insieme a fasi e corrente per stimare la potenza di ricarica, di solito 230 V.",
+          "charging_efficiency": "Parte dell'energia di rete che arriva alla batteria, usata per stimare il tempo di ricarica, di solito 0,90.",
+          "phase_mode_entity": "Entità select, number, switch o sensor facoltativa che passa la colonnina dalla ricarica monofase a quella trifase.",
+          "phase_1_value": "Valore scritto nella modalità di fase per la ricarica monofase, di solito 1.",
+          "phase_3_value": "Valore scritto nella modalità di fase per la ricarica trifase, di solito 3.",
+          "stop_manual_charging": "Attivo per impostazione predefinita. Molte colonnine senza RFID né autorizzazione, come Zaptec Go o Easee, iniziano a ricaricare appena colleghi l'auto. Lascialo attivo così ChargePlan mette in pausa queste sessioni, e quelle avviate a mano, fuori dalle ore previste. Disattivalo se il pianificatore deve interrompere solo la ricarica avviata da ChargePlan. Puoi sempre usare **Ricarica ora** per ricaricare subito."
         }
       },
       "prices": {
@@ -250,26 +250,26 @@
         "data": {
           "price_sensor": "Sensore dei prezzi",
           "price_adapter": "Adattatore dei prezzi",
-          "generic_attribute": "Nome attributo generico",
-          "generic_start_field": "Campo di inizio generico",
-          "generic_end_field": "Campo di fine generico",
-          "generic_price_field": "Campo prezzo generico",
-          "generic_price_multiplier": "Moltiplicatore di prezzo generico",
-          "negative_price_cap_soc": "Tetto dello stato di carica a prezzo negativo (%)",
-          "failsafe_safety_window_hours": "Finestra di sicurezza fail-safe per prezzi mancanti (ore)",
-          "boost_target_soc": "Stato di carica obiettivo del boost (facoltativo)"
+          "generic_attribute": "Nome dell'attributo generico",
+          "generic_start_field": "Campo di inizio",
+          "generic_end_field": "Campo di fine",
+          "generic_price_field": "Campo del prezzo",
+          "generic_price_multiplier": "Moltiplicatore dei prezzi generici",
+          "negative_price_cap_soc": "Livello di carica massimo a prezzo negativo (%)",
+          "failsafe_safety_window_hours": "Ricarica di emergenza se mancano i prezzi (ore)",
+          "boost_target_soc": "Livello di carica obiettivo per ricarica ora (facoltativo)"
         },
         "data_description": {
-          "price_sensor": "Sensore che fornisce i prezzi dinamici dell’elettricità, ad esempio sensor.zonneplan_current_quarter_hourly_electricity_tariff.",
-          "price_adapter": "Parser del formato del sensore dei prezzi: automatico, Zonneplan, Tibber, Nord Pool o generico.",
-          "generic_attribute": "Attributo che contiene l’elenco dei prezzi quando è selezionato l’adattatore generico, ad esempio forecast.",
-          "generic_start_field": "Nome del campo dell’ora di inizio di ogni voce di prezzo generica, ad esempio start.",
-          "generic_end_field": "Nome del campo dell’ora di fine di ogni voce di prezzo generica, ad esempio end.",
-          "generic_price_field": "Nome del campo del valore di prezzo di ogni voce di prezzo generica, ad esempio price.",
-          "generic_price_multiplier": "Fattore applicato ai prezzi generici per convertirli in euro per kWh, in genere 1,0 o 0,01.",
-          "negative_price_cap_soc": "Stato di carica massimo che il veicolo può raggiungere quando ricarica solo perché il prezzo è zero o negativo, in genere 100%.",
-          "failsafe_safety_window_hours": "Se i prezzi mancano così vicino alla scadenza, il pianificatore ricarica subito, in genere 6 ore.",
-          "boost_target_soc": "Stato di carica facoltativo al quale si interrompe la ricarica boost; lascia vuoto per usare l’obiettivo del calendario, il limite del veicolo o il 100%."
+          "price_sensor": "Sensore con i prezzi dinamici dell'elettricità, ad esempio sensor.zonneplan_current_quarter_hourly_electricity_tariff.",
+          "price_adapter": "Modo di leggere il formato del sensore dei prezzi: automatico, Zonneplan, Tibber, Nord Pool o generico.",
+          "generic_attribute": "Attributo con l'elenco dei prezzi quando è scelto l'adattatore generico, ad esempio forecast.",
+          "generic_start_field": "Nome del campo di inizio in ogni prezzo generico, ad esempio start.",
+          "generic_end_field": "Nome del campo di fine in ogni prezzo generico, ad esempio end.",
+          "generic_price_field": "Nome del campo del prezzo in ogni prezzo generico, ad esempio price.",
+          "generic_price_multiplier": "Fattore per convertire i prezzi generici in euro per kWh, di solito 1,0 o 0,01.",
+          "negative_price_cap_soc": "Livello di carica più alto che l'auto può raggiungere quando ricarica solo perché il prezzo è zero o negativo, di solito 100%.",
+          "failsafe_safety_window_hours": "Se i prezzi mancano così vicino alla scadenza, il pianificatore ricarica subito, di solito 6 ore.",
+          "boost_target_soc": "Livello di carica facoltativo a cui si ferma la ricarica ora. Lascialo vuoto per usare l'obiettivo del calendario, il limite dell'auto o il 100%."
         }
       },
       "calendar": {
@@ -278,110 +278,110 @@
           "calendar_entity": "Entità calendario",
           "calendar_keyword": "Filtro per parola chiave (facoltativo)",
           "lookahead_days": "Giorni di anticipo",
-          "all_day_deadline_time": "Ora di scadenza per eventi di tutto il giorno",
-          "fallback_behavior": "Ripiego quando non esiste alcun evento",
-          "fallback_min_soc": "Stato di carica minimo di ripiego (%)",
-          "calendar_refresh_minutes": "Intervallo di aggiornamento del calendario (minuti)"
+          "all_day_deadline_time": "Ora di scadenza degli eventi di tutto il giorno",
+          "fallback_behavior": "Cosa fare se non c'è un evento",
+          "fallback_min_soc": "Livello di carica minimo senza evento (%)",
+          "calendar_refresh_minutes": "Aggiornamento del calendario (minuti)"
         },
         "data_description": {
-          "calendar_entity": "Calendario che contiene gli eventi obiettivo di ricarica, ad esempio calendar.ev_charging.",
-          "calendar_keyword": "Testo facoltativo che deve comparire nel riepilogo dell’evento affinché questo veicolo ignori gli altri eventi, ad esempio EV o Auto A.",
-          "lookahead_days": "Quanti giorni in anticipo il pianificatore cerca il prossimo evento di calendario corrispondente, in genere 7.",
-          "all_day_deadline_time": "Ora locale usata come scadenza di ricarica per gli eventi di tutto il giorno, in genere 08:00:00.",
-          "fallback_behavior": "Cosa fa il pianificatore quando non esiste un evento di calendario imminente: idle, minimum_soc o negative_price_only.",
-          "fallback_min_soc": "Stato di carica minimo che il veicolo mantiene quando non c’è un evento di calendario e il comportamento di ripiego è minimum_soc, in genere 50%.",
-          "calendar_refresh_minutes": "Con quale frequenza il pianificatore ricarica gli eventi del calendario, in genere 15 minuti."
+          "calendar_entity": "Calendario con gli eventi dell'obiettivo di ricarica, ad esempio calendar.ev_charging.",
+          "calendar_keyword": "Testo facoltativo che deve comparire nel titolo dell'evento, così questa auto ignora gli altri, ad esempio EV o Auto A.",
+          "lookahead_days": "Quanti giorni in avanti il pianificatore cerca il prossimo evento corrispondente, di solito 7.",
+          "all_day_deadline_time": "Ora locale usata come scadenza di ricarica per gli eventi di tutto il giorno, di solito 08:00:00.",
+          "fallback_behavior": "Cosa fa il pianificatore se non c'è un evento imminente: idle, minimum_soc o negative_price_only.",
+          "fallback_min_soc": "Livello di carica minimo che l'auto mantiene se non c'è un evento e il comportamento è minimum_soc, di solito 50%.",
+          "calendar_refresh_minutes": "Ogni quanto il pianificatore ricarica gli eventi del calendario, di solito 15 minuti."
         }
       },
       "solar": {
-        "title": "Surplus solare",
+        "title": "Eccedenza solare",
         "data": {
           "p1_net_power_sensor": "Sensore di potenza netta P1 (facoltativo)",
-          "p1_import_power_sensor": "Sensore di potenza di importazione P1 (facoltativo)",
-          "p1_export_power_sensor": "Sensore di potenza di esportazione P1 (facoltativo)",
-          "pv_power_sensor": "Sensore di potenza dell’inverter FV (facoltativo)",
+          "p1_import_power_sensor": "Sensore di potenza prelevata P1 (facoltativo)",
+          "p1_export_power_sensor": "Sensore di potenza immessa P1 (facoltativo)",
+          "pv_power_sensor": "Sensore di potenza dell'inverter PV (facoltativo)",
           "solar_start_threshold_w": "Soglia di avvio (W)",
           "solar_stop_threshold_w": "Soglia di arresto (W)",
-          "solar_min_on_seconds": "Durata minima di accensione (secondi)",
-          "solar_min_off_seconds": "Durata minima di spegnimento (secondi)",
-          "solar_smoothing_samples": "Campioni di livellamento del surplus",
-          "phase_switch_cooldown_seconds": "Tempo di attesa del cambio di fase (secondi)"
+          "solar_min_on_seconds": "Tempo minimo acceso (secondi)",
+          "solar_min_off_seconds": "Tempo minimo spento (secondi)",
+          "solar_smoothing_samples": "Campioni per mediare l'eccedenza",
+          "phase_switch_cooldown_seconds": "Attesa al cambio di fase (secondi)"
         },
         "data_description": {
-          "p1_net_power_sensor": "Sensore facoltativo di potenza netta P1 con segno, positivo in importazione e negativo in esportazione, ad esempio sensor.p1_net_power.",
-          "p1_import_power_sensor": "Sensore facoltativo di potenza di importazione P1 usato insieme al sensore di esportazione quando non è impostato un sensore di potenza netta.",
-          "p1_export_power_sensor": "Sensore facoltativo di potenza di esportazione P1 usato insieme al sensore di importazione quando non è impostato un sensore di potenza netta.",
-          "pv_power_sensor": "Sensore facoltativo di potenza dell’inverter FV che limita il surplus solare; unavailable o unknown viene trattato come 0 W, cosa comune di notte.",
-          "solar_start_threshold_w": "Surplus che deve essere disponibile prima dell’avvio della ricarica solare, in genere 1400 W.",
-          "solar_stop_threshold_w": "Surplus sotto il quale la ricarica solare si interrompe, in genere 1200 W; questo valore deve restare sotto la soglia di avvio.",
-          "solar_min_on_seconds": "Tempo minimo in cui la ricarica solare resta attiva dopo l’avvio, in genere 60 secondi.",
-          "solar_min_off_seconds": "Tempo minimo in cui la ricarica solare resta disattivata dopo l’arresto, in genere 60 secondi.",
-          "solar_smoothing_samples": "Numero di campioni recenti di surplus mediati per ridurre lo sfarfallio, in genere 3.",
-          "phase_switch_cooldown_seconds": "Attesa minima tra il passaggio dalla ricarica monofase a quella trifase o viceversa, in genere 300 secondi."
+          "p1_net_power_sensor": "Sensore facoltativo di potenza netta P1 con segno: positivo in prelievo, negativo in immissione, ad esempio sensor.p1_net_power.",
+          "p1_import_power_sensor": "Sensore facoltativo di potenza prelevata P1, usato insieme al sensore di immissione se non c'è un sensore di potenza netta.",
+          "p1_export_power_sensor": "Sensore facoltativo di potenza immessa P1, usato insieme al sensore di prelievo se non c'è un sensore di potenza netta.",
+          "pv_power_sensor": "Sensore facoltativo di potenza dell'inverter PV che limita l'eccedenza solare. Non disponibile o sconosciuto conta come 0 W, cosa frequente di notte.",
+          "solar_start_threshold_w": "Eccedenza che deve essere disponibile prima di avviare la ricarica solare, di solito 1400 W.",
+          "solar_stop_threshold_w": "Eccedenza sotto la quale la ricarica solare si ferma, di solito 1200 W. Questo valore deve restare sotto la soglia di avvio.",
+          "solar_min_on_seconds": "Tempo minimo in cui la ricarica solare resta accesa dopo l'avvio, di solito 60 secondi.",
+          "solar_min_off_seconds": "Tempo minimo in cui la ricarica solare resta spenta dopo l'arresto, di solito 60 secondi.",
+          "solar_smoothing_samples": "Numero di campioni recenti di eccedenza mediati per evitare accensioni e spegnimenti continui, di solito 3.",
+          "phase_switch_cooldown_seconds": "Attesa minima tra il passaggio da ricarica monofase a trifase o viceversa, di solito 300 secondi."
         }
       },
       "preconditioning": {
-        "title": "Precondizionamento",
+        "title": "Preparazione dell'abitacolo",
         "data": {
-          "precondition_entity": "Entità di precondizionamento (facoltativo)",
-          "precondition_lead_minutes": "Anticipo prima della fine dell’evento (minuti)",
+          "precondition_entity": "Entità per preparare l'abitacolo (facoltativo)",
+          "precondition_lead_minutes": "Anticipo prima della fine dell'evento (minuti)",
           "precondition_hvac_mode": "Modalità clima",
-          "precondition_keyword": "Parola chiave di precondizionamento (facoltativo)"
+          "precondition_keyword": "Parola chiave per preparare l'abitacolo (facoltativo)"
         },
         "data_description": {
-          "precondition_entity": "Interruttore, entità climate o button facoltativo usato per riscaldare o raffreddare l’abitacolo prima della partenza.",
-          "precondition_lead_minutes": "Quanti minuti prima dell’ora di fine dell’evento del calendario può iniziare il precondizionamento, in genere 20.",
-          "precondition_hvac_mode": "Come ChargePlan avvia un'entità climate. turn_on usa climate.turn_on. Gli altri valori impostano quella modalità HVAC se l'entità la supporta.",
-          "precondition_keyword": "Parola chiave aggiuntiva facoltativa che deve corrispondere all’evento del calendario prima che parta il precondizionamento, ad esempio Preheat."
+          "precondition_entity": "Interruttore, termostato o pulsante facoltativo per riscaldare o raffreddare l'abitacolo prima della partenza.",
+          "precondition_lead_minutes": "Quanti minuti prima della fine dell'evento può partire la preparazione dell'abitacolo, di solito 20.",
+          "precondition_hvac_mode": "Come ChargePlan avvia un termostato. turn_on usa climate.turn_on. Gli altri valori impostano quella modalità HVAC se il termostato la supporta.",
+          "precondition_keyword": "Parola chiave facoltativa che deve corrispondere all'evento prima di preparare l'abitacolo, ad esempio Preheat."
         }
       },
       "top_off": {
-        "title": "Rabbocco ritardato",
+        "title": "Ricarica finale differita",
         "data": {
           "top_off_hold_soc": "Livello di mantenimento (%)",
-          "top_off_min_lead_minutes": "Anticipo minimo rabbocco (minuti)",
-          "top_off_taper_start_soc": "SoC di inizio taper (%)",
-          "top_off_taper_power_factor": "Fattore di potenza taper",
+          "top_off_min_lead_minutes": "Tempo minimo per la ricarica finale (minuti)",
+          "top_off_taper_start_soc": "Inizio della ricarica più lenta (%)",
+          "top_off_taper_power_factor": "Fattore di potenza nella ricarica più lenta",
           "top_off_ready_before_minutes": "Pronto prima della partenza (minuti)"
         },
         "data_description": {
-          "top_off_hold_soc": "Stato di carica che ChargePlan raggiunge per primo quando il rabbocco ritardato è attivo e l'obiettivo del calendario è più alto, di solito 80%.",
-          "top_off_min_lead_minutes": "Avvio più tardi della finestra di rabbocco prima della fine dell'evento, di solito 45. La finestra inizia prima se la carica rimanente richiede più tempo.",
-          "top_off_taper_start_soc": "Stato di carica oltre il quale si assume che la carica rallenti verso la parte alta della batteria, di solito 90%.",
-          "top_off_taper_power_factor": "Frazione della potenza di carica piena usata sopra l'inizio del taper per stimare rabbocco e fail-safe, di solito 0,5.",
-          "top_off_ready_before_minutes": "Quanti minuti prima della fine dell'evento il rabbocco deve essere finito. L'inizio è la scadenza meno questo margine meno il tempo di carica stimato con taper, e mai più tardi dell'anticipo minimo. Predefinito 30, intervallo 0-120."
+          "top_off_hold_soc": "Livello di carica che ChargePlan raggiunge per primo quando la ricarica finale differita è attiva e l'obiettivo del calendario è più alto, di solito 80%.",
+          "top_off_min_lead_minutes": "Avvio più tardi della finestra di ricarica finale prima della fine dell'evento, di solito 45. La finestra parte prima se la carica rimanente richiede più tempo.",
+          "top_off_taper_start_soc": "Livello di carica oltre il quale si considera che la ricarica rallenti vicino al massimo della batteria, di solito 90%.",
+          "top_off_taper_power_factor": "Parte della potenza di ricarica piena oltre l'inizio della ricarica più lenta, usata per stimare il tempo di ricarica finale e di emergenza, di solito 0,5.",
+          "top_off_ready_before_minutes": "Quanti minuti prima della fine dell'evento deve essere finita la ricarica finale. L'avvio è la scadenza meno questo margine meno il tempo di ricarica stimato con la ricarica più lenta, e mai più tardi del tempo minimo. Predefinito 30, intervallo 0-120."
         }
       }
     },
     "error": {
-      "entity_not_found": "L’entità selezionata non esiste.",
-      "invalid_domain": "L’entità selezionata ha il dominio sbagliato.",
+      "entity_not_found": "L'entità selezionata non esiste.",
+      "invalid_domain": "L'entità selezionata non appartiene al dominio corretto.",
       "entity_required": "Questa entità è obbligatoria.",
-      "already_configured": "Questa combinazione di veicolo e caricatore è già configurata."
+      "already_configured": "Questa combinazione di auto e colonnina è già configurata."
     }
   },
   "entity": {
     "switch": {
       "planner_enabled": {
-        "name": "Pianificatore abilitato"
+        "name": "Pianificatore attivo"
       },
       "solar_surplus_enabled": {
-        "name": "Surplus solare abilitato"
+        "name": "Ricarica con eccedenza solare attiva"
       },
       "negative_price_enabled": {
-        "name": "Ricarica a prezzo negativo abilitata"
+        "name": "Ricarica a prezzo negativo attiva"
       },
       "auto_raise_charge_limit": {
-        "name": "Aumento automatico del limite di carica del veicolo abilitato"
+        "name": "Alza automaticamente il limite di carica dell'auto"
       },
       "preconditioning_enabled": {
-        "name": "Precondizionamento abilitato"
+        "name": "Preparazione dell'abitacolo attiva"
       },
       "delayed_top_off_enabled": {
-        "name": "Rabbocco ritardato attivato"
+        "name": "Ricarica finale differita attiva"
       },
       "boost": {
-        "name": "Boost / Ricarica ora"
+        "name": "Ricarica ora"
       }
     },
     "sensor": {
@@ -389,34 +389,34 @@
         "name": "Modalità di ricarica",
         "state": {
           "idle": "Inattivo",
-          "away": "Assente",
+          "away": "Fuori casa",
           "unplugged": "Scollegato",
-          "dynamic_planned": "Pianificato dinamicamente",
-          "solar_surplus": "Surplus solare",
+          "dynamic_planned": "Pianificato in base al prezzo",
+          "solar_surplus": "Eccedenza solare",
           "negative_price": "Prezzo negativo",
           "target_reached": "Obiettivo raggiunto",
-          "charger_conflict": "Conflitto del caricatore",
-          "boost": "Boost",
-          "failsafe": "Fail-safe",
-          "preconditioning": "Precondizionamento",
+          "charger_conflict": "Conflitto della colonnina",
+          "boost": "Ricarica immediata",
+          "failsafe": "Ricarica di emergenza",
+          "preconditioning": "Preparazione dell'abitacolo",
           "holding": "Mantenimento",
-          "top_off": "Rabbocco"
+          "top_off": "Ricarica finale"
         }
       },
       "next_departure": {
         "name": "Prossima scadenza di partenza"
       },
       "target_soc": {
-        "name": "Stato di carica obiettivo"
+        "name": "Livello di carica obiettivo"
       },
       "planned_schedule": {
-        "name": "Programma pianificato"
+        "name": "Programma previsto"
       },
       "estimated_session_cost": {
-        "name": "Costo stimato della sessione"
+        "name": "Costo stimato della ricarica"
       },
       "available_solar_surplus": {
-        "name": "Surplus solare disponibile"
+        "name": "Eccedenza solare disponibile"
       }
     },
     "binary_sensor": {
@@ -424,7 +424,7 @@
         "name": "Avviso sul limite di carica"
       },
       "car_home_and_plugged_in": {
-        "name": "Veicolo a casa e collegato"
+        "name": "Auto a casa e collegata"
       },
       "failsafe_active": {
         "name": "Avviso sul programma"
@@ -432,13 +432,13 @@
     },
     "number": {
       "fallback_min_soc": {
-        "name": "Stato di carica minimo di ripiego"
+        "name": "Livello di carica minimo senza evento"
       },
       "max_charging_current": {
         "name": "Corrente di ricarica massima"
       },
       "boost_target_soc": {
-        "name": "Stato di carica obiettivo del boost"
+        "name": "Livello di carica obiettivo per ricarica ora"
       }
     },
     "button": {
@@ -449,19 +449,19 @@
   },
   "issues": {
     "delayed_top_off_available": {
-      "title": "Il rabbocco ritardato è disponibile per {name}",
+      "title": "La ricarica finale differita è disponibile per {name}",
       "fix_flow": {
         "step": {
           "init": {
-            "title": "Rabbocco ritardato",
-            "description": "ChargePlan può caricare prima fino a un livello più basso e completare un obiettivo più alto poco prima della partenza. Attivalo ora, imposta il livello di mantenimento oppure ignora questo avviso e configuralo più tardi nelle opzioni.",
+            "title": "Ricarica finale differita",
+            "description": "ChargePlan può ricaricare prima fino a un livello più basso e completare un obiettivo di calendario più alto poco prima della partenza. Attivalo ora, imposta il livello di mantenimento, oppure ignora questo avviso e configuralo più tardi nelle opzioni.",
             "data": {
-              "enable_delayed_top_off": "Attiva rabbocco ritardato",
+              "enable_delayed_top_off": "Attiva la ricarica finale differita",
               "top_off_hold_soc": "Livello di mantenimento (%)"
             },
             "data_description": {
-              "enable_delayed_top_off": "Attiva l'interruttore Rabbocco ritardato attivato per questa auto.",
-              "top_off_hold_soc": "Stato di carica che ChargePlan raggiunge per primo quando l'obiettivo del calendario è più alto, di solito 80%."
+              "enable_delayed_top_off": "Attiva l'interruttore Ricarica finale differita attiva per questa auto.",
+              "top_off_hold_soc": "Livello di carica che ChargePlan raggiunge per primo quando l'obiettivo del calendario è più alto, di solito 80%."
             }
           }
         }
