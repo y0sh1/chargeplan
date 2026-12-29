@@ -75,3 +75,46 @@ async def test_controller_starts_and_stops_own_charging(hass: HomeAssistant) -> 
     )
     assert hass.states.get("switch.wallbox").state == "off"
     assert float(hass.states.get("number.wallbox_current").state) == 12.0
+
+
+async def test_unchanged_current_is_not_written_again(hass: HomeAssistant) -> None:
+    from tests.conftest import async_add_fake_entities
+
+    register_core_services(hass)
+    await async_add_fake_entities(hass, charger_on=True)
+    writes: list[float] = []
+
+    async def _capture(event) -> None:
+        if event.data.get("domain") == "number" and event.data.get("service") == "set_value":
+            writes.append(float(event.data["service_data"]["value"]))
+
+    hass.bus.async_listen("call_service", _capture)
+    controller = ChargerController(
+        hass,
+        {
+            "charger_switch": "switch.wallbox",
+            "charger_current_entity": "number.wallbox_current",
+        },
+        "entry-a",
+    )
+    hass.states.async_set(
+        "number.wallbox_current", "12", {"min": 6, "max": 16, "step": 1}
+    )
+    await controller.async_apply(
+        should_charge=True,
+        current_a=12,
+        phases=None,
+        stop_manual=False,
+        allow_commands=True,
+    )
+    await hass.async_block_till_done()
+    assert writes == []
+    await controller.async_apply(
+        should_charge=True,
+        current_a=10,
+        phases=None,
+        stop_manual=False,
+        allow_commands=True,
+    )
+    await hass.async_block_till_done()
+    assert writes == [10.0]

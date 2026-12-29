@@ -139,11 +139,13 @@
         "data": {
           "precondition_entity": "Entitat de precondicionament (opcional)",
           "precondition_lead_minutes": "Antelació abans de la fi de l'esdeveniment (minuts)",
+          "precondition_hvac_mode": "Mode de climatització",
           "precondition_keyword": "Paraula clau de precondicionament (opcional)"
         },
         "data_description": {
           "precondition_entity": "Interruptor, entitat climate o button opcional usat per escalfar o refredar l'habitacle abans de la sortida.",
           "precondition_lead_minutes": "Quants minuts abans de l'hora de fi de l'esdeveniment del calendari pot començar el precondicionament, normalment 20.",
+          "precondition_hvac_mode": "Com ChargePlan inicia una entitat climate. turn_on usa climate.turn_on. Altres valors estableixen aquest mode HVAC si l'entitat el admet.",
           "precondition_keyword": "Paraula clau addicional opcional que ha de coincidir amb l'esdeveniment del calendari abans d'executar el precondicionament, per exemple Preheat."
         }
       },
@@ -323,11 +325,13 @@
         "data": {
           "precondition_entity": "Entitat de precondicionament (opcional)",
           "precondition_lead_minutes": "Antelació abans de la fi de l'esdeveniment (minuts)",
+          "precondition_hvac_mode": "Mode de climatització",
           "precondition_keyword": "Paraula clau de precondicionament (opcional)"
         },
         "data_description": {
           "precondition_entity": "Interruptor, entitat climate o button opcional usat per escalfar o refredar l'habitacle abans de la sortida.",
           "precondition_lead_minutes": "Quants minuts abans de l'hora de fi de l'esdeveniment del calendari pot començar el precondicionament, normalment 20.",
+          "precondition_hvac_mode": "Com ChargePlan inicia una entitat climate. turn_on usa climate.turn_on. Altres valors estableixen aquest mode HVAC si l'entitat el admet.",
           "precondition_keyword": "Paraula clau addicional opcional que ha de coincidir amb l'esdeveniment del calendari abans d'executar el precondicionament, per exemple Preheat."
         }
       },

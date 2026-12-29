@@ -139,11 +139,13 @@
         "data": {
           "precondition_entity": "Entidad de preacondicionamiento (opcional)",
           "precondition_lead_minutes": "Antelación antes del fin del evento (minutos)",
+          "precondition_hvac_mode": "Modo de climatización",
           "precondition_keyword": "Palabra clave de preacondicionamiento (opcional)"
         },
         "data_description": {
           "precondition_entity": "Interruptor, entidad climate o button opcional usado para calentar o enfriar el habitáculo antes de la salida.",
           "precondition_lead_minutes": "Cuántos minutos antes de la hora de fin del evento del calendario puede empezar el preacondicionamiento, normalmente 20.",
+          "precondition_hvac_mode": "Cómo ChargePlan inicia una entidad climate. turn_on usa climate.turn_on. Otros valores establecen ese modo HVAC si la entidad lo admite.",
           "precondition_keyword": "Palabra clave adicional opcional que debe coincidir con el evento del calendario antes de ejecutar el preacondicionamiento, por ejemplo Preheat."
         }
       },
@@ -323,11 +325,13 @@
         "data": {
           "precondition_entity": "Entidad de preacondicionamiento (opcional)",
           "precondition_lead_minutes": "Antelación antes del fin del evento (minutos)",
+          "precondition_hvac_mode": "Modo de climatización",
           "precondition_keyword": "Palabra clave de preacondicionamiento (opcional)"
         },
         "data_description": {
           "precondition_entity": "Interruptor, entidad climate o button opcional usado para calentar o enfriar el habitáculo antes de la salida.",
           "precondition_lead_minutes": "Cuántos minutos antes de la hora de fin del evento del calendario puede empezar el preacondicionamiento, normalmente 20.",
+          "precondition_hvac_mode": "Cómo ChargePlan inicia una entidad climate. turn_on usa climate.turn_on. Otros valores establecen ese modo HVAC si la entidad lo admite.",
           "precondition_keyword": "Palabra clave adicional opcional que debe coincidir con el evento del calendario antes de ejecutar el preacondicionamiento, por ejemplo Preheat."
         }
       },

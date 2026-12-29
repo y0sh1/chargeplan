@@ -139,11 +139,13 @@
         "data": {
           "precondition_entity": "Entitet för förkonditionering (valfritt)",
           "precondition_lead_minutes": "Försprång före händelsens slut (minuter)",
+          "precondition_hvac_mode": "Klimatläge",
           "precondition_keyword": "Nyckelord för förkonditionering (valfritt)"
         },
         "data_description": {
           "precondition_entity": "Valfri brytare, climate- eller button-entitet som används för att värma eller kyla kupén före avfärd.",
           "precondition_lead_minutes": "Hur många minuter före kalenderhändelsens sluttid förkonditioneringen får starta, vanligtvis 20.",
+          "precondition_hvac_mode": "Hur ChargePlan startar en climate-entitet. turn_on använder climate.turn_on. Andra värden ställer in det HVAC-läget om entiteten stöder det.",
           "precondition_keyword": "Valfritt extra nyckelord som måste matcha kalenderhändelsen innan förkonditioneringen körs, till exempel Preheat."
         }
       },
@@ -323,11 +325,13 @@
         "data": {
           "precondition_entity": "Entitet för förkonditionering (valfritt)",
           "precondition_lead_minutes": "Försprång före händelsens slut (minuter)",
+          "precondition_hvac_mode": "Klimatläge",
           "precondition_keyword": "Nyckelord för förkonditionering (valfritt)"
         },
         "data_description": {
           "precondition_entity": "Valfri brytare, climate- eller button-entitet som används för att värma eller kyla kupén före avfärd.",
           "precondition_lead_minutes": "Hur många minuter före kalenderhändelsens sluttid förkonditioneringen får starta, vanligtvis 20.",
+          "precondition_hvac_mode": "Hur ChargePlan startar en climate-entitet. turn_on använder climate.turn_on. Andra värden ställer in det HVAC-läget om entiteten stöder det.",
           "precondition_keyword": "Valfritt extra nyckelord som måste matcha kalenderhändelsen innan förkonditioneringen körs, till exempel Preheat."
         }
       },

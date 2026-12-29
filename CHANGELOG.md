@@ -8,6 +8,13 @@
 - Top-off and fail-safe time estimates account for slower charging near the top of the battery. Defaults: taper start 90% SoC, taper power factor 0.5.
 - One-time Home Assistant Repairs notice after upgrading an existing config entry. The notice explains delayed top-off, can enable it and set the hold level, and can be ignored. New installs that just completed setup do not see it.
 
+### Fixed
+
+- Preconditioning starts a climate entity with a configurable HVAC mode, defaulting to `climate.turn_on`, sends the command once per window, catches service errors, and only turns off a switch or climate that ChargePlan started.
+- Home detection looks up the configured zone and compares the tracker with the zone name, including custom zones.
+- Charging current and phase mode are written only when the value differs from the current entity state.
+- Optional config and options fields can be cleared. Forms use `suggested_value` instead of a sticky `default`.
+
 ### Changed
 
 - Preconditioning turns the charger on so cabin climate can run on wall power. When preconditioning is the only reason to charge, ChargePlan uses the charger minimum current, typically 6 A. The car charge limit must be above the current SoC, otherwise some cars refuse to draw power.

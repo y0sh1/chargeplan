@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import logging
 from typing import Any
 
 import voluptuous as vol
@@ -17,6 +18,8 @@ from .const import (
     DOMAIN,
     FEATURE_DELAYED_TOP_OFF,
 )
+
+_LOGGER = logging.getLogger(__name__)
 
 
 class DelayedTopOffRepairFlow(RepairsFlow):
@@ -42,9 +45,16 @@ class DelayedTopOffRepairFlow(RepairsFlow):
                     "switch", DOMAIN, f"{entry.entry_id}_delayed_top_off_enabled"
                 )
                 if entity_id:
-                    await self.hass.services.async_call(
-                        "switch", "turn_on", {"entity_id": entity_id}, blocking=True
-                    )
+                    try:
+                        await self.hass.services.async_call(
+                            "switch", "turn_on", {"entity_id": entity_id}, blocking=True
+                        )
+                    except Exception:  # noqa: BLE001
+                        _LOGGER.warning(
+                            "Failed to enable delayed top-off switch %s",
+                            entity_id,
+                            exc_info=True,
+                        )
             self.hass.config_entries.async_update_entry(entry, options=options)
             return self.async_create_entry(data={})
 
@@ -53,10 +63,14 @@ class DelayedTopOffRepairFlow(RepairsFlow):
             step_id="init",
             data_schema=vol.Schema(
                 {
-                    vol.Required("enable_delayed_top_off", default=False): bool,
-                    vol.Required(CONF_TOP_OFF_HOLD_SOC, default=hold): vol.All(
-                        vol.Coerce(float), vol.Range(min=1, max=100)
-                    ),
+                    vol.Required(
+                        "enable_delayed_top_off",
+                        description={"suggested_value": False},
+                    ): bool,
+                    vol.Required(
+                        CONF_TOP_OFF_HOLD_SOC,
+                        description={"suggested_value": hold},
+                    ): vol.All(vol.Coerce(float), vol.Range(min=1, max=100)),
                 }
             ),
         )

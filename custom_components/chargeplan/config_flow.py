@@ -47,6 +47,7 @@ from .const import (
     CONF_PHASE_SWITCH_COOLDOWN_SECONDS,
     CONF_PHASES,
     CONF_PRECONDITION_ENTITY,
+    CONF_PRECONDITION_HVAC_MODE,
     CONF_PRECONDITION_KEYWORD,
     CONF_PRECONDITION_LEAD_MINUTES,
     CONF_PRICE_ADAPTER,
@@ -78,6 +79,7 @@ from .const import (
     DEFAULT_NEGATIVE_PRICE_CAP_SOC,
     DEFAULT_PHASE_SWITCH_COOLDOWN_SECONDS,
     DEFAULT_PHASES,
+    DEFAULT_PRECONDITION_HVAC_MODE,
     DEFAULT_PRECONDITION_LEAD_MINUTES,
     DEFAULT_PRICE_ADAPTER,
     DEFAULT_SOLAR_MIN_OFF_SECONDS,
@@ -126,6 +128,37 @@ def _entity_selector(domains: list[str] | tuple[str, ...]) -> selector.EntitySel
     return selector.EntitySelector(selector.EntitySelectorConfig(domain=list(domains)))
 
 
+def _optional(key: str, suggested: Any = None) -> vol.Optional:
+    """Optional field that can be cleared; suggested_value only prefills the form."""
+    if suggested in (None, ""):
+        return vol.Optional(key)
+    return vol.Optional(key, description={"suggested_value": suggested})
+
+
+OPTIONAL_FIELDS_BY_STEP: dict[str, tuple[str, ...]] = {
+    "user": (
+        CONF_CONNECTION_SENSOR,
+        CONF_CONNECTED_STATES,
+        CONF_CAR_CHARGE_LIMIT_ENTITY,
+        CONF_CAR_CHARGE_TIMER_ENTITY,
+    ),
+    "charger": (
+        CONF_CHARGER_POWER_SENSOR,
+        CONF_CHARGER_CURRENT_ENTITY,
+        CONF_PHASE_MODE_ENTITY,
+    ),
+    "prices": (CONF_BOOST_TARGET_SOC,),
+    "calendar": (CONF_CALENDAR_KEYWORD,),
+    "solar": (
+        CONF_P1_NET_POWER_SENSOR,
+        CONF_P1_IMPORT_POWER_SENSOR,
+        CONF_P1_EXPORT_POWER_SENSOR,
+        CONF_PV_POWER_SENSOR,
+    ),
+    "preconditioning": (CONF_PRECONDITION_ENTITY, CONF_PRECONDITION_KEYWORD),
+}
+
+
 def ev_schema(defaults: dict[str, Any] | None = None) -> vol.Schema:
     defaults = defaults or {}
     return vol.Schema(
@@ -143,20 +176,20 @@ def ev_schema(defaults: dict[str, Any] | None = None) -> vol.Schema:
             vol.Required(
                 CONF_HOME_ZONE, default=defaults.get(CONF_HOME_ZONE, DEFAULT_HOME_ZONE)
             ): _entity_selector(("zone",)),
-            vol.Optional(
-                CONF_CONNECTION_SENSOR, default=defaults.get(CONF_CONNECTION_SENSOR, "")
+            _optional(
+                CONF_CONNECTION_SENSOR, defaults.get(CONF_CONNECTION_SENSOR, "")
             ): str,
-            vol.Optional(
+            _optional(
                 CONF_CONNECTED_STATES,
-                default=defaults.get(CONF_CONNECTED_STATES, DEFAULT_CONNECTED_STATES),
+                defaults.get(CONF_CONNECTED_STATES, DEFAULT_CONNECTED_STATES),
             ): str,
-            vol.Optional(
+            _optional(
                 CONF_CAR_CHARGE_LIMIT_ENTITY,
-                default=defaults.get(CONF_CAR_CHARGE_LIMIT_ENTITY, ""),
+                defaults.get(CONF_CAR_CHARGE_LIMIT_ENTITY, ""),
             ): str,
-            vol.Optional(
+            _optional(
                 CONF_CAR_CHARGE_TIMER_ENTITY,
-                default=defaults.get(CONF_CAR_CHARGE_TIMER_ENTITY, ""),
+                defaults.get(CONF_CAR_CHARGE_TIMER_ENTITY, ""),
             ): str,
         }
     )
@@ -169,13 +202,13 @@ def charger_schema(defaults: dict[str, Any] | None = None) -> vol.Schema:
             vol.Required(
                 CONF_CHARGER_SWITCH, default=defaults.get(CONF_CHARGER_SWITCH)
             ): _entity_selector(("switch",)),
-            vol.Optional(
+            _optional(
                 CONF_CHARGER_POWER_SENSOR,
-                default=defaults.get(CONF_CHARGER_POWER_SENSOR, ""),
+                defaults.get(CONF_CHARGER_POWER_SENSOR, ""),
             ): str,
-            vol.Optional(
+            _optional(
                 CONF_CHARGER_CURRENT_ENTITY,
-                default=defaults.get(CONF_CHARGER_CURRENT_ENTITY, ""),
+                defaults.get(CONF_CHARGER_CURRENT_ENTITY, ""),
             ): str,
             vol.Required(
                 CONF_PHASES, default=defaults.get(CONF_PHASES, DEFAULT_PHASES)
@@ -187,14 +220,14 @@ def charger_schema(defaults: dict[str, Any] | None = None) -> vol.Schema:
                 CONF_CHARGING_EFFICIENCY,
                 default=defaults.get(CONF_CHARGING_EFFICIENCY, DEFAULT_CHARGING_EFFICIENCY),
             ): vol.Coerce(float),
-            vol.Optional(
-                CONF_PHASE_MODE_ENTITY, default=defaults.get(CONF_PHASE_MODE_ENTITY, "")
+            _optional(
+                CONF_PHASE_MODE_ENTITY, defaults.get(CONF_PHASE_MODE_ENTITY, "")
             ): str,
-            vol.Optional(
-                CONF_PHASE_1_VALUE, default=defaults.get(CONF_PHASE_1_VALUE, "1")
+            _optional(
+                CONF_PHASE_1_VALUE, defaults.get(CONF_PHASE_1_VALUE, "1")
             ): str,
-            vol.Optional(
-                CONF_PHASE_3_VALUE, default=defaults.get(CONF_PHASE_3_VALUE, "3")
+            _optional(
+                CONF_PHASE_3_VALUE, defaults.get(CONF_PHASE_3_VALUE, "3")
             ): str,
             vol.Optional(
                 CONF_STOP_MANUAL_CHARGING,
@@ -215,19 +248,19 @@ def prices_schema(defaults: dict[str, Any] | None = None) -> vol.Schema:
                 CONF_PRICE_ADAPTER,
                 default=defaults.get(CONF_PRICE_ADAPTER, DEFAULT_PRICE_ADAPTER),
             ): vol.In(PRICE_ADAPTERS),
-            vol.Optional(
-                CONF_GENERIC_ATTRIBUTE, default=defaults.get(CONF_GENERIC_ATTRIBUTE, "forecast")
+            _optional(
+                CONF_GENERIC_ATTRIBUTE, defaults.get(CONF_GENERIC_ATTRIBUTE, "forecast")
             ): str,
-            vol.Optional(
+            _optional(
                 CONF_GENERIC_START_FIELD,
-                default=defaults.get(CONF_GENERIC_START_FIELD, "start"),
+                defaults.get(CONF_GENERIC_START_FIELD, "start"),
             ): str,
-            vol.Optional(
-                CONF_GENERIC_END_FIELD, default=defaults.get(CONF_GENERIC_END_FIELD, "end")
+            _optional(
+                CONF_GENERIC_END_FIELD, defaults.get(CONF_GENERIC_END_FIELD, "end")
             ): str,
-            vol.Optional(
+            _optional(
                 CONF_GENERIC_PRICE_FIELD,
-                default=defaults.get(CONF_GENERIC_PRICE_FIELD, "price"),
+                defaults.get(CONF_GENERIC_PRICE_FIELD, "price"),
             ): str,
             vol.Optional(
                 CONF_GENERIC_PRICE_MULTIPLIER,
@@ -245,8 +278,8 @@ def prices_schema(defaults: dict[str, Any] | None = None) -> vol.Schema:
                     CONF_FAILSAFE_SAFETY_WINDOW_HOURS, DEFAULT_FAILSAFE_SAFETY_WINDOW_HOURS
                 ),
             ): vol.Coerce(float),
-            vol.Optional(
-                CONF_BOOST_TARGET_SOC, default=defaults.get(CONF_BOOST_TARGET_SOC, "")
+            _optional(
+                CONF_BOOST_TARGET_SOC, defaults.get(CONF_BOOST_TARGET_SOC, "")
             ): str,
         }
     )
@@ -259,8 +292,8 @@ def calendar_schema(defaults: dict[str, Any] | None = None) -> vol.Schema:
             vol.Required(
                 CONF_CALENDAR_ENTITY, default=defaults.get(CONF_CALENDAR_ENTITY)
             ): _entity_selector(("calendar",)),
-            vol.Optional(
-                CONF_CALENDAR_KEYWORD, default=defaults.get(CONF_CALENDAR_KEYWORD, "")
+            _optional(
+                CONF_CALENDAR_KEYWORD, defaults.get(CONF_CALENDAR_KEYWORD, "")
             ): str,
             vol.Required(
                 CONF_LOOKAHEAD_DAYS,
@@ -294,20 +327,20 @@ def solar_schema(defaults: dict[str, Any] | None = None) -> vol.Schema:
     defaults = defaults or {}
     return vol.Schema(
         {
-            vol.Optional(
+            _optional(
                 CONF_P1_NET_POWER_SENSOR,
-                default=defaults.get(CONF_P1_NET_POWER_SENSOR, ""),
+                defaults.get(CONF_P1_NET_POWER_SENSOR, ""),
             ): str,
-            vol.Optional(
+            _optional(
                 CONF_P1_IMPORT_POWER_SENSOR,
-                default=defaults.get(CONF_P1_IMPORT_POWER_SENSOR, ""),
+                defaults.get(CONF_P1_IMPORT_POWER_SENSOR, ""),
             ): str,
-            vol.Optional(
+            _optional(
                 CONF_P1_EXPORT_POWER_SENSOR,
-                default=defaults.get(CONF_P1_EXPORT_POWER_SENSOR, ""),
+                defaults.get(CONF_P1_EXPORT_POWER_SENSOR, ""),
             ): str,
-            vol.Optional(
-                CONF_PV_POWER_SENSOR, default=defaults.get(CONF_PV_POWER_SENSOR, "")
+            _optional(
+                CONF_PV_POWER_SENSOR, defaults.get(CONF_PV_POWER_SENSOR, "")
             ): str,
             vol.Required(
                 CONF_SOLAR_START_THRESHOLD_W,
@@ -352,9 +385,9 @@ def precondition_schema(defaults: dict[str, Any] | None = None) -> vol.Schema:
     defaults = defaults or {}
     return vol.Schema(
         {
-            vol.Optional(
+            _optional(
                 CONF_PRECONDITION_ENTITY,
-                default=defaults.get(CONF_PRECONDITION_ENTITY, ""),
+                defaults.get(CONF_PRECONDITION_ENTITY, ""),
             ): str,
             vol.Required(
                 CONF_PRECONDITION_LEAD_MINUTES,
@@ -362,9 +395,15 @@ def precondition_schema(defaults: dict[str, Any] | None = None) -> vol.Schema:
                     CONF_PRECONDITION_LEAD_MINUTES, DEFAULT_PRECONDITION_LEAD_MINUTES
                 ),
             ): vol.Coerce(int),
-            vol.Optional(
+            vol.Required(
+                CONF_PRECONDITION_HVAC_MODE,
+                default=defaults.get(
+                    CONF_PRECONDITION_HVAC_MODE, DEFAULT_PRECONDITION_HVAC_MODE
+                ),
+            ): vol.In(["turn_on", "auto", "heat_cool", "heat", "cool"]),
+            _optional(
                 CONF_PRECONDITION_KEYWORD,
-                default=defaults.get(CONF_PRECONDITION_KEYWORD, ""),
+                defaults.get(CONF_PRECONDITION_KEYWORD, ""),
             ): str,
         }
     )
@@ -630,6 +669,9 @@ class ChargePlanOptionsFlow(config_entries.OptionsFlow):
             cleaned = _clean(user_input)
             merged = {**current, **cleaned}
             # Persist cleared optional fields so they override the original entry data.
+            for key in OPTIONAL_FIELDS_BY_STEP.get(step_id, ()):
+                if key not in user_input or user_input.get(key) in ("", None):
+                    merged[key] = ""
             for key, value in user_input.items():
                 if value == "":
                     merged[key] = ""

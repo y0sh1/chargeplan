@@ -139,11 +139,13 @@
         "data": {
           "precondition_entity": "Išankstinio paruošimo objektas (nebūtina)",
           "precondition_lead_minutes": "Išankstinis laikas prieš įvykio pabaigą (minutės)",
+          "precondition_hvac_mode": "Klimato režimas",
           "precondition_keyword": "Išankstinio paruošimo raktažodis (nebūtina)"
         },
         "data_description": {
           "precondition_entity": "Nebūtinas jungiklis, objektas climate arba button, naudojamas salonui šildyti arba vėsinti prieš išvykimą.",
           "precondition_lead_minutes": "Kiek minučių prieš kalendoriaus įvykio pabaigos laiką gali prasidėti išankstinis paruošimas, paprastai 20.",
+          "precondition_hvac_mode": "Kaip ChargePlan paleidžia climate objektą. turn_on naudoja climate.turn_on. Kitos reikšmės nustato tą HVAC režimą, jei objektas jį palaiko.",
           "precondition_keyword": "Nebūtinas papildomas raktažodis, kuris turi atitikti kalendoriaus įvykį prieš pradedant išankstinį paruošimą, pavyzdžiui, Preheat."
         }
       },
@@ -323,11 +325,13 @@
         "data": {
           "precondition_entity": "Išankstinio paruošimo objektas (nebūtina)",
           "precondition_lead_minutes": "Išankstinis laikas prieš įvykio pabaigą (minutės)",
+          "precondition_hvac_mode": "Klimato režimas",
           "precondition_keyword": "Išankstinio paruošimo raktažodis (nebūtina)"
         },
         "data_description": {
           "precondition_entity": "Nebūtinas jungiklis, objektas climate arba button, naudojamas salonui šildyti arba vėsinti prieš išvykimą.",
           "precondition_lead_minutes": "Kiek minučių prieš kalendoriaus įvykio pabaigos laiką gali prasidėti išankstinis paruošimas, paprastai 20.",
+          "precondition_hvac_mode": "Kaip ChargePlan paleidžia climate objektą. turn_on naudoja climate.turn_on. Kitos reikšmės nustato tą HVAC režimą, jei objektas jį palaiko.",
           "precondition_keyword": "Nebūtinas papildomas raktažodis, kuris turi atitikti kalendoriaus įvykį prieš pradedant išankstinį paruošimą, pavyzdžiui, Preheat."
         }
       },

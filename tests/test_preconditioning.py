@@ -89,3 +89,46 @@ async def test_switch_climate_and_button(hass: HomeAssistant) -> None:
     await hass.async_block_till_done()
     assert hass.states.get("switch.precondition").state == "off"
     assert hass.states.get("climate.car").state == "off"
+
+
+async def test_climate_turn_on_once_and_respects_existing_state(hass: HomeAssistant) -> None:
+    from tests.conftest import async_add_fake_entities
+
+    await async_add_fake_entities(hass, climates=["climate.car"])
+    hass.states.async_set("climate.car", "heat")
+    controller = PreconditioningController()
+    await controller.async_start(hass, "climate.car", DEADLINE)
+    await controller.async_start(hass, "climate.car", DEADLINE)
+    assert controller.started_by_us is False
+    await controller.async_stop(hass, "climate.car")
+    assert hass.states.get("climate.car").state == "heat"
+
+
+async def test_climate_unsupported_mode_does_not_raise(hass: HomeAssistant) -> None:
+    from homeassistant.components.climate.const import HVACMode
+
+    from tests.conftest import FakeClimate, _async_component
+
+    climate_component = await _async_component(hass, "climate")
+    entity = FakeClimate("climate.cool_only")
+    entity._attr_hvac_modes = [HVACMode.OFF, HVACMode.COOL]
+    await climate_component.async_add_entities([entity])
+    await hass.async_block_till_done()
+    controller = PreconditioningController()
+    await controller.async_start(hass, "climate.cool_only", DEADLINE, "heat")
+    await hass.async_block_till_done()
+    assert hass.states.get("climate.cool_only").state in {"cool", "heat", "on"}
+
+
+async def test_switch_already_on_is_not_turned_off(hass: HomeAssistant) -> None:
+    from tests.conftest import async_add_fake_entities
+
+    await async_add_fake_entities(hass, extra_switches=["switch.precondition"])
+    await hass.services.async_call(
+        "switch", "turn_on", {"entity_id": "switch.precondition"}, blocking=True
+    )
+    controller = PreconditioningController()
+    await controller.async_start(hass, "switch.precondition", DEADLINE)
+    assert controller.started_by_us is False
+    await controller.async_stop(hass, "switch.precondition")
+    assert hass.states.get("switch.precondition").state == "on"

@@ -130,7 +130,7 @@ class FakeClimate(ClimateEntity):
 
     _attr_should_poll = False
     _attr_hvac_modes = [HVACMode.OFF, HVACMode.HEAT]
-    _attr_supported_features = ClimateEntityFeature(0)
+    _attr_supported_features = ClimateEntityFeature.TURN_ON | ClimateEntityFeature.TURN_OFF
     _attr_temperature_unit = "°C"
 
     def __init__(self, entity_id: str) -> None:

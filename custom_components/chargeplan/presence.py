@@ -6,11 +6,29 @@ from homeassistant.const import STATE_ON, STATE_UNAVAILABLE, STATE_UNKNOWN
 from homeassistant.core import HomeAssistant, State
 
 
-def zone_state_name(home_zone: str) -> str:
-    """Return the tracker state that means the car is in the home zone."""
+def zone_entity_id(home_zone: str) -> str:
+    """Return the zone entity id for a configured home zone."""
     if "." in home_zone:
-        return home_zone.split(".", 1)[1]
-    return home_zone
+        return home_zone
+    return f"zone.{home_zone}"
+
+
+def zone_match_names(hass: HomeAssistant, home_zone: str) -> set[str]:
+    """Return tracker states that mean the car is in the configured zone."""
+    entity_id = zone_entity_id(home_zone)
+    object_id = entity_id.split(".", 1)[1]
+    names = {home_zone, object_id}
+    if entity_id == "zone.home":
+        names.add("home")
+    zone = hass.states.get(entity_id)
+    if zone is not None:
+        friendly = zone.attributes.get("friendly_name")
+        if friendly:
+            names.add(str(friendly))
+        # Some trackers report the zone entity name rather than the object id.
+        if zone.name:
+            names.add(str(zone.name))
+    return names
 
 
 def _usable(state: State | None) -> bool:
@@ -18,14 +36,14 @@ def _usable(state: State | None) -> bool:
 
 
 def is_car_home(hass: HomeAssistant, location_entity: str | None, home_zone: str) -> bool:
-    """Return True when the location entity reports the home zone."""
+    """Return True when the location entity reports the configured home zone."""
     if not location_entity:
         return False
     state = hass.states.get(location_entity)
     if not _usable(state):
         return False
-    expected = zone_state_name(home_zone)
-    return state.state == expected or state.state == home_zone
+    expected = {name.casefold() for name in zone_match_names(hass, home_zone)}
+    return state.state.casefold() in expected
 
 
 def is_car_connected(

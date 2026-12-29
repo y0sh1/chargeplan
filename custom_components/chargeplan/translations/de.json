@@ -139,11 +139,13 @@
         "data": {
           "precondition_entity": "Entität für die Vorkonditionierung (optional)",
           "precondition_lead_minutes": "Vorlaufzeit vor Terminende (Minuten)",
+          "precondition_hvac_mode": "Klimamodus",
           "precondition_keyword": "Stichwort für die Vorkonditionierung (optional)"
         },
         "data_description": {
           "precondition_entity": "Optionaler Schalter, Climate- oder Button-Entität zum Heizen oder Kühlen der Kabine vor der Abfahrt.",
           "precondition_lead_minutes": "Wie viele Minuten vor der Endzeit des Kalendertermins die Vorkonditionierung starten darf, typischerweise 20.",
+          "precondition_hvac_mode": "Wie ChargePlan eine Climate-Entität startet. turn_on verwendet climate.turn_on. Andere Werte setzen diesen HVAC-Modus, wenn die Entität ihn unterstützt.",
           "precondition_keyword": "Optionales zusätzliches Stichwort, das zum Kalendertermin passen muss, bevor die Vorkonditionierung läuft, zum Beispiel Preheat."
         }
       },
@@ -323,11 +325,13 @@
         "data": {
           "precondition_entity": "Entität für die Vorkonditionierung (optional)",
           "precondition_lead_minutes": "Vorlaufzeit vor Terminende (Minuten)",
+          "precondition_hvac_mode": "Klimamodus",
           "precondition_keyword": "Stichwort für die Vorkonditionierung (optional)"
         },
         "data_description": {
           "precondition_entity": "Optionaler Schalter, Climate- oder Button-Entität zum Heizen oder Kühlen der Kabine vor der Abfahrt.",
           "precondition_lead_minutes": "Wie viele Minuten vor der Endzeit des Kalendertermins die Vorkonditionierung starten darf, typischerweise 20.",
+          "precondition_hvac_mode": "Wie ChargePlan eine Climate-Entität startet. turn_on verwendet climate.turn_on. Andere Werte setzen diesen HVAC-Modus, wenn die Entität ihn unterstützt.",
           "precondition_keyword": "Optionales zusätzliches Stichwort, das zum Kalendertermin passen muss, bevor die Vorkonditionierung läuft, zum Beispiel Preheat."
         }
       },

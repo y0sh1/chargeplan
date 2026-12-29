@@ -194,3 +194,24 @@ async def test_options_flow_updates_settings(hass: HomeAssistant) -> None:
     assert result["type"] == FlowResultType.CREATE_ENTRY
     assert entry.options["lookahead_days"] == 5
     assert entry.options["calendar_keyword"] == "EV"
+
+    result = await hass.config_entries.options.async_init(entry.entry_id)
+    result = await hass.config_entries.options.async_configure(
+        result["flow_id"], {"next_step_id": "user"}
+    )
+    result = await hass.config_entries.options.async_configure(
+        result["flow_id"],
+        {
+            "car_name": "Car A",
+            "soc_sensor": "sensor.car_a_soc",
+            "battery_capacity_kwh": 60,
+            "location_entity": "device_tracker.car_a",
+            "home_zone": "zone.home",
+            "connection_sensor": "",
+            "connected_states": "connected,charging,waiting",
+            "car_charge_limit_entity": "",
+            "car_charge_timer_entity": "",
+        },
+    )
+    assert result["type"] == FlowResultType.CREATE_ENTRY
+    assert entry.options.get("connection_sensor") in ("", None)

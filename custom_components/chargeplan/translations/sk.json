@@ -139,11 +139,13 @@
         "data": {
           "precondition_entity": "Entita predkondicionovania (voliteľné)",
           "precondition_lead_minutes": "Predstih pred koncom udalosti (minúty)",
+          "precondition_hvac_mode": "Režim klímy",
           "precondition_keyword": "Kľúčové slovo predkondicionovania (voliteľné)"
         },
         "data_description": {
           "precondition_entity": "Voliteľný prepínač, entita climate alebo button na vykúrenie alebo ochladenie kabíny pred odchodom.",
           "precondition_lead_minutes": "Koľko minút pred časom konca udalosti v kalendári smie predkondicionovanie začať, zvyčajne 20.",
+          "precondition_hvac_mode": "Ako ChargePlan spúšťa entitu climate. turn_on používa climate.turn_on. Ostatné hodnoty nastavia daný režim HVAC, ak ho entita podporuje.",
           "precondition_keyword": "Voliteľné ďalšie kľúčové slovo, ktoré musí zodpovedať udalosti v kalendári, než sa predkondicionovanie spustí, napríklad Preheat."
         }
       },
@@ -323,11 +325,13 @@
         "data": {
           "precondition_entity": "Entita predkondicionovania (voliteľné)",
           "precondition_lead_minutes": "Predstih pred koncom udalosti (minúty)",
+          "precondition_hvac_mode": "Režim klímy",
           "precondition_keyword": "Kľúčové slovo predkondicionovania (voliteľné)"
         },
         "data_description": {
           "precondition_entity": "Voliteľný prepínač, entita climate alebo button na vykúrenie alebo ochladenie kabíny pred odchodom.",
           "precondition_lead_minutes": "Koľko minút pred časom konca udalosti v kalendári smie predkondicionovanie začať, zvyčajne 20.",
+          "precondition_hvac_mode": "Ako ChargePlan spúšťa entitu climate. turn_on používa climate.turn_on. Ostatné hodnoty nastavia daný režim HVAC, ak ho entita podporuje.",
           "precondition_keyword": "Voliteľné ďalšie kľúčové slovo, ktoré musí zodpovedať udalosti v kalendári, než sa predkondicionovanie spustí, napríklad Preheat."
         }
       },

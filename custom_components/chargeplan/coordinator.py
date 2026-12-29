@@ -48,6 +48,7 @@ from .const import (
     CONF_PHASE_SWITCH_COOLDOWN_SECONDS,
     CONF_PHASES,
     CONF_PRECONDITION_ENTITY,
+    CONF_PRECONDITION_HVAC_MODE,
     CONF_PRECONDITION_KEYWORD,
     CONF_PRECONDITION_LEAD_MINUTES,
     CONF_PRICE_SENSOR,
@@ -78,6 +79,7 @@ from .const import (
     DEFAULT_NEGATIVE_PRICE_CAP_SOC,
     DEFAULT_PHASE_SWITCH_COOLDOWN_SECONDS,
     DEFAULT_PHASES,
+    DEFAULT_PRECONDITION_HVAC_MODE,
     DEFAULT_PRECONDITION_LEAD_MINUTES,
     DEFAULT_SOLAR_MIN_OFF_SECONDS,
     DEFAULT_SOLAR_MIN_ON_SECONDS,
@@ -745,6 +747,7 @@ class ChargePlanCoordinator(DataUpdateCoordinator[PlannerSnapshot]):
                     self.hass,
                     config.get(CONF_PRECONDITION_ENTITY),
                     window.end,
+                    config.get(CONF_PRECONDITION_HVAC_MODE, DEFAULT_PRECONDITION_HVAC_MODE),
                 )
             else:
                 await self._precondition.async_stop(
