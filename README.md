@@ -459,3 +459,9 @@ python scripts/validate_translations.py
 - Lovelace custom frontend card for the charging schedule.
 
 </details>
+
+## Credits
+
+Thanks to everyone who helped improve ChargePlan:
+
+- [@frenck](https://github.com/frenck): review and suggestions during the HACS default inclusion ([hacs/default#17392](https://github.com/hacs/default/pull/17392)).
