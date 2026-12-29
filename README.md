@@ -33,6 +33,13 @@ Local Home Assistant control for any car, charger, calendar, and price sensor.
 
 ![Example dynamic price schedule](docs/images/schedule-example.svg)
 
+## What's new
+
+- **Delayed top-off** is available as an opt-in feature. After upgrading an existing car, Home Assistant shows a one-time Repairs notice so you can enable it or ignore it. New installs that just finished setup do not see that notice.
+- **Preconditioning** keeps the charger on so climate can run on wall power, using minimum current when that is the only reason to charge.
+
+See [CHANGELOG.md](CHANGELOG.md) for the notes that can be used as the next GitHub release notes.
+
 ## Quick start
 
 1. **Install** `custom_components/chargeplan` into Home Assistant (`config/custom_components/`) and restart. HACS users can install from [y0sh1/chargeplan](https://github.com/y0sh1/chargeplan) on GitHub.
@@ -72,6 +79,8 @@ Configure it in the config flow or later under **Settings → Devices & services
 **Example:** calendar event `Polestar 100%`, hold level 80%. ChargePlan first charges to 80% in the cheapest slots or on solar surplus, then waits in mode `holding`. Shortly before the event end time it enters mode `top_off` and charges from 80% to 100%, preferring the cheapest known slots in that window. If 100% would otherwise be missed, fail-safe starts earlier and still aims at 100%. A target of 80% or lower is unchanged.
 
 The charging mode sensor shows `holding` or `top_off`, plus attributes `hold_soc` and `top_off_start`. If preconditioning is also enabled, the top-off window starts no later than the preconditioning lead time so cabin climate can overlap with wall-power charging. Boost ignores the hold level. If auto-raise is on, the car charge limit is raised to the calendar target when top-off, fail-safe, or boost starts.
+
+After an upgrade, each existing config entry gets one Repairs notice, **Delayed top-off is available**. The fix flow can enable the feature and set the hold level. The notice can be ignored. ChargePlan stores `last_notified_feature` on the entry so the notice is not shown again. Brand-new entries created by the config flow already store that marker, so they skip the notice.
 
 ## Supported price providers
 
@@ -405,6 +414,8 @@ Download diagnostics from the config entry. The dump includes merged configurati
 - `charger_controller.py`: switch, current, phases, ownership, shared charger registry.
 - `charge_limit.py`: keep, raise to the next valid step, or cap and warn.
 - `diagnostics.py`: config entry diagnostics.
+- `upgrade_notice.py` and `repairs.py`: one-time upgrade notice for delayed top-off.
+- `CHANGELOG.md`: unreleased notes for the next GitHub release.
 
 ### Installation notes
 
@@ -418,7 +429,7 @@ Minimum Home Assistant version: 2024.12.0. Translations: 25 European languages (
 ### Testing and CI
 
 - Tests use `pytest` and `pytest-homeassistant-custom-component`.
-- Coverage includes the planner, partial-price planning, price adapters, calendar parser, solar surplus (including the `>= 0 W` clamp and unavailable PV sensor), presence, charge limit, shared charger conflict, config flow, preconditioning, delayed top-off, boost, fail-safe, entities, and diagnostics.
+- Coverage includes the planner, partial-price planning, price adapters, calendar parser, solar surplus (including the `>= 0 W` clamp and unavailable PV sensor), presence, charge limit, shared charger conflict, config flow, preconditioning, delayed top-off, the one-time upgrade notice, boost, fail-safe, entities, and diagnostics.
 - `.gitlab-ci.yml` runs `ruff`, `pytest`, hassfest, HACS, and translation validation.
 - `.github/workflows/validate.yml` runs hassfest and HACS validation on GitHub.
 - `.github/workflows/release.yml` creates a GitHub Release when a version tag (`v*`) is pushed.

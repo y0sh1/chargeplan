@@ -434,5 +434,26 @@
         "name": "Beräkna om schemat nu"
       }
     }
+  },
+  "issues": {
+    "delayed_top_off_available": {
+      "title": "Fördröjd påfyllnad är tillgänglig för {name}",
+      "fix_flow": {
+        "step": {
+          "init": {
+            "title": "Fördröjd påfyllnad",
+            "description": "ChargePlan kan först ladda till en lägre nivå och nå ett högre kalendermål strax före avresa. Aktivera nu, ange hållnivån eller ignorera det här meddelandet och konfigurera senare i alternativen.",
+            "data": {
+              "enable_delayed_top_off": "Aktivera fördröjd påfyllnad",
+              "top_off_hold_soc": "Hållnivå (%)"
+            },
+            "data_description": {
+              "enable_delayed_top_off": "Slå på brytaren Fördröjd påfyllnad aktiverad för den här bilen.",
+              "top_off_hold_soc": "Laddnivå som ChargePlan når först när kalendermålet är högre, vanligtvis 80 %."
+            }
+          }
+        }
+      }
+    }
   }
 }

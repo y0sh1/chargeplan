@@ -10,6 +10,8 @@ from homeassistant.core import Event, HomeAssistant
 
 from .const import DATA_CHARGERS, DATA_COORDINATORS, DOMAIN, PLATFORMS
 from .coordinator import ChargePlanCoordinator
+from .upgrade_notice import async_migrate_entry as async_migrate_entry
+from .upgrade_notice import async_notify_delayed_top_off
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -27,6 +29,7 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
 
     await hass.config_entries.async_forward_entry_setups(entry, PLATFORMS)
     await coordinator.async_refresh()
+    async_notify_delayed_top_off(hass, entry)
 
     async def _async_shutdown(_event: Event) -> None:
         coordinator._shutting_down = True

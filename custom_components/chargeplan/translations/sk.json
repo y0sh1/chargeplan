@@ -434,5 +434,26 @@
         "name": "Prepočítať rozvrh teraz"
       }
     }
+  },
+  "issues": {
+    "delayed_top_off_available": {
+      "title": "Odložené dobitie je k dispozícii pre {name}",
+      "fix_flow": {
+        "step": {
+          "init": {
+            "title": "Odložené dobitie",
+            "description": "ChargePlan môže najprv nabiť na nižšiu úroveň a vyšší cieľ z kalendára dokončiť krátko pred odchodom. Zapnite ho teraz, nastavte udržiavaciu úroveň, alebo toto oznámenie ignorujte a nastavte neskôr v možnostiach.",
+            "data": {
+              "enable_delayed_top_off": "Zapnúť odložené dobitie",
+              "top_off_hold_soc": "Udržiavacia úroveň (%)"
+            },
+            "data_description": {
+              "enable_delayed_top_off": "Zapnúť prepínač Odložené dobitie zapnuté pre toto auto.",
+              "top_off_hold_soc": "Stav nabitia, ktorý ChargePlan dosiahne najprv, keď je cieľ v kalendári vyšší, zvyčajne 80 %."
+            }
+          }
+        }
+      }
+    }
   }
 }

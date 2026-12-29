@@ -434,5 +434,26 @@
         "name": "Laske aikataulu uudelleen nyt"
       }
     }
+  },
+  "issues": {
+    "delayed_top_off_available": {
+      "title": "Viivästetty täydennys on saatavilla kohteelle {name}",
+      "fix_flow": {
+        "step": {
+          "init": {
+            "title": "Viivästetty täydennys",
+            "description": "ChargePlan voi ladata ensin alemmalle tasolle ja saavuttaa korkeamman kalenteritavoitteen juuri ennen lähtöä. Ota käyttöön nyt, aseta pitotaso tai ohita tämä ilmoitus ja määritä myöhemmin asetuksista.",
+            "data": {
+              "enable_delayed_top_off": "Ota viivästetty täydennys käyttöön",
+              "top_off_hold_soc": "Pitotaso (%)"
+            },
+            "data_description": {
+              "enable_delayed_top_off": "Kytke tämän auton kytkin Viivästetty täydennys käytössä päälle.",
+              "top_off_hold_soc": "Varaustaso, jonka ChargePlan saavuttaa ensin, kun kalenteritavoite on korkeampi, yleensä 80 %."
+            }
+          }
+        }
+      }
+    }
   }
 }

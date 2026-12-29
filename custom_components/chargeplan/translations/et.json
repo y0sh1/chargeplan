@@ -434,5 +434,26 @@
         "name": "Arvuta ajakava kohe ümber"
       }
     }
+  },
+  "issues": {
+    "delayed_top_off_available": {
+      "title": "Edasilükatud järeltäitmine on saadaval seadmele {name}",
+      "fix_flow": {
+        "step": {
+          "init": {
+            "title": "Edasilükatud järeltäitmine",
+            "description": "ChargePlan saab esmalt laadida madalama tasemeni ja kõrgema kalendri sihi lõpetada veidi enne väljumist. Lülitage see nüüd sisse, määrake hoidetase või eirake seda teadet ja seadistage hiljem valikutes.",
+            "data": {
+              "enable_delayed_top_off": "Luba edasilükatud järeltäitmine",
+              "top_off_hold_soc": "Hoidetase (%)"
+            },
+            "data_description": {
+              "enable_delayed_top_off": "Lülitage selle auto lüliti Edasilükatud järeltäitmine lubatud sisse.",
+              "top_off_hold_soc": "Laetuse tase, mille ChargePlan saavutab esimesena, kui kalendri siht on kõrgem, tavaliselt 80%."
+            }
+          }
+        }
+      }
+    }
   }
 }

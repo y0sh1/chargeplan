@@ -434,5 +434,26 @@
         "name": "Znova izračunaj urnik zdaj"
       }
     }
+  },
+  "issues": {
+    "delayed_top_off_available": {
+      "title": "Zakasnjeno dopolnjevanje je na voljo za {name}",
+      "fix_flow": {
+        "step": {
+          "init": {
+            "title": "Zakasnjeno dopolnjevanje",
+            "description": "ChargePlan lahko najprej napolni do nižje ravni in višji koledarski cilj dokonča tik pred odhodom. Vklopite zdaj, nastavite raven zadržanja ali prezrite to obvestilo in nastavite pozneje v možnostih.",
+            "data": {
+              "enable_delayed_top_off": "Vklopi zakasnjeno dopolnjevanje",
+              "top_off_hold_soc": "Raven zadržanja (%)"
+            },
+            "data_description": {
+              "enable_delayed_top_off": "Vklopi stikalo Zakasnjeno dopolnjevanje vklopljeno za ta avto.",
+              "top_off_hold_soc": "Stanje napolnjenosti, ki ga ChargePlan doseže najprej, ko je koledarski cilj višji, običajno 80 %."
+            }
+          }
+        }
+      }
+    }
   }
 }

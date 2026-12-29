@@ -434,5 +434,26 @@
         "name": "Zeitplan jetzt neu berechnen"
       }
     }
+  },
+  "issues": {
+    "delayed_top_off_available": {
+      "title": "Verzögertes Nachladen ist verfügbar für {name}",
+      "fix_flow": {
+        "step": {
+          "init": {
+            "title": "Verzögertes Nachladen",
+            "description": "ChargePlan kann zuerst auf einen niedrigeren Ladezustand laden und ein höheres Kalenderziel kurz vor der Abfahrt erreichen. Jetzt aktivieren, die Haltegrenze setzen oder diesen Hinweis ignorieren und später in den Optionen einstellen.",
+            "data": {
+              "enable_delayed_top_off": "Verzögertes Nachladen aktivieren",
+              "top_off_hold_soc": "Haltegrenze (%)"
+            },
+            "data_description": {
+              "enable_delayed_top_off": "Den Schalter Verzögertes Nachladen aktiviert für dieses Fahrzeug einschalten.",
+              "top_off_hold_soc": "Ladezustand, den ChargePlan zuerst erreicht, wenn das Kalenderziel höher liegt, typischerweise 80 %."
+            }
+          }
+        }
+      }
+    }
   }
 }

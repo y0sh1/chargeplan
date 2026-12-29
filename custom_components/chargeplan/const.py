@@ -65,6 +65,9 @@ CONF_PRECONDITION_KEYWORD = "precondition_keyword"
 CONF_TOP_OFF_HOLD_SOC = "top_off_hold_soc"
 CONF_TOP_OFF_BUFFER_MINUTES = "top_off_buffer_minutes"
 CONF_TOP_OFF_MIN_LEAD_MINUTES = "top_off_min_lead_minutes"
+CONF_LAST_NOTIFIED_FEATURE = "last_notified_feature"
+FEATURE_DELAYED_TOP_OFF = "delayed_top_off"
+ISSUE_DELAYED_TOP_OFF = "delayed_top_off_available"
 
 # Defaults
 DEFAULT_HOME_ZONE = "zone.home"

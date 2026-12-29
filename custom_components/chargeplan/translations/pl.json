@@ -434,5 +434,26 @@
         "name": "Przelicz harmonogram teraz"
       }
     }
+  },
+  "issues": {
+    "delayed_top_off_available": {
+      "title": "Opóźnione doładowanie jest dostępne dla {name}",
+      "fix_flow": {
+        "step": {
+          "init": {
+            "title": "Opóźnione doładowanie",
+            "description": "ChargePlan może najpierw naładować do niższego poziomu i dokończyć wyższy cel z kalendarza krótko przed wyjazdem. Włącz teraz, ustaw poziom wstrzymania albo zignoruj to powiadomienie i skonfiguruj później w opcjach.",
+            "data": {
+              "enable_delayed_top_off": "Włącz opóźnione doładowanie",
+              "top_off_hold_soc": "Poziom wstrzymania (%)"
+            },
+            "data_description": {
+              "enable_delayed_top_off": "Włącz przełącznik Opóźnione doładowanie włączone dla tego samochodu.",
+              "top_off_hold_soc": "Stan naładowania, który ChargePlan osiąga najpierw, gdy cel z kalendarza jest wyższy, zwykle 80%."
+            }
+          }
+        }
+      }
+    }
   }
 }

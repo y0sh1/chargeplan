@@ -434,5 +434,26 @@
         "name": "Recalculer le planning maintenant"
       }
     }
+  },
+  "issues": {
+    "delayed_top_off_available": {
+      "title": "Le complément différé est disponible pour {name}",
+      "fix_flow": {
+        "step": {
+          "init": {
+            "title": "Complément différé",
+            "description": "ChargePlan peut d'abord charger jusqu'à un niveau plus bas puis atteindre une cible plus élevée peu avant le départ. Activez-le maintenant, réglez le niveau de maintien, ou ignorez cet avis et configurez-le plus tard dans les options.",
+            "data": {
+              "enable_delayed_top_off": "Activer le complément différé",
+              "top_off_hold_soc": "Niveau de maintien (%)"
+            },
+            "data_description": {
+              "enable_delayed_top_off": "Activer l'interrupteur Complément différé activé pour cette voiture.",
+              "top_off_hold_soc": "État de charge que ChargePlan atteint d'abord lorsque la cible du calendrier est plus élevée, typiquement 80 %."
+            }
+          }
+        }
+      }
+    }
   }
 }

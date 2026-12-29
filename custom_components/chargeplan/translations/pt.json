@@ -434,5 +434,26 @@
         "name": "Recalcular o horário agora"
       }
     }
+  },
+  "issues": {
+    "delayed_top_off_available": {
+      "title": "A carga final diferida está disponível para {name}",
+      "fix_flow": {
+        "step": {
+          "init": {
+            "title": "Carga final diferida",
+            "description": "O ChargePlan pode carregar primeiro até um nível mais baixo e concluir um objetivo mais alto pouco antes da partida. Ative agora, defina o nível de espera ou ignore este aviso e configure mais tarde nas opções.",
+            "data": {
+              "enable_delayed_top_off": "Ativar carga final diferida",
+              "top_off_hold_soc": "Nível de espera (%)"
+            },
+            "data_description": {
+              "enable_delayed_top_off": "Ligar o interruptor Carga final diferida ativada para este carro.",
+              "top_off_hold_soc": "Estado de carga que o ChargePlan atinge primeiro quando o objetivo do calendário é superior, normalmente 80%."
+            }
+          }
+        }
+      }
+    }
   }
 }

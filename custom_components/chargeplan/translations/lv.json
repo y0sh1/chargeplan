@@ -434,5 +434,26 @@
         "name": "Pārrēķināt grafiku tagad"
       }
     }
+  },
+  "issues": {
+    "delayed_top_off_available": {
+      "title": "Aizkavēta papildināšana ir pieejama ierīcei {name}",
+      "fix_flow": {
+        "step": {
+          "init": {
+            "title": "Aizkavēta papildināšana",
+            "description": "ChargePlan vispirms var uzlādēt līdz zemākam līmenim un augstāku kalendāra mērķi pabeigt īsi pirms izbraukšanas. Ieslēdziet tagad, iestatiet noturēšanas līmeni vai ignorējiet šo paziņojumu un konfigurējiet vēlāk opcijās.",
+            "data": {
+              "enable_delayed_top_off": "Ieslēgt aizkavētu papildināšanu",
+              "top_off_hold_soc": "Noturēšanas līmenis (%)"
+            },
+            "data_description": {
+              "enable_delayed_top_off": "Ieslēgt šīs automašīnas slēdzi Aizkavēta papildināšana ieslēgta.",
+              "top_off_hold_soc": "Uzlādes līmenis, ko ChargePlan sasniedz vispirms, ja kalendāra mērķis ir augstāks, parasti 80%."
+            }
+          }
+        }
+      }
+    }
   }
 }

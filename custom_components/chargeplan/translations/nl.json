@@ -434,5 +434,26 @@
         "name": "Schema nu herberekenen"
       }
     }
+  },
+  "issues": {
+    "delayed_top_off_available": {
+      "title": "Uitgesteld bijladen is beschikbaar voor {name}",
+      "fix_flow": {
+        "step": {
+          "init": {
+            "title": "Uitgesteld bijladen",
+            "description": "ChargePlan kan eerst tot een lagere laadstatus laden en een hoger kalenderdoel kort voor vertrek afmaken. Schakel het nu in, stel het holdniveau in, of negeer deze melding en stel het later in bij de opties.",
+            "data": {
+              "enable_delayed_top_off": "Uitgesteld bijladen inschakelen",
+              "top_off_hold_soc": "Holdniveau (%)"
+            },
+            "data_description": {
+              "enable_delayed_top_off": "Zet de schakelaar Uitgesteld bijladen ingeschakeld aan voor deze auto.",
+              "top_off_hold_soc": "Laadstatus die ChargePlan eerst bereikt wanneer het kalenderdoel hoger is, meestal 80%."
+            }
+          }
+        }
+      }
+    }
   }
 }

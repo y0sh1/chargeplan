@@ -434,5 +434,26 @@
         "name": "Recalcular l'horari ara"
       }
     }
+  },
+  "issues": {
+    "delayed_top_off_available": {
+      "title": "La recàrrega diferida està disponible per a {name}",
+      "fix_flow": {
+        "step": {
+          "init": {
+            "title": "Recàrrega diferida",
+            "description": "ChargePlan pot carregar primer fins a un nivell més baix i completar un objectiu més alt poc abans de la sortida. Activeu-la ara, definiu el nivell d'espera o ignoreu aquest avís i configureu-la més tard a les opcions.",
+            "data": {
+              "enable_delayed_top_off": "Activa la recàrrega diferida",
+              "top_off_hold_soc": "Nivell d'espera (%)"
+            },
+            "data_description": {
+              "enable_delayed_top_off": "Activeu l'interruptor Recàrrega diferida activada per a aquest cotxe.",
+              "top_off_hold_soc": "Estat de càrrega que ChargePlan assoleix primer quan l'objectiu del calendari és més alt, normalment 80 %."
+            }
+          }
+        }
+      }
+    }
   }
 }

@@ -434,5 +434,26 @@
         "name": "Recalculate schedule now"
       }
     }
+  },
+  "issues": {
+    "delayed_top_off_available": {
+      "title": "Delayed top-off is available for {name}",
+      "fix_flow": {
+        "step": {
+          "init": {
+            "title": "Delayed top-off",
+            "description": "ChargePlan can hold at a lower state of charge and finish a higher calendar target shortly before departure. Enable it now, set the hold level, or ignore this notice and configure it later in the options.",
+            "data": {
+              "enable_delayed_top_off": "Enable delayed top-off",
+              "top_off_hold_soc": "Hold level (%)"
+            },
+            "data_description": {
+              "enable_delayed_top_off": "Turn on the Delayed top-off enabled switch for this car.",
+              "top_off_hold_soc": "State of charge ChargePlan reaches first when the calendar target is higher, typically 80%."
+            }
+          }
+        }
+      }
+    }
   }
 }
