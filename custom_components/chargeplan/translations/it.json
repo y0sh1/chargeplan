@@ -146,6 +146,24 @@
           "precondition_lead_minutes": "Quanti minuti prima dell’ora di fine dell’evento del calendario può iniziare il precondizionamento, in genere 20.",
           "precondition_keyword": "Parola chiave aggiuntiva facoltativa che deve corrispondere all’evento del calendario prima che parta il precondizionamento, ad esempio Preheat."
         }
+      },
+      "top_off": {
+        "title": "Rabbocco ritardato",
+        "data": {
+          "top_off_hold_soc": "Livello di mantenimento (%)",
+          "top_off_min_lead_minutes": "Anticipo minimo rabbocco (minuti)",
+          "top_off_taper_start_soc": "SoC di inizio taper (%)",
+          "top_off_taper_power_factor": "Fattore di potenza taper",
+          "top_off_ready_before_minutes": "Pronto prima della partenza (minuti)"
+        },
+        "data_description": {
+          "top_off_hold_soc": "Stato di carica che ChargePlan raggiunge per primo quando il rabbocco ritardato è attivo e l'obiettivo del calendario è più alto, di solito 80%.",
+          "top_off_min_lead_minutes": "Avvio più tardi della finestra di rabbocco prima della fine dell'evento, di solito 45. La finestra inizia prima se la carica rimanente richiede più tempo.",
+          "top_off_taper_start_soc": "Stato di carica oltre il quale si assume che la carica rallenti verso la parte alta della batteria, di solito 90%.",
+          "top_off_taper_power_factor": "Frazione della potenza di carica piena usata sopra l'inizio del taper per stimare rabbocco e fail-safe, di solito 0,5.",
+          "top_off_ready_before_minutes": "Quanti minuti prima della fine dell'evento il rabbocco deve essere finito. L'inizio è la scadenza meno questo margine meno il tempo di carica stimato con taper, e mai più tardi dell'anticipo minimo. Predefinito 30, intervallo 0-120."
+        },
+        "description": "Cura opzionale della batteria: caricare prima solo fino al livello di mantenimento, poi rabboccare poco prima della partenza."
       }
     },
     "error": {
@@ -169,7 +187,8 @@
           "prices": "Prezzi dinamici",
           "calendar": "Calendario e valori predefiniti",
           "solar": "Surplus solare",
-          "preconditioning": "Precondizionamento"
+          "preconditioning": "Precondizionamento",
+          "top_off": "Rabbocco ritardato"
         }
       },
       "user": {
@@ -311,6 +330,23 @@
           "precondition_lead_minutes": "Quanti minuti prima dell’ora di fine dell’evento del calendario può iniziare il precondizionamento, in genere 20.",
           "precondition_keyword": "Parola chiave aggiuntiva facoltativa che deve corrispondere all’evento del calendario prima che parta il precondizionamento, ad esempio Preheat."
         }
+      },
+      "top_off": {
+        "title": "Rabbocco ritardato",
+        "data": {
+          "top_off_hold_soc": "Livello di mantenimento (%)",
+          "top_off_min_lead_minutes": "Anticipo minimo rabbocco (minuti)",
+          "top_off_taper_start_soc": "SoC di inizio taper (%)",
+          "top_off_taper_power_factor": "Fattore di potenza taper",
+          "top_off_ready_before_minutes": "Pronto prima della partenza (minuti)"
+        },
+        "data_description": {
+          "top_off_hold_soc": "Stato di carica che ChargePlan raggiunge per primo quando il rabbocco ritardato è attivo e l'obiettivo del calendario è più alto, di solito 80%.",
+          "top_off_min_lead_minutes": "Avvio più tardi della finestra di rabbocco prima della fine dell'evento, di solito 45. La finestra inizia prima se la carica rimanente richiede più tempo.",
+          "top_off_taper_start_soc": "Stato di carica oltre il quale si assume che la carica rallenti verso la parte alta della batteria, di solito 90%.",
+          "top_off_taper_power_factor": "Frazione della potenza di carica piena usata sopra l'inizio del taper per stimare rabbocco e fail-safe, di solito 0,5.",
+          "top_off_ready_before_minutes": "Quanti minuti prima della fine dell'evento il rabbocco deve essere finito. L'inizio è la scadenza meno questo margine meno il tempo di carica stimato con taper, e mai più tardi dell'anticipo minimo. Predefinito 30, intervallo 0-120."
+        }
       }
     },
     "error": {
@@ -337,6 +373,9 @@
       "preconditioning_enabled": {
         "name": "Precondizionamento abilitato"
       },
+      "delayed_top_off_enabled": {
+        "name": "Rabbocco ritardato attivato"
+      },
       "boost": {
         "name": "Boost / Ricarica ora"
       }
@@ -355,7 +394,9 @@
           "charger_conflict": "Conflitto del caricatore",
           "boost": "Boost",
           "failsafe": "Fail-safe",
-          "preconditioning": "Precondizionamento"
+          "preconditioning": "Precondizionamento",
+          "holding": "Mantenimento",
+          "top_off": "Rabbocco"
         }
       },
       "next_departure": {
@@ -399,6 +440,27 @@
     "button": {
       "recalculate_schedule": {
         "name": "Ricalcola il programma ora"
+      }
+    }
+  },
+  "issues": {
+    "delayed_top_off_available": {
+      "title": "Il rabbocco ritardato è disponibile per {name}",
+      "fix_flow": {
+        "step": {
+          "init": {
+            "title": "Rabbocco ritardato",
+            "description": "ChargePlan può caricare prima fino a un livello più basso e completare un obiettivo più alto poco prima della partenza. Attivalo ora, imposta il livello di mantenimento oppure ignora questo avviso e configuralo più tardi nelle opzioni.",
+            "data": {
+              "enable_delayed_top_off": "Attiva rabbocco ritardato",
+              "top_off_hold_soc": "Livello di mantenimento (%)"
+            },
+            "data_description": {
+              "enable_delayed_top_off": "Attiva l'interruttore Rabbocco ritardato attivato per questa auto.",
+              "top_off_hold_soc": "Stato di carica che ChargePlan raggiunge per primo quando l'obiettivo del calendario è più alto, di solito 80%."
+            }
+          }
+        }
       }
     }
   }

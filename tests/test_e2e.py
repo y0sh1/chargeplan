@@ -287,3 +287,92 @@ async def test_preconditioning_requires_shared_charger_ownership(hass: HomeAssis
     await coord_a.async_refresh()
     assert coord_a.data.mode == "charger_conflict"
     assert coord_b.data.mode == "charger_conflict"
+
+
+def _pin_top_off_target(coordinator, *, target_soc, hours, summary):
+    coordinator._calendar_target = CalendarTarget(
+        target_soc,
+        dt_util.now() + timedelta(hours=hours),
+        summary,
+        None,
+        "idle",
+        True,
+        True,
+    )
+    coordinator._calendar_fetched_at = dt_util.now()
+    coordinator._force_calendar = False
+
+
+async def test_delayed_top_off_holds_until_window(hass: HomeAssistant) -> None:
+    data = {
+        **BASE_CONFIG,
+        "top_off_hold_soc": 80,
+        "top_off_ready_before_minutes": 30,
+        "top_off_min_lead_minutes": 45,
+    }
+    entry, coordinator, calls, now = await _entry(hass, data=data, events=[], soc=80)
+    coordinator.settings.delayed_top_off_enabled = True
+    _pin_top_off_target(coordinator, target_soc=100, hours=8, summary="Car A 100%")
+    await coordinator.async_refresh()
+    assert coordinator.data.mode == "holding"
+    assert hass.states.get("switch.wallbox").state == "off"
+    mode = hass.states.get("sensor.car_a_charging_mode")
+    assert mode is not None
+    assert mode.attributes.get("top_off_start")
+    assert coordinator.data.target_soc == 100
+
+
+async def test_delayed_top_off_charges_in_window(hass: HomeAssistant) -> None:
+    data = {
+        **BASE_CONFIG,
+        "top_off_hold_soc": 80,
+        "top_off_ready_before_minutes": 30,
+        "top_off_min_lead_minutes": 180,
+    }
+    entry, coordinator, calls, now = await _entry(
+        hass,
+        data=data,
+        events=[],
+        soc=80,
+        prices=[0.05, 0.40, 0.30, 0.50, 0.45, 0.20],
+    )
+    coordinator.settings.delayed_top_off_enabled = True
+    _pin_top_off_target(coordinator, target_soc=100, hours=2, summary="Car A 100%")
+    await coordinator.async_refresh()
+    assert coordinator.data.mode == "top_off"
+    assert hass.states.get("switch.wallbox").state == "on"
+    assert coordinator.data.target_soc == 100
+
+
+async def test_delayed_top_off_failsafe_uses_full_target(hass: HomeAssistant) -> None:
+    data = {**BASE_CONFIG, "top_off_hold_soc": 80, "top_off_min_lead_minutes": 45}
+    entry, coordinator, calls, now = await _entry(hass, data=data, events=[], soc=50)
+    coordinator.settings.delayed_top_off_enabled = True
+    coordinator._calendar_target = CalendarTarget(
+        100, dt_util.now() + timedelta(minutes=40), "Car A 100%", None, "idle", True, True
+    )
+    coordinator._calendar_fetched_at = dt_util.now()
+    coordinator._force_calendar = False
+    await coordinator.async_refresh()
+    assert coordinator.data.mode == "failsafe"
+    assert hass.states.get("switch.wallbox").state == "on"
+
+
+async def test_delayed_top_off_ignored_when_target_at_or_below_hold(hass: HomeAssistant) -> None:
+    data = {**BASE_CONFIG, "top_off_hold_soc": 80}
+    entry, coordinator, calls, now = await _entry(hass, data=data, events=[], soc=70)
+    coordinator.settings.delayed_top_off_enabled = True
+    _pin_top_off_target(coordinator, target_soc=80, hours=8, summary="Car A 80%")
+    await coordinator.async_refresh()
+    assert coordinator.data.mode != "holding"
+    assert coordinator.data.target_soc == 80
+
+
+async def test_delayed_top_off_off_keeps_existing_behaviour(hass: HomeAssistant) -> None:
+    data = {**BASE_CONFIG, "top_off_hold_soc": 80}
+    entry, coordinator, calls, now = await _entry(hass, data=data, events=[], soc=80)
+    coordinator.settings.delayed_top_off_enabled = False
+    _pin_top_off_target(coordinator, target_soc=100, hours=8, summary="Car A 100%")
+    await coordinator.async_refresh()
+    assert coordinator.data.mode != "holding"
+    assert coordinator.data.target_soc == 100

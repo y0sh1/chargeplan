@@ -34,6 +34,7 @@ from .const import (
     CONF_GENERIC_PRICE_MULTIPLIER,
     CONF_GENERIC_START_FIELD,
     CONF_HOME_ZONE,
+    CONF_LAST_NOTIFIED_FEATURE,
     CONF_LOCATION_ENTITY,
     CONF_LOOKAHEAD_DAYS,
     CONF_NEGATIVE_PRICE_CAP_SOC,
@@ -58,6 +59,11 @@ from .const import (
     CONF_SOLAR_START_THRESHOLD_W,
     CONF_SOLAR_STOP_THRESHOLD_W,
     CONF_STOP_MANUAL_CHARGING,
+    CONF_TOP_OFF_HOLD_SOC,
+    CONF_TOP_OFF_MIN_LEAD_MINUTES,
+    CONF_TOP_OFF_READY_BEFORE_MINUTES,
+    CONF_TOP_OFF_TAPER_POWER_FACTOR,
+    CONF_TOP_OFF_TAPER_START_SOC,
     CONF_VOLTAGE,
     DEFAULT_ALL_DAY_DEADLINE_TIME,
     DEFAULT_CALENDAR_REFRESH_MINUTES,
@@ -80,9 +86,15 @@ from .const import (
     DEFAULT_SOLAR_START_THRESHOLD_W,
     DEFAULT_SOLAR_STOP_THRESHOLD_W,
     DEFAULT_STOP_MANUAL_CHARGING,
+    DEFAULT_TOP_OFF_HOLD_SOC,
+    DEFAULT_TOP_OFF_MIN_LEAD_MINUTES,
+    DEFAULT_TOP_OFF_READY_BEFORE_MINUTES,
+    DEFAULT_TOP_OFF_TAPER_POWER_FACTOR,
+    DEFAULT_TOP_OFF_TAPER_START_SOC,
     DEFAULT_VOLTAGE,
     DOMAIN,
     FALLBACK_BEHAVIORS,
+    FEATURE_DELAYED_TOP_OFF,
     PRICE_ADAPTERS,
 )
 
@@ -358,6 +370,43 @@ def precondition_schema(defaults: dict[str, Any] | None = None) -> vol.Schema:
     )
 
 
+def top_off_schema(defaults: dict[str, Any] | None = None) -> vol.Schema:
+    defaults = defaults or {}
+    return vol.Schema(
+        {
+            vol.Required(
+                CONF_TOP_OFF_HOLD_SOC,
+                default=defaults.get(CONF_TOP_OFF_HOLD_SOC, DEFAULT_TOP_OFF_HOLD_SOC),
+            ): vol.All(vol.Coerce(float), vol.Range(min=1, max=100)),
+            vol.Required(
+                CONF_TOP_OFF_READY_BEFORE_MINUTES,
+                default=defaults.get(
+                    CONF_TOP_OFF_READY_BEFORE_MINUTES,
+                    defaults.get("top_off_buffer_minutes", DEFAULT_TOP_OFF_READY_BEFORE_MINUTES),
+                ),
+            ): vol.All(vol.Coerce(int), vol.Range(min=0, max=120)),
+            vol.Required(
+                CONF_TOP_OFF_MIN_LEAD_MINUTES,
+                default=defaults.get(
+                    CONF_TOP_OFF_MIN_LEAD_MINUTES, DEFAULT_TOP_OFF_MIN_LEAD_MINUTES
+                ),
+            ): vol.Coerce(int),
+            vol.Required(
+                CONF_TOP_OFF_TAPER_START_SOC,
+                default=defaults.get(
+                    CONF_TOP_OFF_TAPER_START_SOC, DEFAULT_TOP_OFF_TAPER_START_SOC
+                ),
+            ): vol.All(vol.Coerce(float), vol.Range(min=1, max=100)),
+            vol.Required(
+                CONF_TOP_OFF_TAPER_POWER_FACTOR,
+                default=defaults.get(
+                    CONF_TOP_OFF_TAPER_POWER_FACTOR, DEFAULT_TOP_OFF_TAPER_POWER_FACTOR
+                ),
+            ): vol.All(vol.Coerce(float), vol.Range(min=0.1, max=1.0)),
+        }
+    )
+
+
 def _clean(user_input: dict[str, Any]) -> dict[str, Any]:
     cleaned: dict[str, Any] = {}
     for key, value in user_input.items():
@@ -418,9 +467,10 @@ def _duplicate_entry(
 
 
 class ChargePlanConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
-    """Handle the six-step config flow."""
+    """Handle the ChargePlan config flow."""
 
     VERSION = 1
+    MINOR_VERSION = 2
 
     def __init__(self) -> None:
         self._data: dict[str, Any] = {}
@@ -504,17 +554,25 @@ class ChargePlanConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
             errors = validate_entities(self.hass, {**self._data, **cleaned})
             if not errors:
                 self._data.update(cleaned)
-                unique = f"{self._data[CONF_SOC_SENSOR]}|{self._data[CONF_CHARGER_SWITCH]}"
-                await self.async_set_unique_id(unique)
-                self._abort_if_unique_id_configured()
-                return self.async_create_entry(
-                    title=self._data[CONF_CAR_NAME], data=self._data
-                )
+                return await self.async_step_top_off()
         return self.async_show_form(
             step_id="preconditioning",
             data_schema=precondition_schema(user_input),
             errors=errors,
         )
+
+    async def async_step_top_off(self, user_input: dict[str, Any] | None = None):
+        if user_input is not None:
+            self._data.update(_clean(user_input))
+            unique = f"{self._data[CONF_SOC_SENSOR]}|{self._data[CONF_CHARGER_SWITCH]}"
+            await self.async_set_unique_id(unique)
+            self._abort_if_unique_id_configured()
+            data = {
+                **self._data,
+                CONF_LAST_NOTIFIED_FEATURE: FEATURE_DELAYED_TOP_OFF,
+            }
+            return self.async_create_entry(title=self._data[CONF_CAR_NAME], data=data)
+        return self.async_show_form(step_id="top_off", data_schema=top_off_schema(user_input))
 
     @staticmethod
     @callback
@@ -531,7 +589,15 @@ class ChargePlanOptionsFlow(config_entries.OptionsFlow):
     async def async_step_init(self, user_input: dict[str, Any] | None = None):
         return self.async_show_menu(
             step_id="init",
-            menu_options=["user", "charger", "prices", "calendar", "solar", "preconditioning"],
+            menu_options=[
+                "user",
+                "charger",
+                "prices",
+                "calendar",
+                "solar",
+                "preconditioning",
+                "top_off",
+            ],
         )
 
     async def async_step_user(self, user_input: dict[str, Any] | None = None):
@@ -553,6 +619,9 @@ class ChargePlanOptionsFlow(config_entries.OptionsFlow):
         return await self._async_save_step(
             "preconditioning", precondition_schema, user_input
         )
+
+    async def async_step_top_off(self, user_input: dict[str, Any] | None = None):
+        return await self._async_save_step("top_off", top_off_schema, user_input)
 
     async def _async_save_step(self, step_id: str, schema_fn, user_input):
         errors: dict[str, str] = {}

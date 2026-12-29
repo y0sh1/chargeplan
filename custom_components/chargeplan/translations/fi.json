@@ -146,6 +146,24 @@
           "precondition_lead_minutes": "Kuinka monta minuuttia ennen kalenteritapahtuman päättymisaikaa esikäsittely saa käynnistyä, yleensä 20.",
           "precondition_keyword": "Valinnainen ylimääräinen avainsana, jonka on vastattava kalenteritapahtumaa ennen kuin esikäsittely suoritetaan, esimerkiksi Preheat."
         }
+      },
+      "top_off": {
+        "title": "Viivästetty täydennys",
+        "data": {
+          "top_off_hold_soc": "Pitotaso (%)",
+          "top_off_min_lead_minutes": "Täydennyksen vähimmäisaika ennen lähtöä (minuutit)",
+          "top_off_taper_start_soc": "Taperin aloituksen SoC (%)",
+          "top_off_taper_power_factor": "Taperin tehokerroin",
+          "top_off_ready_before_minutes": "Valmis ennen lähtöä (minuutit)"
+        },
+        "data_description": {
+          "top_off_hold_soc": "Varaustaso, jonka ChargePlan saavuttaa ensin, kun viivästetty täydennys on käytössä ja kalenteritavoite on korkeampi, yleensä 80 %.",
+          "top_off_min_lead_minutes": "Täydennysikkunan myöhäisin aloitus ennen kalenteritapahtuman päättymistä, yleensä 45. Ikkuna alkaa aiemmin, jos jäljellä oleva lataus tarvitsee enemmän aikaa.",
+          "top_off_taper_start_soc": "Varaustaso, jonka yläpuolella latauksen oletetaan hidastuvan akun yläpäässä, yleensä 90 %.",
+          "top_off_taper_power_factor": "Täyden lataustehon osuus taperin aloituksen yläpuolella täydennys- ja fail-safe-ajan arvioinnissa, yleensä 0,5.",
+          "top_off_ready_before_minutes": "Kuinka monta minuuttia ennen kalenteritapahtuman päättymistä täydennyksen pitää olla valmis. Aloitus on määräaika miinus tämä marginaali miinus arvioitu taper-huomioitu latausaika, eikä koskaan myöhemmin kuin vähimmäisaika. Oletus 30, väli 0-120."
+        },
+        "description": "Valinnainen akunhoito: lataa ensin vain pitotasolle ja täydennä vasta juuri ennen lähtöä."
       }
     },
     "error": {
@@ -169,7 +187,8 @@
           "prices": "Dynaamiset hinnat",
           "calendar": "Kalenteri ja oletukset",
           "solar": "Aurinkoylijäämä",
-          "preconditioning": "Esikäsittely"
+          "preconditioning": "Esikäsittely",
+          "top_off": "Viivästetty täydennys"
         }
       },
       "user": {
@@ -311,6 +330,23 @@
           "precondition_lead_minutes": "Kuinka monta minuuttia ennen kalenteritapahtuman päättymisaikaa esikäsittely saa käynnistyä, yleensä 20.",
           "precondition_keyword": "Valinnainen ylimääräinen avainsana, jonka on vastattava kalenteritapahtumaa ennen kuin esikäsittely suoritetaan, esimerkiksi Preheat."
         }
+      },
+      "top_off": {
+        "title": "Viivästetty täydennys",
+        "data": {
+          "top_off_hold_soc": "Pitotaso (%)",
+          "top_off_min_lead_minutes": "Täydennyksen vähimmäisaika ennen lähtöä (minuutit)",
+          "top_off_taper_start_soc": "Taperin aloituksen SoC (%)",
+          "top_off_taper_power_factor": "Taperin tehokerroin",
+          "top_off_ready_before_minutes": "Valmis ennen lähtöä (minuutit)"
+        },
+        "data_description": {
+          "top_off_hold_soc": "Varaustaso, jonka ChargePlan saavuttaa ensin, kun viivästetty täydennys on käytössä ja kalenteritavoite on korkeampi, yleensä 80 %.",
+          "top_off_min_lead_minutes": "Täydennysikkunan myöhäisin aloitus ennen kalenteritapahtuman päättymistä, yleensä 45. Ikkuna alkaa aiemmin, jos jäljellä oleva lataus tarvitsee enemmän aikaa.",
+          "top_off_taper_start_soc": "Varaustaso, jonka yläpuolella latauksen oletetaan hidastuvan akun yläpäässä, yleensä 90 %.",
+          "top_off_taper_power_factor": "Täyden lataustehon osuus taperin aloituksen yläpuolella täydennys- ja fail-safe-ajan arvioinnissa, yleensä 0,5.",
+          "top_off_ready_before_minutes": "Kuinka monta minuuttia ennen kalenteritapahtuman päättymistä täydennyksen pitää olla valmis. Aloitus on määräaika miinus tämä marginaali miinus arvioitu taper-huomioitu latausaika, eikä koskaan myöhemmin kuin vähimmäisaika. Oletus 30, väli 0-120."
+        }
       }
     },
     "error": {
@@ -337,6 +373,9 @@
       "preconditioning_enabled": {
         "name": "Esikäsittely käytössä"
       },
+      "delayed_top_off_enabled": {
+        "name": "Viivästetty täydennys käytössä"
+      },
       "boost": {
         "name": "Boost / Lataa nyt"
       }
@@ -355,7 +394,9 @@
           "charger_conflict": "Laturiristiriita",
           "boost": "Boost",
           "failsafe": "Fail-safe",
-          "preconditioning": "Esikäsittely"
+          "preconditioning": "Esikäsittely",
+          "holding": "Pito",
+          "top_off": "Täydennys"
         }
       },
       "next_departure": {
@@ -399,6 +440,27 @@
     "button": {
       "recalculate_schedule": {
         "name": "Laske aikataulu uudelleen nyt"
+      }
+    }
+  },
+  "issues": {
+    "delayed_top_off_available": {
+      "title": "Viivästetty täydennys on saatavilla kohteelle {name}",
+      "fix_flow": {
+        "step": {
+          "init": {
+            "title": "Viivästetty täydennys",
+            "description": "ChargePlan voi ladata ensin alemmalle tasolle ja saavuttaa korkeamman kalenteritavoitteen juuri ennen lähtöä. Ota käyttöön nyt, aseta pitotaso tai ohita tämä ilmoitus ja määritä myöhemmin asetuksista.",
+            "data": {
+              "enable_delayed_top_off": "Ota viivästetty täydennys käyttöön",
+              "top_off_hold_soc": "Pitotaso (%)"
+            },
+            "data_description": {
+              "enable_delayed_top_off": "Kytke tämän auton kytkin Viivästetty täydennys käytössä päälle.",
+              "top_off_hold_soc": "Varaustaso, jonka ChargePlan saavuttaa ensin, kun kalenteritavoite on korkeampi, yleensä 80 %."
+            }
+          }
+        }
       }
     }
   }

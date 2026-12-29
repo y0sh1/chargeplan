@@ -146,6 +146,24 @@
           "precondition_lead_minutes": "Nombre de minutes avant l’heure de fin de l’événement du calendrier auxquelles le préconditionnement peut démarrer, en général 20.",
           "precondition_keyword": "Mot-clé supplémentaire facultatif qui doit correspondre à l’événement du calendrier avant le préconditionnement, par exemple Preheat."
         }
+      },
+      "top_off": {
+        "title": "Complément différé",
+        "data": {
+          "top_off_hold_soc": "Niveau de maintien (%)",
+          "top_off_min_lead_minutes": "Délai minimal du complément (minutes)",
+          "top_off_taper_start_soc": "Niveau de début de taper (%)",
+          "top_off_taper_power_factor": "Facteur de puissance du taper",
+          "top_off_ready_before_minutes": "Prêt avant le départ (minutes)"
+        },
+        "data_description": {
+          "top_off_hold_soc": "État de charge que ChargePlan atteint d'abord lorsque le complément différé est activé et que la cible du calendrier est plus élevée, typiquement 80 %.",
+          "top_off_min_lead_minutes": "Début au plus tard de la fenêtre de complément avant la fin de l'événement, typiquement 45. La fenêtre commence plus tôt si la charge restante demande plus de temps.",
+          "top_off_taper_start_soc": "État de charge au-dessus duquel la charge est supposée ralentir en haut de la batterie, typiquement 90 %.",
+          "top_off_taper_power_factor": "Fraction de la puissance de charge complète utilisée au-dessus du début du taper pour estimer le complément et le fail-safe, typiquement 0,5.",
+          "top_off_ready_before_minutes": "Nombre de minutes avant la fin de l'événement auxquelles le complément doit être terminé. Le début du complément est l'échéance moins cette marge moins le temps de charge estimé avec taper, et jamais plus tard que le délai minimal. Défaut 30, plage 0-120."
+        },
+        "description": "Protection optionnelle de la batterie : charger d'abord jusqu'au niveau de maintien, puis compléter peu avant le départ."
       }
     },
     "error": {
@@ -169,7 +187,8 @@
           "prices": "Prix dynamiques",
           "calendar": "Calendrier et valeurs par défaut",
           "solar": "Surplus solaire",
-          "preconditioning": "Préconditionnement"
+          "preconditioning": "Préconditionnement",
+          "top_off": "Complément différé"
         }
       },
       "user": {
@@ -311,6 +330,23 @@
           "precondition_lead_minutes": "Nombre de minutes avant l’heure de fin de l’événement du calendrier auxquelles le préconditionnement peut démarrer, en général 20.",
           "precondition_keyword": "Mot-clé supplémentaire facultatif qui doit correspondre à l’événement du calendrier avant le préconditionnement, par exemple Preheat."
         }
+      },
+      "top_off": {
+        "title": "Complément différé",
+        "data": {
+          "top_off_hold_soc": "Niveau de maintien (%)",
+          "top_off_min_lead_minutes": "Délai minimal du complément (minutes)",
+          "top_off_taper_start_soc": "Niveau de début de taper (%)",
+          "top_off_taper_power_factor": "Facteur de puissance du taper",
+          "top_off_ready_before_minutes": "Prêt avant le départ (minutes)"
+        },
+        "data_description": {
+          "top_off_hold_soc": "État de charge que ChargePlan atteint d'abord lorsque le complément différé est activé et que la cible du calendrier est plus élevée, typiquement 80 %.",
+          "top_off_min_lead_minutes": "Début au plus tard de la fenêtre de complément avant la fin de l'événement, typiquement 45. La fenêtre commence plus tôt si la charge restante demande plus de temps.",
+          "top_off_taper_start_soc": "État de charge au-dessus duquel la charge est supposée ralentir en haut de la batterie, typiquement 90 %.",
+          "top_off_taper_power_factor": "Fraction de la puissance de charge complète utilisée au-dessus du début du taper pour estimer le complément et le fail-safe, typiquement 0,5.",
+          "top_off_ready_before_minutes": "Nombre de minutes avant la fin de l'événement auxquelles le complément doit être terminé. Le début du complément est l'échéance moins cette marge moins le temps de charge estimé avec taper, et jamais plus tard que le délai minimal. Défaut 30, plage 0-120."
+        }
       }
     },
     "error": {
@@ -337,6 +373,9 @@
       "preconditioning_enabled": {
         "name": "Préconditionnement activé"
       },
+      "delayed_top_off_enabled": {
+        "name": "Complément différé activé"
+      },
       "boost": {
         "name": "Boost / Charger maintenant"
       }
@@ -355,7 +394,9 @@
           "charger_conflict": "Conflit de chargeur",
           "boost": "Boost",
           "failsafe": "Fail-safe",
-          "preconditioning": "Préconditionnement"
+          "preconditioning": "Préconditionnement",
+          "holding": "Maintien",
+          "top_off": "Complément"
         }
       },
       "next_departure": {
@@ -399,6 +440,27 @@
     "button": {
       "recalculate_schedule": {
         "name": "Recalculer le planning maintenant"
+      }
+    }
+  },
+  "issues": {
+    "delayed_top_off_available": {
+      "title": "Le complément différé est disponible pour {name}",
+      "fix_flow": {
+        "step": {
+          "init": {
+            "title": "Complément différé",
+            "description": "ChargePlan peut d'abord charger jusqu'à un niveau plus bas puis atteindre une cible plus élevée peu avant le départ. Activez-le maintenant, réglez le niveau de maintien, ou ignorez cet avis et configurez-le plus tard dans les options.",
+            "data": {
+              "enable_delayed_top_off": "Activer le complément différé",
+              "top_off_hold_soc": "Niveau de maintien (%)"
+            },
+            "data_description": {
+              "enable_delayed_top_off": "Activer l'interrupteur Complément différé activé pour cette voiture.",
+              "top_off_hold_soc": "État de charge que ChargePlan atteint d'abord lorsque la cible du calendrier est plus élevée, typiquement 80 %."
+            }
+          }
+        }
       }
     }
   }

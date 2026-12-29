@@ -146,6 +146,24 @@
           "precondition_lead_minutes": "Cuántos minutos antes de la hora de fin del evento del calendario puede empezar el preacondicionamiento, normalmente 20.",
           "precondition_keyword": "Palabra clave adicional opcional que debe coincidir con el evento del calendario antes de ejecutar el preacondicionamiento, por ejemplo Preheat."
         }
+      },
+      "top_off": {
+        "title": "Recarga diferida",
+        "data": {
+          "top_off_hold_soc": "Nivel de espera (%)",
+          "top_off_min_lead_minutes": "Antelación mínima de recarga (minutos)",
+          "top_off_taper_start_soc": "SoC de inicio del taper (%)",
+          "top_off_taper_power_factor": "Factor de potencia del taper",
+          "top_off_ready_before_minutes": "Listo antes de la salida (minutos)"
+        },
+        "data_description": {
+          "top_off_hold_soc": "Estado de carga que ChargePlan alcanza primero cuando la recarga diferida está activa y el objetivo del calendario es mayor, normalmente 80 %.",
+          "top_off_min_lead_minutes": "Inicio más tardío de la ventana de recarga antes del fin del evento, normalmente 45. La ventana empieza antes si la carga restante necesita más tiempo.",
+          "top_off_taper_start_soc": "Estado de carga por encima del cual se asume que la carga se ralentiza cerca del tope de la batería, normalmente 90 %.",
+          "top_off_taper_power_factor": "Fracción de la potencia de carga completa usada por encima del inicio del taper al estimar la recarga y el fail-safe, normalmente 0,5.",
+          "top_off_ready_before_minutes": "Cuántos minutos antes del fin del evento debe terminar la recarga. El inicio es el plazo menos este margen menos el tiempo de carga estimado con taper, y nunca más tarde que la antelación mínima. Predeterminado 30, rango 0-120."
+        },
+        "description": "Cuidado opcional de la batería: cargar primero solo hasta el nivel de espera y completar poco antes de la salida."
       }
     },
     "error": {
@@ -169,7 +187,8 @@
           "prices": "Precios dinámicos",
           "calendar": "Calendario y valores predeterminados",
           "solar": "Excedente solar",
-          "preconditioning": "Preacondicionamiento"
+          "preconditioning": "Preacondicionamiento",
+          "top_off": "Recarga diferida"
         }
       },
       "user": {
@@ -311,6 +330,23 @@
           "precondition_lead_minutes": "Cuántos minutos antes de la hora de fin del evento del calendario puede empezar el preacondicionamiento, normalmente 20.",
           "precondition_keyword": "Palabra clave adicional opcional que debe coincidir con el evento del calendario antes de ejecutar el preacondicionamiento, por ejemplo Preheat."
         }
+      },
+      "top_off": {
+        "title": "Recarga diferida",
+        "data": {
+          "top_off_hold_soc": "Nivel de espera (%)",
+          "top_off_min_lead_minutes": "Antelación mínima de recarga (minutos)",
+          "top_off_taper_start_soc": "SoC de inicio del taper (%)",
+          "top_off_taper_power_factor": "Factor de potencia del taper",
+          "top_off_ready_before_minutes": "Listo antes de la salida (minutos)"
+        },
+        "data_description": {
+          "top_off_hold_soc": "Estado de carga que ChargePlan alcanza primero cuando la recarga diferida está activa y el objetivo del calendario es mayor, normalmente 80 %.",
+          "top_off_min_lead_minutes": "Inicio más tardío de la ventana de recarga antes del fin del evento, normalmente 45. La ventana empieza antes si la carga restante necesita más tiempo.",
+          "top_off_taper_start_soc": "Estado de carga por encima del cual se asume que la carga se ralentiza cerca del tope de la batería, normalmente 90 %.",
+          "top_off_taper_power_factor": "Fracción de la potencia de carga completa usada por encima del inicio del taper al estimar la recarga y el fail-safe, normalmente 0,5.",
+          "top_off_ready_before_minutes": "Cuántos minutos antes del fin del evento debe terminar la recarga. El inicio es el plazo menos este margen menos el tiempo de carga estimado con taper, y nunca más tarde que la antelación mínima. Predeterminado 30, rango 0-120."
+        }
       }
     },
     "error": {
@@ -337,6 +373,9 @@
       "preconditioning_enabled": {
         "name": "Preacondicionamiento activado"
       },
+      "delayed_top_off_enabled": {
+        "name": "Recarga diferida activada"
+      },
       "boost": {
         "name": "Boost / Cargar ahora"
       }
@@ -355,7 +394,9 @@
           "charger_conflict": "Conflicto de cargador",
           "boost": "Boost",
           "failsafe": "Fail-safe",
-          "preconditioning": "Preacondicionamiento"
+          "preconditioning": "Preacondicionamiento",
+          "holding": "En espera",
+          "top_off": "Recarga"
         }
       },
       "next_departure": {
@@ -399,6 +440,27 @@
     "button": {
       "recalculate_schedule": {
         "name": "Recalcular el horario ahora"
+      }
+    }
+  },
+  "issues": {
+    "delayed_top_off_available": {
+      "title": "La recarga diferida está disponible para {name}",
+      "fix_flow": {
+        "step": {
+          "init": {
+            "title": "Recarga diferida",
+            "description": "ChargePlan puede cargar primero hasta un nivel más bajo y completar un objetivo más alto poco antes de la salida. Actívela ahora, ajuste el nivel de espera o ignore este aviso y configúrela más tarde en las opciones.",
+            "data": {
+              "enable_delayed_top_off": "Activar recarga diferida",
+              "top_off_hold_soc": "Nivel de espera (%)"
+            },
+            "data_description": {
+              "enable_delayed_top_off": "Encienda el interruptor Recarga diferida activada para este coche.",
+              "top_off_hold_soc": "Estado de carga que ChargePlan alcanza primero cuando el objetivo del calendario es mayor, normalmente 80 %."
+            }
+          }
+        }
       }
     }
   }

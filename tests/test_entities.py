@@ -26,6 +26,7 @@ async def test_entities_created_and_diagnostics(hass: HomeAssistant) -> None:
         "switch.car_a_negative_price_charging_enabled",
         "switch.car_a_auto_raise_car_charge_limit_enabled",
         "switch.car_a_preconditioning_enabled",
+        "switch.car_a_delayed_top_off_enabled",
         "switch.car_a_boost_charge_now",
         "sensor.car_a_charging_mode",
         "sensor.car_a_next_departure_deadline",

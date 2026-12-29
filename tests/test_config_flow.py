@@ -98,6 +98,15 @@ async def _complete_flow(hass: HomeAssistant, overrides: dict | None = None) -> 
             "precondition_keyword": "",
         },
     )
+    assert result["step_id"] == "top_off"
+    result = await hass.config_entries.flow.async_configure(
+        result["flow_id"],
+        {
+            "top_off_hold_soc": 80,
+            "top_off_ready_before_minutes": 30,
+            "top_off_min_lead_minutes": 45,
+        },
+    )
     return result
 
 

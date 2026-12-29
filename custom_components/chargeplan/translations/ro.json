@@ -146,6 +146,24 @@
           "precondition_lead_minutes": "Câte minute înainte de ora de sfârșit a evenimentului din calendar poate porni precondiționarea, de obicei 20.",
           "precondition_keyword": "Cuvânt-cheie extra opțional care trebuie să corespundă evenimentului din calendar înainte să ruleze precondiționarea, de exemplu Preheat."
         }
+      },
+      "top_off": {
+        "title": "Completare întârziată",
+        "data": {
+          "top_off_hold_soc": "Nivel de menținere (%)",
+          "top_off_min_lead_minutes": "Avans minim pentru completare (minute)",
+          "top_off_taper_start_soc": "SoC de început taper (%)",
+          "top_off_taper_power_factor": "Factor de putere taper",
+          "top_off_ready_before_minutes": "Gata înainte de plecare (minute)"
+        },
+        "data_description": {
+          "top_off_hold_soc": "Starea de încărcare pe care ChargePlan o atinge mai întâi când completarea întârziată este activă și ținta din calendar este mai mare, de obicei 80%.",
+          "top_off_min_lead_minutes": "Cel mai târziu început al ferestrei de completare înainte de sfârșitul evenimentului, de obicei 45. Fereastra începe mai devreme dacă încărcarea rămasă cere mai mult timp.",
+          "top_off_taper_start_soc": "Starea de încărcare peste care se presupune că încărcarea încetinește aproape de vârful bateriei, de obicei 90%.",
+          "top_off_taper_power_factor": "Fracțiunea din puterea de încărcare completă folosită peste începutul taper la estimarea completării și a fail-safe, de obicei 0,5.",
+          "top_off_ready_before_minutes": "Cu câte minute înainte de sfârșitul evenimentului trebuie terminată completarea. Începutul este termenul minus această marjă minus timpul de încărcare estimat cu taper, și niciodată mai târziu decât avansul minim. Implicit 30, interval 0-120."
+        },
+        "description": "Îngrijire opțională a bateriei: încarcă mai întâi doar până la nivelul de menținere, apoi completează cu puțin înainte de plecare."
       }
     },
     "error": {
@@ -169,7 +187,8 @@
           "prices": "Prețuri dinamice",
           "calendar": "Calendar și valori implicite",
           "solar": "Surplus solar",
-          "preconditioning": "Precondiționare"
+          "preconditioning": "Precondiționare",
+          "top_off": "Completare întârziată"
         }
       },
       "user": {
@@ -311,6 +330,23 @@
           "precondition_lead_minutes": "Câte minute înainte de ora de sfârșit a evenimentului din calendar poate porni precondiționarea, de obicei 20.",
           "precondition_keyword": "Cuvânt-cheie extra opțional care trebuie să corespundă evenimentului din calendar înainte să ruleze precondiționarea, de exemplu Preheat."
         }
+      },
+      "top_off": {
+        "title": "Completare întârziată",
+        "data": {
+          "top_off_hold_soc": "Nivel de menținere (%)",
+          "top_off_min_lead_minutes": "Avans minim pentru completare (minute)",
+          "top_off_taper_start_soc": "SoC de început taper (%)",
+          "top_off_taper_power_factor": "Factor de putere taper",
+          "top_off_ready_before_minutes": "Gata înainte de plecare (minute)"
+        },
+        "data_description": {
+          "top_off_hold_soc": "Starea de încărcare pe care ChargePlan o atinge mai întâi când completarea întârziată este activă și ținta din calendar este mai mare, de obicei 80%.",
+          "top_off_min_lead_minutes": "Cel mai târziu început al ferestrei de completare înainte de sfârșitul evenimentului, de obicei 45. Fereastra începe mai devreme dacă încărcarea rămasă cere mai mult timp.",
+          "top_off_taper_start_soc": "Starea de încărcare peste care se presupune că încărcarea încetinește aproape de vârful bateriei, de obicei 90%.",
+          "top_off_taper_power_factor": "Fracțiunea din puterea de încărcare completă folosită peste începutul taper la estimarea completării și a fail-safe, de obicei 0,5.",
+          "top_off_ready_before_minutes": "Cu câte minute înainte de sfârșitul evenimentului trebuie terminată completarea. Începutul este termenul minus această marjă minus timpul de încărcare estimat cu taper, și niciodată mai târziu decât avansul minim. Implicit 30, interval 0-120."
+        }
       }
     },
     "error": {
@@ -337,6 +373,9 @@
       "preconditioning_enabled": {
         "name": "Precondiționare activată"
       },
+      "delayed_top_off_enabled": {
+        "name": "Completare întârziată activată"
+      },
       "boost": {
         "name": "Boost / Încarcă acum"
       }
@@ -355,7 +394,9 @@
           "charger_conflict": "Conflict încărcător",
           "boost": "Boost",
           "failsafe": "Fail-safe",
-          "preconditioning": "Precondiționare"
+          "preconditioning": "Precondiționare",
+          "holding": "Menținere",
+          "top_off": "Completare"
         }
       },
       "next_departure": {
@@ -399,6 +440,27 @@
     "button": {
       "recalculate_schedule": {
         "name": "Recalculează programul acum"
+      }
+    }
+  },
+  "issues": {
+    "delayed_top_off_available": {
+      "title": "Completarea întârziată este disponibilă pentru {name}",
+      "fix_flow": {
+        "step": {
+          "init": {
+            "title": "Completare întârziată",
+            "description": "ChargePlan poate încărca mai întâi până la un nivel mai mic și poate atinge o țintă mai mare din calendar cu puțin înainte de plecare. Activați acum, setați nivelul de menținere sau ignorați această notificare și configurați mai târziu din opțiuni.",
+            "data": {
+              "enable_delayed_top_off": "Activează completarea întârziată",
+              "top_off_hold_soc": "Nivel de menținere (%)"
+            },
+            "data_description": {
+              "enable_delayed_top_off": "Porniți comutatorul Completare întârziată activată pentru această mașină.",
+              "top_off_hold_soc": "Starea de încărcare pe care ChargePlan o atinge mai întâi când ținta din calendar este mai mare, de obicei 80%."
+            }
+          }
+        }
       }
     }
   }

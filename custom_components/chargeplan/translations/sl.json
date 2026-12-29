@@ -146,6 +146,24 @@
           "precondition_lead_minutes": "Koliko minut pred časom konca dogodka koledarja se predkondicioniranje lahko začne, običajno 20.",
           "precondition_keyword": "Izbirna dodatna ključna beseda, ki se mora ujemati z dogodkom koledarja, preden se zažene predkondicioniranje, na primer Preheat."
         }
+      },
+      "top_off": {
+        "title": "Zakasnjeno dopolnjevanje",
+        "data": {
+          "top_off_hold_soc": "Raven zadržanja (%)",
+          "top_off_min_lead_minutes": "Najmanjši predčasni začetek dopolnjevanja (minute)",
+          "top_off_taper_start_soc": "SoC začetka taperja (%)",
+          "top_off_taper_power_factor": "Faktor moči taperja",
+          "top_off_ready_before_minutes": "Pripravljeno pred odhodom (minute)"
+        },
+        "data_description": {
+          "top_off_hold_soc": "Stanje napolnjenosti, ki ga ChargePlan doseže najprej, ko je zakasnjeno dopolnjevanje vklopljeno in je koledarski cilj višji, običajno 80 %.",
+          "top_off_min_lead_minutes": "Najpoznejši začetek okna dopolnjevanja pred koncem dogodka, običajno 45. Okno se začne prej, če preostalo polnjenje potrebuje več časa.",
+          "top_off_taper_start_soc": "Stanje napolnjenosti, nad katerim se predpostavlja počasnejše polnjenje pri vrhu baterije, običajno 90 %.",
+          "top_off_taper_power_factor": "Delež polne moči polnjenja nad začetkom taperja pri oceni časa dopolnjevanja in fail-safe, običajno 0,5.",
+          "top_off_ready_before_minutes": "Koliko minut pred koncem dogodka mora biti dopolnjevanje končano. Začetek je rok minus ta rezerva minus ocenjeni čas polnjenja s taperjem, in nikoli kasneje kot najmanjši predčasni začetek. Privzeto 30, razpon 0-120."
+        },
+        "description": "Izbirna skrb za baterijo: najprej polni samo do ravni zadržanja, nato dopolni tik pred odhodom."
       }
     },
     "error": {
@@ -169,7 +187,8 @@
           "prices": "Dinamične cene",
           "calendar": "Koledar in privzete vrednosti",
           "solar": "Sončni presežek",
-          "preconditioning": "Predkondicioniranje"
+          "preconditioning": "Predkondicioniranje",
+          "top_off": "Zakasnjeno dopolnjevanje"
         }
       },
       "user": {
@@ -311,6 +330,23 @@
           "precondition_lead_minutes": "Koliko minut pred časom konca dogodka koledarja se predkondicioniranje lahko začne, običajno 20.",
           "precondition_keyword": "Izbirna dodatna ključna beseda, ki se mora ujemati z dogodkom koledarja, preden se zažene predkondicioniranje, na primer Preheat."
         }
+      },
+      "top_off": {
+        "title": "Zakasnjeno dopolnjevanje",
+        "data": {
+          "top_off_hold_soc": "Raven zadržanja (%)",
+          "top_off_min_lead_minutes": "Najmanjši predčasni začetek dopolnjevanja (minute)",
+          "top_off_taper_start_soc": "SoC začetka taperja (%)",
+          "top_off_taper_power_factor": "Faktor moči taperja",
+          "top_off_ready_before_minutes": "Pripravljeno pred odhodom (minute)"
+        },
+        "data_description": {
+          "top_off_hold_soc": "Stanje napolnjenosti, ki ga ChargePlan doseže najprej, ko je zakasnjeno dopolnjevanje vklopljeno in je koledarski cilj višji, običajno 80 %.",
+          "top_off_min_lead_minutes": "Najpoznejši začetek okna dopolnjevanja pred koncem dogodka, običajno 45. Okno se začne prej, če preostalo polnjenje potrebuje več časa.",
+          "top_off_taper_start_soc": "Stanje napolnjenosti, nad katerim se predpostavlja počasnejše polnjenje pri vrhu baterije, običajno 90 %.",
+          "top_off_taper_power_factor": "Delež polne moči polnjenja nad začetkom taperja pri oceni časa dopolnjevanja in fail-safe, običajno 0,5.",
+          "top_off_ready_before_minutes": "Koliko minut pred koncem dogodka mora biti dopolnjevanje končano. Začetek je rok minus ta rezerva minus ocenjeni čas polnjenja s taperjem, in nikoli kasneje kot najmanjši predčasni začetek. Privzeto 30, razpon 0-120."
+        }
       }
     },
     "error": {
@@ -337,6 +373,9 @@
       "preconditioning_enabled": {
         "name": "Predkondicioniranje vklopljeno"
       },
+      "delayed_top_off_enabled": {
+        "name": "Zakasnjeno dopolnjevanje vklopljeno"
+      },
       "boost": {
         "name": "Boost / Polni zdaj"
       }
@@ -355,7 +394,9 @@
           "charger_conflict": "Spor polnilnika",
           "boost": "Boost",
           "failsafe": "Fail-safe",
-          "preconditioning": "Predkondicioniranje"
+          "preconditioning": "Predkondicioniranje",
+          "holding": "Zadržanje",
+          "top_off": "Dopolnjevanje"
         }
       },
       "next_departure": {
@@ -399,6 +440,27 @@
     "button": {
       "recalculate_schedule": {
         "name": "Znova izračunaj urnik zdaj"
+      }
+    }
+  },
+  "issues": {
+    "delayed_top_off_available": {
+      "title": "Zakasnjeno dopolnjevanje je na voljo za {name}",
+      "fix_flow": {
+        "step": {
+          "init": {
+            "title": "Zakasnjeno dopolnjevanje",
+            "description": "ChargePlan lahko najprej napolni do nižje ravni in višji koledarski cilj dokonča tik pred odhodom. Vklopite zdaj, nastavite raven zadržanja ali prezrite to obvestilo in nastavite pozneje v možnostih.",
+            "data": {
+              "enable_delayed_top_off": "Vklopi zakasnjeno dopolnjevanje",
+              "top_off_hold_soc": "Raven zadržanja (%)"
+            },
+            "data_description": {
+              "enable_delayed_top_off": "Vklopi stikalo Zakasnjeno dopolnjevanje vklopljeno za ta avto.",
+              "top_off_hold_soc": "Stanje napolnjenosti, ki ga ChargePlan doseže najprej, ko je koledarski cilj višji, običajno 80 %."
+            }
+          }
+        }
       }
     }
   }

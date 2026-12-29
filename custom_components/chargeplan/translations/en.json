@@ -146,6 +146,24 @@
           "precondition_lead_minutes": "How many minutes before the calendar event end time preconditioning may start, typically 20.",
           "precondition_keyword": "Optional extra keyword that must match the calendar event before preconditioning runs, for example Preheat."
         }
+      },
+      "top_off": {
+        "title": "Delayed top-off",
+        "data": {
+          "top_off_hold_soc": "Hold level (%)",
+          "top_off_min_lead_minutes": "Minimum top-off lead time (minutes)",
+          "top_off_taper_start_soc": "Taper start SoC (%)",
+          "top_off_taper_power_factor": "Taper power factor",
+          "top_off_ready_before_minutes": "Ready before departure (minutes)"
+        },
+        "data_description": {
+          "top_off_hold_soc": "State of charge ChargePlan reaches first when delayed top-off is enabled and the calendar target is higher, typically 80%.",
+          "top_off_min_lead_minutes": "Latest start of the top-off window before the calendar event end time, typically 45. The window starts earlier when the remaining charge needs more time.",
+          "top_off_taper_start_soc": "State of charge above which charging is assumed to slow down near the top of the battery, typically 90%.",
+          "top_off_taper_power_factor": "Fraction of full charging power used above the taper start SoC when estimating top-off and fail-safe time, typically 0.5.",
+          "top_off_ready_before_minutes": "How many minutes before the calendar event end time the top-off should be finished. Top-off start is deadline minus this margin minus the estimated taper-aware charge time, and never later than the minimum lead. Default 30, range 0-120."
+        },
+        "description": "Optional battery care: charge only to the hold level first, then top off shortly before departure."
       }
     },
     "error": {
@@ -169,7 +187,8 @@
           "prices": "Dynamic prices",
           "calendar": "Calendar and defaults",
           "solar": "Solar surplus",
-          "preconditioning": "Preconditioning"
+          "preconditioning": "Preconditioning",
+          "top_off": "Delayed top-off"
         }
       },
       "user": {
@@ -311,6 +330,23 @@
           "precondition_lead_minutes": "How many minutes before the calendar event end time preconditioning may start, typically 20.",
           "precondition_keyword": "Optional extra keyword that must match the calendar event before preconditioning runs, for example Preheat."
         }
+      },
+      "top_off": {
+        "title": "Delayed top-off",
+        "data": {
+          "top_off_hold_soc": "Hold level (%)",
+          "top_off_min_lead_minutes": "Minimum top-off lead time (minutes)",
+          "top_off_taper_start_soc": "Taper start SoC (%)",
+          "top_off_taper_power_factor": "Taper power factor",
+          "top_off_ready_before_minutes": "Ready before departure (minutes)"
+        },
+        "data_description": {
+          "top_off_hold_soc": "State of charge ChargePlan reaches first when delayed top-off is enabled and the calendar target is higher, typically 80%.",
+          "top_off_min_lead_minutes": "Latest start of the top-off window before the calendar event end time, typically 45. The window starts earlier when the remaining charge needs more time.",
+          "top_off_taper_start_soc": "State of charge above which charging is assumed to slow down near the top of the battery, typically 90%.",
+          "top_off_taper_power_factor": "Fraction of full charging power used above the taper start SoC when estimating top-off and fail-safe time, typically 0.5.",
+          "top_off_ready_before_minutes": "How many minutes before the calendar event end time the top-off should be finished. Top-off start is deadline minus this margin minus the estimated taper-aware charge time, and never later than the minimum lead. Default 30, range 0-120."
+        }
       }
     },
     "error": {
@@ -322,12 +358,27 @@
   },
   "entity": {
     "switch": {
-      "planner_enabled": { "name": "Planner enabled" },
-      "solar_surplus_enabled": { "name": "Solar surplus enabled" },
-      "negative_price_enabled": { "name": "Negative-price charging enabled" },
-      "auto_raise_charge_limit": { "name": "Auto-raise car charge limit enabled" },
-      "preconditioning_enabled": { "name": "Preconditioning enabled" },
-      "boost": { "name": "Boost / Charge now" }
+      "planner_enabled": {
+        "name": "Planner enabled"
+      },
+      "solar_surplus_enabled": {
+        "name": "Solar surplus enabled"
+      },
+      "negative_price_enabled": {
+        "name": "Negative-price charging enabled"
+      },
+      "auto_raise_charge_limit": {
+        "name": "Auto-raise car charge limit enabled"
+      },
+      "preconditioning_enabled": {
+        "name": "Preconditioning enabled"
+      },
+      "delayed_top_off_enabled": {
+        "name": "Delayed top-off enabled"
+      },
+      "boost": {
+        "name": "Boost / Charge now"
+      }
     },
     "sensor": {
       "charging_mode": {
@@ -343,27 +394,74 @@
           "charger_conflict": "Charger conflict",
           "boost": "Boost",
           "failsafe": "Fail-safe",
-          "preconditioning": "Preconditioning"
+          "preconditioning": "Preconditioning",
+          "holding": "Holding",
+          "top_off": "Top-off"
         }
       },
-      "next_departure": { "name": "Next departure deadline" },
-      "target_soc": { "name": "Target SoC" },
-      "planned_schedule": { "name": "Planned schedule" },
-      "estimated_session_cost": { "name": "Estimated session cost" },
-      "available_solar_surplus": { "name": "Available solar surplus" }
+      "next_departure": {
+        "name": "Next departure deadline"
+      },
+      "target_soc": {
+        "name": "Target SoC"
+      },
+      "planned_schedule": {
+        "name": "Planned schedule"
+      },
+      "estimated_session_cost": {
+        "name": "Estimated session cost"
+      },
+      "available_solar_surplus": {
+        "name": "Available solar surplus"
+      }
     },
     "binary_sensor": {
-      "charge_limit_warning": { "name": "Charge limit warning" },
-      "car_home_and_plugged_in": { "name": "Car home and plugged in" },
-      "failsafe_active": { "name": "Schedule warning" }
+      "charge_limit_warning": {
+        "name": "Charge limit warning"
+      },
+      "car_home_and_plugged_in": {
+        "name": "Car home and plugged in"
+      },
+      "failsafe_active": {
+        "name": "Schedule warning"
+      }
     },
     "number": {
-      "fallback_min_soc": { "name": "Fallback minimum SoC" },
-      "max_charging_current": { "name": "Max charging current" },
-      "boost_target_soc": { "name": "Boost target SoC" }
+      "fallback_min_soc": {
+        "name": "Fallback minimum SoC"
+      },
+      "max_charging_current": {
+        "name": "Max charging current"
+      },
+      "boost_target_soc": {
+        "name": "Boost target SoC"
+      }
     },
     "button": {
-      "recalculate_schedule": { "name": "Recalculate schedule now" }
+      "recalculate_schedule": {
+        "name": "Recalculate schedule now"
+      }
+    }
+  },
+  "issues": {
+    "delayed_top_off_available": {
+      "title": "Delayed top-off is available for {name}",
+      "fix_flow": {
+        "step": {
+          "init": {
+            "title": "Delayed top-off",
+            "description": "ChargePlan can hold at a lower state of charge and finish a higher calendar target shortly before departure. Enable it now, set the hold level, or ignore this notice and configure it later in the options.",
+            "data": {
+              "enable_delayed_top_off": "Enable delayed top-off",
+              "top_off_hold_soc": "Hold level (%)"
+            },
+            "data_description": {
+              "enable_delayed_top_off": "Turn on the Delayed top-off enabled switch for this car.",
+              "top_off_hold_soc": "State of charge ChargePlan reaches first when the calendar target is higher, typically 80%."
+            }
+          }
+        }
+      }
     }
   }
 }

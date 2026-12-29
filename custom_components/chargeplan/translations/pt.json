@@ -146,6 +146,24 @@
           "precondition_lead_minutes": "Quantos minutos antes da hora de fim do evento do calendário o pré-condicionamento pode começar, normalmente 20.",
           "precondition_keyword": "Palavra-chave extra opcional que tem de corresponder ao evento do calendário antes de o pré-condicionamento ser executado, por exemplo Preheat."
         }
+      },
+      "top_off": {
+        "title": "Carga final diferida",
+        "data": {
+          "top_off_hold_soc": "Nível de espera (%)",
+          "top_off_min_lead_minutes": "Antecedência mínima da carga final (minutos)",
+          "top_off_taper_start_soc": "SoC de início do taper (%)",
+          "top_off_taper_power_factor": "Fator de potência do taper",
+          "top_off_ready_before_minutes": "Pronto antes da partida (minutos)"
+        },
+        "data_description": {
+          "top_off_hold_soc": "Estado de carga que o ChargePlan atinge primeiro quando a carga final diferida está ativa e o objetivo do calendário é superior, normalmente 80%.",
+          "top_off_min_lead_minutes": "Início mais tardio da janela de carga final antes do fim do evento, normalmente 45. A janela começa mais cedo se a carga restante precisar de mais tempo.",
+          "top_off_taper_start_soc": "Estado de carga acima do qual se assume que o carregamento abranda perto do topo da bateria, normalmente 90%.",
+          "top_off_taper_power_factor": "Fração da potência de carga total usada acima do início do taper ao estimar a carga final e o fail-safe, normalmente 0,5.",
+          "top_off_ready_before_minutes": "Quantos minutos antes do fim do evento a carga final deve estar concluída. O início é o prazo menos esta margem menos o tempo de carga estimado com taper, e nunca mais tarde do que a antecedência mínima. Predefinição 30, intervalo 0-120."
+        },
+        "description": "Cuidado opcional da bateria: carregar primeiro só até ao nível de espera e completar pouco antes da partida."
       }
     },
     "error": {
@@ -169,7 +187,8 @@
           "prices": "Preços dinâmicos",
           "calendar": "Calendário e predefinições",
           "solar": "Excedente solar",
-          "preconditioning": "Pré-condicionamento"
+          "preconditioning": "Pré-condicionamento",
+          "top_off": "Carga final diferida"
         }
       },
       "user": {
@@ -311,6 +330,23 @@
           "precondition_lead_minutes": "Quantos minutos antes da hora de fim do evento do calendário o pré-condicionamento pode começar, normalmente 20.",
           "precondition_keyword": "Palavra-chave extra opcional que tem de corresponder ao evento do calendário antes de o pré-condicionamento ser executado, por exemplo Preheat."
         }
+      },
+      "top_off": {
+        "title": "Carga final diferida",
+        "data": {
+          "top_off_hold_soc": "Nível de espera (%)",
+          "top_off_min_lead_minutes": "Antecedência mínima da carga final (minutos)",
+          "top_off_taper_start_soc": "SoC de início do taper (%)",
+          "top_off_taper_power_factor": "Fator de potência do taper",
+          "top_off_ready_before_minutes": "Pronto antes da partida (minutos)"
+        },
+        "data_description": {
+          "top_off_hold_soc": "Estado de carga que o ChargePlan atinge primeiro quando a carga final diferida está ativa e o objetivo do calendário é superior, normalmente 80%.",
+          "top_off_min_lead_minutes": "Início mais tardio da janela de carga final antes do fim do evento, normalmente 45. A janela começa mais cedo se a carga restante precisar de mais tempo.",
+          "top_off_taper_start_soc": "Estado de carga acima do qual se assume que o carregamento abranda perto do topo da bateria, normalmente 90%.",
+          "top_off_taper_power_factor": "Fração da potência de carga total usada acima do início do taper ao estimar a carga final e o fail-safe, normalmente 0,5.",
+          "top_off_ready_before_minutes": "Quantos minutos antes do fim do evento a carga final deve estar concluída. O início é o prazo menos esta margem menos o tempo de carga estimado com taper, e nunca mais tarde do que a antecedência mínima. Predefinição 30, intervalo 0-120."
+        }
       }
     },
     "error": {
@@ -337,6 +373,9 @@
       "preconditioning_enabled": {
         "name": "Pré-condicionamento ativado"
       },
+      "delayed_top_off_enabled": {
+        "name": "Carga final diferida ativada"
+      },
       "boost": {
         "name": "Boost / Carregar agora"
       }
@@ -355,7 +394,9 @@
           "charger_conflict": "Conflito do carregador",
           "boost": "Boost",
           "failsafe": "Fail-safe",
-          "preconditioning": "Pré-condicionamento"
+          "preconditioning": "Pré-condicionamento",
+          "holding": "Em espera",
+          "top_off": "Carga final"
         }
       },
       "next_departure": {
@@ -399,6 +440,27 @@
     "button": {
       "recalculate_schedule": {
         "name": "Recalcular o horário agora"
+      }
+    }
+  },
+  "issues": {
+    "delayed_top_off_available": {
+      "title": "A carga final diferida está disponível para {name}",
+      "fix_flow": {
+        "step": {
+          "init": {
+            "title": "Carga final diferida",
+            "description": "O ChargePlan pode carregar primeiro até um nível mais baixo e concluir um objetivo mais alto pouco antes da partida. Ative agora, defina o nível de espera ou ignore este aviso e configure mais tarde nas opções.",
+            "data": {
+              "enable_delayed_top_off": "Ativar carga final diferida",
+              "top_off_hold_soc": "Nível de espera (%)"
+            },
+            "data_description": {
+              "enable_delayed_top_off": "Ligar o interruptor Carga final diferida ativada para este carro.",
+              "top_off_hold_soc": "Estado de carga que o ChargePlan atinge primeiro quando o objetivo do calendário é superior, normalmente 80%."
+            }
+          }
+        }
       }
     }
   }

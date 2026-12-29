@@ -146,6 +146,24 @@
           "precondition_lead_minutes": "Hvor mange minutter før kalenderbegivenhedens sluttid forkonditioneringen må starte, typisk 20.",
           "precondition_keyword": "Valgfrit ekstra nøgleord, der skal matche kalenderbegivenheden, før forkonditioneringen kører, for eksempel Preheat."
         }
+      },
+      "top_off": {
+        "title": "Forsinket efterfyldning",
+        "data": {
+          "top_off_hold_soc": "Holdniveau (%)",
+          "top_off_min_lead_minutes": "Mindste forspring for efterfyldning (minutter)",
+          "top_off_taper_start_soc": "Taper-start SoC (%)",
+          "top_off_taper_power_factor": "Taper-effektfaktor",
+          "top_off_ready_before_minutes": "Klar før afgang (minutter)"
+        },
+        "data_description": {
+          "top_off_hold_soc": "Ladetilstand som ChargePlan når først, når forsinket efterfyldning er slået til og kalendermålet er højere, typisk 80 %.",
+          "top_off_min_lead_minutes": "Seneste start på efterfyldningsvinduet før kalenderbegivenhedens slut, typisk 45. Vinduet starter tidligere, hvis den resterende ladning kræver mere tid.",
+          "top_off_taper_start_soc": "Ladetilstand over hvilken ladning antages at blive langsommere nær toppen af batteriet, typisk 90 %.",
+          "top_off_taper_power_factor": "Andel af fuld ladeeffekt over taper-start ved estimering af efterfyldnings- og fail-safe-tid, typisk 0,5.",
+          "top_off_ready_before_minutes": "Hvor mange minutter før kalenderbegivenhedens slut efterfyldningen skal være færdig. Start er deadline minus denne margin minus den estimerede taper-bevidste ladetid, og aldrig senere end det mindste forspring. Standard 30, interval 0-120."
+        },
+        "description": "Valgfri batteripleje: lad først kun til holdniveauet, og fyld derefter op kort før afgang."
       }
     },
     "error": {
@@ -169,7 +187,8 @@
           "prices": "Dynamiske priser",
           "calendar": "Kalender og standardværdier",
           "solar": "Soloverskud",
-          "preconditioning": "Forkonditionering"
+          "preconditioning": "Forkonditionering",
+          "top_off": "Forsinket efterfyldning"
         }
       },
       "user": {
@@ -311,6 +330,23 @@
           "precondition_lead_minutes": "Hvor mange minutter før kalenderbegivenhedens sluttid forkonditioneringen må starte, typisk 20.",
           "precondition_keyword": "Valgfrit ekstra nøgleord, der skal matche kalenderbegivenheden, før forkonditioneringen kører, for eksempel Preheat."
         }
+      },
+      "top_off": {
+        "title": "Forsinket efterfyldning",
+        "data": {
+          "top_off_hold_soc": "Holdniveau (%)",
+          "top_off_min_lead_minutes": "Mindste forspring for efterfyldning (minutter)",
+          "top_off_taper_start_soc": "Taper-start SoC (%)",
+          "top_off_taper_power_factor": "Taper-effektfaktor",
+          "top_off_ready_before_minutes": "Klar før afgang (minutter)"
+        },
+        "data_description": {
+          "top_off_hold_soc": "Ladetilstand som ChargePlan når først, når forsinket efterfyldning er slået til og kalendermålet er højere, typisk 80 %.",
+          "top_off_min_lead_minutes": "Seneste start på efterfyldningsvinduet før kalenderbegivenhedens slut, typisk 45. Vinduet starter tidligere, hvis den resterende ladning kræver mere tid.",
+          "top_off_taper_start_soc": "Ladetilstand over hvilken ladning antages at blive langsommere nær toppen af batteriet, typisk 90 %.",
+          "top_off_taper_power_factor": "Andel af fuld ladeeffekt over taper-start ved estimering af efterfyldnings- og fail-safe-tid, typisk 0,5.",
+          "top_off_ready_before_minutes": "Hvor mange minutter før kalenderbegivenhedens slut efterfyldningen skal være færdig. Start er deadline minus denne margin minus den estimerede taper-bevidste ladetid, og aldrig senere end det mindste forspring. Standard 30, interval 0-120."
+        }
       }
     },
     "error": {
@@ -337,6 +373,9 @@
       "preconditioning_enabled": {
         "name": "Forkonditionering aktiveret"
       },
+      "delayed_top_off_enabled": {
+        "name": "Forsinket efterfyldning aktiveret"
+      },
       "boost": {
         "name": "Boost / Lad nu"
       }
@@ -355,7 +394,9 @@
           "charger_conflict": "Laderkonflikt",
           "boost": "Boost",
           "failsafe": "Fail-safe",
-          "preconditioning": "Forkonditionering"
+          "preconditioning": "Forkonditionering",
+          "holding": "Holder",
+          "top_off": "Efterfyldning"
         }
       },
       "next_departure": {
@@ -399,6 +440,27 @@
     "button": {
       "recalculate_schedule": {
         "name": "Genberegn tidsplanen nu"
+      }
+    }
+  },
+  "issues": {
+    "delayed_top_off_available": {
+      "title": "Forsinket efterfyldning er tilgængelig for {name}",
+      "fix_flow": {
+        "step": {
+          "init": {
+            "title": "Forsinket efterfyldning",
+            "description": "ChargePlan kan først lade til et lavere niveau og nå et højere kalendermål kort før afgang. Slå det til nu, sæt holdniveauet, eller ignorer denne besked og konfigurer det senere i indstillingerne.",
+            "data": {
+              "enable_delayed_top_off": "Aktivér forsinket efterfyldning",
+              "top_off_hold_soc": "Holdniveau (%)"
+            },
+            "data_description": {
+              "enable_delayed_top_off": "Tænd kontakten Forsinket efterfyldning aktiveret for denne bil.",
+              "top_off_hold_soc": "Ladetilstand som ChargePlan når først, når kalendermålet er højere, typisk 80 %."
+            }
+          }
+        }
       }
     }
   }

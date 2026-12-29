@@ -146,6 +146,24 @@
           "precondition_lead_minutes": "Cik minūtes pirms kalendāra notikuma beigu laika drīkst sākties iepriekšēja sagatavošana, parasti 20.",
           "precondition_keyword": "Neobligāts papildu atslēgvārds, kam jāsakrīt ar kalendāra notikumu, pirms sākas iepriekšēja sagatavošana, piemēram, Preheat."
         }
+      },
+      "top_off": {
+        "title": "Aizkavēta papildināšana",
+        "data": {
+          "top_off_hold_soc": "Noturēšanas līmenis (%)",
+          "top_off_min_lead_minutes": "Minimālais papildināšanas sākuma laiks (minūtes)",
+          "top_off_taper_start_soc": "Taper sākuma SoC (%)",
+          "top_off_taper_power_factor": "Taper jaudas koeficients",
+          "top_off_ready_before_minutes": "Gatavs pirms izbraukšanas (minūtes)"
+        },
+        "data_description": {
+          "top_off_hold_soc": "Uzlādes līmenis, ko ChargePlan sasniedz vispirms, ja aizkavēta papildināšana ir ieslēgta un kalendāra mērķis ir augstāks, parasti 80%.",
+          "top_off_min_lead_minutes": "Vēlākais papildināšanas loga sākums pirms notikuma beigām, parasti 45. Logs sākas agrāk, ja atlikušajai uzlādei vajag vairāk laika.",
+          "top_off_taper_start_soc": "Uzlādes līmenis, virs kura tiek pieņemts, ka uzlāde palēninās akumulatora augšdaļā, parasti 90%.",
+          "top_off_taper_power_factor": "Pilnas uzlādes jaudas daļa virs taper sākuma, novērtējot papildināšanas un fail-safe laiku, parasti 0,5.",
+          "top_off_ready_before_minutes": "Cik minūtes pirms notikuma beigām papildināšanai jābūt pabeigtai. Sākums ir termiņš mīnus šī rezerve mīnus aplēstais uzlādes laiks ar taper, un nekad vēlāk par minimālo sākuma laiku. Noklusējums 30, diapazons 0-120."
+        },
+        "description": "Neobligāta akumulatora kopšana: vispirms uzlādē tikai līdz noturēšanas līmenim, pēc tam papildini īsi pirms izbraukšanas."
       }
     },
     "error": {
@@ -169,7 +187,8 @@
           "prices": "Dinamiskās cenas",
           "calendar": "Kalendārs un noklusējumi",
           "solar": "Saules pārpalikums",
-          "preconditioning": "Iepriekšēja sagatavošana"
+          "preconditioning": "Iepriekšēja sagatavošana",
+          "top_off": "Aizkavēta papildināšana"
         }
       },
       "user": {
@@ -311,6 +330,23 @@
           "precondition_lead_minutes": "Cik minūtes pirms kalendāra notikuma beigu laika drīkst sākties iepriekšēja sagatavošana, parasti 20.",
           "precondition_keyword": "Neobligāts papildu atslēgvārds, kam jāsakrīt ar kalendāra notikumu, pirms sākas iepriekšēja sagatavošana, piemēram, Preheat."
         }
+      },
+      "top_off": {
+        "title": "Aizkavēta papildināšana",
+        "data": {
+          "top_off_hold_soc": "Noturēšanas līmenis (%)",
+          "top_off_min_lead_minutes": "Minimālais papildināšanas sākuma laiks (minūtes)",
+          "top_off_taper_start_soc": "Taper sākuma SoC (%)",
+          "top_off_taper_power_factor": "Taper jaudas koeficients",
+          "top_off_ready_before_minutes": "Gatavs pirms izbraukšanas (minūtes)"
+        },
+        "data_description": {
+          "top_off_hold_soc": "Uzlādes līmenis, ko ChargePlan sasniedz vispirms, ja aizkavēta papildināšana ir ieslēgta un kalendāra mērķis ir augstāks, parasti 80%.",
+          "top_off_min_lead_minutes": "Vēlākais papildināšanas loga sākums pirms notikuma beigām, parasti 45. Logs sākas agrāk, ja atlikušajai uzlādei vajag vairāk laika.",
+          "top_off_taper_start_soc": "Uzlādes līmenis, virs kura tiek pieņemts, ka uzlāde palēninās akumulatora augšdaļā, parasti 90%.",
+          "top_off_taper_power_factor": "Pilnas uzlādes jaudas daļa virs taper sākuma, novērtējot papildināšanas un fail-safe laiku, parasti 0,5.",
+          "top_off_ready_before_minutes": "Cik minūtes pirms notikuma beigām papildināšanai jābūt pabeigtai. Sākums ir termiņš mīnus šī rezerve mīnus aplēstais uzlādes laiks ar taper, un nekad vēlāk par minimālo sākuma laiku. Noklusējums 30, diapazons 0-120."
+        }
       }
     },
     "error": {
@@ -337,6 +373,9 @@
       "preconditioning_enabled": {
         "name": "Iepriekšēja sagatavošana ieslēgta"
       },
+      "delayed_top_off_enabled": {
+        "name": "Aizkavēta papildināšana ieslēgta"
+      },
       "boost": {
         "name": "Boost / Lādēt tagad"
       }
@@ -355,7 +394,9 @@
           "charger_conflict": "Lādētāja konflikts",
           "boost": "Boost",
           "failsafe": "Fail-safe",
-          "preconditioning": "Iepriekšēja sagatavošana"
+          "preconditioning": "Iepriekšēja sagatavošana",
+          "holding": "Noturēšana",
+          "top_off": "Papildināšana"
         }
       },
       "next_departure": {
@@ -399,6 +440,27 @@
     "button": {
       "recalculate_schedule": {
         "name": "Pārrēķināt grafiku tagad"
+      }
+    }
+  },
+  "issues": {
+    "delayed_top_off_available": {
+      "title": "Aizkavēta papildināšana ir pieejama ierīcei {name}",
+      "fix_flow": {
+        "step": {
+          "init": {
+            "title": "Aizkavēta papildināšana",
+            "description": "ChargePlan vispirms var uzlādēt līdz zemākam līmenim un augstāku kalendāra mērķi pabeigt īsi pirms izbraukšanas. Ieslēdziet tagad, iestatiet noturēšanas līmeni vai ignorējiet šo paziņojumu un konfigurējiet vēlāk opcijās.",
+            "data": {
+              "enable_delayed_top_off": "Ieslēgt aizkavētu papildināšanu",
+              "top_off_hold_soc": "Noturēšanas līmenis (%)"
+            },
+            "data_description": {
+              "enable_delayed_top_off": "Ieslēgt šīs automašīnas slēdzi Aizkavēta papildināšana ieslēgta.",
+              "top_off_hold_soc": "Uzlādes līmenis, ko ChargePlan sasniedz vispirms, ja kalendāra mērķis ir augstāks, parasti 80%."
+            }
+          }
+        }
       }
     }
   }
