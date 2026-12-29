@@ -246,9 +246,11 @@ If current SoC is unknown and the deadline is inside the safety window, the plan
 
 ### Preconditioning
 
-Preconditioning starts `lead_time` before the event **end time** and ends at that end time. A `switch.*` or `climate.*` entity is turned on at the start of the window. A `button.*` entity is pressed once. While the car is plugged in, the charger stays enabled during the window even if the target SoC is already reached, so cabin climate can draw from the grid.
+Preconditioning starts `lead_time` before the event **end time** and ends at that end time. A `switch.*` or `climate.*` entity is turned on at the start of the window. A `button.*` entity is pressed once. While the car is plugged in and this entry owns the charger, the charger is switched on for the whole window even if the target SoC is already reached, so cabin climate can draw from the grid. When preconditioning is the only reason to enable the charger, ChargePlan uses the charger minimum current (typically 6 A). Planned charging, solar surplus, boost, fail-safe, and negative-price charging keep their own current. After the window ends, the charger returns to normal planner behaviour.
 
-The charging mode is `preconditioning` when the window is active and no higher-priority charging reason applies. Otherwise the mode keeps the charging reason and the charging mode sensor sets `preconditioning: true`.
+If the car’s own charge limit equals the current SoC, some cars refuse to draw power even with the charger on. Raise the car limit above the current SoC so climate can use wall power.
+
+The charging mode is `preconditioning` when the window is active and no higher-priority charging reason applies. Otherwise the mode keeps the charging reason and the charging mode sensor sets `preconditioning: true`. ChargePlan turns the charger on for its own preconditioning window.
 
 ### Control priority
 
@@ -260,11 +262,11 @@ The coordinator evaluates state on every relevant change and at least once per m
 4. Car not connected → passive. Boost turns off. Mode: `unplugged`.
 5. Boost enabled and boost target not reached → full configured power. Mode: `boost`.
 6. Fail-safe active → full configured power and schedule warning. Mode: `failsafe`.
-7. Target reached: keep the charger on if preconditioning is active (`preconditioning`), otherwise stop (`target_reached`).
+7. Target reached: keep the charger on at minimum current if preconditioning is active (`preconditioning`), otherwise stop (`target_reached`).
 8. Deadline plan requires charging now → max current, 3 phases if available. Mode: `dynamic_planned`.
 9. Negative-price charging enabled and price ≤ 0 → charge. Mode: `negative_price`.
 10. Solar surplus enabled and surplus above the start threshold → surplus-matched current and phases. Mode: `solar_surplus`.
-11. Preconditioning window active → keep the charger enabled. Mode: `preconditioning`.
+11. Preconditioning window active → keep the charger enabled at minimum current. Mode: `preconditioning`.
 12. Otherwise → stop charging if this entry started it. Mode: `idle`.
 
 The deadline plan takes priority over solar-only charging when the calendar target would otherwise be missed.

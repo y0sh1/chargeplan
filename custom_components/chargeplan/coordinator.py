@@ -447,6 +447,7 @@ class ChargePlanCoordinator(DataUpdateCoordinator[PlannerSnapshot]):
             )
         snapshot.surplus_w = solar.effective_surplus_w if p_grid is not None else None
 
+        min_current = self._charger_min_current()
         lead = timedelta(
             minutes=int(config.get(CONF_PRECONDITION_LEAD_MINUTES, DEFAULT_PRECONDITION_LEAD_MINUTES))
         )
@@ -525,6 +526,7 @@ class ChargePlanCoordinator(DataUpdateCoordinator[PlannerSnapshot]):
             solar_charge=solar.should_charge,
             precondition_ok=precondition_ok,
             max_current=self.settings.max_current,
+            min_current=min_current,
             solar_current=solar.current_a,
             configured_phases=int(config.get(CONF_PHASES, DEFAULT_PHASES)),
             solar_phases=solar.phases,
@@ -602,6 +604,7 @@ class ChargePlanCoordinator(DataUpdateCoordinator[PlannerSnapshot]):
         solar_charge: bool,
         precondition_ok: bool,
         max_current: float,
+        min_current: float,
         solar_current: int | None,
         configured_phases: int,
         solar_phases: int,
@@ -622,7 +625,8 @@ class ChargePlanCoordinator(DataUpdateCoordinator[PlannerSnapshot]):
             return MODE_FAILSAFE, True, max_current, full_phases, failsafe_reason
         if target_reached:
             if precondition_ok:
-                return MODE_PRECONDITIONING, True, max_current, full_phases, None
+                # Minimum current is enough for cabin climate and avoids charging past target.
+                return MODE_PRECONDITIONING, True, min_current, full_phases, None
             return MODE_TARGET_REACHED, False, None, None, None
         if plan_mode == MODE_DYNAMIC_PLANNED and plan_charge:
             return MODE_DYNAMIC_PLANNED, True, max_current, full_phases, None
@@ -631,8 +635,21 @@ class ChargePlanCoordinator(DataUpdateCoordinator[PlannerSnapshot]):
         if solar_enabled and solar_charge:
             return MODE_SOLAR_SURPLUS, True, float(solar_current or max_current), solar_phases, None
         if precondition_ok:
-            return MODE_PRECONDITIONING, True, max_current, full_phases, None
+            return MODE_PRECONDITIONING, True, min_current, full_phases, None
         return MODE_IDLE, False, None, None, None
+
+    def _charger_min_current(self) -> float:
+        """Return the charger minimum current, defaulting to 6 A."""
+        entity_id = self.config.get(CONF_CHARGER_CURRENT_ENTITY)
+        if not entity_id:
+            return float(DEFAULT_MIN_CURRENT)
+        state = self.hass.states.get(entity_id)
+        if state is None:
+            return float(DEFAULT_MIN_CURRENT)
+        try:
+            return float(state.attributes.get("min", DEFAULT_MIN_CURRENT))
+        except (TypeError, ValueError):
+            return float(DEFAULT_MIN_CURRENT)
 
     async def _async_refresh_calendar(self, now: datetime) -> None:
         interval = timedelta(
