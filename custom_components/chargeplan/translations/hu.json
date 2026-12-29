@@ -146,6 +146,20 @@
           "precondition_lead_minutes": "Hány perccel a naptáresemény végideje előtt indulhat az előkondicionálás, jellemzően 20.",
           "precondition_keyword": "Opcionális extra kulcsszó, amelynek egyeznie kell a naptáreseménnyel, mielőtt az előkondicionálás fut, például Preheat."
         }
+      },
+      "top_off": {
+        "title": "Késleltetett rátöltés",
+        "data": {
+          "top_off_hold_soc": "Tartási szint (%)",
+          "top_off_buffer_minutes": "Rátöltési biztonsági tartalék (perc)",
+          "top_off_min_lead_minutes": "Rátöltés minimális előideje (perc)"
+        },
+        "data_description": {
+          "top_off_hold_soc": "Töltöttség, amelyet a ChargePlan először elér, ha a késleltetett rátöltés be van kapcsolva és a naptári cél magasabb, jellemzően 80%.",
+          "top_off_buffer_minutes": "Extra percek a becsült rátöltési időhöz, hogy a tartási szintről a célig tartó töltés indulás előtt befejeződjön, jellemzően 30.",
+          "top_off_min_lead_minutes": "A rátöltési ablak legkésőbbi kezdete a naptáresemény vége előtt, jellemzően 45. Az ablak korábban kezdődik, ha a hátralévő töltés több időt igényel."
+        },
+        "description": "Opcionális akkumulátorkímélés: először csak a tartási szintig tölt, majd nem sokkal indulás előtt rátölt."
       }
     },
     "error": {
@@ -169,7 +183,8 @@
           "prices": "Dinamikus árak",
           "calendar": "Naptár és alapértékek",
           "solar": "Napelemes többlet",
-          "preconditioning": "Előkondicionálás"
+          "preconditioning": "Előkondicionálás",
+          "top_off": "Késleltetett rátöltés"
         }
       },
       "user": {
@@ -311,6 +326,19 @@
           "precondition_lead_minutes": "Hány perccel a naptáresemény végideje előtt indulhat az előkondicionálás, jellemzően 20.",
           "precondition_keyword": "Opcionális extra kulcsszó, amelynek egyeznie kell a naptáreseménnyel, mielőtt az előkondicionálás fut, például Preheat."
         }
+      },
+      "top_off": {
+        "title": "Késleltetett rátöltés",
+        "data": {
+          "top_off_hold_soc": "Tartási szint (%)",
+          "top_off_buffer_minutes": "Rátöltési biztonsági tartalék (perc)",
+          "top_off_min_lead_minutes": "Rátöltés minimális előideje (perc)"
+        },
+        "data_description": {
+          "top_off_hold_soc": "Töltöttség, amelyet a ChargePlan először elér, ha a késleltetett rátöltés be van kapcsolva és a naptári cél magasabb, jellemzően 80%.",
+          "top_off_buffer_minutes": "Extra percek a becsült rátöltési időhöz, hogy a tartási szintről a célig tartó töltés indulás előtt befejeződjön, jellemzően 30.",
+          "top_off_min_lead_minutes": "A rátöltési ablak legkésőbbi kezdete a naptáresemény vége előtt, jellemzően 45. Az ablak korábban kezdődik, ha a hátralévő töltés több időt igényel."
+        }
       }
     },
     "error": {
@@ -337,6 +365,9 @@
       "preconditioning_enabled": {
         "name": "Előkondicionálás engedélyezve"
       },
+      "delayed_top_off_enabled": {
+        "name": "Késleltetett rátöltés bekapcsolva"
+      },
       "boost": {
         "name": "Boost / Töltés most"
       }
@@ -355,7 +386,9 @@
           "charger_conflict": "Töltőkonfliktus",
           "boost": "Boost",
           "failsafe": "Fail-safe",
-          "preconditioning": "Előkondicionálás"
+          "preconditioning": "Előkondicionálás",
+          "holding": "Tartás",
+          "top_off": "Rátöltés"
         }
       },
       "next_departure": {

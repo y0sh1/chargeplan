@@ -146,6 +146,20 @@
           "precondition_lead_minutes": "Kolik minut před časem konce události v kalendáři smí předkondicionování začít, obvykle 20.",
           "precondition_keyword": "Volitelné další klíčové slovo, které musí odpovídat události v kalendáři, než se předkondicionování spustí, například Preheat."
         }
+      },
+      "top_off": {
+        "title": "Odložené dobití",
+        "data": {
+          "top_off_hold_soc": "Udržovací úroveň (%)",
+          "top_off_buffer_minutes": "Bezpečnostní rezerva dobití (minuty)",
+          "top_off_min_lead_minutes": "Minimální předstih dobití (minuty)"
+        },
+        "data_description": {
+          "top_off_hold_soc": "Stav nabití, kterého ChargePlan dosáhne nejdříve, když je odložené dobití zapnuté a cíl v kalendáři je vyšší, obvykle 80 %.",
+          "top_off_buffer_minutes": "Minuty navíc k odhadované době dobití, aby nabíjení z udržovací úrovně na cíl skončilo před odjezdem, obvykle 30.",
+          "top_off_min_lead_minutes": "Nejzazší začátek okna dobití před koncem události, obvykle 45. Okno začne dříve, pokud zbývající nabíjení potřebuje více času."
+        },
+        "description": "Volitelná péče o baterii: nejprve nabíjet jen na udržovací úroveň, potom dobít krátce před odjezdem."
       }
     },
     "error": {
@@ -169,7 +183,8 @@
           "prices": "Dynamické ceny",
           "calendar": "Kalendář a výchozí hodnoty",
           "solar": "Solární přebytek",
-          "preconditioning": "Předkondicionování"
+          "preconditioning": "Předkondicionování",
+          "top_off": "Odložené dobití"
         }
       },
       "user": {
@@ -311,6 +326,19 @@
           "precondition_lead_minutes": "Kolik minut před časem konce události v kalendáři smí předkondicionování začít, obvykle 20.",
           "precondition_keyword": "Volitelné další klíčové slovo, které musí odpovídat události v kalendáři, než se předkondicionování spustí, například Preheat."
         }
+      },
+      "top_off": {
+        "title": "Odložené dobití",
+        "data": {
+          "top_off_hold_soc": "Udržovací úroveň (%)",
+          "top_off_buffer_minutes": "Bezpečnostní rezerva dobití (minuty)",
+          "top_off_min_lead_minutes": "Minimální předstih dobití (minuty)"
+        },
+        "data_description": {
+          "top_off_hold_soc": "Stav nabití, kterého ChargePlan dosáhne nejdříve, když je odložené dobití zapnuté a cíl v kalendáři je vyšší, obvykle 80 %.",
+          "top_off_buffer_minutes": "Minuty navíc k odhadované době dobití, aby nabíjení z udržovací úrovně na cíl skončilo před odjezdem, obvykle 30.",
+          "top_off_min_lead_minutes": "Nejzazší začátek okna dobití před koncem události, obvykle 45. Okno začne dříve, pokud zbývající nabíjení potřebuje více času."
+        }
       }
     },
     "error": {
@@ -337,6 +365,9 @@
       "preconditioning_enabled": {
         "name": "Předkondicionování zapnuté"
       },
+      "delayed_top_off_enabled": {
+        "name": "Odložené dobití zapnuto"
+      },
       "boost": {
         "name": "Boost / Nabít teď"
       }
@@ -355,7 +386,9 @@
           "charger_conflict": "Konflikt nabíječky",
           "boost": "Boost",
           "failsafe": "Fail-safe",
-          "preconditioning": "Předkondicionování"
+          "preconditioning": "Předkondicionování",
+          "holding": "Udržování",
+          "top_off": "Dobití"
         }
       },
       "next_departure": {

@@ -146,6 +146,20 @@
           "precondition_lead_minutes": "Hvor mange minutter før kalenderhendelsens sluttid forkondisjoneringen kan starte, vanligvis 20.",
           "precondition_keyword": "Valgfritt ekstra nøkkelord som må samsvare med kalenderhendelsen før forkondisjoneringen kjører, for eksempel Preheat."
         }
+      },
+      "top_off": {
+        "title": "Forsinket etterfylling",
+        "data": {
+          "top_off_hold_soc": "Holdnivå (%)",
+          "top_off_buffer_minutes": "Sikkerhetsmargin for etterfylling (minutter)",
+          "top_off_min_lead_minutes": "Minste forsprang for etterfylling (minutter)"
+        },
+        "data_description": {
+          "top_off_hold_soc": "Ladetilstand ChargePlan når først når forsinket etterfylling er på og kalendermålet er høyere, vanligvis 80 %.",
+          "top_off_buffer_minutes": "Ekstra minutter i tillegg til estimert etterfyllingstid slik at lading fra holdnivå til mål kan bli ferdig før avreise, vanligvis 30.",
+          "top_off_min_lead_minutes": "Seneste start for etterfyllingsvinduet før kalenderhendelsens slutt, vanligvis 45. Vinduet starter tidligere hvis restladingen trenger mer tid."
+        },
+        "description": "Valgfri batteripleie: lad først bare til holdnivået, og fyll deretter opp kort før avreise."
       }
     },
     "error": {
@@ -169,7 +183,8 @@
           "prices": "Dynamiske priser",
           "calendar": "Kalender og standardverdier",
           "solar": "Soloverskudd",
-          "preconditioning": "Forkondisjonering"
+          "preconditioning": "Forkondisjonering",
+          "top_off": "Forsinket etterfylling"
         }
       },
       "user": {
@@ -311,6 +326,19 @@
           "precondition_lead_minutes": "Hvor mange minutter før kalenderhendelsens sluttid forkondisjoneringen kan starte, vanligvis 20.",
           "precondition_keyword": "Valgfritt ekstra nøkkelord som må samsvare med kalenderhendelsen før forkondisjoneringen kjører, for eksempel Preheat."
         }
+      },
+      "top_off": {
+        "title": "Forsinket etterfylling",
+        "data": {
+          "top_off_hold_soc": "Holdnivå (%)",
+          "top_off_buffer_minutes": "Sikkerhetsmargin for etterfylling (minutter)",
+          "top_off_min_lead_minutes": "Minste forsprang for etterfylling (minutter)"
+        },
+        "data_description": {
+          "top_off_hold_soc": "Ladetilstand ChargePlan når først når forsinket etterfylling er på og kalendermålet er høyere, vanligvis 80 %.",
+          "top_off_buffer_minutes": "Ekstra minutter i tillegg til estimert etterfyllingstid slik at lading fra holdnivå til mål kan bli ferdig før avreise, vanligvis 30.",
+          "top_off_min_lead_minutes": "Seneste start for etterfyllingsvinduet før kalenderhendelsens slutt, vanligvis 45. Vinduet starter tidligere hvis restladingen trenger mer tid."
+        }
       }
     },
     "error": {
@@ -337,6 +365,9 @@
       "preconditioning_enabled": {
         "name": "Forkondisjonering aktivert"
       },
+      "delayed_top_off_enabled": {
+        "name": "Forsinket etterfylling aktivert"
+      },
       "boost": {
         "name": "Boost / Lad nå"
       }
@@ -355,7 +386,9 @@
           "charger_conflict": "Laderkonflikt",
           "boost": "Boost",
           "failsafe": "Fail-safe",
-          "preconditioning": "Forkondisjonering"
+          "preconditioning": "Forkondisjonering",
+          "holding": "Holder",
+          "top_off": "Etterfylling"
         }
       },
       "next_departure": {

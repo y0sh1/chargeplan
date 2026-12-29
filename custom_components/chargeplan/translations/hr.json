@@ -146,6 +146,20 @@
           "precondition_lead_minutes": "Koliko minuta prije vremena završetka događaja kalendara predkondicioniranje smije početi, obično 20.",
           "precondition_keyword": "Neobavezna dodatna ključna riječ koja mora odgovarati događaju kalendara prije pokretanja predkondicioniranja, na primjer Preheat."
         }
+      },
+      "top_off": {
+        "title": "Odgođeno dopunjavanje",
+        "data": {
+          "top_off_hold_soc": "Razina zadržavanja (%)",
+          "top_off_buffer_minutes": "Sigurnosna rezerva dopunjavanja (minute)",
+          "top_off_min_lead_minutes": "Najmanje vrijeme početka dopunjavanja (minute)"
+        },
+        "data_description": {
+          "top_off_hold_soc": "Stanje napunjenosti koje ChargePlan prvo doseže kada je odgođeno dopunjavanje uključeno i kalendarski cilj je viši, obično 80 %.",
+          "top_off_buffer_minutes": "Dodatne minute na procijenjeno vrijeme dopunjavanja kako bi punjenje s razine zadržavanja do cilja završilo prije polaska, obično 30.",
+          "top_off_min_lead_minutes": "Najkasniji početak prozora dopunjavanja prije kraja događaja, obično 45. Prozor počinje ranije ako preostalo punjenje treba više vremena."
+        },
+        "description": "Neobavezna briga o bateriji: prvo puni samo do razine zadržavanja, zatim dopuni kratko prije polaska."
       }
     },
     "error": {
@@ -169,7 +183,8 @@
           "prices": "Dinamičke cijene",
           "calendar": "Kalendar i zadane vrijednosti",
           "solar": "Solarni višak",
-          "preconditioning": "Predkondicioniranje"
+          "preconditioning": "Predkondicioniranje",
+          "top_off": "Odgođeno dopunjavanje"
         }
       },
       "user": {
@@ -311,6 +326,19 @@
           "precondition_lead_minutes": "Koliko minuta prije vremena završetka događaja kalendara predkondicioniranje smije početi, obično 20.",
           "precondition_keyword": "Neobavezna dodatna ključna riječ koja mora odgovarati događaju kalendara prije pokretanja predkondicioniranja, na primjer Preheat."
         }
+      },
+      "top_off": {
+        "title": "Odgođeno dopunjavanje",
+        "data": {
+          "top_off_hold_soc": "Razina zadržavanja (%)",
+          "top_off_buffer_minutes": "Sigurnosna rezerva dopunjavanja (minute)",
+          "top_off_min_lead_minutes": "Najmanje vrijeme početka dopunjavanja (minute)"
+        },
+        "data_description": {
+          "top_off_hold_soc": "Stanje napunjenosti koje ChargePlan prvo doseže kada je odgođeno dopunjavanje uključeno i kalendarski cilj je viši, obično 80 %.",
+          "top_off_buffer_minutes": "Dodatne minute na procijenjeno vrijeme dopunjavanja kako bi punjenje s razine zadržavanja do cilja završilo prije polaska, obično 30.",
+          "top_off_min_lead_minutes": "Najkasniji početak prozora dopunjavanja prije kraja događaja, obično 45. Prozor počinje ranije ako preostalo punjenje treba više vremena."
+        }
       }
     },
     "error": {
@@ -337,6 +365,9 @@
       "preconditioning_enabled": {
         "name": "Predkondicioniranje uključeno"
       },
+      "delayed_top_off_enabled": {
+        "name": "Odgođeno dopunjavanje uključeno"
+      },
       "boost": {
         "name": "Boost / Puni sada"
       }
@@ -355,7 +386,9 @@
           "charger_conflict": "Sukob punjača",
           "boost": "Boost",
           "failsafe": "Fail-safe",
-          "preconditioning": "Predkondicioniranje"
+          "preconditioning": "Predkondicioniranje",
+          "holding": "Zadržavanje",
+          "top_off": "Dopunjavanje"
         }
       },
       "next_departure": {

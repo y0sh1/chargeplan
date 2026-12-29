@@ -146,6 +146,20 @@
           "precondition_lead_minutes": "Kiek minučių prieš kalendoriaus įvykio pabaigos laiką gali prasidėti išankstinis paruošimas, paprastai 20.",
           "precondition_keyword": "Nebūtinas papildomas raktažodis, kuris turi atitikti kalendoriaus įvykį prieš pradedant išankstinį paruošimą, pavyzdžiui, Preheat."
         }
+      },
+      "top_off": {
+        "title": "Atidėtas papildymas",
+        "data": {
+          "top_off_hold_soc": "Laikymo lygis (%)",
+          "top_off_buffer_minutes": "Papildymo saugos atsarga (minutės)",
+          "top_off_min_lead_minutes": "Minimalus papildymo pradžios laikas (minutės)"
+        },
+        "data_description": {
+          "top_off_hold_soc": "Įkrovos lygis, kurį ChargePlan pasiekia pirmiausia, kai atidėtas papildymas įjungtas ir kalendoriaus tikslas yra aukštesnis, paprastai 80 %.",
+          "top_off_buffer_minutes": "Papildomos minutės prie įvertinto papildymo laiko, kad įkrovimas nuo laikymo lygio iki tikslo baigtųsi prieš išvykimą, paprastai 30.",
+          "top_off_min_lead_minutes": "Vėliausia papildymo lango pradžia prieš įvykio pabaigą, paprastai 45. Langas prasideda anksčiau, jei likusiam įkrovimui reikia daugiau laiko."
+        },
+        "description": "Pasirenkama akumuliatoriaus priežiūra: pirmiausia įkrauti tik iki laikymo lygio, tada papildyti prieš pat išvykimą."
       }
     },
     "error": {
@@ -169,7 +183,8 @@
           "prices": "Dinaminės kainos",
           "calendar": "Kalendorius ir numatytosios reikšmės",
           "solar": "Saulės perteklius",
-          "preconditioning": "Išankstinis paruošimas"
+          "preconditioning": "Išankstinis paruošimas",
+          "top_off": "Atidėtas papildymas"
         }
       },
       "user": {
@@ -311,6 +326,19 @@
           "precondition_lead_minutes": "Kiek minučių prieš kalendoriaus įvykio pabaigos laiką gali prasidėti išankstinis paruošimas, paprastai 20.",
           "precondition_keyword": "Nebūtinas papildomas raktažodis, kuris turi atitikti kalendoriaus įvykį prieš pradedant išankstinį paruošimą, pavyzdžiui, Preheat."
         }
+      },
+      "top_off": {
+        "title": "Atidėtas papildymas",
+        "data": {
+          "top_off_hold_soc": "Laikymo lygis (%)",
+          "top_off_buffer_minutes": "Papildymo saugos atsarga (minutės)",
+          "top_off_min_lead_minutes": "Minimalus papildymo pradžios laikas (minutės)"
+        },
+        "data_description": {
+          "top_off_hold_soc": "Įkrovos lygis, kurį ChargePlan pasiekia pirmiausia, kai atidėtas papildymas įjungtas ir kalendoriaus tikslas yra aukštesnis, paprastai 80 %.",
+          "top_off_buffer_minutes": "Papildomos minutės prie įvertinto papildymo laiko, kad įkrovimas nuo laikymo lygio iki tikslo baigtųsi prieš išvykimą, paprastai 30.",
+          "top_off_min_lead_minutes": "Vėliausia papildymo lango pradžia prieš įvykio pabaigą, paprastai 45. Langas prasideda anksčiau, jei likusiam įkrovimui reikia daugiau laiko."
+        }
       }
     },
     "error": {
@@ -337,6 +365,9 @@
       "preconditioning_enabled": {
         "name": "Išankstinis paruošimas įjungtas"
       },
+      "delayed_top_off_enabled": {
+        "name": "Atidėtas papildymas įjungtas"
+      },
       "boost": {
         "name": "Boost / Įkrauti dabar"
       }
@@ -355,7 +386,9 @@
           "charger_conflict": "Įkroviklio konfliktas",
           "boost": "Boost",
           "failsafe": "Fail-safe",
-          "preconditioning": "Išankstinis paruošimas"
+          "preconditioning": "Išankstinis paruošimas",
+          "holding": "Laikymas",
+          "top_off": "Papildymas"
         }
       },
       "next_departure": {

@@ -146,6 +146,20 @@
           "precondition_lead_minutes": "Wie viele Minuten vor der Endzeit des Kalendertermins die Vorkonditionierung starten darf, typischerweise 20.",
           "precondition_keyword": "Optionales zusätzliches Stichwort, das zum Kalendertermin passen muss, bevor die Vorkonditionierung läuft, zum Beispiel Preheat."
         }
+      },
+      "top_off": {
+        "title": "Verzögertes Nachladen",
+        "data": {
+          "top_off_hold_soc": "Haltegrenze (%)",
+          "top_off_buffer_minutes": "Sicherheitspuffer Nachladen (Minuten)",
+          "top_off_min_lead_minutes": "Mindestvorlauf Nachladen (Minuten)"
+        },
+        "data_description": {
+          "top_off_hold_soc": "Ladezustand, den ChargePlan zuerst erreicht, wenn verzögertes Nachladen aktiv ist und das Kalenderziel höher liegt, typischerweise 80 %.",
+          "top_off_buffer_minutes": "Zusätzliche Minuten zur geschätzten Nachladezeit, damit das Laden von der Haltegrenze zum Ziel vor der Abfahrt enden kann, typischerweise 30.",
+          "top_off_min_lead_minutes": "Spätester Beginn des Nachladefensters vor dem Ende des Kalendertermins, typischerweise 45. Das Fenster beginnt früher, wenn die Restladung mehr Zeit braucht."
+        },
+        "description": "Optionaler Batterieschutz: zuerst nur bis zur Haltegrenze laden, dann kurz vor der Abfahrt nachladen."
       }
     },
     "error": {
@@ -169,7 +183,8 @@
           "prices": "Dynamische Preise",
           "calendar": "Kalender und Standardwerte",
           "solar": "Solarüberschuss",
-          "preconditioning": "Vorkonditionierung"
+          "preconditioning": "Vorkonditionierung",
+          "top_off": "Verzögertes Nachladen"
         }
       },
       "user": {
@@ -311,6 +326,19 @@
           "precondition_lead_minutes": "Wie viele Minuten vor der Endzeit des Kalendertermins die Vorkonditionierung starten darf, typischerweise 20.",
           "precondition_keyword": "Optionales zusätzliches Stichwort, das zum Kalendertermin passen muss, bevor die Vorkonditionierung läuft, zum Beispiel Preheat."
         }
+      },
+      "top_off": {
+        "title": "Verzögertes Nachladen",
+        "data": {
+          "top_off_hold_soc": "Haltegrenze (%)",
+          "top_off_buffer_minutes": "Sicherheitspuffer Nachladen (Minuten)",
+          "top_off_min_lead_minutes": "Mindestvorlauf Nachladen (Minuten)"
+        },
+        "data_description": {
+          "top_off_hold_soc": "Ladezustand, den ChargePlan zuerst erreicht, wenn verzögertes Nachladen aktiv ist und das Kalenderziel höher liegt, typischerweise 80 %.",
+          "top_off_buffer_minutes": "Zusätzliche Minuten zur geschätzten Nachladezeit, damit das Laden von der Haltegrenze zum Ziel vor der Abfahrt enden kann, typischerweise 30.",
+          "top_off_min_lead_minutes": "Spätester Beginn des Nachladefensters vor dem Ende des Kalendertermins, typischerweise 45. Das Fenster beginnt früher, wenn die Restladung mehr Zeit braucht."
+        }
       }
     },
     "error": {
@@ -337,6 +365,9 @@
       "preconditioning_enabled": {
         "name": "Vorkonditionierung aktiviert"
       },
+      "delayed_top_off_enabled": {
+        "name": "Verzögertes Nachladen aktiviert"
+      },
       "boost": {
         "name": "Boost / Jetzt laden"
       }
@@ -355,7 +386,9 @@
           "charger_conflict": "Ladegerät-Konflikt",
           "boost": "Boost",
           "failsafe": "Fail-safe",
-          "preconditioning": "Vorkonditionierung"
+          "preconditioning": "Vorkonditionierung",
+          "holding": "Halten",
+          "top_off": "Nachladen"
         }
       },
       "next_departure": {

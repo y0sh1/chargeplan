@@ -15,11 +15,82 @@ from .const import (
     MODE_BOOST,
     MODE_DYNAMIC_PLANNED,
     MODE_FAILSAFE,
+    MODE_HOLDING,
     MODE_IDLE,
     MODE_NEGATIVE_PRICE,
     MODE_TARGET_REACHED,
+    MODE_TOP_OFF,
 )
 from .price_adapters.base import PriceAdapter, PriceSlot
+
+
+@dataclass(slots=True)
+class TopOffState:
+    """Resolved delayed top-off phase for the current control cycle."""
+
+    active: bool
+    phase: str | None
+    hold_soc: float | None
+    start: datetime | None
+    planning_target: float | None
+    planning_deadline: datetime | None
+
+
+def resolve_top_off(
+    *,
+    enabled: bool,
+    hold_soc: float,
+    current_soc: float | None,
+    target_soc: float | None,
+    deadline: datetime | None,
+    now: datetime,
+    battery_kwh: float,
+    efficiency: float,
+    phases: int,
+    voltage: float,
+    max_current: float,
+    buffer: timedelta,
+    min_lead: timedelta,
+    precondition_lead: timedelta | None = None,
+) -> TopOffState:
+    """Split a high calendar target into a hold phase and a late top-off window."""
+    inactive = TopOffState(False, None, None, None, target_soc, deadline)
+    if (
+        not enabled
+        or target_soc is None
+        or deadline is None
+        or hold_soc <= 0
+        or target_soc <= hold_soc
+    ):
+        return inactive
+
+    remaining = energy_needed_kwh(target_soc, hold_soc, battery_kwh, efficiency)
+    duration = timedelta(
+        hours=duration_hours(remaining, charging_power_kw(phases, voltage, max_current))
+    )
+    lead = duration + buffer
+    if min_lead > lead:
+        lead = min_lead
+    if precondition_lead is not None and precondition_lead > lead:
+        lead = precondition_lead
+    start = deadline - lead
+    if current_soc is not None and current_soc >= target_soc:
+        phase = None
+        planning_target = target_soc
+        planning_deadline = deadline
+    elif now >= start:
+        phase = "top_off"
+        planning_target = target_soc
+        planning_deadline = deadline
+    elif current_soc is not None and current_soc >= hold_soc:
+        phase = "holding"
+        planning_target = hold_soc
+        planning_deadline = start
+    else:
+        phase = "to_hold"
+        planning_target = hold_soc
+        planning_deadline = start
+    return TopOffState(True, phase, hold_soc, start, planning_target, planning_deadline)
 
 
 @dataclass(slots=True)
@@ -334,6 +405,23 @@ def build_plan(
 
     result.mode = MODE_IDLE
     return result
+
+
+def mark_top_off_plan(plan: PlanResult) -> PlanResult:
+    """Label an in-window plan as top-off unless fail-safe already applies."""
+    if plan.mode == MODE_FAILSAFE:
+        return plan
+    if plan.mode in {MODE_DYNAMIC_PLANNED, MODE_IDLE, MODE_NEGATIVE_PRICE}:
+        if plan.charge_now and plan.mode == MODE_DYNAMIC_PLANNED:
+            plan.mode = MODE_TOP_OFF
+        elif not plan.charge_now:
+            plan.mode = MODE_TOP_OFF
+    return plan
+
+
+def holding_plan(hold_soc: float) -> PlanResult:
+    """Return a paused plan while the car waits at the hold level."""
+    return PlanResult(mode=MODE_HOLDING, target_soc=hold_soc, charge_now=False)
 
 
 def apply_boost_override(plan: PlanResult, boost_active: bool) -> PlanResult:

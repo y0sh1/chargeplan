@@ -146,6 +146,20 @@
           "precondition_lead_minutes": "Quants minuts abans de l'hora de fi de l'esdeveniment del calendari pot començar el precondicionament, normalment 20.",
           "precondition_keyword": "Paraula clau addicional opcional que ha de coincidir amb l'esdeveniment del calendari abans d'executar el precondicionament, per exemple Preheat."
         }
+      },
+      "top_off": {
+        "title": "Recàrrega diferida",
+        "data": {
+          "top_off_hold_soc": "Nivell d'espera (%)",
+          "top_off_buffer_minutes": "Marge de seguretat de recàrrega (minuts)",
+          "top_off_min_lead_minutes": "Antelació mínima de recàrrega (minuts)"
+        },
+        "data_description": {
+          "top_off_hold_soc": "Estat de càrrega que ChargePlan assoleix primer quan la recàrrega diferida és activa i l'objectiu del calendari és més alt, normalment 80 %.",
+          "top_off_buffer_minutes": "Minuts extra sobre el temps estimat de recàrrega perquè la càrrega del nivell d'espera a l'objectiu acabi abans de la sortida, normalment 30.",
+          "top_off_min_lead_minutes": "Inici més tardà de la finestra de recàrrega abans del final de l'esdeveniment, normalment 45. La finestra comença abans si la càrrega restant necessita més temps."
+        },
+        "description": "Cura opcional de la bateria: carregar primer només fins al nivell d'espera i completar poc abans de la sortida."
       }
     },
     "error": {
@@ -169,7 +183,8 @@
           "prices": "Preus dinàmics",
           "calendar": "Calendari i valors predeterminats",
           "solar": "Excedent solar",
-          "preconditioning": "Precondicionament"
+          "preconditioning": "Precondicionament",
+          "top_off": "Recàrrega diferida"
         }
       },
       "user": {
@@ -311,6 +326,19 @@
           "precondition_lead_minutes": "Quants minuts abans de l'hora de fi de l'esdeveniment del calendari pot començar el precondicionament, normalment 20.",
           "precondition_keyword": "Paraula clau addicional opcional que ha de coincidir amb l'esdeveniment del calendari abans d'executar el precondicionament, per exemple Preheat."
         }
+      },
+      "top_off": {
+        "title": "Recàrrega diferida",
+        "data": {
+          "top_off_hold_soc": "Nivell d'espera (%)",
+          "top_off_buffer_minutes": "Marge de seguretat de recàrrega (minuts)",
+          "top_off_min_lead_minutes": "Antelació mínima de recàrrega (minuts)"
+        },
+        "data_description": {
+          "top_off_hold_soc": "Estat de càrrega que ChargePlan assoleix primer quan la recàrrega diferida és activa i l'objectiu del calendari és més alt, normalment 80 %.",
+          "top_off_buffer_minutes": "Minuts extra sobre el temps estimat de recàrrega perquè la càrrega del nivell d'espera a l'objectiu acabi abans de la sortida, normalment 30.",
+          "top_off_min_lead_minutes": "Inici més tardà de la finestra de recàrrega abans del final de l'esdeveniment, normalment 45. La finestra comença abans si la càrrega restant necessita més temps."
+        }
       }
     },
     "error": {
@@ -337,6 +365,9 @@
       "preconditioning_enabled": {
         "name": "Precondicionament activat"
       },
+      "delayed_top_off_enabled": {
+        "name": "Recàrrega diferida activada"
+      },
       "boost": {
         "name": "Boost / Carregar ara"
       }
@@ -355,7 +386,9 @@
           "charger_conflict": "Conflicte de carregador",
           "boost": "Boost",
           "failsafe": "Fail-safe",
-          "preconditioning": "Precondicionament"
+          "preconditioning": "Precondicionament",
+          "holding": "En espera",
+          "top_off": "Recàrrega"
         }
       },
       "next_departure": {

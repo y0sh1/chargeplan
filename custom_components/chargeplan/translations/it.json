@@ -146,6 +146,20 @@
           "precondition_lead_minutes": "Quanti minuti prima dell’ora di fine dell’evento del calendario può iniziare il precondizionamento, in genere 20.",
           "precondition_keyword": "Parola chiave aggiuntiva facoltativa che deve corrispondere all’evento del calendario prima che parta il precondizionamento, ad esempio Preheat."
         }
+      },
+      "top_off": {
+        "title": "Rabbocco ritardato",
+        "data": {
+          "top_off_hold_soc": "Livello di mantenimento (%)",
+          "top_off_buffer_minutes": "Margine di sicurezza rabbocco (minuti)",
+          "top_off_min_lead_minutes": "Anticipo minimo rabbocco (minuti)"
+        },
+        "data_description": {
+          "top_off_hold_soc": "Stato di carica che ChargePlan raggiunge per primo quando il rabbocco ritardato è attivo e l'obiettivo del calendario è più alto, di solito 80%.",
+          "top_off_buffer_minutes": "Minuti extra sul tempo di rabbocco stimato per finire la carica dal livello di mantenimento all'obiettivo prima della partenza, di solito 30.",
+          "top_off_min_lead_minutes": "Avvio più tardi della finestra di rabbocco prima della fine dell'evento, di solito 45. La finestra inizia prima se la carica rimanente richiede più tempo."
+        },
+        "description": "Cura opzionale della batteria: caricare prima solo fino al livello di mantenimento, poi rabboccare poco prima della partenza."
       }
     },
     "error": {
@@ -169,7 +183,8 @@
           "prices": "Prezzi dinamici",
           "calendar": "Calendario e valori predefiniti",
           "solar": "Surplus solare",
-          "preconditioning": "Precondizionamento"
+          "preconditioning": "Precondizionamento",
+          "top_off": "Rabbocco ritardato"
         }
       },
       "user": {
@@ -311,6 +326,19 @@
           "precondition_lead_minutes": "Quanti minuti prima dell’ora di fine dell’evento del calendario può iniziare il precondizionamento, in genere 20.",
           "precondition_keyword": "Parola chiave aggiuntiva facoltativa che deve corrispondere all’evento del calendario prima che parta il precondizionamento, ad esempio Preheat."
         }
+      },
+      "top_off": {
+        "title": "Rabbocco ritardato",
+        "data": {
+          "top_off_hold_soc": "Livello di mantenimento (%)",
+          "top_off_buffer_minutes": "Margine di sicurezza rabbocco (minuti)",
+          "top_off_min_lead_minutes": "Anticipo minimo rabbocco (minuti)"
+        },
+        "data_description": {
+          "top_off_hold_soc": "Stato di carica che ChargePlan raggiunge per primo quando il rabbocco ritardato è attivo e l'obiettivo del calendario è più alto, di solito 80%.",
+          "top_off_buffer_minutes": "Minuti extra sul tempo di rabbocco stimato per finire la carica dal livello di mantenimento all'obiettivo prima della partenza, di solito 30.",
+          "top_off_min_lead_minutes": "Avvio più tardi della finestra di rabbocco prima della fine dell'evento, di solito 45. La finestra inizia prima se la carica rimanente richiede più tempo."
+        }
       }
     },
     "error": {
@@ -337,6 +365,9 @@
       "preconditioning_enabled": {
         "name": "Precondizionamento abilitato"
       },
+      "delayed_top_off_enabled": {
+        "name": "Rabbocco ritardato attivato"
+      },
       "boost": {
         "name": "Boost / Ricarica ora"
       }
@@ -355,7 +386,9 @@
           "charger_conflict": "Conflitto del caricatore",
           "boost": "Boost",
           "failsafe": "Fail-safe",
-          "preconditioning": "Precondizionamento"
+          "preconditioning": "Precondizionamento",
+          "holding": "Mantenimento",
+          "top_off": "Rabbocco"
         }
       },
       "next_departure": {

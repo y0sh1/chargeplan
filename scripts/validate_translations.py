@@ -9,7 +9,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 TRANSLATIONS = ROOT / "custom_components" / "chargeplan" / "translations"
-REQUIRED_STEPS = ["user", "charger", "prices", "calendar", "solar", "preconditioning"]
+REQUIRED_STEPS = ["user", "charger", "prices", "calendar", "solar", "preconditioning", "top_off"]
 REQUIRED_ENTITIES = {
     "switch": [
         "planner_enabled",
@@ -17,6 +17,7 @@ REQUIRED_ENTITIES = {
         "negative_price_enabled",
         "auto_raise_charge_limit",
         "preconditioning_enabled",
+        "delayed_top_off_enabled",
         "boost",
     ],
     "sensor": [

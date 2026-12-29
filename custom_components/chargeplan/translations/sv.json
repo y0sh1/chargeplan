@@ -146,6 +146,20 @@
           "precondition_lead_minutes": "Hur många minuter före kalenderhändelsens sluttid förkonditioneringen får starta, vanligtvis 20.",
           "precondition_keyword": "Valfritt extra nyckelord som måste matcha kalenderhändelsen innan förkonditioneringen körs, till exempel Preheat."
         }
+      },
+      "top_off": {
+        "title": "Fördröjd påfyllnad",
+        "data": {
+          "top_off_hold_soc": "Hållnivå (%)",
+          "top_off_buffer_minutes": "Säkerhetsmarginal för påfyllnad (minuter)",
+          "top_off_min_lead_minutes": "Minsta framförhållning för påfyllnad (minuter)"
+        },
+        "data_description": {
+          "top_off_hold_soc": "Laddnivå som ChargePlan når först när fördröjd påfyllnad är på och kalendermålet är högre, vanligtvis 80 %.",
+          "top_off_buffer_minutes": "Extra minuter utöver beräknad påfyllnadstid så att laddning från hållnivå till mål hinner bli klar före avresa, vanligtvis 30.",
+          "top_off_min_lead_minutes": "Senaste start för påfyllnadsfönstret före kalenderhändelsens slut, vanligtvis 45. Fönstret startar tidigare om den återstående laddningen behöver mer tid."
+        },
+        "description": "Valfri batterivård: ladda först bara till hållnivån och fyll sedan på strax före avresa."
       }
     },
     "error": {
@@ -169,7 +183,8 @@
           "prices": "Dynamiska priser",
           "calendar": "Kalender och standardvärden",
           "solar": "Solöverskott",
-          "preconditioning": "Förkonditionering"
+          "preconditioning": "Förkonditionering",
+          "top_off": "Fördröjd påfyllnad"
         }
       },
       "user": {
@@ -311,6 +326,19 @@
           "precondition_lead_minutes": "Hur många minuter före kalenderhändelsens sluttid förkonditioneringen får starta, vanligtvis 20.",
           "precondition_keyword": "Valfritt extra nyckelord som måste matcha kalenderhändelsen innan förkonditioneringen körs, till exempel Preheat."
         }
+      },
+      "top_off": {
+        "title": "Fördröjd påfyllnad",
+        "data": {
+          "top_off_hold_soc": "Hållnivå (%)",
+          "top_off_buffer_minutes": "Säkerhetsmarginal för påfyllnad (minuter)",
+          "top_off_min_lead_minutes": "Minsta framförhållning för påfyllnad (minuter)"
+        },
+        "data_description": {
+          "top_off_hold_soc": "Laddnivå som ChargePlan når först när fördröjd påfyllnad är på och kalendermålet är högre, vanligtvis 80 %.",
+          "top_off_buffer_minutes": "Extra minuter utöver beräknad påfyllnadstid så att laddning från hållnivå till mål hinner bli klar före avresa, vanligtvis 30.",
+          "top_off_min_lead_minutes": "Senaste start för påfyllnadsfönstret före kalenderhändelsens slut, vanligtvis 45. Fönstret startar tidigare om den återstående laddningen behöver mer tid."
+        }
       }
     },
     "error": {
@@ -337,6 +365,9 @@
       "preconditioning_enabled": {
         "name": "Förkonditionering aktiverad"
       },
+      "delayed_top_off_enabled": {
+        "name": "Fördröjd påfyllnad aktiverad"
+      },
       "boost": {
         "name": "Boost / Ladda nu"
       }
@@ -355,7 +386,9 @@
           "charger_conflict": "Laddarkonflikt",
           "boost": "Boost",
           "failsafe": "Fail-safe",
-          "preconditioning": "Förkonditionering"
+          "preconditioning": "Förkonditionering",
+          "holding": "Håller",
+          "top_off": "Påfyllnad"
         }
       },
       "next_departure": {

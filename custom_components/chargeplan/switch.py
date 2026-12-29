@@ -58,6 +58,12 @@ SWITCHES: tuple[PlannerSwitchDescription, ...] = (
         default=False,
     ),
     PlannerSwitchDescription(
+        key="delayed_top_off_enabled",
+        translation_key="delayed_top_off_enabled",
+        setting="delayed_top_off_enabled",
+        default=False,
+    ),
+    PlannerSwitchDescription(
         key="boost",
         translation_key="boost",
         setting="boost_enabled",

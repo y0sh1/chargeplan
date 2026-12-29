@@ -59,6 +59,9 @@ from .const import (
     CONF_SOLAR_START_THRESHOLD_W,
     CONF_SOLAR_STOP_THRESHOLD_W,
     CONF_STOP_MANUAL_CHARGING,
+    CONF_TOP_OFF_BUFFER_MINUTES,
+    CONF_TOP_OFF_HOLD_SOC,
+    CONF_TOP_OFF_MIN_LEAD_MINUTES,
     CONF_VOLTAGE,
     DATA_COORDINATORS,
     DEFAULT_CALENDAR_REFRESH_MINUTES,
@@ -79,6 +82,9 @@ from .const import (
     DEFAULT_SOLAR_START_THRESHOLD_W,
     DEFAULT_SOLAR_STOP_THRESHOLD_W,
     DEFAULT_STOP_MANUAL_CHARGING,
+    DEFAULT_TOP_OFF_BUFFER_MINUTES,
+    DEFAULT_TOP_OFF_HOLD_SOC,
+    DEFAULT_TOP_OFF_MIN_LEAD_MINUTES,
     DEFAULT_VOLTAGE,
     DOMAIN,
     FALLBACK_MINIMUM_SOC,
@@ -87,11 +93,13 @@ from .const import (
     MODE_CHARGER_CONFLICT,
     MODE_DYNAMIC_PLANNED,
     MODE_FAILSAFE,
+    MODE_HOLDING,
     MODE_IDLE,
     MODE_NEGATIVE_PRICE,
     MODE_PRECONDITIONING,
     MODE_SOLAR_SURPLUS,
     MODE_TARGET_REACHED,
+    MODE_TOP_OFF,
     MODE_UNPLUGGED,
     UPDATE_INTERVAL,
 )
@@ -101,7 +109,10 @@ from .planner import (
     boost_should_stop,
     build_plan,
     default_boost_target,
+    holding_plan,
+    mark_top_off_plan,
     resolve_effective_target,
+    resolve_top_off,
 )
 from .preconditioning import (
     PreconditioningController,
@@ -131,6 +142,7 @@ class RuntimeSettings:
     negative_price_enabled: bool = False
     auto_raise_enabled: bool = False
     preconditioning_enabled: bool = False
+    delayed_top_off_enabled: bool = False
     boost_enabled: bool = False
     fallback_min_soc: float = DEFAULT_FALLBACK_MIN_SOC
     max_current: float = DEFAULT_MAX_CURRENT
@@ -153,6 +165,8 @@ class PlannerSnapshot:
     failsafe_active: bool = False
     failsafe_reason: str | None = None
     preconditioning: bool = False
+    hold_soc: float | None = None
+    top_off_start: datetime | None = None
     car_timer_warning: bool = False
     warnings: list[str] = field(default_factory=list)
     charging: bool = False
@@ -369,8 +383,42 @@ class ChargePlanCoordinator(DataUpdateCoordinator[PlannerSnapshot]):
         if planning_target is None and fallback == FALLBACK_MINIMUM_SOC:
             planning_target = self.settings.fallback_min_soc
 
+        precon_lead = timedelta(
+            minutes=int(config.get(CONF_PRECONDITION_LEAD_MINUTES, DEFAULT_PRECONDITION_LEAD_MINUTES))
+        )
+        top_off = resolve_top_off(
+            enabled=self.settings.delayed_top_off_enabled,
+            hold_soc=float(config.get(CONF_TOP_OFF_HOLD_SOC, DEFAULT_TOP_OFF_HOLD_SOC)),
+            current_soc=current_soc,
+            target_soc=planning_target,
+            deadline=calendar_target.deadline,
+            now=now,
+            battery_kwh=float(config.get(CONF_BATTERY_CAPACITY, 0) or 0),
+            efficiency=float(config.get(CONF_CHARGING_EFFICIENCY, DEFAULT_CHARGING_EFFICIENCY)),
+            phases=int(config.get(CONF_PHASES, DEFAULT_PHASES)),
+            voltage=float(config.get(CONF_VOLTAGE, DEFAULT_VOLTAGE)),
+            max_current=float(self.settings.max_current),
+            buffer=timedelta(
+                minutes=int(config.get(CONF_TOP_OFF_BUFFER_MINUTES, DEFAULT_TOP_OFF_BUFFER_MINUTES))
+            ),
+            min_lead=timedelta(
+                minutes=int(
+                    config.get(CONF_TOP_OFF_MIN_LEAD_MINUTES, DEFAULT_TOP_OFF_MIN_LEAD_MINUTES)
+                )
+            ),
+            precondition_lead=precon_lead if self.settings.preconditioning_enabled else None,
+        )
+        snapshot.hold_soc = top_off.hold_soc if top_off.active else None
+        snapshot.top_off_start = top_off.start if top_off.active else None
+        hold_phase = top_off.active and top_off.phase in {"to_hold", "holding"}
+        limit_target = (
+            top_off.hold_soc
+            if hold_phase and not self.settings.boost_enabled
+            else planning_target
+        )
+
         limit_decision = evaluate_charge_limit(
-            calendar_target=planning_target,
+            calendar_target=limit_target,
             car_limit=car_limit,
             entity_domain=limit_domain,
             auto_raise=self.settings.auto_raise_enabled,
@@ -382,7 +430,7 @@ class ChargePlanCoordinator(DataUpdateCoordinator[PlannerSnapshot]):
             raised = await self._async_raise_car_limit(limit_decision.raise_to)
             if not raised:
                 limit_decision = evaluate_charge_limit(
-                    calendar_target=planning_target,
+                    calendar_target=limit_target,
                     car_limit=car_limit,
                     entity_domain=limit_domain,
                     auto_raise=self.settings.auto_raise_enabled,
@@ -403,11 +451,21 @@ class ChargePlanCoordinator(DataUpdateCoordinator[PlannerSnapshot]):
             ):
                 _LOGGER.warning(
                     "Calendar target %s exceeds car charge limit %s (%s); capping the effective target",
-                    planning_target,
+                    limit_target,
                     car_limit,
                     limit_decision.reason,
                 )
-        effective_target = limit_decision.effective_target
+        capped_limit_target = limit_decision.effective_target
+        full_limit = evaluate_charge_limit(
+            calendar_target=planning_target,
+            car_limit=car_limit,
+            entity_domain=limit_domain,
+            auto_raise=False,
+            minimum=limit_min,
+            maximum=limit_max,
+            step=limit_step,
+        )
+        effective_target = full_limit.effective_target
         snapshot.target_soc = effective_target
         snapshot.deadline = calendar_target.deadline
         snapshot.calendar_summary = calendar_target.summary
@@ -448,10 +506,7 @@ class ChargePlanCoordinator(DataUpdateCoordinator[PlannerSnapshot]):
         snapshot.surplus_w = solar.effective_surplus_w if p_grid is not None else None
 
         min_current = self._charger_min_current()
-        lead = timedelta(
-            minutes=int(config.get(CONF_PRECONDITION_LEAD_MINUTES, DEFAULT_PRECONDITION_LEAD_MINUTES))
-        )
-        window = compute_window(calendar_target.deadline, lead, now)
+        window = compute_window(calendar_target.deadline, precon_lead, now)
         keyword = config.get(CONF_PRECONDITION_KEYWORD) or None
         precondition_ok = should_precondition(
             enabled=self.settings.preconditioning_enabled,
@@ -463,6 +518,28 @@ class ChargePlanCoordinator(DataUpdateCoordinator[PlannerSnapshot]):
             owns_charger=owns and not conflict,
         )
 
+        if self.settings.boost_enabled and planning_target is not None:
+            boost_limit = evaluate_charge_limit(
+                calendar_target=planning_target,
+                car_limit=car_limit,
+                entity_domain=limit_domain,
+                auto_raise=self.settings.auto_raise_enabled,
+                minimum=limit_min,
+                maximum=limit_max,
+                step=limit_step,
+            )
+            if boost_limit.raise_to is not None:
+                raised = await self._async_raise_car_limit(boost_limit.raise_to)
+                if raised:
+                    car_limit = boost_limit.raise_to
+            full_limit = evaluate_charge_limit(
+                calendar_target=planning_target,
+                car_limit=car_limit,
+                entity_domain=limit_domain,
+                auto_raise=False,
+            )
+            effective_target = full_limit.effective_target
+            snapshot.target_soc = effective_target
         if self.settings.boost_enabled:
             boost_target = default_boost_target(
                 self.settings.boost_target_soc,
@@ -485,25 +562,88 @@ class ChargePlanCoordinator(DataUpdateCoordinator[PlannerSnapshot]):
                 )
             )
         )
-        plan = build_plan(
-            now=now,
-            current_soc=current_soc,
-            target_soc=effective_target,
-            deadline=deadline,
-            slots=slots,
-            battery_kwh=float(config.get(CONF_BATTERY_CAPACITY, 0) or 0),
-            efficiency=float(config.get(CONF_CHARGING_EFFICIENCY, DEFAULT_CHARGING_EFFICIENCY)),
-            phases=int(config.get(CONF_PHASES, DEFAULT_PHASES)),
-            voltage=float(config.get(CONF_VOLTAGE, DEFAULT_VOLTAGE)),
-            max_current=float(self.settings.max_current),
-            safety_window=safety,
-            fallback=fallback,
-            negative_price_enabled=self.settings.negative_price_enabled,
-            negative_price_cap=float(
+        plan_kwargs = {
+            "now": now,
+            "current_soc": current_soc,
+            "slots": slots,
+            "battery_kwh": float(config.get(CONF_BATTERY_CAPACITY, 0) or 0),
+            "efficiency": float(config.get(CONF_CHARGING_EFFICIENCY, DEFAULT_CHARGING_EFFICIENCY)),
+            "phases": int(config.get(CONF_PHASES, DEFAULT_PHASES)),
+            "voltage": float(config.get(CONF_VOLTAGE, DEFAULT_VOLTAGE)),
+            "max_current": float(self.settings.max_current),
+            "safety_window": safety,
+            "fallback": fallback,
+            "negative_price_enabled": self.settings.negative_price_enabled,
+            "negative_price_cap": float(
                 config.get(CONF_NEGATIVE_PRICE_CAP_SOC, DEFAULT_NEGATIVE_PRICE_CAP_SOC)
             ),
-            car_limit=car_limit,
-        )
+            "car_limit": car_limit,
+        }
+        plan = build_plan(target_soc=effective_target, deadline=deadline, **plan_kwargs)
+        if plan.mode == MODE_FAILSAFE and hold_phase and planning_target is not None:
+            raise_decision = evaluate_charge_limit(
+                calendar_target=planning_target,
+                car_limit=car_limit,
+                entity_domain=limit_domain,
+                auto_raise=self.settings.auto_raise_enabled,
+                minimum=limit_min,
+                maximum=limit_max,
+                step=limit_step,
+            )
+            if raise_decision.raise_to is not None:
+                raised = await self._async_raise_car_limit(raise_decision.raise_to)
+                if raised:
+                    car_limit = raise_decision.raise_to
+                    plan_kwargs["car_limit"] = car_limit
+            full_limit = evaluate_charge_limit(
+                calendar_target=planning_target,
+                car_limit=car_limit,
+                entity_domain=limit_domain,
+                auto_raise=False,
+            )
+            effective_target = full_limit.effective_target
+            snapshot.target_soc = effective_target
+            plan = build_plan(target_soc=effective_target, deadline=deadline, **plan_kwargs)
+        if plan.mode != MODE_FAILSAFE and top_off.active and not self.settings.boost_enabled:
+            if top_off.phase == "holding":
+                plan = holding_plan(top_off.hold_soc or 0)
+            elif top_off.phase == "to_hold":
+                hold_target = capped_limit_target
+                plan = build_plan(
+                    target_soc=hold_target,
+                    deadline=top_off.planning_deadline,
+                    **plan_kwargs,
+                )
+                if plan.mode == MODE_FAILSAFE:
+                    plan.mode = MODE_DYNAMIC_PLANNED
+                    plan.charge_now = True
+                    plan.failsafe_reason = None
+            elif top_off.phase == "top_off":
+                if planning_target is not None:
+                    raise_decision = evaluate_charge_limit(
+                        calendar_target=planning_target,
+                        car_limit=car_limit,
+                        entity_domain=limit_domain,
+                        auto_raise=self.settings.auto_raise_enabled,
+                        minimum=limit_min,
+                        maximum=limit_max,
+                        step=limit_step,
+                    )
+                    if raise_decision.raise_to is not None:
+                        raised = await self._async_raise_car_limit(raise_decision.raise_to)
+                        if raised:
+                            car_limit = raise_decision.raise_to
+                            plan_kwargs["car_limit"] = car_limit
+                            full_limit = evaluate_charge_limit(
+                                calendar_target=planning_target,
+                                car_limit=car_limit,
+                                entity_domain=limit_domain,
+                                auto_raise=False,
+                            )
+                            effective_target = full_limit.effective_target
+                            snapshot.target_soc = effective_target
+                plan = build_plan(target_soc=effective_target, deadline=deadline, **plan_kwargs)
+                plan = mark_top_off_plan(plan)
         if self.settings.boost_enabled:
             plan = apply_boost_override(plan, True)
 
@@ -543,6 +683,7 @@ class ChargePlanCoordinator(DataUpdateCoordinator[PlannerSnapshot]):
             MODE_NEGATIVE_PRICE,
             MODE_SOLAR_SURPLUS,
             MODE_PRECONDITIONING,
+            MODE_TOP_OFF,
         }:
             snapshot.preconditioning = True
             if mode != MODE_PRECONDITIONING:
@@ -628,6 +769,16 @@ class ChargePlanCoordinator(DataUpdateCoordinator[PlannerSnapshot]):
                 # Minimum current is enough for cabin climate and avoids charging past target.
                 return MODE_PRECONDITIONING, True, min_current, full_phases, None
             return MODE_TARGET_REACHED, False, None, None, None
+        if plan_mode == MODE_HOLDING:
+            if precondition_ok:
+                return MODE_PRECONDITIONING, True, min_current, full_phases, None
+            return MODE_HOLDING, False, None, None, None
+        if plan_mode == MODE_TOP_OFF:
+            if plan_charge:
+                return MODE_TOP_OFF, True, max_current, full_phases, None
+            if precondition_ok:
+                return MODE_PRECONDITIONING, True, min_current, full_phases, None
+            return MODE_TOP_OFF, False, None, None, None
         if plan_mode == MODE_DYNAMIC_PLANNED and plan_charge:
             return MODE_DYNAMIC_PLANNED, True, max_current, full_phases, None
         if plan_mode == MODE_NEGATIVE_PRICE and plan_charge:

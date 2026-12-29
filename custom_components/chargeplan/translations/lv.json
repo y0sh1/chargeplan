@@ -146,6 +146,20 @@
           "precondition_lead_minutes": "Cik minūtes pirms kalendāra notikuma beigu laika drīkst sākties iepriekšēja sagatavošana, parasti 20.",
           "precondition_keyword": "Neobligāts papildu atslēgvārds, kam jāsakrīt ar kalendāra notikumu, pirms sākas iepriekšēja sagatavošana, piemēram, Preheat."
         }
+      },
+      "top_off": {
+        "title": "Aizkavēta papildināšana",
+        "data": {
+          "top_off_hold_soc": "Noturēšanas līmenis (%)",
+          "top_off_buffer_minutes": "Papildināšanas drošības rezerve (minūtes)",
+          "top_off_min_lead_minutes": "Minimālais papildināšanas sākuma laiks (minūtes)"
+        },
+        "data_description": {
+          "top_off_hold_soc": "Uzlādes līmenis, ko ChargePlan sasniedz vispirms, ja aizkavēta papildināšana ir ieslēgta un kalendāra mērķis ir augstāks, parasti 80%.",
+          "top_off_buffer_minutes": "Papildu minūtes pie aplēstā papildināšanas laika, lai uzlāde no noturēšanas līmeņa līdz mērķim beigtos pirms izbraukšanas, parasti 30.",
+          "top_off_min_lead_minutes": "Vēlākais papildināšanas loga sākums pirms notikuma beigām, parasti 45. Logs sākas agrāk, ja atlikušajai uzlādei vajag vairāk laika."
+        },
+        "description": "Neobligāta akumulatora kopšana: vispirms uzlādē tikai līdz noturēšanas līmenim, pēc tam papildini īsi pirms izbraukšanas."
       }
     },
     "error": {
@@ -169,7 +183,8 @@
           "prices": "Dinamiskās cenas",
           "calendar": "Kalendārs un noklusējumi",
           "solar": "Saules pārpalikums",
-          "preconditioning": "Iepriekšēja sagatavošana"
+          "preconditioning": "Iepriekšēja sagatavošana",
+          "top_off": "Aizkavēta papildināšana"
         }
       },
       "user": {
@@ -311,6 +326,19 @@
           "precondition_lead_minutes": "Cik minūtes pirms kalendāra notikuma beigu laika drīkst sākties iepriekšēja sagatavošana, parasti 20.",
           "precondition_keyword": "Neobligāts papildu atslēgvārds, kam jāsakrīt ar kalendāra notikumu, pirms sākas iepriekšēja sagatavošana, piemēram, Preheat."
         }
+      },
+      "top_off": {
+        "title": "Aizkavēta papildināšana",
+        "data": {
+          "top_off_hold_soc": "Noturēšanas līmenis (%)",
+          "top_off_buffer_minutes": "Papildināšanas drošības rezerve (minūtes)",
+          "top_off_min_lead_minutes": "Minimālais papildināšanas sākuma laiks (minūtes)"
+        },
+        "data_description": {
+          "top_off_hold_soc": "Uzlādes līmenis, ko ChargePlan sasniedz vispirms, ja aizkavēta papildināšana ir ieslēgta un kalendāra mērķis ir augstāks, parasti 80%.",
+          "top_off_buffer_minutes": "Papildu minūtes pie aplēstā papildināšanas laika, lai uzlāde no noturēšanas līmeņa līdz mērķim beigtos pirms izbraukšanas, parasti 30.",
+          "top_off_min_lead_minutes": "Vēlākais papildināšanas loga sākums pirms notikuma beigām, parasti 45. Logs sākas agrāk, ja atlikušajai uzlādei vajag vairāk laika."
+        }
       }
     },
     "error": {
@@ -337,6 +365,9 @@
       "preconditioning_enabled": {
         "name": "Iepriekšēja sagatavošana ieslēgta"
       },
+      "delayed_top_off_enabled": {
+        "name": "Aizkavēta papildināšana ieslēgta"
+      },
       "boost": {
         "name": "Boost / Lādēt tagad"
       }
@@ -355,7 +386,9 @@
           "charger_conflict": "Lādētāja konflikts",
           "boost": "Boost",
           "failsafe": "Fail-safe",
-          "preconditioning": "Iepriekšēja sagatavošana"
+          "preconditioning": "Iepriekšēja sagatavošana",
+          "holding": "Noturēšana",
+          "top_off": "Papildināšana"
         }
       },
       "next_departure": {

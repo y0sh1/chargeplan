@@ -146,6 +146,20 @@
           "precondition_lead_minutes": "Quantos minutos antes da hora de fim do evento do calendário o pré-condicionamento pode começar, normalmente 20.",
           "precondition_keyword": "Palavra-chave extra opcional que tem de corresponder ao evento do calendário antes de o pré-condicionamento ser executado, por exemplo Preheat."
         }
+      },
+      "top_off": {
+        "title": "Carga final diferida",
+        "data": {
+          "top_off_hold_soc": "Nível de espera (%)",
+          "top_off_buffer_minutes": "Margem de segurança da carga final (minutos)",
+          "top_off_min_lead_minutes": "Antecedência mínima da carga final (minutos)"
+        },
+        "data_description": {
+          "top_off_hold_soc": "Estado de carga que o ChargePlan atinge primeiro quando a carga final diferida está ativa e o objetivo do calendário é superior, normalmente 80%.",
+          "top_off_buffer_minutes": "Minutos extra sobre o tempo estimado da carga final para terminar do nível de espera até ao objetivo antes da partida, normalmente 30.",
+          "top_off_min_lead_minutes": "Início mais tardio da janela de carga final antes do fim do evento, normalmente 45. A janela começa mais cedo se a carga restante precisar de mais tempo."
+        },
+        "description": "Cuidado opcional da bateria: carregar primeiro só até ao nível de espera e completar pouco antes da partida."
       }
     },
     "error": {
@@ -169,7 +183,8 @@
           "prices": "Preços dinâmicos",
           "calendar": "Calendário e predefinições",
           "solar": "Excedente solar",
-          "preconditioning": "Pré-condicionamento"
+          "preconditioning": "Pré-condicionamento",
+          "top_off": "Carga final diferida"
         }
       },
       "user": {
@@ -311,6 +326,19 @@
           "precondition_lead_minutes": "Quantos minutos antes da hora de fim do evento do calendário o pré-condicionamento pode começar, normalmente 20.",
           "precondition_keyword": "Palavra-chave extra opcional que tem de corresponder ao evento do calendário antes de o pré-condicionamento ser executado, por exemplo Preheat."
         }
+      },
+      "top_off": {
+        "title": "Carga final diferida",
+        "data": {
+          "top_off_hold_soc": "Nível de espera (%)",
+          "top_off_buffer_minutes": "Margem de segurança da carga final (minutos)",
+          "top_off_min_lead_minutes": "Antecedência mínima da carga final (minutos)"
+        },
+        "data_description": {
+          "top_off_hold_soc": "Estado de carga que o ChargePlan atinge primeiro quando a carga final diferida está ativa e o objetivo do calendário é superior, normalmente 80%.",
+          "top_off_buffer_minutes": "Minutos extra sobre o tempo estimado da carga final para terminar do nível de espera até ao objetivo antes da partida, normalmente 30.",
+          "top_off_min_lead_minutes": "Início mais tardio da janela de carga final antes do fim do evento, normalmente 45. A janela começa mais cedo se a carga restante precisar de mais tempo."
+        }
       }
     },
     "error": {
@@ -337,6 +365,9 @@
       "preconditioning_enabled": {
         "name": "Pré-condicionamento ativado"
       },
+      "delayed_top_off_enabled": {
+        "name": "Carga final diferida ativada"
+      },
       "boost": {
         "name": "Boost / Carregar agora"
       }
@@ -355,7 +386,9 @@
           "charger_conflict": "Conflito do carregador",
           "boost": "Boost",
           "failsafe": "Fail-safe",
-          "preconditioning": "Pré-condicionamento"
+          "preconditioning": "Pré-condicionamento",
+          "holding": "Em espera",
+          "top_off": "Carga final"
         }
       },
       "next_departure": {

@@ -116,6 +116,10 @@ class PlannerSensor(ChargePlanEntity, SensorEntity):
             }
             if data.preconditioning:
                 attrs["preconditioning"] = True
+            if data.hold_soc is not None:
+                attrs["hold_soc"] = data.hold_soc
+            if data.top_off_start is not None:
+                attrs["top_off_start"] = data.top_off_start.isoformat()
             return attrs
         if self.entity_description.key == "planned_schedule":
             return {"slots": data.planned_slots}

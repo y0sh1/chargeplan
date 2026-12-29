@@ -44,6 +44,7 @@ async def async_get_config_entry_diagnostics(
             "negative_price_enabled": settings.negative_price_enabled,
             "auto_raise_enabled": settings.auto_raise_enabled,
             "preconditioning_enabled": settings.preconditioning_enabled,
+            "delayed_top_off_enabled": settings.delayed_top_off_enabled,
             "boost_enabled": settings.boost_enabled,
             "fallback_min_soc": settings.fallback_min_soc,
             "max_current": settings.max_current,
@@ -64,6 +65,10 @@ async def async_get_config_entry_diagnostics(
             "failsafe_active": snapshot.failsafe_active,
             "failsafe_reason": snapshot.failsafe_reason,
             "preconditioning": snapshot.preconditioning,
+            "hold_soc": snapshot.hold_soc,
+            "top_off_start": snapshot.top_off_start.isoformat()
+            if snapshot.top_off_start
+            else None,
             "warnings": snapshot.warnings,
             "adapter": snapshot.adapter,
         },

@@ -26,6 +26,7 @@ Local Home Assistant control for any car, charger, calendar, and price sensor.
 - **Multi-car and shared charger lock.** One config entry per car. A shared charger is claimed by the car that is home and plugged in.
 - **Car charge-limit guard.** Respects the car’s own limit, can raise a writable limit, and warns when the calendar asks for more than the car allows.
 - **Preconditioning, boost, and fail-safe.** Warm the cabin before departure, charge now on demand, and charge immediately if the target would otherwise be missed.
+- **Optional delayed top-off.** Hold at a lower SoC and finish the last part shortly before departure, which is useful for NMC batteries that age faster at a high SoC.
 
 ![How ChargePlan works](docs/images/how-it-works.svg)
 
@@ -82,13 +83,14 @@ All entities are created per EV config entry and grouped under one device per ca
 | Negative-price charging enabled | off | Charge when price ≤ 0 €/kWh. |
 | Auto-raise car charge limit enabled | off | Allow raising a writable car charge limit. |
 | Preconditioning enabled | off | Opt-in for preconditioning before departure. |
+| Delayed top-off enabled | off | Opt-in battery care: charge to the hold level first, then top off shortly before departure. |
 | Boost / Charge now | off | Charge immediately at full configured power. Turns off automatically when the car is unplugged or reaches the boost target. Boost is not restored after a restart. |
 
 ### Sensors
 
 | Entity | Values / unit | Purpose |
 | --- | --- | --- |
-| Charging mode | `idle`, `away`, `unplugged`, `dynamic_planned`, `solar_surplus`, `negative_price`, `target_reached`, `charger_conflict`, `boost`, `failsafe`, `preconditioning` | Current planner state. Attributes include `warnings`, `car_charge_timer_active`, and `preconditioning: true` when preconditioning runs alongside charging. |
+| Charging mode | `idle`, `away`, `unplugged`, `dynamic_planned`, `solar_surplus`, `negative_price`, `target_reached`, `charger_conflict`, `boost`, `failsafe`, `preconditioning`, `holding`, `top_off` | Current planner state. Attributes include `warnings`, `car_charge_timer_active`, `preconditioning: true` when preconditioning runs alongside charging, and `hold_soc` plus `top_off_start` while delayed top-off is active. |
 | Next departure deadline | timestamp | End time of the next matching calendar event. Attribute `summary` holds the event title. |
 | Target SoC | % | Effective target for the current plan. |
 | Planned schedule | number of planned slots | Attribute `slots`: list of planned slots with start, end, and price. |
@@ -201,6 +203,14 @@ Solar charging stays off until **Solar surplus enabled** is turned on.
 | Lead time before event end (minutes) | yes | Default 20. The window ends at the calendar event end time. |
 | Preconditioning keyword | no | If set, only matching events trigger preconditioning. |
 
+### 7. Delayed top-off
+
+| Field | Required | Notes |
+| --- | --- | --- |
+| Hold level (%) | yes | Default 80. Used only when **Delayed top-off enabled** is on and the calendar target is higher. |
+| Top-off safety buffer (minutes) | yes | Default 30. Added to the estimated time needed to charge from the hold level to the target. |
+| Minimum top-off lead time (minutes) | yes | Default 45. The top-off window starts at least this long before the event end, or earlier when the remaining charge needs more time. |
+
 </details>
 
 <details>
@@ -252,6 +262,14 @@ If the car’s own charge limit equals the current SoC, some cars refuse to draw
 
 The charging mode is `preconditioning` when the window is active and no higher-priority charging reason applies. Otherwise the mode keeps the charging reason and the charging mode sensor sets `preconditioning: true`. ChargePlan turns the charger on for its own preconditioning window.
 
+### Delayed top-off
+
+Delayed top-off is opt-in and default off. When it is on and the calendar target is above the hold level, ChargePlan first charges only to the hold level with the normal cheap-slot and solar strategy. The hold charge is planned to finish before the top-off window. After the hold level is reached, the mode is `holding` and the charger stays off until the window. Solar surplus and negative-price charging also stop at the hold level.
+
+The top-off window starts early enough to charge from the hold level to the calendar target at max current, plus the safety buffer, and never later than the minimum lead time. If preconditioning is enabled, the window also starts no later than the preconditioning lead time so cabin climate can overlap with wall-power charging. Inside the window ChargePlan prefers the cheapest known slots and uses mode `top_off`. The charging mode sensor exposes `hold_soc` and `top_off_start`.
+
+Fail-safe still uses the full calendar target and the event end time, so charging starts immediately when the departure target would otherwise be missed. Boost ignores the hold level. The car charge limit is raised to the calendar target only when the top-off phase, fail-safe, or boost starts, if auto-raise is enabled. If the target is at or below the hold level, behaviour is unchanged.
+
 ### Control priority
 
 The coordinator evaluates state on every relevant change and at least once per minute:
@@ -263,11 +281,13 @@ The coordinator evaluates state on every relevant change and at least once per m
 5. Boost enabled and boost target not reached → full configured power. Mode: `boost`.
 6. Fail-safe active → full configured power and schedule warning. Mode: `failsafe`.
 7. Target reached: keep the charger on at minimum current if preconditioning is active (`preconditioning`), otherwise stop (`target_reached`).
-8. Deadline plan requires charging now → max current, 3 phases if available. Mode: `dynamic_planned`.
-9. Negative-price charging enabled and price ≤ 0 → charge. Mode: `negative_price`.
-10. Solar surplus enabled and surplus above the start threshold → surplus-matched current and phases. Mode: `solar_surplus`.
-11. Preconditioning window active → keep the charger enabled at minimum current. Mode: `preconditioning`.
-12. Otherwise → stop charging if this entry started it. Mode: `idle`.
+8. Delayed top-off hold reached and the top-off window has not started → stop, unless preconditioning is active. Mode: `holding`.
+9. Top-off window active → cheapest slots toward the calendar target. Mode: `top_off`.
+10. Deadline plan requires charging now → max current, 3 phases if available. Mode: `dynamic_planned`.
+11. Negative-price charging enabled and price ≤ 0 → charge. Mode: `negative_price`.
+12. Solar surplus enabled and surplus above the start threshold → surplus-matched current and phases. Mode: `solar_surplus`.
+13. Preconditioning window active → keep the charger enabled at minimum current. Mode: `preconditioning`.
+14. Otherwise → stop charging if this entry started it. Mode: `idle`.
 
 The deadline plan takes priority over solar-only charging when the calendar target would otherwise be missed.
 
@@ -378,7 +398,7 @@ Minimum Home Assistant version: 2024.12.0. Translations: 25 European languages (
 ### Testing and CI
 
 - Tests use `pytest` and `pytest-homeassistant-custom-component`.
-- Coverage includes the planner, partial-price planning, price adapters, calendar parser, solar surplus (including the `>= 0 W` clamp and unavailable PV sensor), presence, charge limit, shared charger conflict, config flow, preconditioning, boost, fail-safe, entities, and diagnostics.
+- Coverage includes the planner, partial-price planning, price adapters, calendar parser, solar surplus (including the `>= 0 W` clamp and unavailable PV sensor), presence, charge limit, shared charger conflict, config flow, preconditioning, delayed top-off, boost, fail-safe, entities, and diagnostics.
 - `.gitlab-ci.yml` runs `ruff`, `pytest`, hassfest, HACS, and translation validation.
 - `.github/workflows/validate.yml` runs hassfest and HACS validation on GitHub.
 - `.github/workflows/release.yml` creates a GitHub Release when a version tag (`v*`) is pushed.

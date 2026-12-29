@@ -146,6 +146,20 @@
           "precondition_lead_minutes": "Mitu minutit enne kalendrisündmuse lõpuaega võib eelkonditsioneerimine alata, tavaliselt 20.",
           "precondition_keyword": "Valikuline lisamärksõna, mis peab kalendrisündmusega kattuma enne eelkonditsioneerimise käivitumist, näiteks Preheat."
         }
+      },
+      "top_off": {
+        "title": "Edasilükatud järeltäitmine",
+        "data": {
+          "top_off_hold_soc": "Hoidetase (%)",
+          "top_off_buffer_minutes": "Järeltäitmise ohutusvaru (minutit)",
+          "top_off_min_lead_minutes": "Järeltäitmise minimaalne eelaeg (minutit)"
+        },
+        "data_description": {
+          "top_off_hold_soc": "Laetuse tase, mille ChargePlan saavutab esimesena, kui edasilükatud järeltäitmine on sees ja kalendri siht on kõrgem, tavaliselt 80%.",
+          "top_off_buffer_minutes": "Lisaminutid hinnangulisele järeltäitmisajale, et laadimine hoidetasemelt sihini lõppeks enne väljumist, tavaliselt 30.",
+          "top_off_min_lead_minutes": "Järeltäitmise akna hiliseim algus enne sündmuse lõppu, tavaliselt 45. Aken algab varem, kui järelejäänud laadimine vajab rohkem aega."
+        },
+        "description": "Valikuline akuhooldus: lae esmalt ainult hoidetasemeni ja täida siis veidi enne väljumist."
       }
     },
     "error": {
@@ -169,7 +183,8 @@
           "prices": "Dünaamilised hinnad",
           "calendar": "Kalender ja vaikeväärtused",
           "solar": "Päikeseenergia ülejääk",
-          "preconditioning": "Eelkonditsioneerimine"
+          "preconditioning": "Eelkonditsioneerimine",
+          "top_off": "Edasilükatud järeltäitmine"
         }
       },
       "user": {
@@ -311,6 +326,19 @@
           "precondition_lead_minutes": "Mitu minutit enne kalendrisündmuse lõpuaega võib eelkonditsioneerimine alata, tavaliselt 20.",
           "precondition_keyword": "Valikuline lisamärksõna, mis peab kalendrisündmusega kattuma enne eelkonditsioneerimise käivitumist, näiteks Preheat."
         }
+      },
+      "top_off": {
+        "title": "Edasilükatud järeltäitmine",
+        "data": {
+          "top_off_hold_soc": "Hoidetase (%)",
+          "top_off_buffer_minutes": "Järeltäitmise ohutusvaru (minutit)",
+          "top_off_min_lead_minutes": "Järeltäitmise minimaalne eelaeg (minutit)"
+        },
+        "data_description": {
+          "top_off_hold_soc": "Laetuse tase, mille ChargePlan saavutab esimesena, kui edasilükatud järeltäitmine on sees ja kalendri siht on kõrgem, tavaliselt 80%.",
+          "top_off_buffer_minutes": "Lisaminutid hinnangulisele järeltäitmisajale, et laadimine hoidetasemelt sihini lõppeks enne väljumist, tavaliselt 30.",
+          "top_off_min_lead_minutes": "Järeltäitmise akna hiliseim algus enne sündmuse lõppu, tavaliselt 45. Aken algab varem, kui järelejäänud laadimine vajab rohkem aega."
+        }
       }
     },
     "error": {
@@ -337,6 +365,9 @@
       "preconditioning_enabled": {
         "name": "Eelkonditsioneerimine lubatud"
       },
+      "delayed_top_off_enabled": {
+        "name": "Edasilükatud järeltäitmine lubatud"
+      },
       "boost": {
         "name": "Boost / Laadi kohe"
       }
@@ -355,7 +386,9 @@
           "charger_conflict": "Laadija konflikt",
           "boost": "Boost",
           "failsafe": "Fail-safe",
-          "preconditioning": "Eelkonditsioneerimine"
+          "preconditioning": "Eelkonditsioneerimine",
+          "holding": "Hoidmine",
+          "top_off": "Järeltäitmine"
         }
       },
       "next_departure": {

@@ -146,6 +146,20 @@
           "precondition_lead_minutes": "Nombre de minutes avant l’heure de fin de l’événement du calendrier auxquelles le préconditionnement peut démarrer, en général 20.",
           "precondition_keyword": "Mot-clé supplémentaire facultatif qui doit correspondre à l’événement du calendrier avant le préconditionnement, par exemple Preheat."
         }
+      },
+      "top_off": {
+        "title": "Complément différé",
+        "data": {
+          "top_off_hold_soc": "Niveau de maintien (%)",
+          "top_off_buffer_minutes": "Marge de sécurité du complément (minutes)",
+          "top_off_min_lead_minutes": "Délai minimal du complément (minutes)"
+        },
+        "data_description": {
+          "top_off_hold_soc": "État de charge que ChargePlan atteint d'abord lorsque le complément différé est activé et que la cible du calendrier est plus élevée, typiquement 80 %.",
+          "top_off_buffer_minutes": "Minutes ajoutées au temps de complément estimé pour terminer la charge du niveau de maintien vers la cible avant le départ, typiquement 30.",
+          "top_off_min_lead_minutes": "Début au plus tard de la fenêtre de complément avant la fin de l'événement, typiquement 45. La fenêtre commence plus tôt si la charge restante demande plus de temps."
+        },
+        "description": "Protection optionnelle de la batterie : charger d'abord jusqu'au niveau de maintien, puis compléter peu avant le départ."
       }
     },
     "error": {
@@ -169,7 +183,8 @@
           "prices": "Prix dynamiques",
           "calendar": "Calendrier et valeurs par défaut",
           "solar": "Surplus solaire",
-          "preconditioning": "Préconditionnement"
+          "preconditioning": "Préconditionnement",
+          "top_off": "Complément différé"
         }
       },
       "user": {
@@ -311,6 +326,19 @@
           "precondition_lead_minutes": "Nombre de minutes avant l’heure de fin de l’événement du calendrier auxquelles le préconditionnement peut démarrer, en général 20.",
           "precondition_keyword": "Mot-clé supplémentaire facultatif qui doit correspondre à l’événement du calendrier avant le préconditionnement, par exemple Preheat."
         }
+      },
+      "top_off": {
+        "title": "Complément différé",
+        "data": {
+          "top_off_hold_soc": "Niveau de maintien (%)",
+          "top_off_buffer_minutes": "Marge de sécurité du complément (minutes)",
+          "top_off_min_lead_minutes": "Délai minimal du complément (minutes)"
+        },
+        "data_description": {
+          "top_off_hold_soc": "État de charge que ChargePlan atteint d'abord lorsque le complément différé est activé et que la cible du calendrier est plus élevée, typiquement 80 %.",
+          "top_off_buffer_minutes": "Minutes ajoutées au temps de complément estimé pour terminer la charge du niveau de maintien vers la cible avant le départ, typiquement 30.",
+          "top_off_min_lead_minutes": "Début au plus tard de la fenêtre de complément avant la fin de l'événement, typiquement 45. La fenêtre commence plus tôt si la charge restante demande plus de temps."
+        }
       }
     },
     "error": {
@@ -337,6 +365,9 @@
       "preconditioning_enabled": {
         "name": "Préconditionnement activé"
       },
+      "delayed_top_off_enabled": {
+        "name": "Complément différé activé"
+      },
       "boost": {
         "name": "Boost / Charger maintenant"
       }
@@ -355,7 +386,9 @@
           "charger_conflict": "Conflit de chargeur",
           "boost": "Boost",
           "failsafe": "Fail-safe",
-          "preconditioning": "Préconditionnement"
+          "preconditioning": "Préconditionnement",
+          "holding": "Maintien",
+          "top_off": "Complément"
         }
       },
       "next_departure": {

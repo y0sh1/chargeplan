@@ -146,6 +146,20 @@
           "precondition_lead_minutes": "Hoeveel minuten voor de eindtijd van het kalenderevenement voorconditionering mag starten, meestal 20.",
           "precondition_keyword": "Optioneel extra trefwoord dat bij het kalenderevenement moet passen voordat voorconditionering start, bijvoorbeeld Preheat."
         }
+      },
+      "top_off": {
+        "title": "Uitgesteld bijladen",
+        "data": {
+          "top_off_hold_soc": "Holdniveau (%)",
+          "top_off_buffer_minutes": "Veiligheidsmarge bijladen (minuten)",
+          "top_off_min_lead_minutes": "Minimale voorsprong bijladen (minuten)"
+        },
+        "data_description": {
+          "top_off_hold_soc": "Laadstatus die ChargePlan eerst bereikt wanneer uitgesteld bijladen aan staat en het kalenderdoel hoger is, meestal 80%.",
+          "top_off_buffer_minutes": "Extra minuten bovenop de geschatte bijlaadtijd zodat laden van het holdniveau naar het doel voor vertrek klaar kan zijn, meestal 30.",
+          "top_off_min_lead_minutes": "Laatste start van het bijlaadvenster voor de eindtijd van het kalenderevenement, meestal 45. Het venster start eerder als de resterende lading meer tijd nodig heeft."
+        },
+        "description": "Optionele batterijzorg: laad eerst alleen tot het holdniveau en laad daarna pas kort voor vertrek bij."
       }
     },
     "error": {
@@ -169,7 +183,8 @@
           "prices": "Dynamische prijzen",
           "calendar": "Kalender en standaardwaarden",
           "solar": "Zonne-overschot",
-          "preconditioning": "Voorconditionering"
+          "preconditioning": "Voorconditionering",
+          "top_off": "Uitgesteld bijladen"
         }
       },
       "user": {
@@ -311,6 +326,19 @@
           "precondition_lead_minutes": "Hoeveel minuten voor de eindtijd van het kalenderevenement voorconditionering mag starten, meestal 20.",
           "precondition_keyword": "Optioneel extra trefwoord dat bij het kalenderevenement moet passen voordat voorconditionering start, bijvoorbeeld Preheat."
         }
+      },
+      "top_off": {
+        "title": "Uitgesteld bijladen",
+        "data": {
+          "top_off_hold_soc": "Holdniveau (%)",
+          "top_off_buffer_minutes": "Veiligheidsmarge bijladen (minuten)",
+          "top_off_min_lead_minutes": "Minimale voorsprong bijladen (minuten)"
+        },
+        "data_description": {
+          "top_off_hold_soc": "Laadstatus die ChargePlan eerst bereikt wanneer uitgesteld bijladen aan staat en het kalenderdoel hoger is, meestal 80%.",
+          "top_off_buffer_minutes": "Extra minuten bovenop de geschatte bijlaadtijd zodat laden van het holdniveau naar het doel voor vertrek klaar kan zijn, meestal 30.",
+          "top_off_min_lead_minutes": "Laatste start van het bijlaadvenster voor de eindtijd van het kalenderevenement, meestal 45. Het venster start eerder als de resterende lading meer tijd nodig heeft."
+        }
       }
     },
     "error": {
@@ -322,12 +350,27 @@
   },
   "entity": {
     "switch": {
-      "planner_enabled": { "name": "Planner ingeschakeld" },
-      "solar_surplus_enabled": { "name": "Zonne-overschot ingeschakeld" },
-      "negative_price_enabled": { "name": "Laden bij negatieve prijs ingeschakeld" },
-      "auto_raise_charge_limit": { "name": "Laadlimiet van de auto automatisch verhogen" },
-      "preconditioning_enabled": { "name": "Voorconditionering ingeschakeld" },
-      "boost": { "name": "Boost / Nu laden" }
+      "planner_enabled": {
+        "name": "Planner ingeschakeld"
+      },
+      "solar_surplus_enabled": {
+        "name": "Zonne-overschot ingeschakeld"
+      },
+      "negative_price_enabled": {
+        "name": "Laden bij negatieve prijs ingeschakeld"
+      },
+      "auto_raise_charge_limit": {
+        "name": "Laadlimiet van de auto automatisch verhogen"
+      },
+      "preconditioning_enabled": {
+        "name": "Voorconditionering ingeschakeld"
+      },
+      "delayed_top_off_enabled": {
+        "name": "Uitgesteld bijladen ingeschakeld"
+      },
+      "boost": {
+        "name": "Boost / Nu laden"
+      }
     },
     "sensor": {
       "charging_mode": {
@@ -343,27 +386,53 @@
           "charger_conflict": "Laderconflict",
           "boost": "Boost",
           "failsafe": "Fail-safe",
-          "preconditioning": "Voorconditionering"
+          "preconditioning": "Voorconditionering",
+          "holding": "Hold",
+          "top_off": "Bijladen"
         }
       },
-      "next_departure": { "name": "Volgende vertrekdeadline" },
-      "target_soc": { "name": "Doel laadstatus" },
-      "planned_schedule": { "name": "Gepland schema" },
-      "estimated_session_cost": { "name": "Geschatte sessiekosten" },
-      "available_solar_surplus": { "name": "Beschikbaar zonne-overschot" }
+      "next_departure": {
+        "name": "Volgende vertrekdeadline"
+      },
+      "target_soc": {
+        "name": "Doel laadstatus"
+      },
+      "planned_schedule": {
+        "name": "Gepland schema"
+      },
+      "estimated_session_cost": {
+        "name": "Geschatte sessiekosten"
+      },
+      "available_solar_surplus": {
+        "name": "Beschikbaar zonne-overschot"
+      }
     },
     "binary_sensor": {
-      "charge_limit_warning": { "name": "Waarschuwing laadlimiet" },
-      "car_home_and_plugged_in": { "name": "Auto thuis en verbonden" },
-      "failsafe_active": { "name": "Schemawaarschuwing" }
+      "charge_limit_warning": {
+        "name": "Waarschuwing laadlimiet"
+      },
+      "car_home_and_plugged_in": {
+        "name": "Auto thuis en verbonden"
+      },
+      "failsafe_active": {
+        "name": "Schemawaarschuwing"
+      }
     },
     "number": {
-      "fallback_min_soc": { "name": "Minimale terugval-laadstatus" },
-      "max_charging_current": { "name": "Maximale laadstroom" },
-      "boost_target_soc": { "name": "Boost-doel laadstatus" }
+      "fallback_min_soc": {
+        "name": "Minimale terugval-laadstatus"
+      },
+      "max_charging_current": {
+        "name": "Maximale laadstroom"
+      },
+      "boost_target_soc": {
+        "name": "Boost-doel laadstatus"
+      }
     },
     "button": {
-      "recalculate_schedule": { "name": "Schema nu herberekenen" }
+      "recalculate_schedule": {
+        "name": "Schema nu herberekenen"
+      }
     }
   }
 }
