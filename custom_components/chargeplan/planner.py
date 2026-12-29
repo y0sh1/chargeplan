@@ -52,6 +52,8 @@ def resolve_top_off(
     buffer: timedelta,
     min_lead: timedelta,
     precondition_lead: timedelta | None = None,
+    taper_start_soc: float = 90.0,
+    taper_power_factor: float = 0.5,
 ) -> TopOffState:
     """Split a high calendar target into a hold phase and a late top-off window."""
     inactive = TopOffState(False, None, None, None, target_soc, deadline)
@@ -64,9 +66,16 @@ def resolve_top_off(
     ):
         return inactive
 
-    remaining = energy_needed_kwh(target_soc, hold_soc, battery_kwh, efficiency)
     duration = timedelta(
-        hours=duration_hours(remaining, charging_power_kw(phases, voltage, max_current))
+        hours=tapered_duration_hours(
+            current_soc=hold_soc,
+            target_soc=target_soc,
+            battery_kwh=battery_kwh,
+            efficiency=efficiency,
+            power_kw=charging_power_kw(phases, voltage, max_current),
+            taper_start_soc=taper_start_soc,
+            taper_power_factor=taper_power_factor,
+        )
     )
     lead = duration + buffer
     if min_lead > lead:
@@ -132,6 +141,39 @@ def duration_hours(energy_kwh: float, power_kw: float) -> float:
     if energy_kwh <= 0 or power_kw <= 0:
         return 0.0
     return energy_kwh / power_kw
+
+
+def tapered_duration_hours(
+    *,
+    current_soc: float,
+    target_soc: float,
+    battery_kwh: float,
+    efficiency: float,
+    power_kw: float,
+    taper_start_soc: float = 100.0,
+    taper_power_factor: float = 1.0,
+) -> float:
+    """Estimate charge time with full power below taper start and reduced power above it."""
+    if target_soc <= current_soc or power_kw <= 0:
+        return 0.0
+    factor = taper_power_factor if 0 < taper_power_factor <= 1 else 1.0
+    start = max(current_soc, 0.0)
+    end = min(target_soc, 100.0)
+    taper_at = min(max(taper_start_soc, 0.0), 100.0)
+    full_end = min(end, taper_at)
+    hours = 0.0
+    if full_end > start:
+        hours += duration_hours(
+            energy_needed_kwh(full_end, start, battery_kwh, efficiency),
+            power_kw,
+        )
+    taper_from = max(start, taper_at)
+    if end > taper_from:
+        hours += duration_hours(
+            energy_needed_kwh(end, taper_from, battery_kwh, efficiency),
+            power_kw * factor,
+        )
+    return hours
 
 
 def slots_needed(duration: float, slot_duration: timedelta) -> int:
@@ -273,6 +315,8 @@ def build_plan(
     negative_price_enabled: bool = False,
     negative_price_cap: float | None = None,
     car_limit: float | None = None,
+    taper_start_soc: float = 100.0,
+    taper_power_factor: float = 1.0,
 ) -> PlanResult:
     """Build a charging plan without talking to Home Assistant."""
     power_kw = charging_power_kw(phases, voltage, max_current)
@@ -313,7 +357,15 @@ def build_plan(
         return result
 
     energy = energy_needed_kwh(target_soc, current_soc, battery_kwh, efficiency)
-    duration = duration_hours(energy, power_kw)
+    duration = tapered_duration_hours(
+        current_soc=current_soc,
+        target_soc=target_soc,
+        battery_kwh=battery_kwh,
+        efficiency=efficiency,
+        power_kw=power_kw,
+        taper_start_soc=taper_start_soc,
+        taper_power_factor=taper_power_factor,
+    )
     slot_duration = median_slot_duration(slots) if slots else timedelta(hours=1)
     needed = slots_needed(duration, slot_duration)
     result.energy_kwh = energy

@@ -152,12 +152,16 @@
         "data": {
           "top_off_hold_soc": "Holdnivå (%)",
           "top_off_buffer_minutes": "Sikkerhetsmargin for etterfylling (minutter)",
-          "top_off_min_lead_minutes": "Minste forsprang for etterfylling (minutter)"
+          "top_off_min_lead_minutes": "Minste forsprang for etterfylling (minutter)",
+          "top_off_taper_start_soc": "Taper-start SoC (%)",
+          "top_off_taper_power_factor": "Taper-effektfaktor"
         },
         "data_description": {
           "top_off_hold_soc": "Ladetilstand ChargePlan når først når forsinket etterfylling er på og kalendermålet er høyere, vanligvis 80 %.",
           "top_off_buffer_minutes": "Ekstra minutter i tillegg til estimert etterfyllingstid slik at lading fra holdnivå til mål kan bli ferdig før avreise, vanligvis 30.",
-          "top_off_min_lead_minutes": "Seneste start for etterfyllingsvinduet før kalenderhendelsens slutt, vanligvis 45. Vinduet starter tidligere hvis restladingen trenger mer tid."
+          "top_off_min_lead_minutes": "Seneste start for etterfyllingsvinduet før kalenderhendelsens slutt, vanligvis 45. Vinduet starter tidligere hvis restladingen trenger mer tid.",
+          "top_off_taper_start_soc": "Ladetilstand over hvilken lading antas å gå saktere nær toppen av batteriet, vanligvis 90 %.",
+          "top_off_taper_power_factor": "Andel av full ladeeffekt over taper-start ved estimering av etterfyllings- og fail-safe-tid, vanligvis 0,5."
         },
         "description": "Valgfri batteripleie: lad først bare til holdnivået, og fyll deretter opp kort før avreise."
       }
@@ -332,12 +336,16 @@
         "data": {
           "top_off_hold_soc": "Holdnivå (%)",
           "top_off_buffer_minutes": "Sikkerhetsmargin for etterfylling (minutter)",
-          "top_off_min_lead_minutes": "Minste forsprang for etterfylling (minutter)"
+          "top_off_min_lead_minutes": "Minste forsprang for etterfylling (minutter)",
+          "top_off_taper_start_soc": "Taper-start SoC (%)",
+          "top_off_taper_power_factor": "Taper-effektfaktor"
         },
         "data_description": {
           "top_off_hold_soc": "Ladetilstand ChargePlan når først når forsinket etterfylling er på og kalendermålet er høyere, vanligvis 80 %.",
           "top_off_buffer_minutes": "Ekstra minutter i tillegg til estimert etterfyllingstid slik at lading fra holdnivå til mål kan bli ferdig før avreise, vanligvis 30.",
-          "top_off_min_lead_minutes": "Seneste start for etterfyllingsvinduet før kalenderhendelsens slutt, vanligvis 45. Vinduet starter tidligere hvis restladingen trenger mer tid."
+          "top_off_min_lead_minutes": "Seneste start for etterfyllingsvinduet før kalenderhendelsens slutt, vanligvis 45. Vinduet starter tidligere hvis restladingen trenger mer tid.",
+          "top_off_taper_start_soc": "Ladetilstand over hvilken lading antas å gå saktere nær toppen av batteriet, vanligvis 90 %.",
+          "top_off_taper_power_factor": "Andel av full ladeeffekt over taper-start ved estimering av etterfyllings- og fail-safe-tid, vanligvis 0,5."
         }
       }
     },

@@ -152,12 +152,16 @@
         "data": {
           "top_off_hold_soc": "Udržiavacia úroveň (%)",
           "top_off_buffer_minutes": "Bezpečnostná rezerva dobitia (minúty)",
-          "top_off_min_lead_minutes": "Minimálny predstih dobitia (minúty)"
+          "top_off_min_lead_minutes": "Minimálny predstih dobitia (minúty)",
+          "top_off_taper_start_soc": "SoC začiatku tapera (%)",
+          "top_off_taper_power_factor": "Výkonový faktor tapera"
         },
         "data_description": {
           "top_off_hold_soc": "Stav nabitia, ktorý ChargePlan dosiahne najprv, keď je odložené dobitie zapnuté a cieľ v kalendári je vyšší, zvyčajne 80 %.",
           "top_off_buffer_minutes": "Minúty navyše k odhadovanému času dobitia, aby nabíjanie z udržiavacej úrovne na cieľ skončilo pred odchodom, zvyčajne 30.",
-          "top_off_min_lead_minutes": "Najneskorší začiatok okna dobitia pred koncom udalosti, zvyčajne 45. Okno začne skôr, ak zostávajúce nabíjanie potrebuje viac času."
+          "top_off_min_lead_minutes": "Najneskorší začiatok okna dobitia pred koncom udalosti, zvyčajne 45. Okno začne skôr, ak zostávajúce nabíjanie potrebuje viac času.",
+          "top_off_taper_start_soc": "Stav nabitia, nad ktorým sa predpokladá pomalšie nabíjanie v hornej časti batérie, zvyčajne 90 %.",
+          "top_off_taper_power_factor": "Podiel plného nabíjacieho výkonu nad začiatkom tapera pri odhade času dobitia a fail-safe, zvyčajne 0,5."
         },
         "description": "Voliteľná starostlivosť o batériu: najprv nabíjať len na udržiavaciu úroveň, potom dobiť krátko pred odchodom."
       }
@@ -332,12 +336,16 @@
         "data": {
           "top_off_hold_soc": "Udržiavacia úroveň (%)",
           "top_off_buffer_minutes": "Bezpečnostná rezerva dobitia (minúty)",
-          "top_off_min_lead_minutes": "Minimálny predstih dobitia (minúty)"
+          "top_off_min_lead_minutes": "Minimálny predstih dobitia (minúty)",
+          "top_off_taper_start_soc": "SoC začiatku tapera (%)",
+          "top_off_taper_power_factor": "Výkonový faktor tapera"
         },
         "data_description": {
           "top_off_hold_soc": "Stav nabitia, ktorý ChargePlan dosiahne najprv, keď je odložené dobitie zapnuté a cieľ v kalendári je vyšší, zvyčajne 80 %.",
           "top_off_buffer_minutes": "Minúty navyše k odhadovanému času dobitia, aby nabíjanie z udržiavacej úrovne na cieľ skončilo pred odchodom, zvyčajne 30.",
-          "top_off_min_lead_minutes": "Najneskorší začiatok okna dobitia pred koncom udalosti, zvyčajne 45. Okno začne skôr, ak zostávajúce nabíjanie potrebuje viac času."
+          "top_off_min_lead_minutes": "Najneskorší začiatok okna dobitia pred koncom udalosti, zvyčajne 45. Okno začne skôr, ak zostávajúce nabíjanie potrebuje viac času.",
+          "top_off_taper_start_soc": "Stav nabitia, nad ktorým sa predpokladá pomalšie nabíjanie v hornej časti batérie, zvyčajne 90 %.",
+          "top_off_taper_power_factor": "Podiel plného nabíjacieho výkonu nad začiatkom tapera pri odhade času dobitia a fail-safe, zvyčajne 0,5."
         }
       }
     },

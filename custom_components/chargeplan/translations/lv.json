@@ -152,12 +152,16 @@
         "data": {
           "top_off_hold_soc": "Noturēšanas līmenis (%)",
           "top_off_buffer_minutes": "Papildināšanas drošības rezerve (minūtes)",
-          "top_off_min_lead_minutes": "Minimālais papildināšanas sākuma laiks (minūtes)"
+          "top_off_min_lead_minutes": "Minimālais papildināšanas sākuma laiks (minūtes)",
+          "top_off_taper_start_soc": "Taper sākuma SoC (%)",
+          "top_off_taper_power_factor": "Taper jaudas koeficients"
         },
         "data_description": {
           "top_off_hold_soc": "Uzlādes līmenis, ko ChargePlan sasniedz vispirms, ja aizkavēta papildināšana ir ieslēgta un kalendāra mērķis ir augstāks, parasti 80%.",
           "top_off_buffer_minutes": "Papildu minūtes pie aplēstā papildināšanas laika, lai uzlāde no noturēšanas līmeņa līdz mērķim beigtos pirms izbraukšanas, parasti 30.",
-          "top_off_min_lead_minutes": "Vēlākais papildināšanas loga sākums pirms notikuma beigām, parasti 45. Logs sākas agrāk, ja atlikušajai uzlādei vajag vairāk laika."
+          "top_off_min_lead_minutes": "Vēlākais papildināšanas loga sākums pirms notikuma beigām, parasti 45. Logs sākas agrāk, ja atlikušajai uzlādei vajag vairāk laika.",
+          "top_off_taper_start_soc": "Uzlādes līmenis, virs kura tiek pieņemts, ka uzlāde palēninās akumulatora augšdaļā, parasti 90%.",
+          "top_off_taper_power_factor": "Pilnas uzlādes jaudas daļa virs taper sākuma, novērtējot papildināšanas un fail-safe laiku, parasti 0,5."
         },
         "description": "Neobligāta akumulatora kopšana: vispirms uzlādē tikai līdz noturēšanas līmenim, pēc tam papildini īsi pirms izbraukšanas."
       }
@@ -332,12 +336,16 @@
         "data": {
           "top_off_hold_soc": "Noturēšanas līmenis (%)",
           "top_off_buffer_minutes": "Papildināšanas drošības rezerve (minūtes)",
-          "top_off_min_lead_minutes": "Minimālais papildināšanas sākuma laiks (minūtes)"
+          "top_off_min_lead_minutes": "Minimālais papildināšanas sākuma laiks (minūtes)",
+          "top_off_taper_start_soc": "Taper sākuma SoC (%)",
+          "top_off_taper_power_factor": "Taper jaudas koeficients"
         },
         "data_description": {
           "top_off_hold_soc": "Uzlādes līmenis, ko ChargePlan sasniedz vispirms, ja aizkavēta papildināšana ir ieslēgta un kalendāra mērķis ir augstāks, parasti 80%.",
           "top_off_buffer_minutes": "Papildu minūtes pie aplēstā papildināšanas laika, lai uzlāde no noturēšanas līmeņa līdz mērķim beigtos pirms izbraukšanas, parasti 30.",
-          "top_off_min_lead_minutes": "Vēlākais papildināšanas loga sākums pirms notikuma beigām, parasti 45. Logs sākas agrāk, ja atlikušajai uzlādei vajag vairāk laika."
+          "top_off_min_lead_minutes": "Vēlākais papildināšanas loga sākums pirms notikuma beigām, parasti 45. Logs sākas agrāk, ja atlikušajai uzlādei vajag vairāk laika.",
+          "top_off_taper_start_soc": "Uzlādes līmenis, virs kura tiek pieņemts, ka uzlāde palēninās akumulatora augšdaļā, parasti 90%.",
+          "top_off_taper_power_factor": "Pilnas uzlādes jaudas daļa virs taper sākuma, novērtējot papildināšanas un fail-safe laiku, parasti 0,5."
         }
       }
     },

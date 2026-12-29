@@ -152,12 +152,16 @@
         "data": {
           "top_off_hold_soc": "Nivell d'espera (%)",
           "top_off_buffer_minutes": "Marge de seguretat de recàrrega (minuts)",
-          "top_off_min_lead_minutes": "Antelació mínima de recàrrega (minuts)"
+          "top_off_min_lead_minutes": "Antelació mínima de recàrrega (minuts)",
+          "top_off_taper_start_soc": "SoC d'inici del taper (%)",
+          "top_off_taper_power_factor": "Factor de potència del taper"
         },
         "data_description": {
           "top_off_hold_soc": "Estat de càrrega que ChargePlan assoleix primer quan la recàrrega diferida és activa i l'objectiu del calendari és més alt, normalment 80 %.",
           "top_off_buffer_minutes": "Minuts extra sobre el temps estimat de recàrrega perquè la càrrega del nivell d'espera a l'objectiu acabi abans de la sortida, normalment 30.",
-          "top_off_min_lead_minutes": "Inici més tardà de la finestra de recàrrega abans del final de l'esdeveniment, normalment 45. La finestra comença abans si la càrrega restant necessita més temps."
+          "top_off_min_lead_minutes": "Inici més tardà de la finestra de recàrrega abans del final de l'esdeveniment, normalment 45. La finestra comença abans si la càrrega restant necessita més temps.",
+          "top_off_taper_start_soc": "Estat de càrrega per sobre del qual s'assumeix que la càrrega s'alenteix a prop del límit superior de la bateria, normalment 90 %.",
+          "top_off_taper_power_factor": "Fracció de la potència de càrrega completa usada per sobre de l'inici del taper en estimar la recàrrega i el fail-safe, normalment 0,5."
         },
         "description": "Cura opcional de la bateria: carregar primer només fins al nivell d'espera i completar poc abans de la sortida."
       }
@@ -332,12 +336,16 @@
         "data": {
           "top_off_hold_soc": "Nivell d'espera (%)",
           "top_off_buffer_minutes": "Marge de seguretat de recàrrega (minuts)",
-          "top_off_min_lead_minutes": "Antelació mínima de recàrrega (minuts)"
+          "top_off_min_lead_minutes": "Antelació mínima de recàrrega (minuts)",
+          "top_off_taper_start_soc": "SoC d'inici del taper (%)",
+          "top_off_taper_power_factor": "Factor de potència del taper"
         },
         "data_description": {
           "top_off_hold_soc": "Estat de càrrega que ChargePlan assoleix primer quan la recàrrega diferida és activa i l'objectiu del calendari és més alt, normalment 80 %.",
           "top_off_buffer_minutes": "Minuts extra sobre el temps estimat de recàrrega perquè la càrrega del nivell d'espera a l'objectiu acabi abans de la sortida, normalment 30.",
-          "top_off_min_lead_minutes": "Inici més tardà de la finestra de recàrrega abans del final de l'esdeveniment, normalment 45. La finestra comença abans si la càrrega restant necessita més temps."
+          "top_off_min_lead_minutes": "Inici més tardà de la finestra de recàrrega abans del final de l'esdeveniment, normalment 45. La finestra comença abans si la càrrega restant necessita més temps.",
+          "top_off_taper_start_soc": "Estat de càrrega per sobre del qual s'assumeix que la càrrega s'alenteix a prop del límit superior de la bateria, normalment 90 %.",
+          "top_off_taper_power_factor": "Fracció de la potència de càrrega completa usada per sobre de l'inici del taper en estimar la recàrrega i el fail-safe, normalment 0,5."
         }
       }
     },

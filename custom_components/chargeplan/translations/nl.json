@@ -152,12 +152,16 @@
         "data": {
           "top_off_hold_soc": "Holdniveau (%)",
           "top_off_buffer_minutes": "Veiligheidsmarge bijladen (minuten)",
-          "top_off_min_lead_minutes": "Minimale voorsprong bijladen (minuten)"
+          "top_off_min_lead_minutes": "Minimale voorsprong bijladen (minuten)",
+          "top_off_taper_start_soc": "Taper-start laadstatus (%)",
+          "top_off_taper_power_factor": "Taper-vermogensfactor"
         },
         "data_description": {
           "top_off_hold_soc": "Laadstatus die ChargePlan eerst bereikt wanneer uitgesteld bijladen aan staat en het kalenderdoel hoger is, meestal 80%.",
           "top_off_buffer_minutes": "Extra minuten bovenop de geschatte bijlaadtijd zodat laden van het holdniveau naar het doel voor vertrek klaar kan zijn, meestal 30.",
-          "top_off_min_lead_minutes": "Laatste start van het bijlaadvenster voor de eindtijd van het kalenderevenement, meestal 45. Het venster start eerder als de resterende lading meer tijd nodig heeft."
+          "top_off_min_lead_minutes": "Laatste start van het bijlaadvenster voor de eindtijd van het kalenderevenement, meestal 45. Het venster start eerder als de resterende lading meer tijd nodig heeft.",
+          "top_off_taper_start_soc": "Laadstatus waarboven laden bij het vollopen van de batterij als langzamer wordt aangenomen, meestal 90%.",
+          "top_off_taper_power_factor": "Deel van het volle laadvermogen boven de taper-start bij het schatten van bijlaad- en fail-safe-tijd, meestal 0,5."
         },
         "description": "Optionele batterijzorg: laad eerst alleen tot het holdniveau en laad daarna pas kort voor vertrek bij."
       }
@@ -332,12 +336,16 @@
         "data": {
           "top_off_hold_soc": "Holdniveau (%)",
           "top_off_buffer_minutes": "Veiligheidsmarge bijladen (minuten)",
-          "top_off_min_lead_minutes": "Minimale voorsprong bijladen (minuten)"
+          "top_off_min_lead_minutes": "Minimale voorsprong bijladen (minuten)",
+          "top_off_taper_start_soc": "Taper-start laadstatus (%)",
+          "top_off_taper_power_factor": "Taper-vermogensfactor"
         },
         "data_description": {
           "top_off_hold_soc": "Laadstatus die ChargePlan eerst bereikt wanneer uitgesteld bijladen aan staat en het kalenderdoel hoger is, meestal 80%.",
           "top_off_buffer_minutes": "Extra minuten bovenop de geschatte bijlaadtijd zodat laden van het holdniveau naar het doel voor vertrek klaar kan zijn, meestal 30.",
-          "top_off_min_lead_minutes": "Laatste start van het bijlaadvenster voor de eindtijd van het kalenderevenement, meestal 45. Het venster start eerder als de resterende lading meer tijd nodig heeft."
+          "top_off_min_lead_minutes": "Laatste start van het bijlaadvenster voor de eindtijd van het kalenderevenement, meestal 45. Het venster start eerder als de resterende lading meer tijd nodig heeft.",
+          "top_off_taper_start_soc": "Laadstatus waarboven laden bij het vollopen van de batterij als langzamer wordt aangenomen, meestal 90%.",
+          "top_off_taper_power_factor": "Deel van het volle laadvermogen boven de taper-start bij het schatten van bijlaad- en fail-safe-tijd, meestal 0,5."
         }
       }
     },

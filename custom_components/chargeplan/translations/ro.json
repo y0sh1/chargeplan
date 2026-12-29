@@ -152,12 +152,16 @@
         "data": {
           "top_off_hold_soc": "Nivel de menținere (%)",
           "top_off_buffer_minutes": "Marjă de siguranță pentru completare (minute)",
-          "top_off_min_lead_minutes": "Avans minim pentru completare (minute)"
+          "top_off_min_lead_minutes": "Avans minim pentru completare (minute)",
+          "top_off_taper_start_soc": "SoC de început taper (%)",
+          "top_off_taper_power_factor": "Factor de putere taper"
         },
         "data_description": {
           "top_off_hold_soc": "Starea de încărcare pe care ChargePlan o atinge mai întâi când completarea întârziată este activă și ținta din calendar este mai mare, de obicei 80%.",
           "top_off_buffer_minutes": "Minute extra peste timpul estimat de completare pentru ca încărcarea de la nivelul de menținere la țintă să se termine înainte de plecare, de obicei 30.",
-          "top_off_min_lead_minutes": "Cel mai târziu început al ferestrei de completare înainte de sfârșitul evenimentului, de obicei 45. Fereastra începe mai devreme dacă încărcarea rămasă cere mai mult timp."
+          "top_off_min_lead_minutes": "Cel mai târziu început al ferestrei de completare înainte de sfârșitul evenimentului, de obicei 45. Fereastra începe mai devreme dacă încărcarea rămasă cere mai mult timp.",
+          "top_off_taper_start_soc": "Starea de încărcare peste care se presupune că încărcarea încetinește aproape de vârful bateriei, de obicei 90%.",
+          "top_off_taper_power_factor": "Fracțiunea din puterea de încărcare completă folosită peste începutul taper la estimarea completării și a fail-safe, de obicei 0,5."
         },
         "description": "Îngrijire opțională a bateriei: încarcă mai întâi doar până la nivelul de menținere, apoi completează cu puțin înainte de plecare."
       }
@@ -332,12 +336,16 @@
         "data": {
           "top_off_hold_soc": "Nivel de menținere (%)",
           "top_off_buffer_minutes": "Marjă de siguranță pentru completare (minute)",
-          "top_off_min_lead_minutes": "Avans minim pentru completare (minute)"
+          "top_off_min_lead_minutes": "Avans minim pentru completare (minute)",
+          "top_off_taper_start_soc": "SoC de început taper (%)",
+          "top_off_taper_power_factor": "Factor de putere taper"
         },
         "data_description": {
           "top_off_hold_soc": "Starea de încărcare pe care ChargePlan o atinge mai întâi când completarea întârziată este activă și ținta din calendar este mai mare, de obicei 80%.",
           "top_off_buffer_minutes": "Minute extra peste timpul estimat de completare pentru ca încărcarea de la nivelul de menținere la țintă să se termine înainte de plecare, de obicei 30.",
-          "top_off_min_lead_minutes": "Cel mai târziu început al ferestrei de completare înainte de sfârșitul evenimentului, de obicei 45. Fereastra începe mai devreme dacă încărcarea rămasă cere mai mult timp."
+          "top_off_min_lead_minutes": "Cel mai târziu început al ferestrei de completare înainte de sfârșitul evenimentului, de obicei 45. Fereastra începe mai devreme dacă încărcarea rămasă cere mai mult timp.",
+          "top_off_taper_start_soc": "Starea de încărcare peste care se presupune că încărcarea încetinește aproape de vârful bateriei, de obicei 90%.",
+          "top_off_taper_power_factor": "Fracțiunea din puterea de încărcare completă folosită peste începutul taper la estimarea completării și a fail-safe, de obicei 0,5."
         }
       }
     },

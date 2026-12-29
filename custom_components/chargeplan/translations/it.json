@@ -152,12 +152,16 @@
         "data": {
           "top_off_hold_soc": "Livello di mantenimento (%)",
           "top_off_buffer_minutes": "Margine di sicurezza rabbocco (minuti)",
-          "top_off_min_lead_minutes": "Anticipo minimo rabbocco (minuti)"
+          "top_off_min_lead_minutes": "Anticipo minimo rabbocco (minuti)",
+          "top_off_taper_start_soc": "SoC di inizio taper (%)",
+          "top_off_taper_power_factor": "Fattore di potenza taper"
         },
         "data_description": {
           "top_off_hold_soc": "Stato di carica che ChargePlan raggiunge per primo quando il rabbocco ritardato è attivo e l'obiettivo del calendario è più alto, di solito 80%.",
           "top_off_buffer_minutes": "Minuti extra sul tempo di rabbocco stimato per finire la carica dal livello di mantenimento all'obiettivo prima della partenza, di solito 30.",
-          "top_off_min_lead_minutes": "Avvio più tardi della finestra di rabbocco prima della fine dell'evento, di solito 45. La finestra inizia prima se la carica rimanente richiede più tempo."
+          "top_off_min_lead_minutes": "Avvio più tardi della finestra di rabbocco prima della fine dell'evento, di solito 45. La finestra inizia prima se la carica rimanente richiede più tempo.",
+          "top_off_taper_start_soc": "Stato di carica oltre il quale si assume che la carica rallenti verso la parte alta della batteria, di solito 90%.",
+          "top_off_taper_power_factor": "Frazione della potenza di carica piena usata sopra l'inizio del taper per stimare rabbocco e fail-safe, di solito 0,5."
         },
         "description": "Cura opzionale della batteria: caricare prima solo fino al livello di mantenimento, poi rabboccare poco prima della partenza."
       }
@@ -332,12 +336,16 @@
         "data": {
           "top_off_hold_soc": "Livello di mantenimento (%)",
           "top_off_buffer_minutes": "Margine di sicurezza rabbocco (minuti)",
-          "top_off_min_lead_minutes": "Anticipo minimo rabbocco (minuti)"
+          "top_off_min_lead_minutes": "Anticipo minimo rabbocco (minuti)",
+          "top_off_taper_start_soc": "SoC di inizio taper (%)",
+          "top_off_taper_power_factor": "Fattore di potenza taper"
         },
         "data_description": {
           "top_off_hold_soc": "Stato di carica che ChargePlan raggiunge per primo quando il rabbocco ritardato è attivo e l'obiettivo del calendario è più alto, di solito 80%.",
           "top_off_buffer_minutes": "Minuti extra sul tempo di rabbocco stimato per finire la carica dal livello di mantenimento all'obiettivo prima della partenza, di solito 30.",
-          "top_off_min_lead_minutes": "Avvio più tardi della finestra di rabbocco prima della fine dell'evento, di solito 45. La finestra inizia prima se la carica rimanente richiede più tempo."
+          "top_off_min_lead_minutes": "Avvio più tardi della finestra di rabbocco prima della fine dell'evento, di solito 45. La finestra inizia prima se la carica rimanente richiede più tempo.",
+          "top_off_taper_start_soc": "Stato di carica oltre il quale si assume che la carica rallenti verso la parte alta della batteria, di solito 90%.",
+          "top_off_taper_power_factor": "Frazione della potenza di carica piena usata sopra l'inizio del taper per stimare rabbocco e fail-safe, di solito 0,5."
         }
       }
     },

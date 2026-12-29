@@ -62,6 +62,8 @@ from .const import (
     CONF_TOP_OFF_BUFFER_MINUTES,
     CONF_TOP_OFF_HOLD_SOC,
     CONF_TOP_OFF_MIN_LEAD_MINUTES,
+    CONF_TOP_OFF_TAPER_POWER_FACTOR,
+    CONF_TOP_OFF_TAPER_START_SOC,
     CONF_VOLTAGE,
     DEFAULT_ALL_DAY_DEADLINE_TIME,
     DEFAULT_CALENDAR_REFRESH_MINUTES,
@@ -87,6 +89,8 @@ from .const import (
     DEFAULT_TOP_OFF_BUFFER_MINUTES,
     DEFAULT_TOP_OFF_HOLD_SOC,
     DEFAULT_TOP_OFF_MIN_LEAD_MINUTES,
+    DEFAULT_TOP_OFF_TAPER_POWER_FACTOR,
+    DEFAULT_TOP_OFF_TAPER_START_SOC,
     DEFAULT_VOLTAGE,
     DOMAIN,
     FALLBACK_BEHAVIORS,
@@ -386,6 +390,18 @@ def top_off_schema(defaults: dict[str, Any] | None = None) -> vol.Schema:
                     CONF_TOP_OFF_MIN_LEAD_MINUTES, DEFAULT_TOP_OFF_MIN_LEAD_MINUTES
                 ),
             ): vol.Coerce(int),
+            vol.Required(
+                CONF_TOP_OFF_TAPER_START_SOC,
+                default=defaults.get(
+                    CONF_TOP_OFF_TAPER_START_SOC, DEFAULT_TOP_OFF_TAPER_START_SOC
+                ),
+            ): vol.All(vol.Coerce(float), vol.Range(min=1, max=100)),
+            vol.Required(
+                CONF_TOP_OFF_TAPER_POWER_FACTOR,
+                default=defaults.get(
+                    CONF_TOP_OFF_TAPER_POWER_FACTOR, DEFAULT_TOP_OFF_TAPER_POWER_FACTOR
+                ),
+            ): vol.All(vol.Coerce(float), vol.Range(min=0.1, max=1.0)),
         }
     )
 

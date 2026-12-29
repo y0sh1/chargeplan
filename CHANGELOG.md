@@ -5,6 +5,7 @@
 ### Added
 
 - Optional delayed top-off for battery care. When enabled and the calendar target is above the hold level, ChargePlan first charges to the hold level, then finishes the remaining charge shortly before departure. Defaults: hold 80%, safety buffer 30 minutes, minimum lead 45 minutes. Off by default.
+- Top-off and fail-safe time estimates account for slower charging near the top of the battery. Defaults: taper start 90% SoC, taper power factor 0.5.
 - One-time Home Assistant Repairs notice after upgrading an existing config entry. The notice explains delayed top-off, can enable it and set the hold level, and can be ignored. New installs that just completed setup do not see it.
 
 ### Changed

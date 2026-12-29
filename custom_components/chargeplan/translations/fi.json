@@ -152,12 +152,16 @@
         "data": {
           "top_off_hold_soc": "Pitotaso (%)",
           "top_off_buffer_minutes": "Täydennyksen turvamarginaali (minuutit)",
-          "top_off_min_lead_minutes": "Täydennyksen vähimmäisaika ennen lähtöä (minuutit)"
+          "top_off_min_lead_minutes": "Täydennyksen vähimmäisaika ennen lähtöä (minuutit)",
+          "top_off_taper_start_soc": "Taperin aloituksen SoC (%)",
+          "top_off_taper_power_factor": "Taperin tehokerroin"
         },
         "data_description": {
           "top_off_hold_soc": "Varaustaso, jonka ChargePlan saavuttaa ensin, kun viivästetty täydennys on käytössä ja kalenteritavoite on korkeampi, yleensä 80 %.",
           "top_off_buffer_minutes": "Lisäminuutit arvioituun täydennysaikaan, jotta lataus pitotasolta tavoitteeseen ehtii valmistua ennen lähtöä, yleensä 30.",
-          "top_off_min_lead_minutes": "Täydennysikkunan myöhäisin aloitus ennen kalenteritapahtuman päättymistä, yleensä 45. Ikkuna alkaa aiemmin, jos jäljellä oleva lataus tarvitsee enemmän aikaa."
+          "top_off_min_lead_minutes": "Täydennysikkunan myöhäisin aloitus ennen kalenteritapahtuman päättymistä, yleensä 45. Ikkuna alkaa aiemmin, jos jäljellä oleva lataus tarvitsee enemmän aikaa.",
+          "top_off_taper_start_soc": "Varaustaso, jonka yläpuolella latauksen oletetaan hidastuvan akun yläpäässä, yleensä 90 %.",
+          "top_off_taper_power_factor": "Täyden lataustehon osuus taperin aloituksen yläpuolella täydennys- ja fail-safe-ajan arvioinnissa, yleensä 0,5."
         },
         "description": "Valinnainen akunhoito: lataa ensin vain pitotasolle ja täydennä vasta juuri ennen lähtöä."
       }
@@ -332,12 +336,16 @@
         "data": {
           "top_off_hold_soc": "Pitotaso (%)",
           "top_off_buffer_minutes": "Täydennyksen turvamarginaali (minuutit)",
-          "top_off_min_lead_minutes": "Täydennyksen vähimmäisaika ennen lähtöä (minuutit)"
+          "top_off_min_lead_minutes": "Täydennyksen vähimmäisaika ennen lähtöä (minuutit)",
+          "top_off_taper_start_soc": "Taperin aloituksen SoC (%)",
+          "top_off_taper_power_factor": "Taperin tehokerroin"
         },
         "data_description": {
           "top_off_hold_soc": "Varaustaso, jonka ChargePlan saavuttaa ensin, kun viivästetty täydennys on käytössä ja kalenteritavoite on korkeampi, yleensä 80 %.",
           "top_off_buffer_minutes": "Lisäminuutit arvioituun täydennysaikaan, jotta lataus pitotasolta tavoitteeseen ehtii valmistua ennen lähtöä, yleensä 30.",
-          "top_off_min_lead_minutes": "Täydennysikkunan myöhäisin aloitus ennen kalenteritapahtuman päättymistä, yleensä 45. Ikkuna alkaa aiemmin, jos jäljellä oleva lataus tarvitsee enemmän aikaa."
+          "top_off_min_lead_minutes": "Täydennysikkunan myöhäisin aloitus ennen kalenteritapahtuman päättymistä, yleensä 45. Ikkuna alkaa aiemmin, jos jäljellä oleva lataus tarvitsee enemmän aikaa.",
+          "top_off_taper_start_soc": "Varaustaso, jonka yläpuolella latauksen oletetaan hidastuvan akun yläpäässä, yleensä 90 %.",
+          "top_off_taper_power_factor": "Täyden lataustehon osuus taperin aloituksen yläpuolella täydennys- ja fail-safe-ajan arvioinnissa, yleensä 0,5."
         }
       }
     },

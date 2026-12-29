@@ -152,12 +152,16 @@
         "data": {
           "top_off_hold_soc": "Razina zadržavanja (%)",
           "top_off_buffer_minutes": "Sigurnosna rezerva dopunjavanja (minute)",
-          "top_off_min_lead_minutes": "Najmanje vrijeme početka dopunjavanja (minute)"
+          "top_off_min_lead_minutes": "Najmanje vrijeme početka dopunjavanja (minute)",
+          "top_off_taper_start_soc": "SoC početka tapera (%)",
+          "top_off_taper_power_factor": "Faktor snage tapera"
         },
         "data_description": {
           "top_off_hold_soc": "Stanje napunjenosti koje ChargePlan prvo doseže kada je odgođeno dopunjavanje uključeno i kalendarski cilj je viši, obično 80 %.",
           "top_off_buffer_minutes": "Dodatne minute na procijenjeno vrijeme dopunjavanja kako bi punjenje s razine zadržavanja do cilja završilo prije polaska, obično 30.",
-          "top_off_min_lead_minutes": "Najkasniji početak prozora dopunjavanja prije kraja događaja, obično 45. Prozor počinje ranije ako preostalo punjenje treba više vremena."
+          "top_off_min_lead_minutes": "Najkasniji početak prozora dopunjavanja prije kraja događaja, obično 45. Prozor počinje ranije ako preostalo punjenje treba više vremena.",
+          "top_off_taper_start_soc": "Stanje napunjenosti iznad kojeg se pretpostavlja sporije punjenje pri vrhu baterije, obično 90 %.",
+          "top_off_taper_power_factor": "Udio pune snage punjenja iznad početka tapera pri procjeni vremena dopunjavanja i fail-safe, obično 0,5."
         },
         "description": "Neobavezna briga o bateriji: prvo puni samo do razine zadržavanja, zatim dopuni kratko prije polaska."
       }
@@ -332,12 +336,16 @@
         "data": {
           "top_off_hold_soc": "Razina zadržavanja (%)",
           "top_off_buffer_minutes": "Sigurnosna rezerva dopunjavanja (minute)",
-          "top_off_min_lead_minutes": "Najmanje vrijeme početka dopunjavanja (minute)"
+          "top_off_min_lead_minutes": "Najmanje vrijeme početka dopunjavanja (minute)",
+          "top_off_taper_start_soc": "SoC početka tapera (%)",
+          "top_off_taper_power_factor": "Faktor snage tapera"
         },
         "data_description": {
           "top_off_hold_soc": "Stanje napunjenosti koje ChargePlan prvo doseže kada je odgođeno dopunjavanje uključeno i kalendarski cilj je viši, obično 80 %.",
           "top_off_buffer_minutes": "Dodatne minute na procijenjeno vrijeme dopunjavanja kako bi punjenje s razine zadržavanja do cilja završilo prije polaska, obično 30.",
-          "top_off_min_lead_minutes": "Najkasniji početak prozora dopunjavanja prije kraja događaja, obično 45. Prozor počinje ranije ako preostalo punjenje treba više vremena."
+          "top_off_min_lead_minutes": "Najkasniji početak prozora dopunjavanja prije kraja događaja, obično 45. Prozor počinje ranije ako preostalo punjenje treba više vremena.",
+          "top_off_taper_start_soc": "Stanje napunjenosti iznad kojeg se pretpostavlja sporije punjenje pri vrhu baterije, obično 90 %.",
+          "top_off_taper_power_factor": "Udio pune snage punjenja iznad početka tapera pri procjeni vremena dopunjavanja i fail-safe, obično 0,5."
         }
       }
     },

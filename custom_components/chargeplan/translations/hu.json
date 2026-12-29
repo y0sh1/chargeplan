@@ -152,12 +152,16 @@
         "data": {
           "top_off_hold_soc": "Tartási szint (%)",
           "top_off_buffer_minutes": "Rátöltési biztonsági tartalék (perc)",
-          "top_off_min_lead_minutes": "Rátöltés minimális előideje (perc)"
+          "top_off_min_lead_minutes": "Rátöltés minimális előideje (perc)",
+          "top_off_taper_start_soc": "Taper kezdő SoC (%)",
+          "top_off_taper_power_factor": "Taper teljesítménytényező"
         },
         "data_description": {
           "top_off_hold_soc": "Töltöttség, amelyet a ChargePlan először elér, ha a késleltetett rátöltés be van kapcsolva és a naptári cél magasabb, jellemzően 80%.",
           "top_off_buffer_minutes": "Extra percek a becsült rátöltési időhöz, hogy a tartási szintről a célig tartó töltés indulás előtt befejeződjön, jellemzően 30.",
-          "top_off_min_lead_minutes": "A rátöltési ablak legkésőbbi kezdete a naptáresemény vége előtt, jellemzően 45. Az ablak korábban kezdődik, ha a hátralévő töltés több időt igényel."
+          "top_off_min_lead_minutes": "A rátöltési ablak legkésőbbi kezdete a naptáresemény vége előtt, jellemzően 45. Az ablak korábban kezdődik, ha a hátralévő töltés több időt igényel.",
+          "top_off_taper_start_soc": "Töltöttség, amely felett a töltés a akkumulátor felső tartományában lassabbnak számít, jellemzően 90%.",
+          "top_off_taper_power_factor": "A teljes töltési teljesítmény hányada a taper kezdete felett a rátöltési és fail-safe idő becslésekor, jellemzően 0,5."
         },
         "description": "Opcionális akkumulátorkímélés: először csak a tartási szintig tölt, majd nem sokkal indulás előtt rátölt."
       }
@@ -332,12 +336,16 @@
         "data": {
           "top_off_hold_soc": "Tartási szint (%)",
           "top_off_buffer_minutes": "Rátöltési biztonsági tartalék (perc)",
-          "top_off_min_lead_minutes": "Rátöltés minimális előideje (perc)"
+          "top_off_min_lead_minutes": "Rátöltés minimális előideje (perc)",
+          "top_off_taper_start_soc": "Taper kezdő SoC (%)",
+          "top_off_taper_power_factor": "Taper teljesítménytényező"
         },
         "data_description": {
           "top_off_hold_soc": "Töltöttség, amelyet a ChargePlan először elér, ha a késleltetett rátöltés be van kapcsolva és a naptári cél magasabb, jellemzően 80%.",
           "top_off_buffer_minutes": "Extra percek a becsült rátöltési időhöz, hogy a tartási szintről a célig tartó töltés indulás előtt befejeződjön, jellemzően 30.",
-          "top_off_min_lead_minutes": "A rátöltési ablak legkésőbbi kezdete a naptáresemény vége előtt, jellemzően 45. Az ablak korábban kezdődik, ha a hátralévő töltés több időt igényel."
+          "top_off_min_lead_minutes": "A rátöltési ablak legkésőbbi kezdete a naptáresemény vége előtt, jellemzően 45. Az ablak korábban kezdődik, ha a hátralévő töltés több időt igényel.",
+          "top_off_taper_start_soc": "Töltöttség, amely felett a töltés a akkumulátor felső tartományában lassabbnak számít, jellemzően 90%.",
+          "top_off_taper_power_factor": "A teljes töltési teljesítmény hányada a taper kezdete felett a rátöltési és fail-safe idő becslésekor, jellemzően 0,5."
         }
       }
     },

@@ -152,12 +152,16 @@
         "data": {
           "top_off_hold_soc": "Niveau de maintien (%)",
           "top_off_buffer_minutes": "Marge de sécurité du complément (minutes)",
-          "top_off_min_lead_minutes": "Délai minimal du complément (minutes)"
+          "top_off_min_lead_minutes": "Délai minimal du complément (minutes)",
+          "top_off_taper_start_soc": "Niveau de début de taper (%)",
+          "top_off_taper_power_factor": "Facteur de puissance du taper"
         },
         "data_description": {
           "top_off_hold_soc": "État de charge que ChargePlan atteint d'abord lorsque le complément différé est activé et que la cible du calendrier est plus élevée, typiquement 80 %.",
           "top_off_buffer_minutes": "Minutes ajoutées au temps de complément estimé pour terminer la charge du niveau de maintien vers la cible avant le départ, typiquement 30.",
-          "top_off_min_lead_minutes": "Début au plus tard de la fenêtre de complément avant la fin de l'événement, typiquement 45. La fenêtre commence plus tôt si la charge restante demande plus de temps."
+          "top_off_min_lead_minutes": "Début au plus tard de la fenêtre de complément avant la fin de l'événement, typiquement 45. La fenêtre commence plus tôt si la charge restante demande plus de temps.",
+          "top_off_taper_start_soc": "État de charge au-dessus duquel la charge est supposée ralentir en haut de la batterie, typiquement 90 %.",
+          "top_off_taper_power_factor": "Fraction de la puissance de charge complète utilisée au-dessus du début du taper pour estimer le complément et le fail-safe, typiquement 0,5."
         },
         "description": "Protection optionnelle de la batterie : charger d'abord jusqu'au niveau de maintien, puis compléter peu avant le départ."
       }
@@ -332,12 +336,16 @@
         "data": {
           "top_off_hold_soc": "Niveau de maintien (%)",
           "top_off_buffer_minutes": "Marge de sécurité du complément (minutes)",
-          "top_off_min_lead_minutes": "Délai minimal du complément (minutes)"
+          "top_off_min_lead_minutes": "Délai minimal du complément (minutes)",
+          "top_off_taper_start_soc": "Niveau de début de taper (%)",
+          "top_off_taper_power_factor": "Facteur de puissance du taper"
         },
         "data_description": {
           "top_off_hold_soc": "État de charge que ChargePlan atteint d'abord lorsque le complément différé est activé et que la cible du calendrier est plus élevée, typiquement 80 %.",
           "top_off_buffer_minutes": "Minutes ajoutées au temps de complément estimé pour terminer la charge du niveau de maintien vers la cible avant le départ, typiquement 30.",
-          "top_off_min_lead_minutes": "Début au plus tard de la fenêtre de complément avant la fin de l'événement, typiquement 45. La fenêtre commence plus tôt si la charge restante demande plus de temps."
+          "top_off_min_lead_minutes": "Début au plus tard de la fenêtre de complément avant la fin de l'événement, typiquement 45. La fenêtre commence plus tôt si la charge restante demande plus de temps.",
+          "top_off_taper_start_soc": "État de charge au-dessus duquel la charge est supposée ralentir en haut de la batterie, typiquement 90 %.",
+          "top_off_taper_power_factor": "Fraction de la puissance de charge complète utilisée au-dessus du début du taper pour estimer le complément et le fail-safe, typiquement 0,5."
         }
       }
     },

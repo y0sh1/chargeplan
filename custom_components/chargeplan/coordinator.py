@@ -62,6 +62,8 @@ from .const import (
     CONF_TOP_OFF_BUFFER_MINUTES,
     CONF_TOP_OFF_HOLD_SOC,
     CONF_TOP_OFF_MIN_LEAD_MINUTES,
+    CONF_TOP_OFF_TAPER_POWER_FACTOR,
+    CONF_TOP_OFF_TAPER_START_SOC,
     CONF_VOLTAGE,
     DATA_COORDINATORS,
     DEFAULT_CALENDAR_REFRESH_MINUTES,
@@ -85,6 +87,8 @@ from .const import (
     DEFAULT_TOP_OFF_BUFFER_MINUTES,
     DEFAULT_TOP_OFF_HOLD_SOC,
     DEFAULT_TOP_OFF_MIN_LEAD_MINUTES,
+    DEFAULT_TOP_OFF_TAPER_POWER_FACTOR,
+    DEFAULT_TOP_OFF_TAPER_START_SOC,
     DEFAULT_VOLTAGE,
     DOMAIN,
     FALLBACK_MINIMUM_SOC,
@@ -407,6 +411,14 @@ class ChargePlanCoordinator(DataUpdateCoordinator[PlannerSnapshot]):
                 )
             ),
             precondition_lead=precon_lead if self.settings.preconditioning_enabled else None,
+            taper_start_soc=float(
+                config.get(CONF_TOP_OFF_TAPER_START_SOC, DEFAULT_TOP_OFF_TAPER_START_SOC)
+            ),
+            taper_power_factor=float(
+                config.get(
+                    CONF_TOP_OFF_TAPER_POWER_FACTOR, DEFAULT_TOP_OFF_TAPER_POWER_FACTOR
+                )
+            ),
         )
         snapshot.hold_soc = top_off.hold_soc if top_off.active else None
         snapshot.top_off_start = top_off.start if top_off.active else None
@@ -578,6 +590,14 @@ class ChargePlanCoordinator(DataUpdateCoordinator[PlannerSnapshot]):
                 config.get(CONF_NEGATIVE_PRICE_CAP_SOC, DEFAULT_NEGATIVE_PRICE_CAP_SOC)
             ),
             "car_limit": car_limit,
+            "taper_start_soc": float(
+                config.get(CONF_TOP_OFF_TAPER_START_SOC, DEFAULT_TOP_OFF_TAPER_START_SOC)
+            ),
+            "taper_power_factor": float(
+                config.get(
+                    CONF_TOP_OFF_TAPER_POWER_FACTOR, DEFAULT_TOP_OFF_TAPER_POWER_FACTOR
+                )
+            ),
         }
         plan = build_plan(target_soc=effective_target, deadline=deadline, **plan_kwargs)
         if plan.mode == MODE_FAILSAFE and hold_phase and planning_target is not None:

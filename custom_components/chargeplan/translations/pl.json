@@ -152,12 +152,16 @@
         "data": {
           "top_off_hold_soc": "Poziom wstrzymania (%)",
           "top_off_buffer_minutes": "Zapas bezpieczeństwa doładowania (minuty)",
-          "top_off_min_lead_minutes": "Minimalne wyprzedzenie doładowania (minuty)"
+          "top_off_min_lead_minutes": "Minimalne wyprzedzenie doładowania (minuty)",
+          "top_off_taper_start_soc": "SoC początku taper (%)",
+          "top_off_taper_power_factor": "Współczynnik mocy taper"
         },
         "data_description": {
           "top_off_hold_soc": "Stan naładowania, który ChargePlan osiąga najpierw, gdy opóźnione doładowanie jest włączone i cel z kalendarza jest wyższy, zwykle 80%.",
           "top_off_buffer_minutes": "Dodatkowe minuty do szacowanego czasu doładowania, aby ładowanie z poziomu wstrzymania do celu skończyło się przed wyjazdem, zwykle 30.",
-          "top_off_min_lead_minutes": "Najpóźniejszy start okna doładowania przed końcem wydarzenia, zwykle 45. Okno zaczyna się wcześniej, gdy pozostałe ładowanie wymaga więcej czasu."
+          "top_off_min_lead_minutes": "Najpóźniejszy start okna doładowania przed końcem wydarzenia, zwykle 45. Okno zaczyna się wcześniej, gdy pozostałe ładowanie wymaga więcej czasu.",
+          "top_off_taper_start_soc": "Stan naładowania, powyżej którego zakłada się wolniejsze ładowanie przy górnym zakresie baterii, zwykle 90%.",
+          "top_off_taper_power_factor": "Ułamek pełnej mocy ładowania powyżej początku taper przy szacowaniu czasu doładowania i fail-safe, zwykle 0,5."
         },
         "description": "Opcjonalna ochrona baterii: najpierw ładuj tylko do poziomu wstrzymania, potem doładuj krótko przed wyjazdem."
       }
@@ -332,12 +336,16 @@
         "data": {
           "top_off_hold_soc": "Poziom wstrzymania (%)",
           "top_off_buffer_minutes": "Zapas bezpieczeństwa doładowania (minuty)",
-          "top_off_min_lead_minutes": "Minimalne wyprzedzenie doładowania (minuty)"
+          "top_off_min_lead_minutes": "Minimalne wyprzedzenie doładowania (minuty)",
+          "top_off_taper_start_soc": "SoC początku taper (%)",
+          "top_off_taper_power_factor": "Współczynnik mocy taper"
         },
         "data_description": {
           "top_off_hold_soc": "Stan naładowania, który ChargePlan osiąga najpierw, gdy opóźnione doładowanie jest włączone i cel z kalendarza jest wyższy, zwykle 80%.",
           "top_off_buffer_minutes": "Dodatkowe minuty do szacowanego czasu doładowania, aby ładowanie z poziomu wstrzymania do celu skończyło się przed wyjazdem, zwykle 30.",
-          "top_off_min_lead_minutes": "Najpóźniejszy start okna doładowania przed końcem wydarzenia, zwykle 45. Okno zaczyna się wcześniej, gdy pozostałe ładowanie wymaga więcej czasu."
+          "top_off_min_lead_minutes": "Najpóźniejszy start okna doładowania przed końcem wydarzenia, zwykle 45. Okno zaczyna się wcześniej, gdy pozostałe ładowanie wymaga więcej czasu.",
+          "top_off_taper_start_soc": "Stan naładowania, powyżej którego zakłada się wolniejsze ładowanie przy górnym zakresie baterii, zwykle 90%.",
+          "top_off_taper_power_factor": "Ułamek pełnej mocy ładowania powyżej początku taper przy szacowaniu czasu doładowania i fail-safe, zwykle 0,5."
         }
       }
     },
