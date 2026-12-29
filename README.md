@@ -35,10 +35,14 @@ Local Home Assistant control for any car, charger, calendar, and price sensor.
 
 ## What's new
 
-- **Delayed top-off** is available as an opt-in feature. After upgrading an existing car, Home Assistant shows a one-time Repairs notice so you can enable it or ignore it. New installs that just finished setup do not see that notice.
-- **Preconditioning** keeps the charger on so climate can run on wall power, using minimum current when that is the only reason to charge.
+Version 0.2.0 includes:
 
-See [CHANGELOG.md](CHANGELOG.md) for the notes that can be used as the next GitHub release notes.
+- **Delayed top-off** is available as an opt-in feature. After upgrading an existing car, Home Assistant shows a one-time Repairs notice so you can enable it or ignore it. New installs that just finished setup do not see that notice. Top-off timing accounts for slower charging near the top of the battery and finishes a configurable number of minutes before departure.
+- **Preconditioning** keeps the charger on so climate can run on wall power, using minimum current when that is the only reason to charge. Climate entities start with a configurable mode, defaulting to `climate.turn_on`.
+- **Stop manual charging** is on by default, so chargers that start automatically when a car is plugged in are paused outside planned charging times.
+- Home detection works with custom zones, charger current and phase commands are sent only when the value changes, and optional settings can be cleared in the options flow.
+
+See [CHANGELOG.md](CHANGELOG.md) for the 0.2.0 release notes.
 
 ## Quick start
 
