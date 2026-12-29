@@ -35,10 +35,14 @@ Local Home Assistant control for any car, charger, calendar, and price sensor.
 
 ## What's new
 
-- **Delayed top-off** is available as an opt-in feature. After upgrading an existing car, Home Assistant shows a one-time Repairs notice so you can enable it or ignore it. New installs that just finished setup do not see that notice.
-- **Preconditioning** keeps the charger on so climate can run on wall power, using minimum current when that is the only reason to charge.
+Version 0.2.0 includes:
 
-See [CHANGELOG.md](CHANGELOG.md) for the notes that can be used as the next GitHub release notes.
+- **Delayed top-off** is available as an opt-in feature. After upgrading an existing car, Home Assistant shows a one-time Repairs notice so you can enable it or ignore it. New installs that just finished setup do not see that notice. Top-off timing accounts for slower charging near the top of the battery and finishes a configurable number of minutes before departure.
+- **Preconditioning** keeps the charger on so climate can run on wall power, using minimum current when that is the only reason to charge. Climate entities start with a configurable mode, defaulting to `climate.turn_on`.
+- **Stop manual charging** is on by default, so chargers that start automatically when a car is plugged in are paused outside planned charging times.
+- Home detection works with custom zones, charger current and phase commands are sent only when the value changes, and optional settings can be cleared in the options flow.
+
+See [CHANGELOG.md](CHANGELOG.md) for the 0.2.0 release notes.
 
 ## Quick start
 
@@ -167,7 +171,7 @@ The flow validates that selected entities exist and have the expected domain. It
 | State of charge sensor | yes | `sensor.*`, percent. |
 | Usable battery capacity (kWh) | yes | Default 60. |
 | Location entity | yes | `device_tracker.*` or `person.*`. |
-| Home zone | yes | Default `zone.home`. The car is home when the tracker state equals the zone name. |
+| Home zone | yes | Default `zone.home`. The car is home when the tracker state equals the zone name, including a custom zone such as `zone.werkplaats`. |
 | Connection sensor | no | `binary_sensor.*` (`on` = connected) or charger status `sensor.*`. |
 | Connected states | no | Default `connected,charging,waiting` for a status sensor. |
 | Car charge limit entity | no | Writable `number.*` or read-only `sensor.*`. |
@@ -232,6 +236,7 @@ Solar charging stays off until **Solar surplus enabled** is turned on.
 | --- | --- | --- |
 | Preconditioning entity | no | `switch.*`, `climate.*`, or `button.*`. |
 | Lead time before event end (minutes) | yes | Default 20. The window ends at the calendar event end time. |
+| Climate mode | yes | Default `turn_on`, which calls `climate.turn_on`. Other values: `auto`, `heat_cool`, `heat`, `cool`. Used only when the climate entity supports that mode. |
 | Preconditioning keyword | no | If set, only matching events trigger preconditioning. |
 
 Preconditioning stays off until **Preconditioning enabled** is turned on. During the window ChargePlan turns the charger on so climate runs on wall power. When preconditioning is the only reason to charge, the charger uses its minimum current, typically 6 A. Keep the car charge limit above the current SoC, otherwise some cars will not draw power even with the charger on.
@@ -291,7 +296,7 @@ If current SoC is unknown and the deadline is inside the safety window, the plan
 
 ### Preconditioning
 
-Preconditioning starts `lead_time` before the event **end time** and ends at that end time. A `switch.*` or `climate.*` entity is turned on at the start of the window. A `button.*` entity is pressed once. While the car is plugged in and this entry owns the charger, the charger is switched on for the whole window even if the target SoC is already reached, so cabin climate can draw from the grid. When preconditioning is the only reason to enable the charger, ChargePlan uses the charger minimum current (typically 6 A). Planned charging, solar surplus, boost, fail-safe, and negative-price charging keep their own current. After the window ends, the charger returns to normal planner behaviour.
+Preconditioning starts `lead_time` before the event **end time** and ends at that end time. A `switch.*` entity is turned on at the start of the window. A `climate.*` entity is started with `climate.turn_on` by default, or with the configured HVAC mode when the entity supports it. The command is sent once per window. A `button.*` entity is pressed once. While the car is plugged in and this entry owns the charger, the charger is switched on for the whole window even if the target SoC is already reached, so cabin climate can draw from the grid. When preconditioning is the only reason to enable the charger, ChargePlan uses the charger minimum current (typically 6 A). Planned charging, solar surplus, boost, fail-safe, and negative-price charging keep their own current. After the window ends, the charger returns to normal planner behaviour.
 
 If the car’s own charge limit equals the current SoC, some cars refuse to draw power even with the charger on. Raise the car limit above the current SoC so climate can use wall power.
 

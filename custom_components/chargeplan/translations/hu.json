@@ -139,11 +139,13 @@
         "data": {
           "precondition_entity": "Előkondicionálási entitás (opcionális)",
           "precondition_lead_minutes": "Előidő az esemény vége előtt (perc)",
+          "precondition_hvac_mode": "Klíma mód",
           "precondition_keyword": "Előkondicionálási kulcsszó (opcionális)"
         },
         "data_description": {
           "precondition_entity": "Opcionális kapcsoló, climate vagy button entitás az utastér fűtéséhez vagy hűtéséhez indulás előtt.",
           "precondition_lead_minutes": "Hány perccel a naptáresemény végideje előtt indulhat az előkondicionálás, jellemzően 20.",
+          "precondition_hvac_mode": "Hogyan indítja a ChargePlan a climate entitást. A turn_on a climate.turn_on hívást használja. Más értékek azt a HVAC módot állítják be, ha az entitás támogatja.",
           "precondition_keyword": "Opcionális extra kulcsszó, amelynek egyeznie kell a naptáreseménnyel, mielőtt az előkondicionálás fut, például Preheat."
         }
       },
@@ -323,11 +325,13 @@
         "data": {
           "precondition_entity": "Előkondicionálási entitás (opcionális)",
           "precondition_lead_minutes": "Előidő az esemény vége előtt (perc)",
+          "precondition_hvac_mode": "Klíma mód",
           "precondition_keyword": "Előkondicionálási kulcsszó (opcionális)"
         },
         "data_description": {
           "precondition_entity": "Opcionális kapcsoló, climate vagy button entitás az utastér fűtéséhez vagy hűtéséhez indulás előtt.",
           "precondition_lead_minutes": "Hány perccel a naptáresemény végideje előtt indulhat az előkondicionálás, jellemzően 20.",
+          "precondition_hvac_mode": "Hogyan indítja a ChargePlan a climate entitást. A turn_on a climate.turn_on hívást használja. Más értékek azt a HVAC módot állítják be, ha az entitás támogatja.",
           "precondition_keyword": "Opcionális extra kulcsszó, amelynek egyeznie kell a naptáreseménnyel, mielőtt az előkondicionálás fut, például Preheat."
         }
       },

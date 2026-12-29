@@ -139,11 +139,13 @@
         "data": {
           "precondition_entity": "Entidade de pré-condicionamento (opcional)",
           "precondition_lead_minutes": "Antecedência antes do fim do evento (minutos)",
+          "precondition_hvac_mode": "Modo de climatização",
           "precondition_keyword": "Palavra-chave de pré-condicionamento (opcional)"
         },
         "data_description": {
           "precondition_entity": "Interruptor, entidade climate ou button opcional usado para aquecer ou arrefecer o habitáculo antes da partida.",
           "precondition_lead_minutes": "Quantos minutos antes da hora de fim do evento do calendário o pré-condicionamento pode começar, normalmente 20.",
+          "precondition_hvac_mode": "Como o ChargePlan inicia uma entidade climate. turn_on usa climate.turn_on. Outros valores definem esse modo HVAC se a entidade o suportar.",
           "precondition_keyword": "Palavra-chave extra opcional que tem de corresponder ao evento do calendário antes de o pré-condicionamento ser executado, por exemplo Preheat."
         }
       },
@@ -323,11 +325,13 @@
         "data": {
           "precondition_entity": "Entidade de pré-condicionamento (opcional)",
           "precondition_lead_minutes": "Antecedência antes do fim do evento (minutos)",
+          "precondition_hvac_mode": "Modo de climatização",
           "precondition_keyword": "Palavra-chave de pré-condicionamento (opcional)"
         },
         "data_description": {
           "precondition_entity": "Interruptor, entidade climate ou button opcional usado para aquecer ou arrefecer o habitáculo antes da partida.",
           "precondition_lead_minutes": "Quantos minutos antes da hora de fim do evento do calendário o pré-condicionamento pode começar, normalmente 20.",
+          "precondition_hvac_mode": "Como o ChargePlan inicia uma entidade climate. turn_on usa climate.turn_on. Outros valores definem esse modo HVAC se a entidade o suportar.",
           "precondition_keyword": "Palavra-chave extra opcional que tem de corresponder ao evento do calendário antes de o pré-condicionamento ser executado, por exemplo Preheat."
         }
       },

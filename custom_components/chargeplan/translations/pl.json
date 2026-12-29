@@ -139,11 +139,13 @@
         "data": {
           "precondition_entity": "Encja wstępnego przygotowania (opcjonalnie)",
           "precondition_lead_minutes": "Wyprzedzenie przed końcem wydarzenia (minuty)",
+          "precondition_hvac_mode": "Tryb klimatu",
           "precondition_keyword": "Słowo kluczowe wstępnego przygotowania (opcjonalnie)"
         },
         "data_description": {
           "precondition_entity": "Opcjonalny przełącznik, encja climate lub button używany do ogrzania lub schłodzenia kabiny przed wyjazdem.",
           "precondition_lead_minutes": "Ile minut przed czasem zakończenia wydarzenia kalendarza może rozpocząć się wstępne przygotowanie, zwykle 20.",
+          "precondition_hvac_mode": "Jak ChargePlan uruchamia encję climate. turn_on używa climate.turn_on. Inne wartości ustawiają ten tryb HVAC, jeśli encja go obsługuje.",
           "precondition_keyword": "Opcjonalne dodatkowe słowo kluczowe, które musi pasować do wydarzenia kalendarza, zanim uruchomi się wstępne przygotowanie, na przykład Preheat."
         }
       },
@@ -323,11 +325,13 @@
         "data": {
           "precondition_entity": "Encja wstępnego przygotowania (opcjonalnie)",
           "precondition_lead_minutes": "Wyprzedzenie przed końcem wydarzenia (minuty)",
+          "precondition_hvac_mode": "Tryb klimatu",
           "precondition_keyword": "Słowo kluczowe wstępnego przygotowania (opcjonalnie)"
         },
         "data_description": {
           "precondition_entity": "Opcjonalny przełącznik, encja climate lub button używany do ogrzania lub schłodzenia kabiny przed wyjazdem.",
           "precondition_lead_minutes": "Ile minut przed czasem zakończenia wydarzenia kalendarza może rozpocząć się wstępne przygotowanie, zwykle 20.",
+          "precondition_hvac_mode": "Jak ChargePlan uruchamia encję climate. turn_on używa climate.turn_on. Inne wartości ustawiają ten tryb HVAC, jeśli encja go obsługuje.",
           "precondition_keyword": "Opcjonalne dodatkowe słowo kluczowe, które musi pasować do wydarzenia kalendarza, zanim uruchomi się wstępne przygotowanie, na przykład Preheat."
         }
       },

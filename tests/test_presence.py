@@ -22,6 +22,12 @@ async def test_home_and_connection_detection(hass: HomeAssistant) -> None:
     hass.states.async_set("device_tracker.car_a", "not_home")
     assert is_car_home(hass, "device_tracker.car_a", "zone.home") is False
 
+    hass.states.async_set("zone.werkplaats", "0", {"friendly_name": "Werkplaats"})
+    hass.states.async_set("device_tracker.car_a", "Werkplaats")
+    assert is_car_home(hass, "device_tracker.car_a", "zone.werkplaats") is True
+    hass.states.async_set("device_tracker.car_a", "Garage")
+    assert is_car_home(hass, "device_tracker.car_a", "zone.werkplaats") is False
+
     assert (
         is_car_connected(
             hass, connection_sensor="binary_sensor.plug", connected_states=[], at_home=True

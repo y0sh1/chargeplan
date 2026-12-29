@@ -139,11 +139,13 @@
         "data": {
           "precondition_entity": "Entitet predkondicioniranja (neobavezno)",
           "precondition_lead_minutes": "Vrijeme unaprijed prije kraja događaja (minute)",
+          "precondition_hvac_mode": "Klimatski način",
           "precondition_keyword": "Ključna riječ predkondicioniranja (neobavezno)"
         },
         "data_description": {
           "precondition_entity": "Neobavezni switch, climate ili button koji se koristi za grijanje ili hlađenje kabine prije polaska.",
           "precondition_lead_minutes": "Koliko minuta prije vremena završetka događaja kalendara predkondicioniranje smije početi, obično 20.",
+          "precondition_hvac_mode": "Kako ChargePlan pokreće climate entitet. turn_on koristi climate.turn_on. Druge vrijednosti postavljaju taj HVAC način ako ga entitet podržava.",
           "precondition_keyword": "Neobavezna dodatna ključna riječ koja mora odgovarati događaju kalendara prije pokretanja predkondicioniranja, na primjer Preheat."
         }
       },
@@ -323,11 +325,13 @@
         "data": {
           "precondition_entity": "Entitet predkondicioniranja (neobavezno)",
           "precondition_lead_minutes": "Vrijeme unaprijed prije kraja događaja (minute)",
+          "precondition_hvac_mode": "Klimatski način",
           "precondition_keyword": "Ključna riječ predkondicioniranja (neobavezno)"
         },
         "data_description": {
           "precondition_entity": "Neobavezni switch, climate ili button koji se koristi za grijanje ili hlađenje kabine prije polaska.",
           "precondition_lead_minutes": "Koliko minuta prije vremena završetka događaja kalendara predkondicioniranje smije početi, obično 20.",
+          "precondition_hvac_mode": "Kako ChargePlan pokreće climate entitet. turn_on koristi climate.turn_on. Druge vrijednosti postavljaju taj HVAC način ako ga entitet podržava.",
           "precondition_keyword": "Neobavezna dodatna ključna riječ koja mora odgovarati događaju kalendara prije pokretanja predkondicioniranja, na primjer Preheat."
         }
       },

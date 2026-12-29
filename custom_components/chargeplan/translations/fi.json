@@ -139,11 +139,13 @@
         "data": {
           "precondition_entity": "Esikäsittelyn entiteetti (valinnainen)",
           "precondition_lead_minutes": "Ennakkoaika ennen tapahtuman päättymistä (minuuttia)",
+          "precondition_hvac_mode": "Ilmastointitila",
           "precondition_keyword": "Esikäsittelyn avainsana (valinnainen)"
         },
         "data_description": {
           "precondition_entity": "Valinnainen kytkin, climate- tai button-entiteetti, jolla matkustamo lämmitetään tai jäähdytetään ennen lähtöä.",
           "precondition_lead_minutes": "Kuinka monta minuuttia ennen kalenteritapahtuman päättymisaikaa esikäsittely saa käynnistyä, yleensä 20.",
+          "precondition_hvac_mode": "Miten ChargePlan käynnistää climate-entiteetin. turn_on käyttää climate.turn_on-kutsua. Muut arvot asettavat kyseisen HVAC-tilan, jos entiteetti tukee sitä.",
           "precondition_keyword": "Valinnainen ylimääräinen avainsana, jonka on vastattava kalenteritapahtumaa ennen kuin esikäsittely suoritetaan, esimerkiksi Preheat."
         }
       },
@@ -323,11 +325,13 @@
         "data": {
           "precondition_entity": "Esikäsittelyn entiteetti (valinnainen)",
           "precondition_lead_minutes": "Ennakkoaika ennen tapahtuman päättymistä (minuuttia)",
+          "precondition_hvac_mode": "Ilmastointitila",
           "precondition_keyword": "Esikäsittelyn avainsana (valinnainen)"
         },
         "data_description": {
           "precondition_entity": "Valinnainen kytkin, climate- tai button-entiteetti, jolla matkustamo lämmitetään tai jäähdytetään ennen lähtöä.",
           "precondition_lead_minutes": "Kuinka monta minuuttia ennen kalenteritapahtuman päättymisaikaa esikäsittely saa käynnistyä, yleensä 20.",
+          "precondition_hvac_mode": "Miten ChargePlan käynnistää climate-entiteetin. turn_on käyttää climate.turn_on-kutsua. Muut arvot asettavat kyseisen HVAC-tilan, jos entiteetti tukee sitä.",
           "precondition_keyword": "Valinnainen ylimääräinen avainsana, jonka on vastattava kalenteritapahtumaa ennen kuin esikäsittely suoritetaan, esimerkiksi Preheat."
         }
       },

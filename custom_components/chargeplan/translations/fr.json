@@ -139,11 +139,13 @@
         "data": {
           "precondition_entity": "Entité de préconditionnement (facultatif)",
           "precondition_lead_minutes": "Délai avant la fin de l’événement (minutes)",
+          "precondition_hvac_mode": "Mode climat",
           "precondition_keyword": "Mot-clé de préconditionnement (facultatif)"
         },
         "data_description": {
           "precondition_entity": "Interrupteur, entité climate ou button facultatif utilisé pour chauffer ou refroidir l’habitacle avant le départ.",
           "precondition_lead_minutes": "Nombre de minutes avant l’heure de fin de l’événement du calendrier auxquelles le préconditionnement peut démarrer, en général 20.",
+          "precondition_hvac_mode": "Comment ChargePlan démarre une entité climate. turn_on utilise climate.turn_on. Les autres valeurs définissent ce mode HVAC si l'entité le prend en charge.",
           "precondition_keyword": "Mot-clé supplémentaire facultatif qui doit correspondre à l’événement du calendrier avant le préconditionnement, par exemple Preheat."
         }
       },
@@ -323,11 +325,13 @@
         "data": {
           "precondition_entity": "Entité de préconditionnement (facultatif)",
           "precondition_lead_minutes": "Délai avant la fin de l’événement (minutes)",
+          "precondition_hvac_mode": "Mode climat",
           "precondition_keyword": "Mot-clé de préconditionnement (facultatif)"
         },
         "data_description": {
           "precondition_entity": "Interrupteur, entité climate ou button facultatif utilisé pour chauffer ou refroidir l’habitacle avant le départ.",
           "precondition_lead_minutes": "Nombre de minutes avant l’heure de fin de l’événement du calendrier auxquelles le préconditionnement peut démarrer, en général 20.",
+          "precondition_hvac_mode": "Comment ChargePlan démarre une entité climate. turn_on utilise climate.turn_on. Les autres valeurs définissent ce mode HVAC si l'entité le prend en charge.",
           "precondition_keyword": "Mot-clé supplémentaire facultatif qui doit correspondre à l’événement du calendrier avant le préconditionnement, par exemple Preheat."
         }
       },

@@ -139,11 +139,13 @@
         "data": {
           "precondition_entity": "Entitet for forkondisjonering (valgfritt)",
           "precondition_lead_minutes": "Forsprang før hendelsens slutt (minutter)",
+          "precondition_hvac_mode": "Klimamodus",
           "precondition_keyword": "Nøkkelord for forkondisjonering (valgfritt)"
         },
         "data_description": {
           "precondition_entity": "Valgfri bryter, climate- eller button-entitet som brukes til å varme eller kjøle kupeen før avreise.",
           "precondition_lead_minutes": "Hvor mange minutter før kalenderhendelsens sluttid forkondisjoneringen kan starte, vanligvis 20.",
+          "precondition_hvac_mode": "Hvordan ChargePlan starter en climate-entitet. turn_on bruker climate.turn_on. Andre verdier setter den HVAC-modusen hvis entiteten støtter den.",
           "precondition_keyword": "Valgfritt ekstra nøkkelord som må samsvare med kalenderhendelsen før forkondisjoneringen kjører, for eksempel Preheat."
         }
       },
@@ -323,11 +325,13 @@
         "data": {
           "precondition_entity": "Entitet for forkondisjonering (valgfritt)",
           "precondition_lead_minutes": "Forsprang før hendelsens slutt (minutter)",
+          "precondition_hvac_mode": "Klimamodus",
           "precondition_keyword": "Nøkkelord for forkondisjonering (valgfritt)"
         },
         "data_description": {
           "precondition_entity": "Valgfri bryter, climate- eller button-entitet som brukes til å varme eller kjøle kupeen før avreise.",
           "precondition_lead_minutes": "Hvor mange minutter før kalenderhendelsens sluttid forkondisjoneringen kan starte, vanligvis 20.",
+          "precondition_hvac_mode": "Hvordan ChargePlan starter en climate-entitet. turn_on bruker climate.turn_on. Andre verdier setter den HVAC-modusen hvis entiteten støtter den.",
           "precondition_keyword": "Valgfritt ekstra nøkkelord som må samsvare med kalenderhendelsen før forkondisjoneringen kjører, for eksempel Preheat."
         }
       },

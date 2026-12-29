@@ -139,11 +139,13 @@
         "data": {
           "precondition_entity": "Eelkonditsioneerimise olem (valikuline)",
           "precondition_lead_minutes": "Etteteatamisaeg enne sündmuse lõppu (minutid)",
+          "precondition_hvac_mode": "Kliimarežiim",
           "precondition_keyword": "Eelkonditsioneerimise märksõna (valikuline)"
         },
         "data_description": {
           "precondition_entity": "Valikuline lüliti, olem climate või button, mida kasutatakse salongi soojendamiseks või jahutamiseks enne väljasõitu.",
           "precondition_lead_minutes": "Mitu minutit enne kalendrisündmuse lõpuaega võib eelkonditsioneerimine alata, tavaliselt 20.",
+          "precondition_hvac_mode": "Kuidas ChargePlan käivitab climate-olemi. turn_on kasutab climate.turn_on. Muud väärtused määravad selle HVAC-režiimi, kui olem seda toetab.",
           "precondition_keyword": "Valikuline lisamärksõna, mis peab kalendrisündmusega kattuma enne eelkonditsioneerimise käivitumist, näiteks Preheat."
         }
       },
@@ -323,11 +325,13 @@
         "data": {
           "precondition_entity": "Eelkonditsioneerimise olem (valikuline)",
           "precondition_lead_minutes": "Etteteatamisaeg enne sündmuse lõppu (minutid)",
+          "precondition_hvac_mode": "Kliimarežiim",
           "precondition_keyword": "Eelkonditsioneerimise märksõna (valikuline)"
         },
         "data_description": {
           "precondition_entity": "Valikuline lüliti, olem climate või button, mida kasutatakse salongi soojendamiseks või jahutamiseks enne väljasõitu.",
           "precondition_lead_minutes": "Mitu minutit enne kalendrisündmuse lõpuaega võib eelkonditsioneerimine alata, tavaliselt 20.",
+          "precondition_hvac_mode": "Kuidas ChargePlan käivitab climate-olemi. turn_on kasutab climate.turn_on. Muud väärtused määravad selle HVAC-režiimi, kui olem seda toetab.",
           "precondition_keyword": "Valikuline lisamärksõna, mis peab kalendrisündmusega kattuma enne eelkonditsioneerimise käivitumist, näiteks Preheat."
         }
       },

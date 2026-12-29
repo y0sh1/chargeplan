@@ -139,11 +139,13 @@
         "data": {
           "precondition_entity": "Entità di precondizionamento (facoltativo)",
           "precondition_lead_minutes": "Anticipo prima della fine dell’evento (minuti)",
+          "precondition_hvac_mode": "Modalità clima",
           "precondition_keyword": "Parola chiave di precondizionamento (facoltativo)"
         },
         "data_description": {
           "precondition_entity": "Interruttore, entità climate o button facoltativo usato per riscaldare o raffreddare l’abitacolo prima della partenza.",
           "precondition_lead_minutes": "Quanti minuti prima dell’ora di fine dell’evento del calendario può iniziare il precondizionamento, in genere 20.",
+          "precondition_hvac_mode": "Come ChargePlan avvia un'entità climate. turn_on usa climate.turn_on. Gli altri valori impostano quella modalità HVAC se l'entità la supporta.",
           "precondition_keyword": "Parola chiave aggiuntiva facoltativa che deve corrispondere all’evento del calendario prima che parta il precondizionamento, ad esempio Preheat."
         }
       },
@@ -323,11 +325,13 @@
         "data": {
           "precondition_entity": "Entità di precondizionamento (facoltativo)",
           "precondition_lead_minutes": "Anticipo prima della fine dell’evento (minuti)",
+          "precondition_hvac_mode": "Modalità clima",
           "precondition_keyword": "Parola chiave di precondizionamento (facoltativo)"
         },
         "data_description": {
           "precondition_entity": "Interruttore, entità climate o button facoltativo usato per riscaldare o raffreddare l’abitacolo prima della partenza.",
           "precondition_lead_minutes": "Quanti minuti prima dell’ora di fine dell’evento del calendario può iniziare il precondizionamento, in genere 20.",
+          "precondition_hvac_mode": "Come ChargePlan avvia un'entità climate. turn_on usa climate.turn_on. Gli altri valori impostano quella modalità HVAC se l'entità la supporta.",
           "precondition_keyword": "Parola chiave aggiuntiva facoltativa che deve corrispondere all’evento del calendario prima che parta il precondizionamento, ad esempio Preheat."
         }
       },

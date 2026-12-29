@@ -139,11 +139,13 @@
         "data": {
           "precondition_entity": "Entiteta predkondicioniranja (izbirno)",
           "precondition_lead_minutes": "Predhodni čas pred koncem dogodka (minute)",
+          "precondition_hvac_mode": "Klimatski način",
           "precondition_keyword": "Ključna beseda predkondicioniranja (izbirno)"
         },
         "data_description": {
           "precondition_entity": "Izbirni switch, climate ali button, ki se uporablja za ogrevanje ali hlajenje kabine pred odhodom.",
           "precondition_lead_minutes": "Koliko minut pred časom konca dogodka koledarja se predkondicioniranje lahko začne, običajno 20.",
+          "precondition_hvac_mode": "Kako ChargePlan zažene entiteto climate. turn_on uporabi climate.turn_on. Druge vrednosti nastavijo ta način HVAC, če ga entiteta podpira.",
           "precondition_keyword": "Izbirna dodatna ključna beseda, ki se mora ujemati z dogodkom koledarja, preden se zažene predkondicioniranje, na primer Preheat."
         }
       },
@@ -323,11 +325,13 @@
         "data": {
           "precondition_entity": "Entiteta predkondicioniranja (izbirno)",
           "precondition_lead_minutes": "Predhodni čas pred koncem dogodka (minute)",
+          "precondition_hvac_mode": "Klimatski način",
           "precondition_keyword": "Ključna beseda predkondicioniranja (izbirno)"
         },
         "data_description": {
           "precondition_entity": "Izbirni switch, climate ali button, ki se uporablja za ogrevanje ali hlajenje kabine pred odhodom.",
           "precondition_lead_minutes": "Koliko minut pred časom konca dogodka koledarja se predkondicioniranje lahko začne, običajno 20.",
+          "precondition_hvac_mode": "Kako ChargePlan zažene entiteto climate. turn_on uporabi climate.turn_on. Druge vrednosti nastavijo ta način HVAC, če ga entiteta podpira.",
           "precondition_keyword": "Izbirna dodatna ključna beseda, ki se mora ujemati z dogodkom koledarja, preden se zažene predkondicioniranje, na primer Preheat."
         }
       },

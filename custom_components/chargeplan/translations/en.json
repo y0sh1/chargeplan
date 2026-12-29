@@ -139,11 +139,13 @@
         "data": {
           "precondition_entity": "Preconditioning entity (optional)",
           "precondition_lead_minutes": "Lead time before event end (minutes)",
+          "precondition_hvac_mode": "Climate mode",
           "precondition_keyword": "Preconditioning keyword (optional)"
         },
         "data_description": {
           "precondition_entity": "Optional switch, climate, or button used to heat or cool the cabin before departure.",
           "precondition_lead_minutes": "How many minutes before the calendar event end time preconditioning may start, typically 20.",
+          "precondition_hvac_mode": "How ChargePlan starts a climate entity. turn_on uses climate.turn_on. Other values set that HVAC mode when the entity supports it.",
           "precondition_keyword": "Optional extra keyword that must match the calendar event before preconditioning runs, for example Preheat."
         }
       },
@@ -323,11 +325,13 @@
         "data": {
           "precondition_entity": "Preconditioning entity (optional)",
           "precondition_lead_minutes": "Lead time before event end (minutes)",
+          "precondition_hvac_mode": "Climate mode",
           "precondition_keyword": "Preconditioning keyword (optional)"
         },
         "data_description": {
           "precondition_entity": "Optional switch, climate, or button used to heat or cool the cabin before departure.",
           "precondition_lead_minutes": "How many minutes before the calendar event end time preconditioning may start, typically 20.",
+          "precondition_hvac_mode": "How ChargePlan starts a climate entity. turn_on uses climate.turn_on. Other values set that HVAC mode when the entity supports it.",
           "precondition_keyword": "Optional extra keyword that must match the calendar event before preconditioning runs, for example Preheat."
         }
       },

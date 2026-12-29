@@ -139,11 +139,13 @@
         "data": {
           "precondition_entity": "Voorconditioneringsentiteit (optioneel)",
           "precondition_lead_minutes": "Voorsprong vóór eindtijd (minuten)",
+          "precondition_hvac_mode": "Klimaatmodus",
           "precondition_keyword": "Trefwoord voor voorconditionering (optioneel)"
         },
         "data_description": {
           "precondition_entity": "Optionele switch, climate of button waarmee de cabine voor vertrek wordt verwarmd of gekoeld.",
           "precondition_lead_minutes": "Hoeveel minuten voor de eindtijd van het kalenderevenement voorconditionering mag starten, meestal 20.",
+          "precondition_hvac_mode": "Hoe ChargePlan een climate-entiteit start. turn_on gebruikt climate.turn_on. Andere waarden zetten die HVAC-modus als de entiteit die ondersteunt.",
           "precondition_keyword": "Optioneel extra trefwoord dat bij het kalenderevenement moet passen voordat voorconditionering start, bijvoorbeeld Preheat."
         }
       },
@@ -323,11 +325,13 @@
         "data": {
           "precondition_entity": "Voorconditioneringsentiteit (optioneel)",
           "precondition_lead_minutes": "Voorsprong vóór eindtijd (minuten)",
+          "precondition_hvac_mode": "Klimaatmodus",
           "precondition_keyword": "Trefwoord voor voorconditionering (optioneel)"
         },
         "data_description": {
           "precondition_entity": "Optionele switch, climate of button waarmee de cabine voor vertrek wordt verwarmd of gekoeld.",
           "precondition_lead_minutes": "Hoeveel minuten voor de eindtijd van het kalenderevenement voorconditionering mag starten, meestal 20.",
+          "precondition_hvac_mode": "Hoe ChargePlan een climate-entiteit start. turn_on gebruikt climate.turn_on. Andere waarden zetten die HVAC-modus als de entiteit die ondersteunt.",
           "precondition_keyword": "Optioneel extra trefwoord dat bij het kalenderevenement moet passen voordat voorconditionering start, bijvoorbeeld Preheat."
         }
       },

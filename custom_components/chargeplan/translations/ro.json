@@ -139,11 +139,13 @@
         "data": {
           "precondition_entity": "Entitate de precondiționare (opțional)",
           "precondition_lead_minutes": "Timp de avans înainte de sfârșitul evenimentului (minute)",
+          "precondition_hvac_mode": "Mod climat",
           "precondition_keyword": "Cuvânt-cheie de precondiționare (opțional)"
         },
         "data_description": {
           "precondition_entity": "Comutator, entitate climate sau button opțional folosit pentru a încălzi sau răci habitaclul înainte de plecare.",
           "precondition_lead_minutes": "Câte minute înainte de ora de sfârșit a evenimentului din calendar poate porni precondiționarea, de obicei 20.",
+          "precondition_hvac_mode": "Cum pornește ChargePlan o entitate climate. turn_on folosește climate.turn_on. Alte valori setează acel mod HVAC dacă entitatea îl acceptă.",
           "precondition_keyword": "Cuvânt-cheie extra opțional care trebuie să corespundă evenimentului din calendar înainte să ruleze precondiționarea, de exemplu Preheat."
         }
       },
@@ -323,11 +325,13 @@
         "data": {
           "precondition_entity": "Entitate de precondiționare (opțional)",
           "precondition_lead_minutes": "Timp de avans înainte de sfârșitul evenimentului (minute)",
+          "precondition_hvac_mode": "Mod climat",
           "precondition_keyword": "Cuvânt-cheie de precondiționare (opțional)"
         },
         "data_description": {
           "precondition_entity": "Comutator, entitate climate sau button opțional folosit pentru a încălzi sau răci habitaclul înainte de plecare.",
           "precondition_lead_minutes": "Câte minute înainte de ora de sfârșit a evenimentului din calendar poate porni precondiționarea, de obicei 20.",
+          "precondition_hvac_mode": "Cum pornește ChargePlan o entitate climate. turn_on folosește climate.turn_on. Alte valori setează acel mod HVAC dacă entitatea îl acceptă.",
           "precondition_keyword": "Cuvânt-cheie extra opțional care trebuie să corespundă evenimentului din calendar înainte să ruleze precondiționarea, de exemplu Preheat."
         }
       },

@@ -146,6 +146,12 @@ class ChargerController:
         minimum = float(state.attributes.get("min", 6)) if state else 6
         maximum = float(state.attributes.get("max", 16)) if state else 16
         value = max(minimum, min(maximum, float(current_a)))
+        if state is not None:
+            try:
+                if abs(float(state.state) - value) < 0.01:
+                    return
+            except (TypeError, ValueError):
+                pass
         await self._async_call(
             "number", "set_value", entity_id, extra={"value": value}
         )
@@ -162,16 +168,28 @@ class ChargerController:
         if value is None:
             return
         domain = entity_id.split(".", 1)[0]
+        state = self.hass.states.get(entity_id)
         if domain == "select":
+            if state is not None and state.state == str(value):
+                return
             await self._async_call(
                 "select", "select_option", entity_id, extra={"option": str(value)}
             )
         elif domain == "number":
+            if state is not None:
+                try:
+                    if abs(float(state.state) - float(value)) < 0.01:
+                        return
+                except (TypeError, ValueError):
+                    pass
             await self._async_call(
                 "number", "set_value", entity_id, extra={"value": float(value)}
             )
         elif domain == "switch":
-            service = "turn_on" if phases > 1 else "turn_off"
+            want_on = phases > 1
+            if state is not None and (state.state == STATE_ON) == want_on:
+                return
+            service = "turn_on" if want_on else "turn_off"
             await self._async_call("switch", service, entity_id)
 
     async def _async_call(
