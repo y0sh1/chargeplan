@@ -73,14 +73,14 @@ Configure it in the config flow or later under **Settings → Devices & services
 | --- | --- | --- |
 | Delayed top-off enabled | off | Runtime switch. Turns the hold and late top-off strategy on or off. |
 | Hold level | 80% | SoC ChargePlan reaches first when the calendar target is higher. |
-| Top-off safety buffer | 30 minutes | Extra time added to the estimated charge from the hold level to the target. |
+| Ready before departure | 30 minutes | How many minutes before the event end time the top-off should be finished. Range 0–120. Default 30. |
 | Minimum top-off lead time | 45 minutes | Latest start of the top-off window before the event end time. The window starts earlier when the remaining charge needs more time. |
 | Taper start SoC | 90% | Above this SoC the time estimate uses reduced effective charging power. |
 | Taper power factor | 0.5 | Fraction of full charging power assumed above the taper start SoC. |
 
 **Example:** calendar event `Polestar 100%`, hold level 80%. ChargePlan first charges to 80% in the cheapest slots or on solar surplus, then waits in mode `holding`. Shortly before the event end time it enters mode `top_off` and charges from 80% to 100%, preferring the cheapest known slots in that window. If 100% would otherwise be missed, fail-safe starts earlier and still aims at 100%. A target of 80% or lower is unchanged.
 
-The top-off start is `event end − max(estimated top-off time + safety buffer, minimum lead, preconditioning lead if enabled)`. Estimated time uses usable battery capacity, charging efficiency, and full power `phases × voltage × max current` up to the taper start SoC. Above that SoC it uses full power times the taper factor, default 0.5 from 90%. That is conservative: the window starts a bit early rather than late. The same taper estimate is used for the fail-safe duration check. ChargePlan does not read a car time-to-full sensor.
+The top-off start is `deadline − ready-before margin − estimated taper-aware charge time`, and never later than the minimum lead. If preconditioning is enabled, the start is also no later than the preconditioning lead time. Estimated charge time uses usable battery capacity, charging efficiency, and full power `phases × voltage × max current` up to the taper start SoC. Above that SoC it uses full power times the taper factor, default 0.5 from 90%. The same taper estimate is used for the fail-safe duration check. ChargePlan does not read a car time-to-full sensor.
 
 The charging mode sensor shows `holding` or `top_off`, plus attributes `hold_soc` and `top_off_start`. If preconditioning is also enabled, the top-off window starts no later than the preconditioning lead time so cabin climate can overlap with wall-power charging. Boost ignores the hold level. If auto-raise is on, the car charge limit is raised to the calendar target when top-off, fail-safe, or boost starts.
 
@@ -241,7 +241,7 @@ Preconditioning stays off until **Preconditioning enabled** is turned on. During
 | Field | Required | Notes |
 | --- | --- | --- |
 | Hold level (%) | yes | Default 80. Used only when **Delayed top-off enabled** is on and the calendar target is higher. |
-| Top-off safety buffer (minutes) | yes | Default 30. Added to the estimated time needed to charge from the hold level to the target. |
+| Ready before departure (minutes) | yes | Default 30, range 0–120. Top-off is planned to finish at least this many minutes before the event end time. |
 | Minimum top-off lead time (minutes) | yes | Default 45. The top-off window starts at least this long before the event end, or earlier when the remaining charge needs more time. |
 | Taper start SoC (%) | yes | Default 90. Time estimates use reduced power above this SoC. |
 | Taper power factor | yes | Default 0.5. Effective power above the taper start, as a fraction of full charging power. |
@@ -301,7 +301,7 @@ The charging mode is `preconditioning` when the window is active and no higher-p
 
 See [Delayed top-off](#delayed-top-off) for the defaults and the 100% / 80% example. When the feature is on and the calendar target is above the hold level, ChargePlan first charges only to the hold level with the normal cheap-slot and solar strategy. The hold charge is planned to finish before the top-off window. After the hold level is reached, the mode is `holding` and the charger stays off until the window. Solar surplus and negative-price charging also stop at the hold level.
 
-The top-off window starts early enough to charge from the hold level to the calendar target, using full power below the taper start SoC and reduced power above it, plus the safety buffer, and never later than the minimum lead time. If preconditioning is enabled, the window also starts no later than the preconditioning lead time so cabin climate can overlap with wall-power charging. Inside the window ChargePlan prefers the cheapest known slots and uses mode `top_off`. The charging mode sensor exposes `hold_soc` and `top_off_start`.
+The top-off start is deadline minus the ready-before margin minus the taper-aware charge time, and never later than the minimum lead time. If preconditioning is enabled, the window also starts no later than the preconditioning lead time so cabin climate can overlap with wall-power charging. Inside the window ChargePlan prefers the cheapest known slots and uses mode `top_off`. The charging mode sensor exposes `hold_soc` and `top_off_start`.
 
 Fail-safe still uses the full calendar target and the event end time, so charging starts immediately when the departure target would otherwise be missed. Boost ignores the hold level. The car charge limit is raised to the calendar target only when the top-off phase, fail-safe, or boost starts, if auto-raise is enabled. If the target is at or below the hold level, behaviour is unchanged.
 

@@ -151,17 +151,17 @@
         "title": "Atidėtas papildymas",
         "data": {
           "top_off_hold_soc": "Laikymo lygis (%)",
-          "top_off_buffer_minutes": "Papildymo saugos atsarga (minutės)",
           "top_off_min_lead_minutes": "Minimalus papildymo pradžios laikas (minutės)",
           "top_off_taper_start_soc": "Taper pradžios SoC (%)",
-          "top_off_taper_power_factor": "Taper galios koeficientas"
+          "top_off_taper_power_factor": "Taper galios koeficientas",
+          "top_off_ready_before_minutes": "Paruošta prieš išvykimą (minutės)"
         },
         "data_description": {
           "top_off_hold_soc": "Įkrovos lygis, kurį ChargePlan pasiekia pirmiausia, kai atidėtas papildymas įjungtas ir kalendoriaus tikslas yra aukštesnis, paprastai 80 %.",
-          "top_off_buffer_minutes": "Papildomos minutės prie įvertinto papildymo laiko, kad įkrovimas nuo laikymo lygio iki tikslo baigtųsi prieš išvykimą, paprastai 30.",
           "top_off_min_lead_minutes": "Vėliausia papildymo lango pradžia prieš įvykio pabaigą, paprastai 45. Langas prasideda anksčiau, jei likusiam įkrovimui reikia daugiau laiko.",
           "top_off_taper_start_soc": "Įkrovos lygis, virš kurio manoma, kad įkrovimas sulėtėja akumuliatoriaus viršuje, paprastai 90 %.",
-          "top_off_taper_power_factor": "Visos įkrovimo galios dalis virš taper pradžios vertinant papildymo ir fail-safe laiką, paprastai 0,5."
+          "top_off_taper_power_factor": "Visos įkrovimo galios dalis virš taper pradžios vertinant papildymo ir fail-safe laiką, paprastai 0,5.",
+          "top_off_ready_before_minutes": "Kiek minučių prieš įvykio pabaigą papildymas turi būti baigtas. Pradžia yra terminas minus ši atsarga minus įvertintas įkrovimo laikas su taper, ir niekada vėliau nei minimalus pradžios laikas. Numatyta 30, intervalas 0-120."
         },
         "description": "Pasirenkama akumuliatoriaus priežiūra: pirmiausia įkrauti tik iki laikymo lygio, tada papildyti prieš pat išvykimą."
       }
@@ -335,17 +335,17 @@
         "title": "Atidėtas papildymas",
         "data": {
           "top_off_hold_soc": "Laikymo lygis (%)",
-          "top_off_buffer_minutes": "Papildymo saugos atsarga (minutės)",
           "top_off_min_lead_minutes": "Minimalus papildymo pradžios laikas (minutės)",
           "top_off_taper_start_soc": "Taper pradžios SoC (%)",
-          "top_off_taper_power_factor": "Taper galios koeficientas"
+          "top_off_taper_power_factor": "Taper galios koeficientas",
+          "top_off_ready_before_minutes": "Paruošta prieš išvykimą (minutės)"
         },
         "data_description": {
           "top_off_hold_soc": "Įkrovos lygis, kurį ChargePlan pasiekia pirmiausia, kai atidėtas papildymas įjungtas ir kalendoriaus tikslas yra aukštesnis, paprastai 80 %.",
-          "top_off_buffer_minutes": "Papildomos minutės prie įvertinto papildymo laiko, kad įkrovimas nuo laikymo lygio iki tikslo baigtųsi prieš išvykimą, paprastai 30.",
           "top_off_min_lead_minutes": "Vėliausia papildymo lango pradžia prieš įvykio pabaigą, paprastai 45. Langas prasideda anksčiau, jei likusiam įkrovimui reikia daugiau laiko.",
           "top_off_taper_start_soc": "Įkrovos lygis, virš kurio manoma, kad įkrovimas sulėtėja akumuliatoriaus viršuje, paprastai 90 %.",
-          "top_off_taper_power_factor": "Visos įkrovimo galios dalis virš taper pradžios vertinant papildymo ir fail-safe laiką, paprastai 0,5."
+          "top_off_taper_power_factor": "Visos įkrovimo galios dalis virš taper pradžios vertinant papildymo ir fail-safe laiką, paprastai 0,5.",
+          "top_off_ready_before_minutes": "Kiek minučių prieš įvykio pabaigą papildymas turi būti baigtas. Pradžia yra terminas minus ši atsarga minus įvertintas įkrovimo laikas su taper, ir niekada vėliau nei minimalus pradžios laikas. Numatyta 30, intervalas 0-120."
         }
       }
     },

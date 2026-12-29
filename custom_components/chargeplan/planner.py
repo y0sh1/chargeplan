@@ -49,7 +49,7 @@ def resolve_top_off(
     phases: int,
     voltage: float,
     max_current: float,
-    buffer: timedelta,
+    ready_before: timedelta,
     min_lead: timedelta,
     precondition_lead: timedelta | None = None,
     taper_start_soc: float = 90.0,
@@ -77,7 +77,7 @@ def resolve_top_off(
             taper_power_factor=taper_power_factor,
         )
     )
-    lead = duration + buffer
+    lead = duration + ready_before
     if min_lead > lead:
         lead = min_lead
     if precondition_lead is not None and precondition_lead > lead:

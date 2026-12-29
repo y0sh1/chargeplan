@@ -151,17 +151,17 @@
         "title": "Odložené dobití",
         "data": {
           "top_off_hold_soc": "Udržovací úroveň (%)",
-          "top_off_buffer_minutes": "Bezpečnostní rezerva dobití (minuty)",
           "top_off_min_lead_minutes": "Minimální předstih dobití (minuty)",
           "top_off_taper_start_soc": "SoC začátku taperu (%)",
-          "top_off_taper_power_factor": "Výkonový faktor taperu"
+          "top_off_taper_power_factor": "Výkonový faktor taperu",
+          "top_off_ready_before_minutes": "Hotovo před odjezdem (minuty)"
         },
         "data_description": {
           "top_off_hold_soc": "Stav nabití, kterého ChargePlan dosáhne nejdříve, když je odložené dobití zapnuté a cíl v kalendáři je vyšší, obvykle 80 %.",
-          "top_off_buffer_minutes": "Minuty navíc k odhadované době dobití, aby nabíjení z udržovací úrovně na cíl skončilo před odjezdem, obvykle 30.",
           "top_off_min_lead_minutes": "Nejzazší začátek okna dobití před koncem události, obvykle 45. Okno začne dříve, pokud zbývající nabíjení potřebuje více času.",
           "top_off_taper_start_soc": "Stav nabití, nad kterým se předpokládá pomalejší nabíjení v horní části baterie, obvykle 90 %.",
-          "top_off_taper_power_factor": "Podíl plného nabíjecího výkonu nad začátkem taperu při odhadu času dobití a fail-safe, obvykle 0,5."
+          "top_off_taper_power_factor": "Podíl plného nabíjecího výkonu nad začátkem taperu při odhadu času dobití a fail-safe, obvykle 0,5.",
+          "top_off_ready_before_minutes": "Kolik minut před koncem události má být dobití hotové. Začátek je termín minus tato rezerva minus odhadovaný čas nabíjení s taperem, a nikdy později než minimální předstih. Výchozí 30, rozsah 0-120."
         },
         "description": "Volitelná péče o baterii: nejprve nabíjet jen na udržovací úroveň, potom dobít krátce před odjezdem."
       }
@@ -335,17 +335,17 @@
         "title": "Odložené dobití",
         "data": {
           "top_off_hold_soc": "Udržovací úroveň (%)",
-          "top_off_buffer_minutes": "Bezpečnostní rezerva dobití (minuty)",
           "top_off_min_lead_minutes": "Minimální předstih dobití (minuty)",
           "top_off_taper_start_soc": "SoC začátku taperu (%)",
-          "top_off_taper_power_factor": "Výkonový faktor taperu"
+          "top_off_taper_power_factor": "Výkonový faktor taperu",
+          "top_off_ready_before_minutes": "Hotovo před odjezdem (minuty)"
         },
         "data_description": {
           "top_off_hold_soc": "Stav nabití, kterého ChargePlan dosáhne nejdříve, když je odložené dobití zapnuté a cíl v kalendáři je vyšší, obvykle 80 %.",
-          "top_off_buffer_minutes": "Minuty navíc k odhadované době dobití, aby nabíjení z udržovací úrovně na cíl skončilo před odjezdem, obvykle 30.",
           "top_off_min_lead_minutes": "Nejzazší začátek okna dobití před koncem události, obvykle 45. Okno začne dříve, pokud zbývající nabíjení potřebuje více času.",
           "top_off_taper_start_soc": "Stav nabití, nad kterým se předpokládá pomalejší nabíjení v horní části baterie, obvykle 90 %.",
-          "top_off_taper_power_factor": "Podíl plného nabíjecího výkonu nad začátkem taperu při odhadu času dobití a fail-safe, obvykle 0,5."
+          "top_off_taper_power_factor": "Podíl plného nabíjecího výkonu nad začátkem taperu při odhadu času dobití a fail-safe, obvykle 0,5.",
+          "top_off_ready_before_minutes": "Kolik minut před koncem události má být dobití hotové. Začátek je termín minus tato rezerva minus odhadovaný čas nabíjení s taperem, a nikdy později než minimální předstih. Výchozí 30, rozsah 0-120."
         }
       }
     },

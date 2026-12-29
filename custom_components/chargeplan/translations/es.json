@@ -151,17 +151,17 @@
         "title": "Recarga diferida",
         "data": {
           "top_off_hold_soc": "Nivel de espera (%)",
-          "top_off_buffer_minutes": "Margen de seguridad de recarga (minutos)",
           "top_off_min_lead_minutes": "Antelación mínima de recarga (minutos)",
           "top_off_taper_start_soc": "SoC de inicio del taper (%)",
-          "top_off_taper_power_factor": "Factor de potencia del taper"
+          "top_off_taper_power_factor": "Factor de potencia del taper",
+          "top_off_ready_before_minutes": "Listo antes de la salida (minutos)"
         },
         "data_description": {
           "top_off_hold_soc": "Estado de carga que ChargePlan alcanza primero cuando la recarga diferida está activa y el objetivo del calendario es mayor, normalmente 80 %.",
-          "top_off_buffer_minutes": "Minutos extra sobre el tiempo estimado de recarga para terminar de cargar del nivel de espera al objetivo antes de la salida, normalmente 30.",
           "top_off_min_lead_minutes": "Inicio más tardío de la ventana de recarga antes del fin del evento, normalmente 45. La ventana empieza antes si la carga restante necesita más tiempo.",
           "top_off_taper_start_soc": "Estado de carga por encima del cual se asume que la carga se ralentiza cerca del tope de la batería, normalmente 90 %.",
-          "top_off_taper_power_factor": "Fracción de la potencia de carga completa usada por encima del inicio del taper al estimar la recarga y el fail-safe, normalmente 0,5."
+          "top_off_taper_power_factor": "Fracción de la potencia de carga completa usada por encima del inicio del taper al estimar la recarga y el fail-safe, normalmente 0,5.",
+          "top_off_ready_before_minutes": "Cuántos minutos antes del fin del evento debe terminar la recarga. El inicio es el plazo menos este margen menos el tiempo de carga estimado con taper, y nunca más tarde que la antelación mínima. Predeterminado 30, rango 0-120."
         },
         "description": "Cuidado opcional de la batería: cargar primero solo hasta el nivel de espera y completar poco antes de la salida."
       }
@@ -335,17 +335,17 @@
         "title": "Recarga diferida",
         "data": {
           "top_off_hold_soc": "Nivel de espera (%)",
-          "top_off_buffer_minutes": "Margen de seguridad de recarga (minutos)",
           "top_off_min_lead_minutes": "Antelación mínima de recarga (minutos)",
           "top_off_taper_start_soc": "SoC de inicio del taper (%)",
-          "top_off_taper_power_factor": "Factor de potencia del taper"
+          "top_off_taper_power_factor": "Factor de potencia del taper",
+          "top_off_ready_before_minutes": "Listo antes de la salida (minutos)"
         },
         "data_description": {
           "top_off_hold_soc": "Estado de carga que ChargePlan alcanza primero cuando la recarga diferida está activa y el objetivo del calendario es mayor, normalmente 80 %.",
-          "top_off_buffer_minutes": "Minutos extra sobre el tiempo estimado de recarga para terminar de cargar del nivel de espera al objetivo antes de la salida, normalmente 30.",
           "top_off_min_lead_minutes": "Inicio más tardío de la ventana de recarga antes del fin del evento, normalmente 45. La ventana empieza antes si la carga restante necesita más tiempo.",
           "top_off_taper_start_soc": "Estado de carga por encima del cual se asume que la carga se ralentiza cerca del tope de la batería, normalmente 90 %.",
-          "top_off_taper_power_factor": "Fracción de la potencia de carga completa usada por encima del inicio del taper al estimar la recarga y el fail-safe, normalmente 0,5."
+          "top_off_taper_power_factor": "Fracción de la potencia de carga completa usada por encima del inicio del taper al estimar la recarga y el fail-safe, normalmente 0,5.",
+          "top_off_ready_before_minutes": "Cuántos minutos antes del fin del evento debe terminar la recarga. El inicio es el plazo menos este margen menos el tiempo de carga estimado con taper, y nunca más tarde que la antelación mínima. Predeterminado 30, rango 0-120."
         }
       }
     },

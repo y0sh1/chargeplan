@@ -62,6 +62,7 @@ from .const import (
     CONF_TOP_OFF_BUFFER_MINUTES,
     CONF_TOP_OFF_HOLD_SOC,
     CONF_TOP_OFF_MIN_LEAD_MINUTES,
+    CONF_TOP_OFF_READY_BEFORE_MINUTES,
     CONF_TOP_OFF_TAPER_POWER_FACTOR,
     CONF_TOP_OFF_TAPER_START_SOC,
     CONF_VOLTAGE,
@@ -84,9 +85,9 @@ from .const import (
     DEFAULT_SOLAR_START_THRESHOLD_W,
     DEFAULT_SOLAR_STOP_THRESHOLD_W,
     DEFAULT_STOP_MANUAL_CHARGING,
-    DEFAULT_TOP_OFF_BUFFER_MINUTES,
     DEFAULT_TOP_OFF_HOLD_SOC,
     DEFAULT_TOP_OFF_MIN_LEAD_MINUTES,
+    DEFAULT_TOP_OFF_READY_BEFORE_MINUTES,
     DEFAULT_TOP_OFF_TAPER_POWER_FACTOR,
     DEFAULT_TOP_OFF_TAPER_START_SOC,
     DEFAULT_VOLTAGE,
@@ -402,8 +403,16 @@ class ChargePlanCoordinator(DataUpdateCoordinator[PlannerSnapshot]):
             phases=int(config.get(CONF_PHASES, DEFAULT_PHASES)),
             voltage=float(config.get(CONF_VOLTAGE, DEFAULT_VOLTAGE)),
             max_current=float(self.settings.max_current),
-            buffer=timedelta(
-                minutes=int(config.get(CONF_TOP_OFF_BUFFER_MINUTES, DEFAULT_TOP_OFF_BUFFER_MINUTES))
+            ready_before=timedelta(
+                minutes=int(
+                    config.get(
+                        CONF_TOP_OFF_READY_BEFORE_MINUTES,
+                        config.get(
+                            CONF_TOP_OFF_BUFFER_MINUTES,
+                            DEFAULT_TOP_OFF_READY_BEFORE_MINUTES,
+                        ),
+                    )
+                )
             ),
             min_lead=timedelta(
                 minutes=int(

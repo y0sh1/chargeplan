@@ -151,17 +151,17 @@
         "title": "Carga final diferida",
         "data": {
           "top_off_hold_soc": "Nível de espera (%)",
-          "top_off_buffer_minutes": "Margem de segurança da carga final (minutos)",
           "top_off_min_lead_minutes": "Antecedência mínima da carga final (minutos)",
           "top_off_taper_start_soc": "SoC de início do taper (%)",
-          "top_off_taper_power_factor": "Fator de potência do taper"
+          "top_off_taper_power_factor": "Fator de potência do taper",
+          "top_off_ready_before_minutes": "Pronto antes da partida (minutos)"
         },
         "data_description": {
           "top_off_hold_soc": "Estado de carga que o ChargePlan atinge primeiro quando a carga final diferida está ativa e o objetivo do calendário é superior, normalmente 80%.",
-          "top_off_buffer_minutes": "Minutos extra sobre o tempo estimado da carga final para terminar do nível de espera até ao objetivo antes da partida, normalmente 30.",
           "top_off_min_lead_minutes": "Início mais tardio da janela de carga final antes do fim do evento, normalmente 45. A janela começa mais cedo se a carga restante precisar de mais tempo.",
           "top_off_taper_start_soc": "Estado de carga acima do qual se assume que o carregamento abranda perto do topo da bateria, normalmente 90%.",
-          "top_off_taper_power_factor": "Fração da potência de carga total usada acima do início do taper ao estimar a carga final e o fail-safe, normalmente 0,5."
+          "top_off_taper_power_factor": "Fração da potência de carga total usada acima do início do taper ao estimar a carga final e o fail-safe, normalmente 0,5.",
+          "top_off_ready_before_minutes": "Quantos minutos antes do fim do evento a carga final deve estar concluída. O início é o prazo menos esta margem menos o tempo de carga estimado com taper, e nunca mais tarde do que a antecedência mínima. Predefinição 30, intervalo 0-120."
         },
         "description": "Cuidado opcional da bateria: carregar primeiro só até ao nível de espera e completar pouco antes da partida."
       }
@@ -335,17 +335,17 @@
         "title": "Carga final diferida",
         "data": {
           "top_off_hold_soc": "Nível de espera (%)",
-          "top_off_buffer_minutes": "Margem de segurança da carga final (minutos)",
           "top_off_min_lead_minutes": "Antecedência mínima da carga final (minutos)",
           "top_off_taper_start_soc": "SoC de início do taper (%)",
-          "top_off_taper_power_factor": "Fator de potência do taper"
+          "top_off_taper_power_factor": "Fator de potência do taper",
+          "top_off_ready_before_minutes": "Pronto antes da partida (minutos)"
         },
         "data_description": {
           "top_off_hold_soc": "Estado de carga que o ChargePlan atinge primeiro quando a carga final diferida está ativa e o objetivo do calendário é superior, normalmente 80%.",
-          "top_off_buffer_minutes": "Minutos extra sobre o tempo estimado da carga final para terminar do nível de espera até ao objetivo antes da partida, normalmente 30.",
           "top_off_min_lead_minutes": "Início mais tardio da janela de carga final antes do fim do evento, normalmente 45. A janela começa mais cedo se a carga restante precisar de mais tempo.",
           "top_off_taper_start_soc": "Estado de carga acima do qual se assume que o carregamento abranda perto do topo da bateria, normalmente 90%.",
-          "top_off_taper_power_factor": "Fração da potência de carga total usada acima do início do taper ao estimar a carga final e o fail-safe, normalmente 0,5."
+          "top_off_taper_power_factor": "Fração da potência de carga total usada acima do início do taper ao estimar a carga final e o fail-safe, normalmente 0,5.",
+          "top_off_ready_before_minutes": "Quantos minutos antes do fim do evento a carga final deve estar concluída. O início é o prazo menos esta margem menos o tempo de carga estimado com taper, e nunca mais tarde do que a antecedência mínima. Predefinição 30, intervalo 0-120."
         }
       }
     },

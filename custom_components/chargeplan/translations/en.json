@@ -151,17 +151,17 @@
         "title": "Delayed top-off",
         "data": {
           "top_off_hold_soc": "Hold level (%)",
-          "top_off_buffer_minutes": "Top-off safety buffer (minutes)",
           "top_off_min_lead_minutes": "Minimum top-off lead time (minutes)",
           "top_off_taper_start_soc": "Taper start SoC (%)",
-          "top_off_taper_power_factor": "Taper power factor"
+          "top_off_taper_power_factor": "Taper power factor",
+          "top_off_ready_before_minutes": "Ready before departure (minutes)"
         },
         "data_description": {
           "top_off_hold_soc": "State of charge ChargePlan reaches first when delayed top-off is enabled and the calendar target is higher, typically 80%.",
-          "top_off_buffer_minutes": "Extra minutes added to the estimated top-off time so charging from the hold level to the target can finish before departure, typically 30.",
           "top_off_min_lead_minutes": "Latest start of the top-off window before the calendar event end time, typically 45. The window starts earlier when the remaining charge needs more time.",
           "top_off_taper_start_soc": "State of charge above which charging is assumed to slow down near the top of the battery, typically 90%.",
-          "top_off_taper_power_factor": "Fraction of full charging power used above the taper start SoC when estimating top-off and fail-safe time, typically 0.5."
+          "top_off_taper_power_factor": "Fraction of full charging power used above the taper start SoC when estimating top-off and fail-safe time, typically 0.5.",
+          "top_off_ready_before_minutes": "How many minutes before the calendar event end time the top-off should be finished. Top-off start is deadline minus this margin minus the estimated taper-aware charge time, and never later than the minimum lead. Default 30, range 0-120."
         },
         "description": "Optional battery care: charge only to the hold level first, then top off shortly before departure."
       }
@@ -335,17 +335,17 @@
         "title": "Delayed top-off",
         "data": {
           "top_off_hold_soc": "Hold level (%)",
-          "top_off_buffer_minutes": "Top-off safety buffer (minutes)",
           "top_off_min_lead_minutes": "Minimum top-off lead time (minutes)",
           "top_off_taper_start_soc": "Taper start SoC (%)",
-          "top_off_taper_power_factor": "Taper power factor"
+          "top_off_taper_power_factor": "Taper power factor",
+          "top_off_ready_before_minutes": "Ready before departure (minutes)"
         },
         "data_description": {
           "top_off_hold_soc": "State of charge ChargePlan reaches first when delayed top-off is enabled and the calendar target is higher, typically 80%.",
-          "top_off_buffer_minutes": "Extra minutes added to the estimated top-off time so charging from the hold level to the target can finish before departure, typically 30.",
           "top_off_min_lead_minutes": "Latest start of the top-off window before the calendar event end time, typically 45. The window starts earlier when the remaining charge needs more time.",
           "top_off_taper_start_soc": "State of charge above which charging is assumed to slow down near the top of the battery, typically 90%.",
-          "top_off_taper_power_factor": "Fraction of full charging power used above the taper start SoC when estimating top-off and fail-safe time, typically 0.5."
+          "top_off_taper_power_factor": "Fraction of full charging power used above the taper start SoC when estimating top-off and fail-safe time, typically 0.5.",
+          "top_off_ready_before_minutes": "How many minutes before the calendar event end time the top-off should be finished. Top-off start is deadline minus this margin minus the estimated taper-aware charge time, and never later than the minimum lead. Default 30, range 0-120."
         }
       }
     },

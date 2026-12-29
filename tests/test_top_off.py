@@ -39,7 +39,7 @@ def _resolve(**overrides):
         "phases": 3,
         "voltage": 230,
         "max_current": 16,
-        "buffer": timedelta(minutes=30),
+        "ready_before": timedelta(minutes=30),
         "min_lead": timedelta(minutes=45),
         "precondition_lead": None,
     }
@@ -93,6 +93,31 @@ def test_top_off_phase_plans_to_full_target() -> None:
     )
     assert plan.planned_slots
     assert min(slot.price_eur_per_kwh for slot in plan.planned_slots) <= 0.40
+
+
+def test_top_off_start_is_deadline_minus_ready_before_minus_tapered_time() -> None:
+    deadline = NOW + timedelta(hours=10)
+    ready_before = timedelta(minutes=30)
+    state = _resolve(
+        current_soc=80,
+        deadline=deadline,
+        ready_before=ready_before,
+        min_lead=timedelta(minutes=0),
+        taper_start_soc=90,
+        taper_power_factor=0.5,
+    )
+    duration = timedelta(
+        hours=tapered_duration_hours(
+            current_soc=80,
+            target_soc=100,
+            battery_kwh=60,
+            efficiency=0.9,
+            power_kw=charging_power_kw(3, 230, 16),
+            taper_start_soc=90,
+            taper_power_factor=0.5,
+        )
+    )
+    assert state.start == deadline - ready_before - duration
 
 
 def test_taper_makes_top_off_start_earlier_than_full_power() -> None:

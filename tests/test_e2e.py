@@ -307,7 +307,7 @@ async def test_delayed_top_off_holds_until_window(hass: HomeAssistant) -> None:
     data = {
         **BASE_CONFIG,
         "top_off_hold_soc": 80,
-        "top_off_buffer_minutes": 30,
+        "top_off_ready_before_minutes": 30,
         "top_off_min_lead_minutes": 45,
     }
     entry, coordinator, calls, now = await _entry(hass, data=data, events=[], soc=80)
@@ -326,7 +326,7 @@ async def test_delayed_top_off_charges_in_window(hass: HomeAssistant) -> None:
     data = {
         **BASE_CONFIG,
         "top_off_hold_soc": 80,
-        "top_off_buffer_minutes": 30,
+        "top_off_ready_before_minutes": 30,
         "top_off_min_lead_minutes": 180,
     }
     entry, coordinator, calls, now = await _entry(

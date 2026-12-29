@@ -59,9 +59,9 @@ from .const import (
     CONF_SOLAR_START_THRESHOLD_W,
     CONF_SOLAR_STOP_THRESHOLD_W,
     CONF_STOP_MANUAL_CHARGING,
-    CONF_TOP_OFF_BUFFER_MINUTES,
     CONF_TOP_OFF_HOLD_SOC,
     CONF_TOP_OFF_MIN_LEAD_MINUTES,
+    CONF_TOP_OFF_READY_BEFORE_MINUTES,
     CONF_TOP_OFF_TAPER_POWER_FACTOR,
     CONF_TOP_OFF_TAPER_START_SOC,
     CONF_VOLTAGE,
@@ -86,9 +86,9 @@ from .const import (
     DEFAULT_SOLAR_START_THRESHOLD_W,
     DEFAULT_SOLAR_STOP_THRESHOLD_W,
     DEFAULT_STOP_MANUAL_CHARGING,
-    DEFAULT_TOP_OFF_BUFFER_MINUTES,
     DEFAULT_TOP_OFF_HOLD_SOC,
     DEFAULT_TOP_OFF_MIN_LEAD_MINUTES,
+    DEFAULT_TOP_OFF_READY_BEFORE_MINUTES,
     DEFAULT_TOP_OFF_TAPER_POWER_FACTOR,
     DEFAULT_TOP_OFF_TAPER_START_SOC,
     DEFAULT_VOLTAGE,
@@ -379,11 +379,12 @@ def top_off_schema(defaults: dict[str, Any] | None = None) -> vol.Schema:
                 default=defaults.get(CONF_TOP_OFF_HOLD_SOC, DEFAULT_TOP_OFF_HOLD_SOC),
             ): vol.All(vol.Coerce(float), vol.Range(min=1, max=100)),
             vol.Required(
-                CONF_TOP_OFF_BUFFER_MINUTES,
+                CONF_TOP_OFF_READY_BEFORE_MINUTES,
                 default=defaults.get(
-                    CONF_TOP_OFF_BUFFER_MINUTES, DEFAULT_TOP_OFF_BUFFER_MINUTES
+                    CONF_TOP_OFF_READY_BEFORE_MINUTES,
+                    defaults.get("top_off_buffer_minutes", DEFAULT_TOP_OFF_READY_BEFORE_MINUTES),
                 ),
-            ): vol.Coerce(int),
+            ): vol.All(vol.Coerce(int), vol.Range(min=0, max=120)),
             vol.Required(
                 CONF_TOP_OFF_MIN_LEAD_MINUTES,
                 default=defaults.get(

@@ -151,17 +151,17 @@
         "title": "Zakasnjeno dopolnjevanje",
         "data": {
           "top_off_hold_soc": "Raven zadržanja (%)",
-          "top_off_buffer_minutes": "Varnostna rezerva dopolnjevanja (minute)",
           "top_off_min_lead_minutes": "Najmanjši predčasni začetek dopolnjevanja (minute)",
           "top_off_taper_start_soc": "SoC začetka taperja (%)",
-          "top_off_taper_power_factor": "Faktor moči taperja"
+          "top_off_taper_power_factor": "Faktor moči taperja",
+          "top_off_ready_before_minutes": "Pripravljeno pred odhodom (minute)"
         },
         "data_description": {
           "top_off_hold_soc": "Stanje napolnjenosti, ki ga ChargePlan doseže najprej, ko je zakasnjeno dopolnjevanje vklopljeno in je koledarski cilj višji, običajno 80 %.",
-          "top_off_buffer_minutes": "Dodatne minute k ocenjenemu času dopolnjevanja, da se polnjenje z ravni zadržanja do cilja konča pred odhodom, običajno 30.",
           "top_off_min_lead_minutes": "Najpoznejši začetek okna dopolnjevanja pred koncem dogodka, običajno 45. Okno se začne prej, če preostalo polnjenje potrebuje več časa.",
           "top_off_taper_start_soc": "Stanje napolnjenosti, nad katerim se predpostavlja počasnejše polnjenje pri vrhu baterije, običajno 90 %.",
-          "top_off_taper_power_factor": "Delež polne moči polnjenja nad začetkom taperja pri oceni časa dopolnjevanja in fail-safe, običajno 0,5."
+          "top_off_taper_power_factor": "Delež polne moči polnjenja nad začetkom taperja pri oceni časa dopolnjevanja in fail-safe, običajno 0,5.",
+          "top_off_ready_before_minutes": "Koliko minut pred koncem dogodka mora biti dopolnjevanje končano. Začetek je rok minus ta rezerva minus ocenjeni čas polnjenja s taperjem, in nikoli kasneje kot najmanjši predčasni začetek. Privzeto 30, razpon 0-120."
         },
         "description": "Izbirna skrb za baterijo: najprej polni samo do ravni zadržanja, nato dopolni tik pred odhodom."
       }
@@ -335,17 +335,17 @@
         "title": "Zakasnjeno dopolnjevanje",
         "data": {
           "top_off_hold_soc": "Raven zadržanja (%)",
-          "top_off_buffer_minutes": "Varnostna rezerva dopolnjevanja (minute)",
           "top_off_min_lead_minutes": "Najmanjši predčasni začetek dopolnjevanja (minute)",
           "top_off_taper_start_soc": "SoC začetka taperja (%)",
-          "top_off_taper_power_factor": "Faktor moči taperja"
+          "top_off_taper_power_factor": "Faktor moči taperja",
+          "top_off_ready_before_minutes": "Pripravljeno pred odhodom (minute)"
         },
         "data_description": {
           "top_off_hold_soc": "Stanje napolnjenosti, ki ga ChargePlan doseže najprej, ko je zakasnjeno dopolnjevanje vklopljeno in je koledarski cilj višji, običajno 80 %.",
-          "top_off_buffer_minutes": "Dodatne minute k ocenjenemu času dopolnjevanja, da se polnjenje z ravni zadržanja do cilja konča pred odhodom, običajno 30.",
           "top_off_min_lead_minutes": "Najpoznejši začetek okna dopolnjevanja pred koncem dogodka, običajno 45. Okno se začne prej, če preostalo polnjenje potrebuje več časa.",
           "top_off_taper_start_soc": "Stanje napolnjenosti, nad katerim se predpostavlja počasnejše polnjenje pri vrhu baterije, običajno 90 %.",
-          "top_off_taper_power_factor": "Delež polne moči polnjenja nad začetkom taperja pri oceni časa dopolnjevanja in fail-safe, običajno 0,5."
+          "top_off_taper_power_factor": "Delež polne moči polnjenja nad začetkom taperja pri oceni časa dopolnjevanja in fail-safe, običajno 0,5.",
+          "top_off_ready_before_minutes": "Koliko minut pred koncem dogodka mora biti dopolnjevanje končano. Začetek je rok minus ta rezerva minus ocenjeni čas polnjenja s taperjem, in nikoli kasneje kot najmanjši predčasni začetek. Privzeto 30, razpon 0-120."
         }
       }
     },

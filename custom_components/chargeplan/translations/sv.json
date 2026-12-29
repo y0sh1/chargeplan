@@ -151,17 +151,17 @@
         "title": "Fördröjd påfyllnad",
         "data": {
           "top_off_hold_soc": "Hållnivå (%)",
-          "top_off_buffer_minutes": "Säkerhetsmarginal för påfyllnad (minuter)",
           "top_off_min_lead_minutes": "Minsta framförhållning för påfyllnad (minuter)",
           "top_off_taper_start_soc": "Taper-start SoC (%)",
-          "top_off_taper_power_factor": "Taper-effektfaktor"
+          "top_off_taper_power_factor": "Taper-effektfaktor",
+          "top_off_ready_before_minutes": "Klar före avresa (minuter)"
         },
         "data_description": {
           "top_off_hold_soc": "Laddnivå som ChargePlan når först när fördröjd påfyllnad är på och kalendermålet är högre, vanligtvis 80 %.",
-          "top_off_buffer_minutes": "Extra minuter utöver beräknad påfyllnadstid så att laddning från hållnivå till mål hinner bli klar före avresa, vanligtvis 30.",
           "top_off_min_lead_minutes": "Senaste start för påfyllnadsfönstret före kalenderhändelsens slut, vanligtvis 45. Fönstret startar tidigare om den återstående laddningen behöver mer tid.",
           "top_off_taper_start_soc": "Laddnivå över vilken laddning antas gå långsammare nära toppen av batteriet, vanligtvis 90 %.",
-          "top_off_taper_power_factor": "Andel av full laddeffekt över taper-start vid uppskattning av påfyllnads- och fail-safe-tid, vanligtvis 0,5."
+          "top_off_taper_power_factor": "Andel av full laddeffekt över taper-start vid uppskattning av påfyllnads- och fail-safe-tid, vanligtvis 0,5.",
+          "top_off_ready_before_minutes": "Hur många minuter före kalenderhändelsens slut påfyllnaden ska vara klar. Start är deadline minus denna marginal minus beräknad taper-medveten laddtid, och aldrig senare än minsta framförhållning. Standard 30, intervall 0-120."
         },
         "description": "Valfri batterivård: ladda först bara till hållnivån och fyll sedan på strax före avresa."
       }
@@ -335,17 +335,17 @@
         "title": "Fördröjd påfyllnad",
         "data": {
           "top_off_hold_soc": "Hållnivå (%)",
-          "top_off_buffer_minutes": "Säkerhetsmarginal för påfyllnad (minuter)",
           "top_off_min_lead_minutes": "Minsta framförhållning för påfyllnad (minuter)",
           "top_off_taper_start_soc": "Taper-start SoC (%)",
-          "top_off_taper_power_factor": "Taper-effektfaktor"
+          "top_off_taper_power_factor": "Taper-effektfaktor",
+          "top_off_ready_before_minutes": "Klar före avresa (minuter)"
         },
         "data_description": {
           "top_off_hold_soc": "Laddnivå som ChargePlan når först när fördröjd påfyllnad är på och kalendermålet är högre, vanligtvis 80 %.",
-          "top_off_buffer_minutes": "Extra minuter utöver beräknad påfyllnadstid så att laddning från hållnivå till mål hinner bli klar före avresa, vanligtvis 30.",
           "top_off_min_lead_minutes": "Senaste start för påfyllnadsfönstret före kalenderhändelsens slut, vanligtvis 45. Fönstret startar tidigare om den återstående laddningen behöver mer tid.",
           "top_off_taper_start_soc": "Laddnivå över vilken laddning antas gå långsammare nära toppen av batteriet, vanligtvis 90 %.",
-          "top_off_taper_power_factor": "Andel av full laddeffekt över taper-start vid uppskattning av påfyllnads- och fail-safe-tid, vanligtvis 0,5."
+          "top_off_taper_power_factor": "Andel av full laddeffekt över taper-start vid uppskattning av påfyllnads- och fail-safe-tid, vanligtvis 0,5.",
+          "top_off_ready_before_minutes": "Hur många minuter före kalenderhändelsens slut påfyllnaden ska vara klar. Start är deadline minus denna marginal minus beräknad taper-medveten laddtid, och aldrig senare än minsta framförhållning. Standard 30, intervall 0-120."
         }
       }
     },
