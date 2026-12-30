@@ -4,6 +4,7 @@
 
 ### Changed
 
+- Added a Credits section to the README. Thanks to [@frenck](https://github.com/frenck) for the review and suggestions in [hacs/default#17392](https://github.com/hacs/default/pull/17392).
 - Rewrote the non-English translations so they read naturally for Home Assistant users. Keys and placeholders are unchanged.
 
 ## 0.2.0 - 2026-12-29
