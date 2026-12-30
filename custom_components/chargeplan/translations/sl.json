@@ -2,34 +2,34 @@
   "config": {
     "step": {
       "user": {
-        "title": "Električno vozilo in lokacija",
-        "description": "Nastavi avtomobil, baterijo in način, kako načrtovalnik zazna, da je avtomobil doma in priključen. Če senzor povezave ni nastavljen, načrtovalnik predvideva, da je avtomobil priključen, ko je doma. Izklopi vgrajeni časovnik polnjenja avtomobila.",
+        "title": "Avto in lokacija",
+        "description": "Nastavi avto, baterijo in kako načrtovalnik zazna, da je avto doma in priključen. Če senzor priklopa ni nastavljen, načrtovalnik predvideva, da je avto priključen, ko je doma. Izklopi vgrajeni urnik polnjenja v avtu.",
         "data": {
-          "car_name": "Ime avtomobila",
-          "soc_sensor": "Senzor stanja napolnjenosti",
+          "car_name": "Ime avta",
+          "soc_sensor": "Senzor napolnjenosti",
           "battery_capacity_kwh": "Uporabna zmogljivost baterije (kWh)",
           "location_entity": "Entiteta lokacije",
           "home_zone": "Domača cona",
-          "connection_sensor": "Senzor povezave (izbirno)",
-          "connected_states": "Stanja povezave za statusni senzor",
-          "car_charge_limit_entity": "Entiteta omejitve polnjenja avtomobila (izbirno)",
-          "car_charge_timer_entity": "Entiteta časovnika polnjenja avtomobila (izbirno)"
+          "connection_sensor": "Senzor priklopa (izbirno)",
+          "connected_states": "Stanja, ki pomenijo priklop",
+          "car_charge_limit_entity": "Omejitev polnjenja avta (izbirno)",
+          "car_charge_timer_entity": "Urnik polnjenja avta (izbirno)"
         },
         "data_description": {
-          "car_name": "Prikazno ime naprave in entitet tega avtomobila, na primer Polestar 2.",
-          "soc_sensor": "Senzor, ki sporoča stanje napolnjenosti baterije avtomobila v odstotkih, na primer sensor.polestar_battery.",
-          "battery_capacity_kwh": "Uporabna zmogljivost baterije, ki se uporablja za oceno preostale energije in časa polnjenja, na primer 60 kWh.",
-          "location_entity": "Entiteta device tracker ali person, ki se uporablja za odločitev, ali je avtomobil doma, na primer device_tracker.polestar.",
-          "home_zone": "Cona, ki šteje kot dom; načrtovalnik deluje samo, ko je entiteta lokacije v tej coni, običajno zone.home.",
-          "connection_sensor": "Izbirni binary sensor ali senzor stanja polnilnika, ki kaže, da je avtomobil priključen; pusti prazno, da se predvideva, da je avtomobil priključen, ko je doma.",
-          "connected_states": "Vrednosti stanja, ločene z vejico, ki pomenijo, da je avtomobil priključen, ko je senzor povezave statusni senzor, na primer connected,charging,waiting.",
-          "car_charge_limit_entity": "Izbirna entiteta number ali sensor z lastno omejitvijo polnjenja avtomobila, da načrtovalnik ne polni nad njo, na primer number.polestar_charge_limit.",
-          "car_charge_timer_entity": "Izbirni switch ali binary sensor, ki je vklopljen, dokler je aktiven vgrajeni časovnik polnjenja avtomobila, da lahko načrtovalnik opozori, da so poceni termini morda blokirani."
+          "car_name": "Prikazno ime naprave in entitet tega avta, na primer Polestar 2.",
+          "soc_sensor": "Senzor, ki sporoča napolnjenost baterije avta v odstotkih, na primer sensor.polestar_battery.",
+          "battery_capacity_kwh": "Uporabna zmogljivost baterije za oceno preostale energije in časa polnjenja, na primer 60 kWh.",
+          "location_entity": "Sledilnik naprave ali oseba, s katero načrtovalnik ugotovi, ali je avto doma, na primer device_tracker.polestar.",
+          "home_zone": "Cona, ki šteje kot dom. Načrtovalnik ukrepa samo, če je entiteta lokacije v tej coni, običajno zone.home.",
+          "connection_sensor": "Izbirni binarni senzor ali senzor stanja polnilnika, ki pokaže, da je avto priključen. Pusti prazno, da načrtovalnik predvideva priklop, ko je avto doma.",
+          "connected_states": "Vrednosti stanja, ločene z vejico, ki pomenijo, da je avto priključen, kadar je senzor priklopa senzor stanja, na primer connected,charging,waiting.",
+          "car_charge_limit_entity": "Izbirna entiteta number ali sensor z lastno omejitvijo polnjenja avta, da načrtovalnik ne polni nad njo, na primer number.polestar_charge_limit.",
+          "car_charge_timer_entity": "Izbirno stikalo ali binarni senzor, ki je vklopljen, dokler je aktiven vgrajeni urnik polnjenja avta. Načrtovalnik lahko takrat opozori, da so poceni termini morda blokirani."
         }
       },
       "charger": {
-        "title": "Polnilnik in krmiljenje faz",
-        "description": "Izberi stikalo polnilnika ter izbirno krmiljenje toka, moči in faz.",
+        "title": "Polnilnik in faze",
+        "description": "Izberi stikalo polnilnika in izbirno krmiljenje toka, moči in faz.",
         "data": {
           "charger_switch": "Stikalo polnilnika",
           "charger_power_sensor": "Senzor moči polnilnika (izbirno)",
@@ -37,189 +37,189 @@
           "phases": "Število faz",
           "voltage": "Napetost (V)",
           "charging_efficiency": "Izkoristek polnjenja",
-          "phase_mode_entity": "Entiteta krmiljenja načina faz (izbirno)",
+          "phase_mode_entity": "Krmiljenje načina faz (izbirno)",
           "phase_1_value": "Vrednost za 1 fazo",
           "phase_3_value": "Vrednost za 3 faze",
-          "stop_manual_charging": "Dovoli načrtovalniku, da ustavi polnjenje, ki je bilo zagnano ročno"
+          "stop_manual_charging": "Dovoli načrtovalniku, da ustavi ročno zagnano polnjenje"
         },
         "data_description": {
-          "charger_switch": "Stikalo, ki zažene in ustavi polnjenje na wallboxu, na primer switch.wallbox.",
-          "charger_power_sensor": "Izbirni senzor trenutne moči polnilnika v W ali kW, da sončni presežek še vedno upošteva moč, ki že gre v avtomobil, na primer sensor.wallbox_power.",
+          "charger_switch": "Stikalo, s katerim načrtovalnik zažene in ustavi polnjenje na polnilniku, na primer switch.wallbox.",
+          "charger_power_sensor": "Izbirni senzor trenutne moči polnilnika v W ali kW. Tako sončni presežek upošteva tudi moč, ki že gre v avto, na primer sensor.wallbox_power.",
           "charger_current_entity": "Izbirna entiteta number, ki nastavi tok polnjenja v amperih, običajno med 6 A in 16 A.",
-          "phases": "Število faz, ki jih polnilnik uporablja pri oceni moči in trajanja polnjenja, običajno 3.",
-          "voltage": "Omrežna napetost, ki se skupaj s fazami in tokom uporablja za oceno moči polnjenja, običajno 230 V.",
-          "charging_efficiency": "Delež omrežne energije, ki doseže baterijo pri oceni časa polnjenja, običajno 0,90.",
-          "phase_mode_entity": "Izbirni select, number, switch ali sensor, ki preklaplja polnilnik med 1-faznim in 3-faznim polnjenjem.",
-          "phase_1_value": "Vrednost, zapisana v entiteto načina faz za 1-fazno polnjenje, običajno 1.",
-          "phase_3_value": "Vrednost, zapisana v entiteto načina faz za 3-fazno polnjenje, običajno 3.",
-          "stop_manual_charging": "Privzeto vklopljeno. Številni polnilniki brez RFID ali avtorizacije, kot sta Zaptec Go ali Easee, samodejno začnejo polniti, ko priklopiš avto. Pusti to možnost vklopljeno, da ChargePlan zunaj načrtovanih časov polnjenja začasno ustavi te in ročno začete seje polnjenja. Izklopi jo, da ustavi samo polnjenje, ki ga je začel ChargePlan. Za takojšnje polnjenje lahko vedno uporabiš **Boost / Polni zdaj**."
+          "phases": "Število faz, s katerim načrtovalnik oceni moč in trajanje polnjenja, običajno 3.",
+          "voltage": "Omrežna napetost, ki skupaj s fazami in tokom oceni moč polnjenja, običajno 230 V.",
+          "charging_efficiency": "Delež omrežne energije, ki doseže baterijo, uporabljen pri oceni časa polnjenja, običajno 0,90.",
+          "phase_mode_entity": "Izbirna entiteta select, number, switch ali sensor, ki polnilnik preklaplja med polnjenjem na 1 fazo in 3 faze.",
+          "phase_1_value": "Vrednost, ki se za polnjenje na 1 fazo zapiše v način faz, običajno 1.",
+          "phase_3_value": "Vrednost, ki se za polnjenje na 3 faze zapiše v način faz, običajno 3.",
+          "stop_manual_charging": "Privzeto vklopljeno. Številni polnilniki brez RFID ali odobritve, kot sta Zaptec Go ali Easee, začnejo polniti takoj, ko priklopiš avto. Pusti to vklopljeno, da ChargePlan te seje in seje, ki si jih zagnal ročno, začasno ustavi zunaj načrtovanih ur polnjenja. Izklopi, če naj načrtovalnik ustavi samo polnjenje, ki ga je zagnal ChargePlan. Z **Polni zdaj** lahko vedno polniš takoj."
         }
       },
       "prices": {
         "title": "Dinamične cene",
-        "description": "Izberi senzor cen in adapter. Polja splošnega adapterja se uporabljajo, ko je izbran splošni adapter.",
+        "description": "Izberi senzor cen in način branja cen. Polja splošnega adapterja veljajo samo, če izbereš ta adapter.",
         "data": {
           "price_sensor": "Senzor cen",
           "price_adapter": "Adapter cen",
           "generic_attribute": "Ime splošnega atributa",
-          "generic_start_field": "Splošno polje začetka",
-          "generic_end_field": "Splošno polje konca",
-          "generic_price_field": "Splošno polje cene",
-          "generic_price_multiplier": "Splošni množitelj cene",
-          "negative_price_cap_soc": "Zgornja meja stanja napolnjenosti pri negativni ceni (%)",
-          "failsafe_safety_window_hours": "Varnostno okno fail-safe za manjkajoče cene (ure)",
-          "boost_target_soc": "Ciljno stanje napolnjenosti za Boost (izbirno)"
+          "generic_start_field": "Polje za začetni čas",
+          "generic_end_field": "Polje za končni čas",
+          "generic_price_field": "Polje za ceno",
+          "generic_price_multiplier": "Množitelj splošnih cen",
+          "negative_price_cap_soc": "Najvišja napolnjenost pri negativni ceni (%)",
+          "failsafe_safety_window_hours": "Zasilno polnjenje ob manjkajočih cenah (ure)",
+          "boost_target_soc": "Ciljna napolnjenost pri polnjenju zdaj (izbirno)"
         },
         "data_description": {
-          "price_sensor": "Senzor, ki zagotavlja dinamične cene električne energije, na primer sensor.zonneplan_current_quarter_hourly_electricity_tariff.",
-          "price_adapter": "Parser za obliko senzorja cen: samodejno, Zonneplan, Tibber, Nord Pool ali splošno.",
-          "generic_attribute": "Atribut, ki vsebuje seznam cen, ko je izbran splošni adapter, na primer forecast.",
-          "generic_start_field": "Ime polja za čas začetka intervala v vsakem splošnem elementu cene, na primer start.",
-          "generic_end_field": "Ime polja za čas konca intervala v vsakem splošnem elementu cene, na primer end.",
-          "generic_price_field": "Ime polja za vrednost cene v vsakem splošnem elementu cene, na primer price.",
-          "generic_price_multiplier": "Faktor, ki se uporabi za splošne cene, da se pretvorijo v evre na kWh, običajno 1,0 ali 0,01.",
-          "negative_price_cap_soc": "Najvišje stanje napolnjenosti, ki ga avtomobil sme doseči, ko se polni samo zato, ker je cena nič ali negativna, običajno 100%.",
-          "failsafe_safety_window_hours": "Če cene manjkajo tako blizu roka, načrtovalnik takoj polni, običajno 6 ur.",
-          "boost_target_soc": "Izbirno stanje napolnjenosti, pri katerem se polnjenje Boost ustavi; pusti prazno, da se uporabi cilj iz koledarja, omejitev avtomobila ali 100%."
+          "price_sensor": "Senzor z dinamičnimi cenami elektrike, na primer sensor.zonneplan_current_quarter_hourly_electricity_tariff.",
+          "price_adapter": "Način branja oblike senzorja cen: samodejno, Zonneplan, Tibber, Nord Pool ali splošno.",
+          "generic_attribute": "Atribut s seznamom cen, kadar je izbran splošni adapter, na primer forecast.",
+          "generic_start_field": "Ime polja za začetni čas v vsakem splošnem zapisu cene, na primer start.",
+          "generic_end_field": "Ime polja za končni čas v vsakem splošnem zapisu cene, na primer end.",
+          "generic_price_field": "Ime polja za ceno v vsakem splošnem zapisu cene, na primer price.",
+          "generic_price_multiplier": "Faktor za pretvorbo splošnih cen v evre na kWh, običajno 1,0 ali 0,01.",
+          "negative_price_cap_soc": "Najvišja napolnjenost, ki jo avto sme doseči, kadar polni samo zato, ker je cena nič ali negativna, običajno 100 %.",
+          "failsafe_safety_window_hours": "Če cene manjkajo tako blizu roka, načrtovalnik polni takoj, običajno 6 ur.",
+          "boost_target_soc": "Izbirna napolnjenost, pri kateri se polnjenje zdaj ustavi. Pusti prazno, da se uporabi cilj iz koledarja, omejitev avta ali 100 %."
         }
       },
       "calendar": {
         "title": "Koledar in privzete vrednosti",
-        "description": "Čas konca dogodka je rok cilja polnjenja. Celodnevni dogodki uporabljajo nastavljeni čas roka.",
+        "description": "Čas konca dogodka je rok, do katerega mora biti avto napolnjen. Celodnevni dogodki uporabijo nastavljeni čas.",
         "data": {
           "calendar_entity": "Entiteta koledarja",
           "calendar_keyword": "Filter ključne besede (izbirno)",
           "lookahead_days": "Dnevi vnaprej",
           "all_day_deadline_time": "Čas roka za celodnevne dogodke",
-          "fallback_behavior": "Nadomestno vedenje, ko ni dogodka",
-          "fallback_min_soc": "Najmanjše nadomestno stanje napolnjenosti (%)",
-          "calendar_refresh_minutes": "Interval osveževanja koledarja (minute)"
+          "fallback_behavior": "Kaj storiti, če ni dogodka",
+          "fallback_min_soc": "Najmanjša napolnjenost brez dogodka (%)",
+          "calendar_refresh_minutes": "Osveževanje koledarja (minute)"
         },
         "data_description": {
-          "calendar_entity": "Koledar, ki vsebuje dogodke cilja polnjenja, na primer calendar.ev_charging.",
-          "calendar_keyword": "Izbirno besedilo, ki se mora pojaviti v povzetku dogodka, da ta avtomobil prezre druge dogodke, na primer EV ali Avto A.",
-          "lookahead_days": "Koliko dni vnaprej načrtovalnik išče naslednji ustrezni dogodek koledarja, običajno 7.",
-          "all_day_deadline_time": "Lokalni čas, ki se uporablja kot rok polnjenja za celodnevne dogodke, običajno 08:00:00.",
-          "fallback_behavior": "Kaj naredi načrtovalnik, ko ni prihajajočega dogodka koledarja: idle, minimum_soc ali negative_price_only.",
-          "fallback_min_soc": "Najmanjše stanje napolnjenosti, ki ga avtomobil ohranja, ko ni dogodka koledarja in je nadomestno vedenje minimum_soc, običajno 50%.",
-          "calendar_refresh_minutes": "Kako pogosto načrtovalnik znova naloži dogodke koledarja, običajno 15 minut."
+          "calendar_entity": "Koledar z dogodki za cilj polnjenja, na primer calendar.ev_charging.",
+          "calendar_keyword": "Izbirno besedilo, ki mora biti v naslovu dogodka, da ta avto prezre druge dogodke, na primer EV ali Avto A.",
+          "lookahead_days": "Koliko dni vnaprej načrtovalnik išče naslednji ustrezni dogodek v koledarju, običajno 7.",
+          "all_day_deadline_time": "Lokalni čas, ki velja kot rok polnjenja za celodnevne dogodke, običajno 08:00:00.",
+          "fallback_behavior": "Kaj naredi načrtovalnik, če ni prihajajočega dogodka v koledarju: idle, minimum_soc ali negative_price_only.",
+          "fallback_min_soc": "Najmanjša napolnjenost, ki jo avto ohrani, če ni dogodka v koledarju in je nadomestno vedenje minimum_soc, običajno 50 %.",
+          "calendar_refresh_minutes": "Kako pogosto načrtovalnik znova naloži dogodke iz koledarja, običajno 15 minut."
         }
       },
       "solar": {
         "title": "Sončni presežek",
-        "description": "Sončno polnjenje je izbirno in ostane izklopljeno, dokler ne vklopiš stikala sončnega presežka. Navedi senzor neto moči s predznakom ali ločena senzorja uvoza in izvoza.",
+        "description": "Polnjenje s sončnim presežkom ostane izklopljeno, dokler ne vklopiš stikala za sončni presežek. Navedi senzor neto moči s predznakom ali ločena senzorja uvoza in izvoza.",
         "data": {
           "p1_net_power_sensor": "Senzor neto moči P1 (izbirno)",
-          "p1_import_power_sensor": "Senzor moči uvoza P1 (izbirno)",
-          "p1_export_power_sensor": "Senzor moči izvoza P1 (izbirno)",
+          "p1_import_power_sensor": "Senzor uvozne moči P1 (izbirno)",
+          "p1_export_power_sensor": "Senzor izvozne moči P1 (izbirno)",
           "pv_power_sensor": "Senzor moči PV razsmernika (izbirno)",
           "solar_start_threshold_w": "Prag zagona (W)",
           "solar_stop_threshold_w": "Prag ustavitve (W)",
-          "solar_min_on_seconds": "Najkrajše trajanje vklopa (sekunde)",
-          "solar_min_off_seconds": "Najkrajše trajanje izklopa (sekunde)",
-          "solar_smoothing_samples": "Vzorci glajenja presežka",
-          "phase_switch_cooldown_seconds": "Premor pri preklopu faz (sekunde)"
+          "solar_min_on_seconds": "Najkrajši čas vklopa (sekunde)",
+          "solar_min_off_seconds": "Najkrajši čas izklopa (sekunde)",
+          "solar_smoothing_samples": "Meritve za glajenje presežka",
+          "phase_switch_cooldown_seconds": "Čakanje pri preklopu faz (sekunde)"
         },
         "data_description": {
-          "p1_net_power_sensor": "Izbirni senzor neto moči P1 s predznakom, pozitiven pri uvozu in negativen pri izvozu, na primer sensor.p1_net_power.",
-          "p1_import_power_sensor": "Izbirni senzor moči uvoza P1, ki se uporablja skupaj s senzorjem izvoza, ko senzor neto moči ni nastavljen.",
-          "p1_export_power_sensor": "Izbirni senzor moči izvoza P1, ki se uporablja skupaj s senzorjem uvoza, ko senzor neto moči ni nastavljen.",
-          "pv_power_sensor": "Izbirni senzor moči PV razsmernika, ki omejuje sončni presežek; unavailable ali unknown se obravnava kot 0 W, kar je ponoči pogosto.",
-          "solar_start_threshold_w": "Presežek, ki mora biti na voljo, preden se začne sončno polnjenje, običajno 1400 W.",
-          "solar_stop_threshold_w": "Presežek, pod katerim se sončno polnjenje ustavi, običajno 1200 W, in ta vrednost naj ostane pod pragom zagona.",
-          "solar_min_on_seconds": "Najkrajši čas, ko sončno polnjenje ostane vklopljeno po zagonu, običajno 60 sekund.",
-          "solar_min_off_seconds": "Najkrajši čas, ko sončno polnjenje ostane izklopljeno po ustavitvi, običajno 60 sekund.",
-          "solar_smoothing_samples": "Število nedavnih vzorcev presežka, ki se povprečijo za zmanjšanje utripanja, običajno 3.",
-          "phase_switch_cooldown_seconds": "Najkrajše čakanje med preklopom z 1-faznega na 3-fazno polnjenje ali nazaj, običajno 300 sekund."
+          "p1_net_power_sensor": "Izbirni senzor neto moči P1 s predznakom: pozitiven pri uvozu, negativen pri izvozu, na primer sensor.p1_net_power.",
+          "p1_import_power_sensor": "Izbirni senzor uvozne moči P1, skupaj s senzorjem izvoza, če ni senzorja neto moči.",
+          "p1_export_power_sensor": "Izbirni senzor izvozne moči P1, skupaj s senzorjem uvoza, če ni senzorja neto moči.",
+          "pv_power_sensor": "Izbirni senzor moči PV razsmernika, ki omeji sončni presežek. Ni na voljo ali neznano šteje kot 0 W, kar je ponoči pogosto.",
+          "solar_start_threshold_w": "Presežek, ki mora biti na voljo, preden se začne polnjenje s sončno energijo, običajno 1400 W.",
+          "solar_stop_threshold_w": "Presežek, pod katerim se polnjenje s sončno energijo ustavi, običajno 1200 W. Ta vrednost naj ostane pod pragom zagona.",
+          "solar_min_on_seconds": "Najkrajši čas, ko polnjenje s sončno energijo ostane vklopljeno po zagonu, običajno 60 sekund.",
+          "solar_min_off_seconds": "Najkrajši čas, ko polnjenje s sončno energijo ostane izklopljeno po ustavitvi, običajno 60 sekund.",
+          "solar_smoothing_samples": "Število zadnjih meritev presežka, ki se povprečijo, da se polnjenje ne vklaplja in izklaplja prepogosto, običajno 3.",
+          "phase_switch_cooldown_seconds": "Najkrajše čakanje med preklopom s polnjenja na 1 fazo na 3 faze ali nazaj, običajno 300 sekund."
         }
       },
       "preconditioning": {
-        "title": "Predkondicioniranje",
-        "description": "Izbirno predkondicioniranje kabine pred časom konca dogodka koledarja.",
+        "title": "Priprava kabine",
+        "description": "Izbirno ogrevanje ali hlajenje kabine pred časom konca dogodka v koledarju.",
         "data": {
-          "precondition_entity": "Entiteta predkondicioniranja (izbirno)",
-          "precondition_lead_minutes": "Predhodni čas pred koncem dogodka (minute)",
-          "precondition_hvac_mode": "Klimatski način",
-          "precondition_keyword": "Ključna beseda predkondicioniranja (izbirno)"
+          "precondition_entity": "Entiteta za pripravo kabine (izbirno)",
+          "precondition_lead_minutes": "Čas pred koncem dogodka (minute)",
+          "precondition_hvac_mode": "Način HVAC",
+          "precondition_keyword": "Ključna beseda za pripravo kabine (izbirno)"
         },
         "data_description": {
-          "precondition_entity": "Izbirni switch, climate ali button, ki se uporablja za ogrevanje ali hlajenje kabine pred odhodom.",
-          "precondition_lead_minutes": "Koliko minut pred časom konca dogodka koledarja se predkondicioniranje lahko začne, običajno 20.",
-          "precondition_hvac_mode": "Kako ChargePlan zažene entiteto climate. turn_on uporabi climate.turn_on. Druge vrednosti nastavijo ta način HVAC, če ga entiteta podpira.",
-          "precondition_keyword": "Izbirna dodatna ključna beseda, ki se mora ujemati z dogodkom koledarja, preden se zažene predkondicioniranje, na primer Preheat."
+          "precondition_entity": "Izbirno stikalo, termostat ali gumb za ogrevanje ali hlajenje kabine pred odhodom.",
+          "precondition_lead_minutes": "Koliko minut pred časom konca dogodka v koledarju se sme začeti priprava kabine, običajno 20.",
+          "precondition_hvac_mode": "Kako ChargePlan zažene termostat. turn_on uporabi climate.turn_on. Druge vrednosti nastavijo ta način HVAC, če ga termostat podpira.",
+          "precondition_keyword": "Izbirna dodatna ključna beseda, ki se mora ujemati z dogodkom v koledarju, preden se začne priprava kabine, na primer Preheat."
         }
       },
       "top_off": {
         "title": "Zakasnjeno dopolnjevanje",
         "data": {
           "top_off_hold_soc": "Raven zadržanja (%)",
-          "top_off_min_lead_minutes": "Najmanjši predčasni začetek dopolnjevanja (minute)",
-          "top_off_taper_start_soc": "SoC začetka taperja (%)",
-          "top_off_taper_power_factor": "Faktor moči taperja",
+          "top_off_min_lead_minutes": "Najkrajši čas za dopolnjevanje (minute)",
+          "top_off_taper_start_soc": "Začetek počasnejšega polnjenja (%)",
+          "top_off_taper_power_factor": "Faktor moči pri počasnejšem polnjenju",
           "top_off_ready_before_minutes": "Pripravljeno pred odhodom (minute)"
         },
         "data_description": {
-          "top_off_hold_soc": "Stanje napolnjenosti, ki ga ChargePlan doseže najprej, ko je zakasnjeno dopolnjevanje vklopljeno in je koledarski cilj višji, običajno 80 %.",
-          "top_off_min_lead_minutes": "Najpoznejši začetek okna dopolnjevanja pred koncem dogodka, običajno 45. Okno se začne prej, če preostalo polnjenje potrebuje več časa.",
-          "top_off_taper_start_soc": "Stanje napolnjenosti, nad katerim se predpostavlja počasnejše polnjenje pri vrhu baterije, običajno 90 %.",
-          "top_off_taper_power_factor": "Delež polne moči polnjenja nad začetkom taperja pri oceni časa dopolnjevanja in fail-safe, običajno 0,5.",
-          "top_off_ready_before_minutes": "Koliko minut pred koncem dogodka mora biti dopolnjevanje končano. Začetek je rok minus ta rezerva minus ocenjeni čas polnjenja s taperjem, in nikoli kasneje kot najmanjši predčasni začetek. Privzeto 30, razpon 0-120."
+          "top_off_hold_soc": "Napolnjenost, ki jo ChargePlan doseže najprej, če je zakasnjeno dopolnjevanje vklopljeno in je cilj iz koledarja višji, običajno 80 %.",
+          "top_off_min_lead_minutes": "Najpoznejši začetek okna dopolnjevanja pred koncem dogodka v koledarju, običajno 45. Okno se začne prej, če preostalo polnjenje potrebuje več časa.",
+          "top_off_taper_start_soc": "Napolnjenost, nad katero se pri skoraj polni bateriji predvideva počasnejše polnjenje, običajno 90 %.",
+          "top_off_taper_power_factor": "Delež polne moči polnjenja nad začetkom počasnejšega polnjenja, uporabljen pri oceni časa dopolnjevanja in zasilnega polnjenja, običajno 0,5.",
+          "top_off_ready_before_minutes": "Koliko minut pred koncem dogodka v koledarju mora biti dopolnjevanje končano. Začetek je rok minus ta rezerva minus ocenjeni čas polnjenja s počasnejšim polnjenjem in nikoli pozneje kot najkrajši čas za dopolnjevanje. Privzeto 30, razpon 0-120."
         },
-        "description": "Izbirna skrb za baterijo: najprej polni samo do ravni zadržanja, nato dopolni tik pred odhodom."
+        "description": "Izbirna skrb za baterijo: najprej napolni samo do ravni zadržanja, preostanek pa dopolni tik pred odhodom."
       }
     },
     "error": {
       "entity_not_found": "Izbrana entiteta ne obstaja.",
       "invalid_domain": "Izbrana entiteta ima napačno domeno.",
       "entity_required": "Ta entiteta je obvezna.",
-      "already_configured": "Ta kombinacija avtomobila in polnilnika je že nastavljena."
+      "already_configured": "Ta kombinacija avta in polnilnika je že nastavljena."
     },
     "abort": {
-      "already_configured": "Ta kombinacija avtomobila in polnilnika je že nastavljena."
+      "already_configured": "Ta kombinacija avta in polnilnika je že nastavljena."
     }
   },
   "options": {
     "step": {
       "init": {
-        "title": "Možnosti za ChargePlan",
+        "title": "Možnosti ChargePlan",
         "description": "Izberi skupino nastavitev, ki jo želiš spremeniti.",
         "menu_options": {
-          "user": "Električno vozilo in lokacija",
-          "charger": "Polnilnik in krmiljenje faz",
+          "user": "Avto in lokacija",
+          "charger": "Polnilnik in faze",
           "prices": "Dinamične cene",
           "calendar": "Koledar in privzete vrednosti",
           "solar": "Sončni presežek",
-          "preconditioning": "Predkondicioniranje",
+          "preconditioning": "Priprava kabine",
           "top_off": "Zakasnjeno dopolnjevanje"
         }
       },
       "user": {
-        "title": "Električno vozilo in lokacija",
+        "title": "Avto in lokacija",
         "data": {
-          "car_name": "Ime avtomobila",
-          "soc_sensor": "Senzor stanja napolnjenosti",
+          "car_name": "Ime avta",
+          "soc_sensor": "Senzor napolnjenosti",
           "battery_capacity_kwh": "Uporabna zmogljivost baterije (kWh)",
           "location_entity": "Entiteta lokacije",
           "home_zone": "Domača cona",
-          "connection_sensor": "Senzor povezave (izbirno)",
-          "connected_states": "Stanja povezave za statusni senzor",
-          "car_charge_limit_entity": "Entiteta omejitve polnjenja avtomobila (izbirno)",
-          "car_charge_timer_entity": "Entiteta časovnika polnjenja avtomobila (izbirno)"
+          "connection_sensor": "Senzor priklopa (izbirno)",
+          "connected_states": "Stanja, ki pomenijo priklop",
+          "car_charge_limit_entity": "Omejitev polnjenja avta (izbirno)",
+          "car_charge_timer_entity": "Urnik polnjenja avta (izbirno)"
         },
         "data_description": {
-          "car_name": "Prikazno ime naprave in entitet tega avtomobila, na primer Polestar 2.",
-          "soc_sensor": "Senzor, ki sporoča stanje napolnjenosti baterije avtomobila v odstotkih, na primer sensor.polestar_battery.",
-          "battery_capacity_kwh": "Uporabna zmogljivost baterije, ki se uporablja za oceno preostale energije in časa polnjenja, na primer 60 kWh.",
-          "location_entity": "Entiteta device tracker ali person, ki se uporablja za odločitev, ali je avtomobil doma, na primer device_tracker.polestar.",
-          "home_zone": "Cona, ki šteje kot dom; načrtovalnik deluje samo, ko je entiteta lokacije v tej coni, običajno zone.home.",
-          "connection_sensor": "Izbirni binary sensor ali senzor stanja polnilnika, ki kaže, da je avtomobil priključen; pusti prazno, da se predvideva, da je avtomobil priključen, ko je doma.",
-          "connected_states": "Vrednosti stanja, ločene z vejico, ki pomenijo, da je avtomobil priključen, ko je senzor povezave statusni senzor, na primer connected,charging,waiting.",
-          "car_charge_limit_entity": "Izbirna entiteta number ali sensor z lastno omejitvijo polnjenja avtomobila, da načrtovalnik ne polni nad njo, na primer number.polestar_charge_limit.",
-          "car_charge_timer_entity": "Izbirni switch ali binary sensor, ki je vklopljen, dokler je aktiven vgrajeni časovnik polnjenja avtomobila, da lahko načrtovalnik opozori, da so poceni termini morda blokirani."
+          "car_name": "Prikazno ime naprave in entitet tega avta, na primer Polestar 2.",
+          "soc_sensor": "Senzor, ki sporoča napolnjenost baterije avta v odstotkih, na primer sensor.polestar_battery.",
+          "battery_capacity_kwh": "Uporabna zmogljivost baterije za oceno preostale energije in časa polnjenja, na primer 60 kWh.",
+          "location_entity": "Sledilnik naprave ali oseba, s katero načrtovalnik ugotovi, ali je avto doma, na primer device_tracker.polestar.",
+          "home_zone": "Cona, ki šteje kot dom. Načrtovalnik ukrepa samo, če je entiteta lokacije v tej coni, običajno zone.home.",
+          "connection_sensor": "Izbirni binarni senzor ali senzor stanja polnilnika, ki pokaže, da je avto priključen. Pusti prazno, da načrtovalnik predvideva priklop, ko je avto doma.",
+          "connected_states": "Vrednosti stanja, ločene z vejico, ki pomenijo, da je avto priključen, kadar je senzor priklopa senzor stanja, na primer connected,charging,waiting.",
+          "car_charge_limit_entity": "Izbirna entiteta number ali sensor z lastno omejitvijo polnjenja avta, da načrtovalnik ne polni nad njo, na primer number.polestar_charge_limit.",
+          "car_charge_timer_entity": "Izbirno stikalo ali binarni senzor, ki je vklopljen, dokler je aktiven vgrajeni urnik polnjenja avta. Načrtovalnik lahko takrat opozori, da so poceni termini morda blokirani."
         }
       },
       "charger": {
-        "title": "Polnilnik in krmiljenje faz",
+        "title": "Polnilnik in faze",
         "data": {
           "charger_switch": "Stikalo polnilnika",
           "charger_power_sensor": "Senzor moči polnilnika (izbirno)",
@@ -227,22 +227,22 @@
           "phases": "Število faz",
           "voltage": "Napetost (V)",
           "charging_efficiency": "Izkoristek polnjenja",
-          "phase_mode_entity": "Entiteta krmiljenja načina faz (izbirno)",
+          "phase_mode_entity": "Krmiljenje načina faz (izbirno)",
           "phase_1_value": "Vrednost za 1 fazo",
           "phase_3_value": "Vrednost za 3 faze",
-          "stop_manual_charging": "Dovoli načrtovalniku, da ustavi polnjenje, ki je bilo zagnano ročno"
+          "stop_manual_charging": "Dovoli načrtovalniku, da ustavi ročno zagnano polnjenje"
         },
         "data_description": {
-          "charger_switch": "Stikalo, ki zažene in ustavi polnjenje na wallboxu, na primer switch.wallbox.",
-          "charger_power_sensor": "Izbirni senzor trenutne moči polnilnika v W ali kW, da sončni presežek še vedno upošteva moč, ki že gre v avtomobil, na primer sensor.wallbox_power.",
+          "charger_switch": "Stikalo, s katerim načrtovalnik zažene in ustavi polnjenje na polnilniku, na primer switch.wallbox.",
+          "charger_power_sensor": "Izbirni senzor trenutne moči polnilnika v W ali kW. Tako sončni presežek upošteva tudi moč, ki že gre v avto, na primer sensor.wallbox_power.",
           "charger_current_entity": "Izbirna entiteta number, ki nastavi tok polnjenja v amperih, običajno med 6 A in 16 A.",
-          "phases": "Število faz, ki jih polnilnik uporablja pri oceni moči in trajanja polnjenja, običajno 3.",
-          "voltage": "Omrežna napetost, ki se skupaj s fazami in tokom uporablja za oceno moči polnjenja, običajno 230 V.",
-          "charging_efficiency": "Delež omrežne energije, ki doseže baterijo pri oceni časa polnjenja, običajno 0,90.",
-          "phase_mode_entity": "Izbirni select, number, switch ali sensor, ki preklaplja polnilnik med 1-faznim in 3-faznim polnjenjem.",
-          "phase_1_value": "Vrednost, zapisana v entiteto načina faz za 1-fazno polnjenje, običajno 1.",
-          "phase_3_value": "Vrednost, zapisana v entiteto načina faz za 3-fazno polnjenje, običajno 3.",
-          "stop_manual_charging": "Privzeto vklopljeno. Številni polnilniki brez RFID ali avtorizacije, kot sta Zaptec Go ali Easee, samodejno začnejo polniti, ko priklopiš avto. Pusti to možnost vklopljeno, da ChargePlan zunaj načrtovanih časov polnjenja začasno ustavi te in ročno začete seje polnjenja. Izklopi jo, da ustavi samo polnjenje, ki ga je začel ChargePlan. Za takojšnje polnjenje lahko vedno uporabiš **Boost / Polni zdaj**."
+          "phases": "Število faz, s katerim načrtovalnik oceni moč in trajanje polnjenja, običajno 3.",
+          "voltage": "Omrežna napetost, ki skupaj s fazami in tokom oceni moč polnjenja, običajno 230 V.",
+          "charging_efficiency": "Delež omrežne energije, ki doseže baterijo, uporabljen pri oceni časa polnjenja, običajno 0,90.",
+          "phase_mode_entity": "Izbirna entiteta select, number, switch ali sensor, ki polnilnik preklaplja med polnjenjem na 1 fazo in 3 faze.",
+          "phase_1_value": "Vrednost, ki se za polnjenje na 1 fazo zapiše v način faz, običajno 1.",
+          "phase_3_value": "Vrednost, ki se za polnjenje na 3 faze zapiše v način faz, običajno 3.",
+          "stop_manual_charging": "Privzeto vklopljeno. Številni polnilniki brez RFID ali odobritve, kot sta Zaptec Go ali Easee, začnejo polniti takoj, ko priklopiš avto. Pusti to vklopljeno, da ChargePlan te seje in seje, ki si jih zagnal ročno, začasno ustavi zunaj načrtovanih ur polnjenja. Izklopi, če naj načrtovalnik ustavi samo polnjenje, ki ga je zagnal ChargePlan. Z **Polni zdaj** lahko vedno polniš takoj."
         }
       },
       "prices": {
@@ -251,25 +251,25 @@
           "price_sensor": "Senzor cen",
           "price_adapter": "Adapter cen",
           "generic_attribute": "Ime splošnega atributa",
-          "generic_start_field": "Splošno polje začetka",
-          "generic_end_field": "Splošno polje konca",
-          "generic_price_field": "Splošno polje cene",
-          "generic_price_multiplier": "Splošni množitelj cene",
-          "negative_price_cap_soc": "Zgornja meja stanja napolnjenosti pri negativni ceni (%)",
-          "failsafe_safety_window_hours": "Varnostno okno fail-safe za manjkajoče cene (ure)",
-          "boost_target_soc": "Ciljno stanje napolnjenosti za Boost (izbirno)"
+          "generic_start_field": "Polje za začetni čas",
+          "generic_end_field": "Polje za končni čas",
+          "generic_price_field": "Polje za ceno",
+          "generic_price_multiplier": "Množitelj splošnih cen",
+          "negative_price_cap_soc": "Najvišja napolnjenost pri negativni ceni (%)",
+          "failsafe_safety_window_hours": "Zasilno polnjenje ob manjkajočih cenah (ure)",
+          "boost_target_soc": "Ciljna napolnjenost pri polnjenju zdaj (izbirno)"
         },
         "data_description": {
-          "price_sensor": "Senzor, ki zagotavlja dinamične cene električne energije, na primer sensor.zonneplan_current_quarter_hourly_electricity_tariff.",
-          "price_adapter": "Parser za obliko senzorja cen: samodejno, Zonneplan, Tibber, Nord Pool ali splošno.",
-          "generic_attribute": "Atribut, ki vsebuje seznam cen, ko je izbran splošni adapter, na primer forecast.",
-          "generic_start_field": "Ime polja za čas začetka intervala v vsakem splošnem elementu cene, na primer start.",
-          "generic_end_field": "Ime polja za čas konca intervala v vsakem splošnem elementu cene, na primer end.",
-          "generic_price_field": "Ime polja za vrednost cene v vsakem splošnem elementu cene, na primer price.",
-          "generic_price_multiplier": "Faktor, ki se uporabi za splošne cene, da se pretvorijo v evre na kWh, običajno 1,0 ali 0,01.",
-          "negative_price_cap_soc": "Najvišje stanje napolnjenosti, ki ga avtomobil sme doseči, ko se polni samo zato, ker je cena nič ali negativna, običajno 100%.",
-          "failsafe_safety_window_hours": "Če cene manjkajo tako blizu roka, načrtovalnik takoj polni, običajno 6 ur.",
-          "boost_target_soc": "Izbirno stanje napolnjenosti, pri katerem se polnjenje Boost ustavi; pusti prazno, da se uporabi cilj iz koledarja, omejitev avtomobila ali 100%."
+          "price_sensor": "Senzor z dinamičnimi cenami elektrike, na primer sensor.zonneplan_current_quarter_hourly_electricity_tariff.",
+          "price_adapter": "Način branja oblike senzorja cen: samodejno, Zonneplan, Tibber, Nord Pool ali splošno.",
+          "generic_attribute": "Atribut s seznamom cen, kadar je izbran splošni adapter, na primer forecast.",
+          "generic_start_field": "Ime polja za začetni čas v vsakem splošnem zapisu cene, na primer start.",
+          "generic_end_field": "Ime polja za končni čas v vsakem splošnem zapisu cene, na primer end.",
+          "generic_price_field": "Ime polja za ceno v vsakem splošnem zapisu cene, na primer price.",
+          "generic_price_multiplier": "Faktor za pretvorbo splošnih cen v evre na kWh, običajno 1,0 ali 0,01.",
+          "negative_price_cap_soc": "Najvišja napolnjenost, ki jo avto sme doseči, kadar polni samo zato, ker je cena nič ali negativna, običajno 100 %.",
+          "failsafe_safety_window_hours": "Če cene manjkajo tako blizu roka, načrtovalnik polni takoj, običajno 6 ur.",
+          "boost_target_soc": "Izbirna napolnjenost, pri kateri se polnjenje zdaj ustavi. Pusti prazno, da se uporabi cilj iz koledarja, omejitev avta ali 100 %."
         }
       },
       "calendar": {
@@ -279,77 +279,77 @@
           "calendar_keyword": "Filter ključne besede (izbirno)",
           "lookahead_days": "Dnevi vnaprej",
           "all_day_deadline_time": "Čas roka za celodnevne dogodke",
-          "fallback_behavior": "Nadomestno vedenje, ko ni dogodka",
-          "fallback_min_soc": "Najmanjše nadomestno stanje napolnjenosti (%)",
-          "calendar_refresh_minutes": "Interval osveževanja koledarja (minute)"
+          "fallback_behavior": "Kaj storiti, če ni dogodka",
+          "fallback_min_soc": "Najmanjša napolnjenost brez dogodka (%)",
+          "calendar_refresh_minutes": "Osveževanje koledarja (minute)"
         },
         "data_description": {
-          "calendar_entity": "Koledar, ki vsebuje dogodke cilja polnjenja, na primer calendar.ev_charging.",
-          "calendar_keyword": "Izbirno besedilo, ki se mora pojaviti v povzetku dogodka, da ta avtomobil prezre druge dogodke, na primer EV ali Avto A.",
-          "lookahead_days": "Koliko dni vnaprej načrtovalnik išče naslednji ustrezni dogodek koledarja, običajno 7.",
-          "all_day_deadline_time": "Lokalni čas, ki se uporablja kot rok polnjenja za celodnevne dogodke, običajno 08:00:00.",
-          "fallback_behavior": "Kaj naredi načrtovalnik, ko ni prihajajočega dogodka koledarja: idle, minimum_soc ali negative_price_only.",
-          "fallback_min_soc": "Najmanjše stanje napolnjenosti, ki ga avtomobil ohranja, ko ni dogodka koledarja in je nadomestno vedenje minimum_soc, običajno 50%.",
-          "calendar_refresh_minutes": "Kako pogosto načrtovalnik znova naloži dogodke koledarja, običajno 15 minut."
+          "calendar_entity": "Koledar z dogodki za cilj polnjenja, na primer calendar.ev_charging.",
+          "calendar_keyword": "Izbirno besedilo, ki mora biti v naslovu dogodka, da ta avto prezre druge dogodke, na primer EV ali Avto A.",
+          "lookahead_days": "Koliko dni vnaprej načrtovalnik išče naslednji ustrezni dogodek v koledarju, običajno 7.",
+          "all_day_deadline_time": "Lokalni čas, ki velja kot rok polnjenja za celodnevne dogodke, običajno 08:00:00.",
+          "fallback_behavior": "Kaj naredi načrtovalnik, če ni prihajajočega dogodka v koledarju: idle, minimum_soc ali negative_price_only.",
+          "fallback_min_soc": "Najmanjša napolnjenost, ki jo avto ohrani, če ni dogodka v koledarju in je nadomestno vedenje minimum_soc, običajno 50 %.",
+          "calendar_refresh_minutes": "Kako pogosto načrtovalnik znova naloži dogodke iz koledarja, običajno 15 minut."
         }
       },
       "solar": {
         "title": "Sončni presežek",
         "data": {
           "p1_net_power_sensor": "Senzor neto moči P1 (izbirno)",
-          "p1_import_power_sensor": "Senzor moči uvoza P1 (izbirno)",
-          "p1_export_power_sensor": "Senzor moči izvoza P1 (izbirno)",
+          "p1_import_power_sensor": "Senzor uvozne moči P1 (izbirno)",
+          "p1_export_power_sensor": "Senzor izvozne moči P1 (izbirno)",
           "pv_power_sensor": "Senzor moči PV razsmernika (izbirno)",
           "solar_start_threshold_w": "Prag zagona (W)",
           "solar_stop_threshold_w": "Prag ustavitve (W)",
-          "solar_min_on_seconds": "Najkrajše trajanje vklopa (sekunde)",
-          "solar_min_off_seconds": "Najkrajše trajanje izklopa (sekunde)",
-          "solar_smoothing_samples": "Vzorci glajenja presežka",
-          "phase_switch_cooldown_seconds": "Premor pri preklopu faz (sekunde)"
+          "solar_min_on_seconds": "Najkrajši čas vklopa (sekunde)",
+          "solar_min_off_seconds": "Najkrajši čas izklopa (sekunde)",
+          "solar_smoothing_samples": "Meritve za glajenje presežka",
+          "phase_switch_cooldown_seconds": "Čakanje pri preklopu faz (sekunde)"
         },
         "data_description": {
-          "p1_net_power_sensor": "Izbirni senzor neto moči P1 s predznakom, pozitiven pri uvozu in negativen pri izvozu, na primer sensor.p1_net_power.",
-          "p1_import_power_sensor": "Izbirni senzor moči uvoza P1, ki se uporablja skupaj s senzorjem izvoza, ko senzor neto moči ni nastavljen.",
-          "p1_export_power_sensor": "Izbirni senzor moči izvoza P1, ki se uporablja skupaj s senzorjem uvoza, ko senzor neto moči ni nastavljen.",
-          "pv_power_sensor": "Izbirni senzor moči PV razsmernika, ki omejuje sončni presežek; unavailable ali unknown se obravnava kot 0 W, kar je ponoči pogosto.",
-          "solar_start_threshold_w": "Presežek, ki mora biti na voljo, preden se začne sončno polnjenje, običajno 1400 W.",
-          "solar_stop_threshold_w": "Presežek, pod katerim se sončno polnjenje ustavi, običajno 1200 W, in ta vrednost naj ostane pod pragom zagona.",
-          "solar_min_on_seconds": "Najkrajši čas, ko sončno polnjenje ostane vklopljeno po zagonu, običajno 60 sekund.",
-          "solar_min_off_seconds": "Najkrajši čas, ko sončno polnjenje ostane izklopljeno po ustavitvi, običajno 60 sekund.",
-          "solar_smoothing_samples": "Število nedavnih vzorcev presežka, ki se povprečijo za zmanjšanje utripanja, običajno 3.",
-          "phase_switch_cooldown_seconds": "Najkrajše čakanje med preklopom z 1-faznega na 3-fazno polnjenje ali nazaj, običajno 300 sekund."
+          "p1_net_power_sensor": "Izbirni senzor neto moči P1 s predznakom: pozitiven pri uvozu, negativen pri izvozu, na primer sensor.p1_net_power.",
+          "p1_import_power_sensor": "Izbirni senzor uvozne moči P1, skupaj s senzorjem izvoza, če ni senzorja neto moči.",
+          "p1_export_power_sensor": "Izbirni senzor izvozne moči P1, skupaj s senzorjem uvoza, če ni senzorja neto moči.",
+          "pv_power_sensor": "Izbirni senzor moči PV razsmernika, ki omeji sončni presežek. Ni na voljo ali neznano šteje kot 0 W, kar je ponoči pogosto.",
+          "solar_start_threshold_w": "Presežek, ki mora biti na voljo, preden se začne polnjenje s sončno energijo, običajno 1400 W.",
+          "solar_stop_threshold_w": "Presežek, pod katerim se polnjenje s sončno energijo ustavi, običajno 1200 W. Ta vrednost naj ostane pod pragom zagona.",
+          "solar_min_on_seconds": "Najkrajši čas, ko polnjenje s sončno energijo ostane vklopljeno po zagonu, običajno 60 sekund.",
+          "solar_min_off_seconds": "Najkrajši čas, ko polnjenje s sončno energijo ostane izklopljeno po ustavitvi, običajno 60 sekund.",
+          "solar_smoothing_samples": "Število zadnjih meritev presežka, ki se povprečijo, da se polnjenje ne vklaplja in izklaplja prepogosto, običajno 3.",
+          "phase_switch_cooldown_seconds": "Najkrajše čakanje med preklopom s polnjenja na 1 fazo na 3 faze ali nazaj, običajno 300 sekund."
         }
       },
       "preconditioning": {
-        "title": "Predkondicioniranje",
+        "title": "Priprava kabine",
         "data": {
-          "precondition_entity": "Entiteta predkondicioniranja (izbirno)",
-          "precondition_lead_minutes": "Predhodni čas pred koncem dogodka (minute)",
-          "precondition_hvac_mode": "Klimatski način",
-          "precondition_keyword": "Ključna beseda predkondicioniranja (izbirno)"
+          "precondition_entity": "Entiteta za pripravo kabine (izbirno)",
+          "precondition_lead_minutes": "Čas pred koncem dogodka (minute)",
+          "precondition_hvac_mode": "Način HVAC",
+          "precondition_keyword": "Ključna beseda za pripravo kabine (izbirno)"
         },
         "data_description": {
-          "precondition_entity": "Izbirni switch, climate ali button, ki se uporablja za ogrevanje ali hlajenje kabine pred odhodom.",
-          "precondition_lead_minutes": "Koliko minut pred časom konca dogodka koledarja se predkondicioniranje lahko začne, običajno 20.",
-          "precondition_hvac_mode": "Kako ChargePlan zažene entiteto climate. turn_on uporabi climate.turn_on. Druge vrednosti nastavijo ta način HVAC, če ga entiteta podpira.",
-          "precondition_keyword": "Izbirna dodatna ključna beseda, ki se mora ujemati z dogodkom koledarja, preden se zažene predkondicioniranje, na primer Preheat."
+          "precondition_entity": "Izbirno stikalo, termostat ali gumb za ogrevanje ali hlajenje kabine pred odhodom.",
+          "precondition_lead_minutes": "Koliko minut pred časom konca dogodka v koledarju se sme začeti priprava kabine, običajno 20.",
+          "precondition_hvac_mode": "Kako ChargePlan zažene termostat. turn_on uporabi climate.turn_on. Druge vrednosti nastavijo ta način HVAC, če ga termostat podpira.",
+          "precondition_keyword": "Izbirna dodatna ključna beseda, ki se mora ujemati z dogodkom v koledarju, preden se začne priprava kabine, na primer Preheat."
         }
       },
       "top_off": {
         "title": "Zakasnjeno dopolnjevanje",
         "data": {
           "top_off_hold_soc": "Raven zadržanja (%)",
-          "top_off_min_lead_minutes": "Najmanjši predčasni začetek dopolnjevanja (minute)",
-          "top_off_taper_start_soc": "SoC začetka taperja (%)",
-          "top_off_taper_power_factor": "Faktor moči taperja",
+          "top_off_min_lead_minutes": "Najkrajši čas za dopolnjevanje (minute)",
+          "top_off_taper_start_soc": "Začetek počasnejšega polnjenja (%)",
+          "top_off_taper_power_factor": "Faktor moči pri počasnejšem polnjenju",
           "top_off_ready_before_minutes": "Pripravljeno pred odhodom (minute)"
         },
         "data_description": {
-          "top_off_hold_soc": "Stanje napolnjenosti, ki ga ChargePlan doseže najprej, ko je zakasnjeno dopolnjevanje vklopljeno in je koledarski cilj višji, običajno 80 %.",
-          "top_off_min_lead_minutes": "Najpoznejši začetek okna dopolnjevanja pred koncem dogodka, običajno 45. Okno se začne prej, če preostalo polnjenje potrebuje več časa.",
-          "top_off_taper_start_soc": "Stanje napolnjenosti, nad katerim se predpostavlja počasnejše polnjenje pri vrhu baterije, običajno 90 %.",
-          "top_off_taper_power_factor": "Delež polne moči polnjenja nad začetkom taperja pri oceni časa dopolnjevanja in fail-safe, običajno 0,5.",
-          "top_off_ready_before_minutes": "Koliko minut pred koncem dogodka mora biti dopolnjevanje končano. Začetek je rok minus ta rezerva minus ocenjeni čas polnjenja s taperjem, in nikoli kasneje kot najmanjši predčasni začetek. Privzeto 30, razpon 0-120."
+          "top_off_hold_soc": "Napolnjenost, ki jo ChargePlan doseže najprej, če je zakasnjeno dopolnjevanje vklopljeno in je cilj iz koledarja višji, običajno 80 %.",
+          "top_off_min_lead_minutes": "Najpoznejši začetek okna dopolnjevanja pred koncem dogodka v koledarju, običajno 45. Okno se začne prej, če preostalo polnjenje potrebuje več časa.",
+          "top_off_taper_start_soc": "Napolnjenost, nad katero se pri skoraj polni bateriji predvideva počasnejše polnjenje, običajno 90 %.",
+          "top_off_taper_power_factor": "Delež polne moči polnjenja nad začetkom počasnejšega polnjenja, uporabljen pri oceni časa dopolnjevanja in zasilnega polnjenja, običajno 0,5.",
+          "top_off_ready_before_minutes": "Koliko minut pred koncem dogodka v koledarju mora biti dopolnjevanje končano. Začetek je rok minus ta rezerva minus ocenjeni čas polnjenja s počasnejšim polnjenjem in nikoli pozneje kot najkrajši čas za dopolnjevanje. Privzeto 30, razpon 0-120."
         }
       }
     },
@@ -357,7 +357,7 @@
       "entity_not_found": "Izbrana entiteta ne obstaja.",
       "invalid_domain": "Izbrana entiteta ima napačno domeno.",
       "entity_required": "Ta entiteta je obvezna.",
-      "already_configured": "Ta kombinacija avtomobila in polnilnika je že nastavljena."
+      "already_configured": "Ta kombinacija avta in polnilnika je že nastavljena."
     }
   },
   "entity": {
@@ -366,39 +366,39 @@
         "name": "Načrtovalnik vklopljen"
       },
       "solar_surplus_enabled": {
-        "name": "Sončni presežek vklopljen"
+        "name": "Polnjenje s sončnim presežkom vklopljeno"
       },
       "negative_price_enabled": {
         "name": "Polnjenje pri negativni ceni vklopljeno"
       },
       "auto_raise_charge_limit": {
-        "name": "Samodejno zvišanje omejitve polnjenja avtomobila vklopljeno"
+        "name": "Samodejno zvišanje omejitve polnjenja avta"
       },
       "preconditioning_enabled": {
-        "name": "Predkondicioniranje vklopljeno"
+        "name": "Priprava kabine vklopljena"
       },
       "delayed_top_off_enabled": {
         "name": "Zakasnjeno dopolnjevanje vklopljeno"
       },
       "boost": {
-        "name": "Boost / Polni zdaj"
+        "name": "Polni zdaj"
       }
     },
     "sensor": {
       "charging_mode": {
         "name": "Način polnjenja",
         "state": {
-          "idle": "Mirovanje",
-          "away": "Zdoma",
-          "unplugged": "Odklopljeno",
-          "dynamic_planned": "Dinamično načrtovano",
+          "idle": "Nedejavno",
+          "away": "Odsoten",
+          "unplugged": "Ni priključen",
+          "dynamic_planned": "Načrtovano po ceni",
           "solar_surplus": "Sončni presežek",
           "negative_price": "Negativna cena",
           "target_reached": "Cilj dosežen",
-          "charger_conflict": "Spor polnilnika",
-          "boost": "Boost",
-          "failsafe": "Fail-safe",
-          "preconditioning": "Predkondicioniranje",
+          "charger_conflict": "Spor s polnilnikom",
+          "boost": "Polni zdaj",
+          "failsafe": "Zasilno polnjenje",
+          "preconditioning": "Priprava kabine",
           "holding": "Zadržanje",
           "top_off": "Dopolnjevanje"
         }
@@ -407,13 +407,13 @@
         "name": "Naslednji rok odhoda"
       },
       "target_soc": {
-        "name": "Ciljno stanje napolnjenosti"
+        "name": "Ciljna napolnjenost"
       },
       "planned_schedule": {
         "name": "Načrtovani urnik"
       },
       "estimated_session_cost": {
-        "name": "Ocenjeni strošek seje"
+        "name": "Ocenjeni strošek polnjenja"
       },
       "available_solar_surplus": {
         "name": "Razpoložljivi sončni presežek"
@@ -424,26 +424,26 @@
         "name": "Opozorilo o omejitvi polnjenja"
       },
       "car_home_and_plugged_in": {
-        "name": "Avtomobil doma in priključen"
+        "name": "Avto doma in priključen"
       },
       "failsafe_active": {
-        "name": "Opozorilo urnika"
+        "name": "Opozorilo o urniku"
       }
     },
     "number": {
       "fallback_min_soc": {
-        "name": "Najmanjše nadomestno stanje napolnjenosti"
+        "name": "Najmanjša napolnjenost brez dogodka"
       },
       "max_charging_current": {
         "name": "Največji tok polnjenja"
       },
       "boost_target_soc": {
-        "name": "Ciljno stanje napolnjenosti za Boost"
+        "name": "Ciljna napolnjenost pri polnjenju zdaj"
       }
     },
     "button": {
       "recalculate_schedule": {
-        "name": "Znova izračunaj urnik zdaj"
+        "name": "Urnik izračunaj znova zdaj"
       }
     }
   },
@@ -454,14 +454,14 @@
         "step": {
           "confirm": {
             "title": "Zakasnjeno dopolnjevanje",
-            "description": "ChargePlan lahko najprej napolni do nižje ravni in višji koledarski cilj dokonča tik pred odhodom. Vklopite zdaj, nastavite raven zadržanja ali prezrite to obvestilo in nastavite pozneje v možnostih.",
+            "description": "ChargePlan lahko najprej napolni do nižje napolnjenosti in višji cilj iz koledarja dokonča tik pred odhodom. Vklopi zdaj, nastavi raven zadržanja ali prezri to obvestilo in nastavi pozneje v možnostih.",
             "data": {
               "enable_delayed_top_off": "Vklopi zakasnjeno dopolnjevanje",
               "top_off_hold_soc": "Raven zadržanja (%)"
             },
             "data_description": {
               "enable_delayed_top_off": "Vklopi stikalo Zakasnjeno dopolnjevanje vklopljeno za ta avto.",
-              "top_off_hold_soc": "Stanje napolnjenosti, ki ga ChargePlan doseže najprej, ko je koledarski cilj višji, običajno 80 %."
+              "top_off_hold_soc": "Napolnjenost, ki jo ChargePlan doseže najprej, če je cilj iz koledarja višji, običajno 80 %."
             }
           }
         },

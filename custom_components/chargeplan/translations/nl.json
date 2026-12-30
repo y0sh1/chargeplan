@@ -3,193 +3,193 @@
     "step": {
       "user": {
         "title": "Auto en locatie",
-        "description": "Stel de auto, de batterij en de detectie van thuis en verbonden zijn in. Zonder verbindingssensor gaat de planner ervan uit dat de auto verbonden is wanneer hij thuis is. Schakel de ingebouwde laadtimer van de auto uit.",
+        "description": "Stel de auto en de batterij in, en hoe de planner ziet dat de auto thuis en aangesloten is. Zonder aansluitsensor gaat de planner ervan uit dat de auto is aangesloten wanneer hij thuis is. Zet de ingebouwde laadtimer van de auto uit.",
         "data": {
           "car_name": "Naam van de auto",
-          "soc_sensor": "Laadstatussensor",
+          "soc_sensor": "Sensor voor de laadstatus",
           "battery_capacity_kwh": "Bruikbare batterijcapaciteit (kWh)",
           "location_entity": "Locatie-entiteit",
           "home_zone": "Thuiszone",
-          "connection_sensor": "Verbindingssensor (optioneel)",
-          "connected_states": "Verbonden statussen voor een statussensor",
+          "connection_sensor": "Aansluitsensor (optioneel)",
+          "connected_states": "Statussen die aansluiting betekenen",
           "car_charge_limit_entity": "Laadlimiet van de auto (optioneel)",
           "car_charge_timer_entity": "Laadtimer van de auto (optioneel)"
         },
         "data_description": {
           "car_name": "Weergavenaam van het apparaat en de entiteiten van deze auto, bijvoorbeeld Polestar 2.",
-          "soc_sensor": "Sensor die de laadstatus van de auto in procenten meldt, bijvoorbeeld sensor.polestar_battery.",
-          "battery_capacity_kwh": "Bruikbare batterijcapaciteit waarmee de planner resterende laadenergie en laadtijd schat, bijvoorbeeld 60 kWh.",
-          "location_entity": "Device tracker of person-entiteit waarmee de planner bepaalt of de auto thuis is, bijvoorbeeld device_tracker.polestar.",
-          "home_zone": "Zone die als thuis telt; de planner handelt alleen als de locatie-entiteit in deze zone is, meestal zone.home.",
-          "connection_sensor": "Optionele binary sensor of laderstatussensor die aangeeft dat de auto is aangesloten; laat leeg om aan te nemen dat de auto verbonden is wanneer hij thuis is.",
-          "connected_states": "Kommagescheiden statuswaarden die betekenen dat de auto verbonden is wanneer de verbindingssensor een statussensor is, bijvoorbeeld connected,charging,waiting.",
-          "car_charge_limit_entity": "Optionele number- of sensor-entiteit met de eigen laadlimiet van de auto, zodat de planner daar niet boven laadt, bijvoorbeeld number.polestar_charge_limit.",
-          "car_charge_timer_entity": "Optionele switch of binary sensor die aan staat zolang de ingebouwde laadtimer van de auto actief is, zodat de planner kan waarschuwen dat goedkope uren geblokkeerd kunnen zijn."
+          "soc_sensor": "Sensor die de laadstatus van de auto in procenten doorgeeft, bijvoorbeeld sensor.polestar_battery.",
+          "battery_capacity_kwh": "Bruikbare batterijcapaciteit om de resterende laadenergie en laadtijd te schatten, bijvoorbeeld 60 kWh.",
+          "location_entity": "Device tracker of person waarmee de planner bepaalt of de auto thuis is, bijvoorbeeld device_tracker.polestar.",
+          "home_zone": "Zone die als thuis telt. De planner doet alleen iets als de locatie-entiteit in deze zone is, meestal zone.home.",
+          "connection_sensor": "Optionele binary sensor of statussensor van de laadpaal die laat zien dat de auto is aangesloten. Laat leeg om aan te nemen dat de auto is aangesloten wanneer hij thuis is.",
+          "connected_states": "Statuswaarden, gescheiden door komma's, die betekenen dat de auto is aangesloten wanneer de aansluitsensor een statussensor is, bijvoorbeeld connected,charging,waiting.",
+          "car_charge_limit_entity": "Optionele number- of sensor-entiteit met de laadlimiet van de auto, zodat de planner daar niet boven laadt, bijvoorbeeld number.polestar_charge_limit.",
+          "car_charge_timer_entity": "Optionele schakelaar of binary sensor die aan staat zolang de ingebouwde laadtimer van de auto actief is. De planner kan dan waarschuwen dat goedkope uren geblokkeerd kunnen zijn."
         }
       },
       "charger": {
-        "title": "Lader en faseregeling",
-        "description": "Kies de laadschakelaar en optionele stroom-, vermogen- en fasebediening.",
+        "title": "Laadpaal en fasen",
+        "description": "Kies de schakelaar van de laadpaal en de optionele stroom-, vermogen- en fasebediening.",
         "data": {
-          "charger_switch": "Laadschakelaar",
-          "charger_power_sensor": "Vermogenssensor van de lader (optioneel)",
-          "charger_current_entity": "Laadstroomentiteit (optioneel)",
+          "charger_switch": "Schakelaar van de laadpaal",
+          "charger_power_sensor": "Vermogenssensor van de laadpaal (optioneel)",
+          "charger_current_entity": "Entiteit voor de laadstroom (optioneel)",
           "phases": "Aantal fasen",
           "voltage": "Spanning (V)",
           "charging_efficiency": "Laadrendement",
-          "phase_mode_entity": "Fasebediening (optioneel)",
+          "phase_mode_entity": "Bediening van de fasemodus (optioneel)",
           "phase_1_value": "Waarde voor 1 fase",
           "phase_3_value": "Waarde voor 3 fasen",
-          "stop_manual_charging": "Sta toe dat de planner handmatig gestart laden stopt"
+          "stop_manual_charging": "Laat de planner laden stoppen dat handmatig is gestart"
         },
         "data_description": {
-          "charger_switch": "Schakelaar waarmee de planner het laden op de wallbox start en stopt, bijvoorbeeld switch.wallbox.",
-          "charger_power_sensor": "Optionele sensor voor het huidige laadvermogen in W of kW, zodat zonne-overschot ook het vermogen meetelt dat al naar de auto gaat, bijvoorbeeld sensor.wallbox_power.",
-          "charger_current_entity": "Optionele number-entiteit waarmee de laadstroom in ampère wordt gezet, meestal tussen 6 A en 16 A.",
-          "phases": "Aantal fasen dat de lader gebruikt bij het schatten van laadvermogen en laadtijd, meestal 3.",
+          "charger_switch": "Schakelaar waarmee de planner het laden op de laadpaal start en stopt, bijvoorbeeld switch.wallbox.",
+          "charger_power_sensor": "Optionele sensor voor het huidige laadvermogen in W of kW. Zo telt het zonne-overschot ook het vermogen mee dat al naar de auto gaat, bijvoorbeeld sensor.wallbox_power.",
+          "charger_current_entity": "Optionele number-entiteit die de laadstroom in ampère instelt, meestal tussen 6 A en 16 A.",
+          "phases": "Aantal fasen waarmee de planner laadvermogen en laadtijd schat, meestal 3.",
           "voltage": "Netspanning die samen met fasen en stroom het laadvermogen schat, meestal 230 V.",
-          "charging_efficiency": "Deel van de netenergie dat de batterij bereikt bij het schatten van de laadtijd, meestal 0,90.",
-          "phase_mode_entity": "Optionele select-, number-, switch- of sensor-entiteit waarmee de lader tussen 1-fase- en 3-faseladen wisselt.",
-          "phase_1_value": "Waarde die naar de fasebediening wordt geschreven voor laden op 1 fase, meestal 1.",
-          "phase_3_value": "Waarde die naar de fasebediening wordt geschreven voor laden op 3 fasen, meestal 3.",
-          "stop_manual_charging": "Standaard ingeschakeld. Veel laders zonder RFID of autorisatie, zoals Zaptec Go of Easee, beginnen automatisch met laden wanneer u de auto aansluit. Laat deze optie ingeschakeld zodat ChargePlan deze laadsessies en handmatig gestarte laadsessies buiten de geplande laaduren pauzeert. Schakel de optie uit om alleen het laden te stoppen dat ChargePlan zelf heeft gestart. U kunt altijd **Boost / Nu laden** gebruiken om direct te laden."
+          "charging_efficiency": "Deel van de netenergie dat de batterij bereikt, gebruikt bij het schatten van de laadtijd, meestal 0,90.",
+          "phase_mode_entity": "Optionele select-, number-, switch- of sensor-entiteit waarmee de laadpaal wisselt tussen laden op 1 fase en 3 fasen.",
+          "phase_1_value": "Waarde die voor laden op 1 fase naar de fasemodus wordt geschreven, meestal 1.",
+          "phase_3_value": "Waarde die voor laden op 3 fasen naar de fasemodus wordt geschreven, meestal 3.",
+          "stop_manual_charging": "Standaard ingeschakeld. Veel laadpalen zonder RFID of autorisatie, zoals Zaptec Go of Easee, beginnen automatisch met laden zodra je de auto aansluit. Laat dit aan zodat ChargePlan deze sessies, en sessies die je zelf startte, buiten de geplande laaduren pauzeert. Zet het uit als de planner alleen laden mag stoppen dat ChargePlan zelf startte. Met **Nu laden** kun je altijd meteen laden."
         }
       },
       "prices": {
         "title": "Dynamische prijzen",
-        "description": "Kies de prijssensor en de adapter. Velden van de generieke adapter gelden wanneer die adapter is gekozen.",
+        "description": "Kies de prijssensor en hoe de prijzen worden gelezen. De velden van de algemene adapter gelden alleen als je die adapter kiest.",
         "data": {
           "price_sensor": "Prijssensor",
           "price_adapter": "Prijsadapter",
-          "generic_attribute": "Generieke attribuutnaam",
-          "generic_start_field": "Generiek startveld",
-          "generic_end_field": "Generiek eindveld",
-          "generic_price_field": "Generiek prijsveld",
-          "generic_price_multiplier": "Generieke prijsmultiplier",
-          "negative_price_cap_soc": "Plafond laadstatus bij negatieve prijs (%)",
-          "failsafe_safety_window_hours": "Fail-safe veiligheidsvenster bij ontbrekende prijzen (uren)",
-          "boost_target_soc": "Boost-doel laadstatus (optioneel)"
+          "generic_attribute": "Naam van het algemene attribuut",
+          "generic_start_field": "Veld voor de starttijd",
+          "generic_end_field": "Veld voor de eindtijd",
+          "generic_price_field": "Veld voor de prijs",
+          "generic_price_multiplier": "Vermenigvuldigingsfactor voor algemene prijzen",
+          "negative_price_cap_soc": "Maximale laadstatus bij negatieve prijs (%)",
+          "failsafe_safety_window_hours": "Noodladen bij ontbrekende prijzen (uren)",
+          "boost_target_soc": "Doellaadstatus bij nu laden (optioneel)"
         },
         "data_description": {
-          "price_sensor": "Sensor die dynamische elektriciteitsprijzen levert, bijvoorbeeld sensor.zonneplan_current_quarter_hourly_electricity_tariff.",
-          "price_adapter": "Parser voor het formaat van de prijssensor: automatisch, Zonneplan, Tibber, Nord Pool of generiek.",
-          "generic_attribute": "Attribuut met de prijslijst wanneer de generieke adapter is gekozen, bijvoorbeeld forecast.",
-          "generic_start_field": "Veldnaam voor de starttijd van elk generiek prijsitem, bijvoorbeeld start.",
-          "generic_end_field": "Veldnaam voor de eindtijd van elk generiek prijsitem, bijvoorbeeld end.",
-          "generic_price_field": "Veldnaam voor de prijswaarde van elk generiek prijsitem, bijvoorbeeld price.",
-          "generic_price_multiplier": "Factor waarmee generieke prijzen naar euro per kWh worden omgerekend, meestal 1,0 of 0,01.",
-          "negative_price_cap_soc": "Hoogste laadstatus die de auto mag bereiken wanneer alleen wordt geladen omdat de prijs nul of negatief is, meestal 100%.",
+          "price_sensor": "Sensor met dynamische stroomprijzen, bijvoorbeeld sensor.zonneplan_current_quarter_hourly_electricity_tariff.",
+          "price_adapter": "Manier om het formaat van de prijssensor te lezen: automatisch, Zonneplan, Tibber, Nord Pool of algemeen.",
+          "generic_attribute": "Attribuut met de prijslijst wanneer de algemene adapter is gekozen, bijvoorbeeld forecast.",
+          "generic_start_field": "Veldnaam voor de starttijd in elk algemeen prijsitem, bijvoorbeeld start.",
+          "generic_end_field": "Veldnaam voor de eindtijd in elk algemeen prijsitem, bijvoorbeeld end.",
+          "generic_price_field": "Veldnaam voor de prijs in elk algemeen prijsitem, bijvoorbeeld price.",
+          "generic_price_multiplier": "Factor om algemene prijzen om te rekenen naar euro per kWh, meestal 1,0 of 0,01.",
+          "negative_price_cap_soc": "Hoogste laadstatus die de auto mag bereiken als hij alleen laadt omdat de prijs nul of negatief is, meestal 100%.",
           "failsafe_safety_window_hours": "Als prijzen zo kort voor de deadline ontbreken, laadt de planner meteen, meestal 6 uur.",
-          "boost_target_soc": "Optionele laadstatus waarop boostladen stopt; laat leeg om het kalenderdoel, de autolimiet of 100% te gebruiken."
+          "boost_target_soc": "Optionele laadstatus waarbij nu laden stopt. Laat leeg om het kalenderdoel, de autolimiet of 100% te gebruiken."
         }
       },
       "calendar": {
         "title": "Kalender en standaardwaarden",
-        "description": "De eindtijd van het evenement is de laaddeadline. Hele-dag-evenementen gebruiken de ingestelde deadlinetijd.",
+        "description": "De eindtijd van het evenement is de deadline waarop de auto geladen moet zijn. Hele-dag-evenementen gebruiken de ingestelde tijd.",
         "data": {
           "calendar_entity": "Kalenderentiteit",
           "calendar_keyword": "Trefwoordfilter (optioneel)",
-          "lookahead_days": "Aantal dagen vooruitkijken",
+          "lookahead_days": "Aantal dagen vooruit",
           "all_day_deadline_time": "Deadlinetijd voor hele-dag-evenementen",
-          "fallback_behavior": "Terugval als er geen evenement is",
-          "fallback_min_soc": "Minimale terugval-laadstatus (%)",
-          "calendar_refresh_minutes": "Kalendervernieuwing (minuten)"
+          "fallback_behavior": "Wat te doen als er geen evenement is",
+          "fallback_min_soc": "Minimale laadstatus zonder evenement (%)",
+          "calendar_refresh_minutes": "Kalender vernieuwen (minuten)"
         },
         "data_description": {
-          "calendar_entity": "Kalender met laaddoelen, bijvoorbeeld calendar.ev_charging.",
-          "calendar_keyword": "Optionele tekst die in de samenvatting van het evenement moet staan, zodat deze auto andere evenementen negeert, bijvoorbeeld EV of Auto A.",
+          "calendar_entity": "Kalender met evenementen voor het laaddoel, bijvoorbeeld calendar.ev_charging.",
+          "calendar_keyword": "Optionele tekst die in de titel van het evenement moet staan, zodat deze auto andere evenementen negeert, bijvoorbeeld EV of Auto A.",
           "lookahead_days": "Hoeveel dagen vooruit de planner zoekt naar het volgende passende kalenderevenement, meestal 7.",
           "all_day_deadline_time": "Lokale tijd die als laaddeadline geldt voor hele-dag-evenementen, meestal 08:00:00.",
           "fallback_behavior": "Wat de planner doet als er geen komend kalenderevenement is: idle, minimum_soc of negative_price_only.",
-          "fallback_min_soc": "Minimale laadstatus die de auto aanhoudt als er geen kalenderevenement is en het terugvalgedrag minimum_soc is, meestal 50%.",
+          "fallback_min_soc": "Minimale laadstatus die de auto aanhoudt als er geen kalenderevenement is en de terugval minimum_soc is, meestal 50%.",
           "calendar_refresh_minutes": "Hoe vaak de planner kalenderevenementen opnieuw inleest, meestal 15 minuten."
         }
       },
       "solar": {
         "title": "Zonne-overschot",
-        "description": "Laden op zonne-overschot is opt-in en blijft uit tot u de schakelaar inschakelt. Geef een getekende netto vermogenssensor op, of aparte import- en exportsensoren.",
+        "description": "Laden op zonne-overschot staat uit tot je de schakelaar voor zonne-overschot aanzet. Geef een netto vermogenssensor met teken op, of aparte import- en exportsensoren.",
         "data": {
-          "p1_net_power_sensor": "P1 netto vermogenssensor (optioneel)",
-          "p1_import_power_sensor": "P1 import vermogenssensor (optioneel)",
-          "p1_export_power_sensor": "P1 export vermogenssensor (optioneel)",
-          "pv_power_sensor": "PV-omvormer vermogenssensor (optioneel)",
+          "p1_net_power_sensor": "P1-sensor voor netto vermogen (optioneel)",
+          "p1_import_power_sensor": "P1-sensor voor importvermogen (optioneel)",
+          "p1_export_power_sensor": "P1-sensor voor exportvermogen (optioneel)",
+          "pv_power_sensor": "Vermogenssensor van de PV-omvormer (optioneel)",
           "solar_start_threshold_w": "Startdrempel (W)",
           "solar_stop_threshold_w": "Stopdrempel (W)",
-          "solar_min_on_seconds": "Minimale aan-duur (seconden)",
-          "solar_min_off_seconds": "Minimale uit-duur (seconden)",
-          "solar_smoothing_samples": "Aantal samples voor vereffening",
-          "phase_switch_cooldown_seconds": "Afkoelperiode voor fasewissel (seconden)"
+          "solar_min_on_seconds": "Minimale tijd aan (seconden)",
+          "solar_min_off_seconds": "Minimale tijd uit (seconden)",
+          "solar_smoothing_samples": "Aantal metingen om het overschot te middelen",
+          "phase_switch_cooldown_seconds": "Wachttijd bij fasewissel (seconden)"
         },
         "data_description": {
-          "p1_net_power_sensor": "Optionele getekende P1-nettovermogenssensor, positief bij import en negatief bij export, bijvoorbeeld sensor.p1_net_power.",
-          "p1_import_power_sensor": "Optionele P1-importvermogenssensor die samen met de exportsensor wordt gebruikt als er geen nettovermogenssensor is ingesteld.",
-          "p1_export_power_sensor": "Optionele P1-exportvermogenssensor die samen met de importsensor wordt gebruikt als er geen nettovermogenssensor is ingesteld.",
-          "pv_power_sensor": "Optionele vermogenssensor van de PV-omvormer die het zonne-overschot begrenst; unavailable of unknown telt als 0 W, wat 's nachts vaak voorkomt.",
-          "solar_start_threshold_w": "Overschot dat beschikbaar moet zijn voordat laden op zonne-overschot start, meestal 1400 W.",
-          "solar_stop_threshold_w": "Overschot waaronder laden op zonne-overschot stopt, meestal 1200 W, en deze waarde hoort onder de startdrempel te blijven.",
-          "solar_min_on_seconds": "Minimale tijd dat laden op zonne-overschot aan blijft nadat het is gestart, meestal 60 seconden.",
-          "solar_min_off_seconds": "Minimale tijd dat laden op zonne-overschot uit blijft nadat het is gestopt, meestal 60 seconden.",
-          "solar_smoothing_samples": "Aantal recente overschotsamples dat wordt gemiddeld om flikkeren te verminderen, meestal 3.",
-          "phase_switch_cooldown_seconds": "Minimale wachttijd tussen wisselen van 1-fase- naar 3-faseladen of terug, meestal 300 seconden."
+          "p1_net_power_sensor": "Optionele P1-sensor voor netto vermogen met teken: positief bij import, negatief bij export, bijvoorbeeld sensor.p1_net_power.",
+          "p1_import_power_sensor": "Optionele P1-sensor voor importvermogen, samen met de exportsensor als er geen netto vermogenssensor is.",
+          "p1_export_power_sensor": "Optionele P1-sensor voor exportvermogen, samen met de importsensor als er geen netto vermogenssensor is.",
+          "pv_power_sensor": "Optionele vermogenssensor van de PV-omvormer die het zonne-overschot begrenst. Niet beschikbaar of onbekend telt als 0 W, wat 's nachts vaak voorkomt.",
+          "solar_start_threshold_w": "Overschot dat beschikbaar moet zijn voordat laden op zonnestroom start, meestal 1400 W.",
+          "solar_stop_threshold_w": "Overschot waaronder laden op zonnestroom stopt, meestal 1200 W. Deze waarde moet lager blijven dan de startdrempel.",
+          "solar_min_on_seconds": "Minimale tijd dat laden op zonnestroom aan blijft nadat het is gestart, meestal 60 seconden.",
+          "solar_min_off_seconds": "Minimale tijd dat laden op zonnestroom uit blijft nadat het is gestopt, meestal 60 seconden.",
+          "solar_smoothing_samples": "Aantal recente overschotmetingen dat wordt gemiddeld om snel aan- en uitschakelen te beperken, meestal 3.",
+          "phase_switch_cooldown_seconds": "Minimale wachttijd tussen wisselen van laden op 1 fase naar 3 fasen of terug, meestal 300 seconden."
         }
       },
       "preconditioning": {
-        "title": "Voorconditionering",
-        "description": "Optionele cabinevoorconditionering vóór de eindtijd van het kalenderevenement.",
+        "title": "Voorverwarmen of koelen",
+        "description": "Optioneel de cabine verwarmen of koelen voor de eindtijd van het kalenderevenement.",
         "data": {
-          "precondition_entity": "Voorconditioneringsentiteit (optioneel)",
-          "precondition_lead_minutes": "Voorsprong vóór eindtijd (minuten)",
+          "precondition_entity": "Entiteit voor voorverwarmen of koelen (optioneel)",
+          "precondition_lead_minutes": "Tijd voor het einde van het evenement (minuten)",
           "precondition_hvac_mode": "Klimaatmodus",
-          "precondition_keyword": "Trefwoord voor voorconditionering (optioneel)"
+          "precondition_keyword": "Trefwoord voor voorverwarmen of koelen (optioneel)"
         },
         "data_description": {
-          "precondition_entity": "Optionele switch, climate of button waarmee de cabine voor vertrek wordt verwarmd of gekoeld.",
-          "precondition_lead_minutes": "Hoeveel minuten voor de eindtijd van het kalenderevenement voorconditionering mag starten, meestal 20.",
-          "precondition_hvac_mode": "Hoe ChargePlan een climate-entiteit start. turn_on gebruikt climate.turn_on. Andere waarden zetten die HVAC-modus als de entiteit die ondersteunt.",
-          "precondition_keyword": "Optioneel extra trefwoord dat bij het kalenderevenement moet passen voordat voorconditionering start, bijvoorbeeld Preheat."
+          "precondition_entity": "Optionele schakelaar, thermostaat of knop om de cabine voor vertrek te verwarmen of te koelen.",
+          "precondition_lead_minutes": "Hoeveel minuten voor de eindtijd van het kalenderevenement voorverwarmen of koelen mag starten, meestal 20.",
+          "precondition_hvac_mode": "Hoe ChargePlan een thermostaat start. turn_on gebruikt climate.turn_on. Andere waarden zetten die HVAC-modus als de thermostaat die ondersteunt.",
+          "precondition_keyword": "Optioneel extra trefwoord dat bij het kalenderevenement moet passen voordat voorverwarmen of koelen start, bijvoorbeeld Preheat."
         }
       },
       "top_off": {
         "title": "Uitgesteld bijladen",
         "data": {
-          "top_off_hold_soc": "Holdniveau (%)",
-          "top_off_min_lead_minutes": "Minimale voorsprong bijladen (minuten)",
-          "top_off_taper_start_soc": "Taper-start laadstatus (%)",
-          "top_off_taper_power_factor": "Taper-vermogensfactor",
-          "top_off_ready_before_minutes": "Klaar vóór vertrek (minuten)"
+          "top_off_hold_soc": "Vasthoudniveau (%)",
+          "top_off_min_lead_minutes": "Minimale tijd voor bijladen (minuten)",
+          "top_off_taper_start_soc": "Start van langzamer laden (%)",
+          "top_off_taper_power_factor": "Vermogensfactor bij langzamer laden",
+          "top_off_ready_before_minutes": "Klaar voor vertrek (minuten)"
         },
         "data_description": {
-          "top_off_hold_soc": "Laadstatus die ChargePlan eerst bereikt wanneer uitgesteld bijladen aan staat en het kalenderdoel hoger is, meestal 80%.",
+          "top_off_hold_soc": "Laadstatus die ChargePlan eerst bereikt als uitgesteld bijladen aan staat en het kalenderdoel hoger is, meestal 80%.",
           "top_off_min_lead_minutes": "Laatste start van het bijlaadvenster voor de eindtijd van het kalenderevenement, meestal 45. Het venster start eerder als de resterende lading meer tijd nodig heeft.",
-          "top_off_taper_start_soc": "Laadstatus waarboven laden bij het vollopen van de batterij als langzamer wordt aangenomen, meestal 90%.",
-          "top_off_taper_power_factor": "Deel van het volle laadvermogen boven de taper-start bij het schatten van bijlaad- en fail-safe-tijd, meestal 0,5.",
-          "top_off_ready_before_minutes": "Hoeveel minuten voor de eindtijd van het kalenderevenement het bijladen klaar moet zijn. Start bijladen is deadline min deze marge min de geschatte taper-bewuste laadtijd, en nooit later dan de minimale voorsprong. Standaard 30, bereik 0-120."
+          "top_off_taper_start_soc": "Laadstatus waarboven laden bij een bijna volle batterij als langzamer wordt aangenomen, meestal 90%.",
+          "top_off_taper_power_factor": "Deel van het volle laadvermogen boven de start van langzamer laden, gebruikt bij het schatten van bijlaad- en noodlaadtijd, meestal 0,5.",
+          "top_off_ready_before_minutes": "Hoeveel minuten voor de eindtijd van het kalenderevenement het bijladen klaar moet zijn. De start is de deadline min deze marge min de geschatte laadtijd met langzamer laden, en nooit later dan de minimale tijd voor bijladen. Standaard 30, bereik 0-120."
         },
-        "description": "Optionele batterijzorg: laad eerst alleen tot het holdniveau en laad daarna pas kort voor vertrek bij."
+        "description": "Optionele batterijzorg: laad eerst alleen tot het vasthoudniveau en laad de rest pas kort voor vertrek bij."
       }
     },
     "error": {
       "entity_not_found": "De geselecteerde entiteit bestaat niet.",
       "invalid_domain": "De geselecteerde entiteit heeft het verkeerde domein.",
       "entity_required": "Deze entiteit is verplicht.",
-      "already_configured": "Deze combinatie van auto en lader is al geconfigureerd."
+      "already_configured": "Deze combinatie van auto en laadpaal is al ingesteld."
     },
     "abort": {
-      "already_configured": "Deze combinatie van auto en lader is al geconfigureerd."
+      "already_configured": "Deze combinatie van auto en laadpaal is al ingesteld."
     }
   },
   "options": {
     "step": {
       "init": {
-        "title": "Opties ChargePlan",
-        "description": "Kies welke instellingengroep u wilt wijzigen.",
+        "title": "ChargePlan-opties",
+        "description": "Kies welke groep instellingen je wilt wijzigen.",
         "menu_options": {
           "user": "Auto en locatie",
-          "charger": "Lader en faseregeling",
+          "charger": "Laadpaal en fasen",
           "prices": "Dynamische prijzen",
           "calendar": "Kalender en standaardwaarden",
           "solar": "Zonne-overschot",
-          "preconditioning": "Voorconditionering",
+          "preconditioning": "Voorverwarmen of koelen",
           "top_off": "Uitgesteld bijladen"
         }
       },
@@ -197,52 +197,52 @@
         "title": "Auto en locatie",
         "data": {
           "car_name": "Naam van de auto",
-          "soc_sensor": "Laadstatussensor",
+          "soc_sensor": "Sensor voor de laadstatus",
           "battery_capacity_kwh": "Bruikbare batterijcapaciteit (kWh)",
           "location_entity": "Locatie-entiteit",
           "home_zone": "Thuiszone",
-          "connection_sensor": "Verbindingssensor (optioneel)",
-          "connected_states": "Verbonden statussen voor een statussensor",
+          "connection_sensor": "Aansluitsensor (optioneel)",
+          "connected_states": "Statussen die aansluiting betekenen",
           "car_charge_limit_entity": "Laadlimiet van de auto (optioneel)",
           "car_charge_timer_entity": "Laadtimer van de auto (optioneel)"
         },
         "data_description": {
           "car_name": "Weergavenaam van het apparaat en de entiteiten van deze auto, bijvoorbeeld Polestar 2.",
-          "soc_sensor": "Sensor die de laadstatus van de auto in procenten meldt, bijvoorbeeld sensor.polestar_battery.",
-          "battery_capacity_kwh": "Bruikbare batterijcapaciteit waarmee de planner resterende laadenergie en laadtijd schat, bijvoorbeeld 60 kWh.",
-          "location_entity": "Device tracker of person-entiteit waarmee de planner bepaalt of de auto thuis is, bijvoorbeeld device_tracker.polestar.",
-          "home_zone": "Zone die als thuis telt; de planner handelt alleen als de locatie-entiteit in deze zone is, meestal zone.home.",
-          "connection_sensor": "Optionele binary sensor of laderstatussensor die aangeeft dat de auto is aangesloten; laat leeg om aan te nemen dat de auto verbonden is wanneer hij thuis is.",
-          "connected_states": "Kommagescheiden statuswaarden die betekenen dat de auto verbonden is wanneer de verbindingssensor een statussensor is, bijvoorbeeld connected,charging,waiting.",
-          "car_charge_limit_entity": "Optionele number- of sensor-entiteit met de eigen laadlimiet van de auto, zodat de planner daar niet boven laadt, bijvoorbeeld number.polestar_charge_limit.",
-          "car_charge_timer_entity": "Optionele switch of binary sensor die aan staat zolang de ingebouwde laadtimer van de auto actief is, zodat de planner kan waarschuwen dat goedkope uren geblokkeerd kunnen zijn."
+          "soc_sensor": "Sensor die de laadstatus van de auto in procenten doorgeeft, bijvoorbeeld sensor.polestar_battery.",
+          "battery_capacity_kwh": "Bruikbare batterijcapaciteit om de resterende laadenergie en laadtijd te schatten, bijvoorbeeld 60 kWh.",
+          "location_entity": "Device tracker of person waarmee de planner bepaalt of de auto thuis is, bijvoorbeeld device_tracker.polestar.",
+          "home_zone": "Zone die als thuis telt. De planner doet alleen iets als de locatie-entiteit in deze zone is, meestal zone.home.",
+          "connection_sensor": "Optionele binary sensor of statussensor van de laadpaal die laat zien dat de auto is aangesloten. Laat leeg om aan te nemen dat de auto is aangesloten wanneer hij thuis is.",
+          "connected_states": "Statuswaarden, gescheiden door komma's, die betekenen dat de auto is aangesloten wanneer de aansluitsensor een statussensor is, bijvoorbeeld connected,charging,waiting.",
+          "car_charge_limit_entity": "Optionele number- of sensor-entiteit met de laadlimiet van de auto, zodat de planner daar niet boven laadt, bijvoorbeeld number.polestar_charge_limit.",
+          "car_charge_timer_entity": "Optionele schakelaar of binary sensor die aan staat zolang de ingebouwde laadtimer van de auto actief is. De planner kan dan waarschuwen dat goedkope uren geblokkeerd kunnen zijn."
         }
       },
       "charger": {
-        "title": "Lader en faseregeling",
+        "title": "Laadpaal en fasen",
         "data": {
-          "charger_switch": "Laadschakelaar",
-          "charger_power_sensor": "Vermogenssensor van de lader (optioneel)",
-          "charger_current_entity": "Laadstroomentiteit (optioneel)",
+          "charger_switch": "Schakelaar van de laadpaal",
+          "charger_power_sensor": "Vermogenssensor van de laadpaal (optioneel)",
+          "charger_current_entity": "Entiteit voor de laadstroom (optioneel)",
           "phases": "Aantal fasen",
           "voltage": "Spanning (V)",
           "charging_efficiency": "Laadrendement",
-          "phase_mode_entity": "Fasebediening (optioneel)",
+          "phase_mode_entity": "Bediening van de fasemodus (optioneel)",
           "phase_1_value": "Waarde voor 1 fase",
           "phase_3_value": "Waarde voor 3 fasen",
-          "stop_manual_charging": "Sta toe dat de planner handmatig gestart laden stopt"
+          "stop_manual_charging": "Laat de planner laden stoppen dat handmatig is gestart"
         },
         "data_description": {
-          "charger_switch": "Schakelaar waarmee de planner het laden op de wallbox start en stopt, bijvoorbeeld switch.wallbox.",
-          "charger_power_sensor": "Optionele sensor voor het huidige laadvermogen in W of kW, zodat zonne-overschot ook het vermogen meetelt dat al naar de auto gaat, bijvoorbeeld sensor.wallbox_power.",
-          "charger_current_entity": "Optionele number-entiteit waarmee de laadstroom in ampère wordt gezet, meestal tussen 6 A en 16 A.",
-          "phases": "Aantal fasen dat de lader gebruikt bij het schatten van laadvermogen en laadtijd, meestal 3.",
+          "charger_switch": "Schakelaar waarmee de planner het laden op de laadpaal start en stopt, bijvoorbeeld switch.wallbox.",
+          "charger_power_sensor": "Optionele sensor voor het huidige laadvermogen in W of kW. Zo telt het zonne-overschot ook het vermogen mee dat al naar de auto gaat, bijvoorbeeld sensor.wallbox_power.",
+          "charger_current_entity": "Optionele number-entiteit die de laadstroom in ampère instelt, meestal tussen 6 A en 16 A.",
+          "phases": "Aantal fasen waarmee de planner laadvermogen en laadtijd schat, meestal 3.",
           "voltage": "Netspanning die samen met fasen en stroom het laadvermogen schat, meestal 230 V.",
-          "charging_efficiency": "Deel van de netenergie dat de batterij bereikt bij het schatten van de laadtijd, meestal 0,90.",
-          "phase_mode_entity": "Optionele select-, number-, switch- of sensor-entiteit waarmee de lader tussen 1-fase- en 3-faseladen wisselt.",
-          "phase_1_value": "Waarde die naar de fasebediening wordt geschreven voor laden op 1 fase, meestal 1.",
-          "phase_3_value": "Waarde die naar de fasebediening wordt geschreven voor laden op 3 fasen, meestal 3.",
-          "stop_manual_charging": "Standaard ingeschakeld. Veel laders zonder RFID of autorisatie, zoals Zaptec Go of Easee, beginnen automatisch met laden wanneer u de auto aansluit. Laat deze optie ingeschakeld zodat ChargePlan deze laadsessies en handmatig gestarte laadsessies buiten de geplande laaduren pauzeert. Schakel de optie uit om alleen het laden te stoppen dat ChargePlan zelf heeft gestart. U kunt altijd **Boost / Nu laden** gebruiken om direct te laden."
+          "charging_efficiency": "Deel van de netenergie dat de batterij bereikt, gebruikt bij het schatten van de laadtijd, meestal 0,90.",
+          "phase_mode_entity": "Optionele select-, number-, switch- of sensor-entiteit waarmee de laadpaal wisselt tussen laden op 1 fase en 3 fasen.",
+          "phase_1_value": "Waarde die voor laden op 1 fase naar de fasemodus wordt geschreven, meestal 1.",
+          "phase_3_value": "Waarde die voor laden op 3 fasen naar de fasemodus wordt geschreven, meestal 3.",
+          "stop_manual_charging": "Standaard ingeschakeld. Veel laadpalen zonder RFID of autorisatie, zoals Zaptec Go of Easee, beginnen automatisch met laden zodra je de auto aansluit. Laat dit aan zodat ChargePlan deze sessies, en sessies die je zelf startte, buiten de geplande laaduren pauzeert. Zet het uit als de planner alleen laden mag stoppen dat ChargePlan zelf startte. Met **Nu laden** kun je altijd meteen laden."
         }
       },
       "prices": {
@@ -250,26 +250,26 @@
         "data": {
           "price_sensor": "Prijssensor",
           "price_adapter": "Prijsadapter",
-          "generic_attribute": "Generieke attribuutnaam",
-          "generic_start_field": "Generiek startveld",
-          "generic_end_field": "Generiek eindveld",
-          "generic_price_field": "Generiek prijsveld",
-          "generic_price_multiplier": "Generieke prijsmultiplier",
-          "negative_price_cap_soc": "Plafond laadstatus bij negatieve prijs (%)",
-          "failsafe_safety_window_hours": "Fail-safe veiligheidsvenster bij ontbrekende prijzen (uren)",
-          "boost_target_soc": "Boost-doel laadstatus (optioneel)"
+          "generic_attribute": "Naam van het algemene attribuut",
+          "generic_start_field": "Veld voor de starttijd",
+          "generic_end_field": "Veld voor de eindtijd",
+          "generic_price_field": "Veld voor de prijs",
+          "generic_price_multiplier": "Vermenigvuldigingsfactor voor algemene prijzen",
+          "negative_price_cap_soc": "Maximale laadstatus bij negatieve prijs (%)",
+          "failsafe_safety_window_hours": "Noodladen bij ontbrekende prijzen (uren)",
+          "boost_target_soc": "Doellaadstatus bij nu laden (optioneel)"
         },
         "data_description": {
-          "price_sensor": "Sensor die dynamische elektriciteitsprijzen levert, bijvoorbeeld sensor.zonneplan_current_quarter_hourly_electricity_tariff.",
-          "price_adapter": "Parser voor het formaat van de prijssensor: automatisch, Zonneplan, Tibber, Nord Pool of generiek.",
-          "generic_attribute": "Attribuut met de prijslijst wanneer de generieke adapter is gekozen, bijvoorbeeld forecast.",
-          "generic_start_field": "Veldnaam voor de starttijd van elk generiek prijsitem, bijvoorbeeld start.",
-          "generic_end_field": "Veldnaam voor de eindtijd van elk generiek prijsitem, bijvoorbeeld end.",
-          "generic_price_field": "Veldnaam voor de prijswaarde van elk generiek prijsitem, bijvoorbeeld price.",
-          "generic_price_multiplier": "Factor waarmee generieke prijzen naar euro per kWh worden omgerekend, meestal 1,0 of 0,01.",
-          "negative_price_cap_soc": "Hoogste laadstatus die de auto mag bereiken wanneer alleen wordt geladen omdat de prijs nul of negatief is, meestal 100%.",
+          "price_sensor": "Sensor met dynamische stroomprijzen, bijvoorbeeld sensor.zonneplan_current_quarter_hourly_electricity_tariff.",
+          "price_adapter": "Manier om het formaat van de prijssensor te lezen: automatisch, Zonneplan, Tibber, Nord Pool of algemeen.",
+          "generic_attribute": "Attribuut met de prijslijst wanneer de algemene adapter is gekozen, bijvoorbeeld forecast.",
+          "generic_start_field": "Veldnaam voor de starttijd in elk algemeen prijsitem, bijvoorbeeld start.",
+          "generic_end_field": "Veldnaam voor de eindtijd in elk algemeen prijsitem, bijvoorbeeld end.",
+          "generic_price_field": "Veldnaam voor de prijs in elk algemeen prijsitem, bijvoorbeeld price.",
+          "generic_price_multiplier": "Factor om algemene prijzen om te rekenen naar euro per kWh, meestal 1,0 of 0,01.",
+          "negative_price_cap_soc": "Hoogste laadstatus die de auto mag bereiken als hij alleen laadt omdat de prijs nul of negatief is, meestal 100%.",
           "failsafe_safety_window_hours": "Als prijzen zo kort voor de deadline ontbreken, laadt de planner meteen, meestal 6 uur.",
-          "boost_target_soc": "Optionele laadstatus waarop boostladen stopt; laat leeg om het kalenderdoel, de autolimiet of 100% te gebruiken."
+          "boost_target_soc": "Optionele laadstatus waarbij nu laden stopt. Laat leeg om het kalenderdoel, de autolimiet of 100% te gebruiken."
         }
       },
       "calendar": {
@@ -277,79 +277,79 @@
         "data": {
           "calendar_entity": "Kalenderentiteit",
           "calendar_keyword": "Trefwoordfilter (optioneel)",
-          "lookahead_days": "Aantal dagen vooruitkijken",
+          "lookahead_days": "Aantal dagen vooruit",
           "all_day_deadline_time": "Deadlinetijd voor hele-dag-evenementen",
-          "fallback_behavior": "Terugval als er geen evenement is",
-          "fallback_min_soc": "Minimale terugval-laadstatus (%)",
-          "calendar_refresh_minutes": "Kalendervernieuwing (minuten)"
+          "fallback_behavior": "Wat te doen als er geen evenement is",
+          "fallback_min_soc": "Minimale laadstatus zonder evenement (%)",
+          "calendar_refresh_minutes": "Kalender vernieuwen (minuten)"
         },
         "data_description": {
-          "calendar_entity": "Kalender met laaddoelen, bijvoorbeeld calendar.ev_charging.",
-          "calendar_keyword": "Optionele tekst die in de samenvatting van het evenement moet staan, zodat deze auto andere evenementen negeert, bijvoorbeeld EV of Auto A.",
+          "calendar_entity": "Kalender met evenementen voor het laaddoel, bijvoorbeeld calendar.ev_charging.",
+          "calendar_keyword": "Optionele tekst die in de titel van het evenement moet staan, zodat deze auto andere evenementen negeert, bijvoorbeeld EV of Auto A.",
           "lookahead_days": "Hoeveel dagen vooruit de planner zoekt naar het volgende passende kalenderevenement, meestal 7.",
           "all_day_deadline_time": "Lokale tijd die als laaddeadline geldt voor hele-dag-evenementen, meestal 08:00:00.",
           "fallback_behavior": "Wat de planner doet als er geen komend kalenderevenement is: idle, minimum_soc of negative_price_only.",
-          "fallback_min_soc": "Minimale laadstatus die de auto aanhoudt als er geen kalenderevenement is en het terugvalgedrag minimum_soc is, meestal 50%.",
+          "fallback_min_soc": "Minimale laadstatus die de auto aanhoudt als er geen kalenderevenement is en de terugval minimum_soc is, meestal 50%.",
           "calendar_refresh_minutes": "Hoe vaak de planner kalenderevenementen opnieuw inleest, meestal 15 minuten."
         }
       },
       "solar": {
         "title": "Zonne-overschot",
         "data": {
-          "p1_net_power_sensor": "P1 netto vermogenssensor (optioneel)",
-          "p1_import_power_sensor": "P1 import vermogenssensor (optioneel)",
-          "p1_export_power_sensor": "P1 export vermogenssensor (optioneel)",
-          "pv_power_sensor": "PV-omvormer vermogenssensor (optioneel)",
+          "p1_net_power_sensor": "P1-sensor voor netto vermogen (optioneel)",
+          "p1_import_power_sensor": "P1-sensor voor importvermogen (optioneel)",
+          "p1_export_power_sensor": "P1-sensor voor exportvermogen (optioneel)",
+          "pv_power_sensor": "Vermogenssensor van de PV-omvormer (optioneel)",
           "solar_start_threshold_w": "Startdrempel (W)",
           "solar_stop_threshold_w": "Stopdrempel (W)",
-          "solar_min_on_seconds": "Minimale aan-duur (seconden)",
-          "solar_min_off_seconds": "Minimale uit-duur (seconden)",
-          "solar_smoothing_samples": "Aantal samples voor vereffening",
-          "phase_switch_cooldown_seconds": "Afkoelperiode voor fasewissel (seconden)"
+          "solar_min_on_seconds": "Minimale tijd aan (seconden)",
+          "solar_min_off_seconds": "Minimale tijd uit (seconden)",
+          "solar_smoothing_samples": "Aantal metingen om het overschot te middelen",
+          "phase_switch_cooldown_seconds": "Wachttijd bij fasewissel (seconden)"
         },
         "data_description": {
-          "p1_net_power_sensor": "Optionele getekende P1-nettovermogenssensor, positief bij import en negatief bij export, bijvoorbeeld sensor.p1_net_power.",
-          "p1_import_power_sensor": "Optionele P1-importvermogenssensor die samen met de exportsensor wordt gebruikt als er geen nettovermogenssensor is ingesteld.",
-          "p1_export_power_sensor": "Optionele P1-exportvermogenssensor die samen met de importsensor wordt gebruikt als er geen nettovermogenssensor is ingesteld.",
-          "pv_power_sensor": "Optionele vermogenssensor van de PV-omvormer die het zonne-overschot begrenst; unavailable of unknown telt als 0 W, wat 's nachts vaak voorkomt.",
-          "solar_start_threshold_w": "Overschot dat beschikbaar moet zijn voordat laden op zonne-overschot start, meestal 1400 W.",
-          "solar_stop_threshold_w": "Overschot waaronder laden op zonne-overschot stopt, meestal 1200 W, en deze waarde hoort onder de startdrempel te blijven.",
-          "solar_min_on_seconds": "Minimale tijd dat laden op zonne-overschot aan blijft nadat het is gestart, meestal 60 seconden.",
-          "solar_min_off_seconds": "Minimale tijd dat laden op zonne-overschot uit blijft nadat het is gestopt, meestal 60 seconden.",
-          "solar_smoothing_samples": "Aantal recente overschotsamples dat wordt gemiddeld om flikkeren te verminderen, meestal 3.",
-          "phase_switch_cooldown_seconds": "Minimale wachttijd tussen wisselen van 1-fase- naar 3-faseladen of terug, meestal 300 seconden."
+          "p1_net_power_sensor": "Optionele P1-sensor voor netto vermogen met teken: positief bij import, negatief bij export, bijvoorbeeld sensor.p1_net_power.",
+          "p1_import_power_sensor": "Optionele P1-sensor voor importvermogen, samen met de exportsensor als er geen netto vermogenssensor is.",
+          "p1_export_power_sensor": "Optionele P1-sensor voor exportvermogen, samen met de importsensor als er geen netto vermogenssensor is.",
+          "pv_power_sensor": "Optionele vermogenssensor van de PV-omvormer die het zonne-overschot begrenst. Niet beschikbaar of onbekend telt als 0 W, wat 's nachts vaak voorkomt.",
+          "solar_start_threshold_w": "Overschot dat beschikbaar moet zijn voordat laden op zonnestroom start, meestal 1400 W.",
+          "solar_stop_threshold_w": "Overschot waaronder laden op zonnestroom stopt, meestal 1200 W. Deze waarde moet lager blijven dan de startdrempel.",
+          "solar_min_on_seconds": "Minimale tijd dat laden op zonnestroom aan blijft nadat het is gestart, meestal 60 seconden.",
+          "solar_min_off_seconds": "Minimale tijd dat laden op zonnestroom uit blijft nadat het is gestopt, meestal 60 seconden.",
+          "solar_smoothing_samples": "Aantal recente overschotmetingen dat wordt gemiddeld om snel aan- en uitschakelen te beperken, meestal 3.",
+          "phase_switch_cooldown_seconds": "Minimale wachttijd tussen wisselen van laden op 1 fase naar 3 fasen of terug, meestal 300 seconden."
         }
       },
       "preconditioning": {
-        "title": "Voorconditionering",
+        "title": "Voorverwarmen of koelen",
         "data": {
-          "precondition_entity": "Voorconditioneringsentiteit (optioneel)",
-          "precondition_lead_minutes": "Voorsprong vóór eindtijd (minuten)",
+          "precondition_entity": "Entiteit voor voorverwarmen of koelen (optioneel)",
+          "precondition_lead_minutes": "Tijd voor het einde van het evenement (minuten)",
           "precondition_hvac_mode": "Klimaatmodus",
-          "precondition_keyword": "Trefwoord voor voorconditionering (optioneel)"
+          "precondition_keyword": "Trefwoord voor voorverwarmen of koelen (optioneel)"
         },
         "data_description": {
-          "precondition_entity": "Optionele switch, climate of button waarmee de cabine voor vertrek wordt verwarmd of gekoeld.",
-          "precondition_lead_minutes": "Hoeveel minuten voor de eindtijd van het kalenderevenement voorconditionering mag starten, meestal 20.",
-          "precondition_hvac_mode": "Hoe ChargePlan een climate-entiteit start. turn_on gebruikt climate.turn_on. Andere waarden zetten die HVAC-modus als de entiteit die ondersteunt.",
-          "precondition_keyword": "Optioneel extra trefwoord dat bij het kalenderevenement moet passen voordat voorconditionering start, bijvoorbeeld Preheat."
+          "precondition_entity": "Optionele schakelaar, thermostaat of knop om de cabine voor vertrek te verwarmen of te koelen.",
+          "precondition_lead_minutes": "Hoeveel minuten voor de eindtijd van het kalenderevenement voorverwarmen of koelen mag starten, meestal 20.",
+          "precondition_hvac_mode": "Hoe ChargePlan een thermostaat start. turn_on gebruikt climate.turn_on. Andere waarden zetten die HVAC-modus als de thermostaat die ondersteunt.",
+          "precondition_keyword": "Optioneel extra trefwoord dat bij het kalenderevenement moet passen voordat voorverwarmen of koelen start, bijvoorbeeld Preheat."
         }
       },
       "top_off": {
         "title": "Uitgesteld bijladen",
         "data": {
-          "top_off_hold_soc": "Holdniveau (%)",
-          "top_off_min_lead_minutes": "Minimale voorsprong bijladen (minuten)",
-          "top_off_taper_start_soc": "Taper-start laadstatus (%)",
-          "top_off_taper_power_factor": "Taper-vermogensfactor",
-          "top_off_ready_before_minutes": "Klaar vóór vertrek (minuten)"
+          "top_off_hold_soc": "Vasthoudniveau (%)",
+          "top_off_min_lead_minutes": "Minimale tijd voor bijladen (minuten)",
+          "top_off_taper_start_soc": "Start van langzamer laden (%)",
+          "top_off_taper_power_factor": "Vermogensfactor bij langzamer laden",
+          "top_off_ready_before_minutes": "Klaar voor vertrek (minuten)"
         },
         "data_description": {
-          "top_off_hold_soc": "Laadstatus die ChargePlan eerst bereikt wanneer uitgesteld bijladen aan staat en het kalenderdoel hoger is, meestal 80%.",
+          "top_off_hold_soc": "Laadstatus die ChargePlan eerst bereikt als uitgesteld bijladen aan staat en het kalenderdoel hoger is, meestal 80%.",
           "top_off_min_lead_minutes": "Laatste start van het bijlaadvenster voor de eindtijd van het kalenderevenement, meestal 45. Het venster start eerder als de resterende lading meer tijd nodig heeft.",
-          "top_off_taper_start_soc": "Laadstatus waarboven laden bij het vollopen van de batterij als langzamer wordt aangenomen, meestal 90%.",
-          "top_off_taper_power_factor": "Deel van het volle laadvermogen boven de taper-start bij het schatten van bijlaad- en fail-safe-tijd, meestal 0,5.",
-          "top_off_ready_before_minutes": "Hoeveel minuten voor de eindtijd van het kalenderevenement het bijladen klaar moet zijn. Start bijladen is deadline min deze marge min de geschatte taper-bewuste laadtijd, en nooit later dan de minimale voorsprong. Standaard 30, bereik 0-120."
+          "top_off_taper_start_soc": "Laadstatus waarboven laden bij een bijna volle batterij als langzamer wordt aangenomen, meestal 90%.",
+          "top_off_taper_power_factor": "Deel van het volle laadvermogen boven de start van langzamer laden, gebruikt bij het schatten van bijlaad- en noodlaadtijd, meestal 0,5.",
+          "top_off_ready_before_minutes": "Hoeveel minuten voor de eindtijd van het kalenderevenement het bijladen klaar moet zijn. De start is de deadline min deze marge min de geschatte laadtijd met langzamer laden, en nooit later dan de minimale tijd voor bijladen. Standaard 30, bereik 0-120."
         }
       }
     },
@@ -357,7 +357,7 @@
       "entity_not_found": "De geselecteerde entiteit bestaat niet.",
       "invalid_domain": "De geselecteerde entiteit heeft het verkeerde domein.",
       "entity_required": "Deze entiteit is verplicht.",
-      "already_configured": "Deze combinatie van auto en lader is al geconfigureerd."
+      "already_configured": "Deze combinatie van auto en laadpaal is al ingesteld."
     }
   },
   "entity": {
@@ -366,7 +366,7 @@
         "name": "Planner ingeschakeld"
       },
       "solar_surplus_enabled": {
-        "name": "Zonne-overschot ingeschakeld"
+        "name": "Laden op zonne-overschot ingeschakeld"
       },
       "negative_price_enabled": {
         "name": "Laden bij negatieve prijs ingeschakeld"
@@ -375,13 +375,13 @@
         "name": "Laadlimiet van de auto automatisch verhogen"
       },
       "preconditioning_enabled": {
-        "name": "Voorconditionering ingeschakeld"
+        "name": "Voorverwarmen of koelen ingeschakeld"
       },
       "delayed_top_off_enabled": {
         "name": "Uitgesteld bijladen ingeschakeld"
       },
       "boost": {
-        "name": "Boost / Nu laden"
+        "name": "Nu laden"
       }
     },
     "sensor": {
@@ -390,16 +390,16 @@
         "state": {
           "idle": "Inactief",
           "away": "Afwezig",
-          "unplugged": "Niet verbonden",
-          "dynamic_planned": "Dynamisch gepland",
+          "unplugged": "Niet aangesloten",
+          "dynamic_planned": "Gepland op prijs",
           "solar_surplus": "Zonne-overschot",
           "negative_price": "Negatieve prijs",
           "target_reached": "Doel bereikt",
-          "charger_conflict": "Laderconflict",
-          "boost": "Boost",
-          "failsafe": "Fail-safe",
-          "preconditioning": "Voorconditionering",
-          "holding": "Hold",
+          "charger_conflict": "Conflict met de laadpaal",
+          "boost": "Nu laden",
+          "failsafe": "Noodladen",
+          "preconditioning": "Voorverwarmen of koelen",
+          "holding": "Vasthouden",
           "top_off": "Bijladen"
         }
       },
@@ -407,13 +407,13 @@
         "name": "Volgende vertrekdeadline"
       },
       "target_soc": {
-        "name": "Doel laadstatus"
+        "name": "Doellaadstatus"
       },
       "planned_schedule": {
         "name": "Gepland schema"
       },
       "estimated_session_cost": {
-        "name": "Geschatte sessiekosten"
+        "name": "Geschatte laadkosten"
       },
       "available_solar_surplus": {
         "name": "Beschikbaar zonne-overschot"
@@ -424,7 +424,7 @@
         "name": "Waarschuwing laadlimiet"
       },
       "car_home_and_plugged_in": {
-        "name": "Auto thuis en verbonden"
+        "name": "Auto thuis en aangesloten"
       },
       "failsafe_active": {
         "name": "Schemawaarschuwing"
@@ -432,13 +432,13 @@
     },
     "number": {
       "fallback_min_soc": {
-        "name": "Minimale terugval-laadstatus"
+        "name": "Minimale laadstatus zonder evenement"
       },
       "max_charging_current": {
         "name": "Maximale laadstroom"
       },
       "boost_target_soc": {
-        "name": "Boost-doel laadstatus"
+        "name": "Doellaadstatus bij nu laden"
       }
     },
     "button": {
@@ -454,14 +454,14 @@
         "step": {
           "confirm": {
             "title": "Uitgesteld bijladen",
-            "description": "ChargePlan kan eerst tot een lagere laadstatus laden en een hoger kalenderdoel kort voor vertrek afmaken. Schakel het nu in, stel het holdniveau in, of negeer deze melding en stel het later in bij de opties.",
+            "description": "ChargePlan kan eerst tot een lagere laadstatus laden en een hoger kalenderdoel kort voor vertrek afmaken. Zet het nu aan, stel het vasthoudniveau in, of negeer deze melding en stel het later in bij de opties.",
             "data": {
               "enable_delayed_top_off": "Uitgesteld bijladen inschakelen",
-              "top_off_hold_soc": "Holdniveau (%)"
+              "top_off_hold_soc": "Vasthoudniveau (%)"
             },
             "data_description": {
               "enable_delayed_top_off": "Zet de schakelaar Uitgesteld bijladen ingeschakeld aan voor deze auto.",
-              "top_off_hold_soc": "Laadstatus die ChargePlan eerst bereikt wanneer het kalenderdoel hoger is, meestal 80%."
+              "top_off_hold_soc": "Laadstatus die ChargePlan eerst bereikt als het kalenderdoel hoger is, meestal 80%."
             }
           }
         },

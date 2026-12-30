@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -74,6 +75,24 @@ def _key_paths(value: object, prefix: str = "") -> set[str]:
             paths.add(path)
             paths.update(_key_paths(child, path))
     return paths
+
+
+_PLACEHOLDER = re.compile(r"\{[^{}]+\}")
+
+
+def _placeholders(value: str) -> set[str]:
+    return set(_PLACEHOLDER.findall(value))
+
+
+def _leaf_map(value: object, prefix: str = "") -> dict[str, str]:
+    leaves: dict[str, str] = {}
+    if isinstance(value, dict):
+        for key, child in value.items():
+            path = f"{prefix}.{key}" if prefix else str(key)
+            leaves.update(_leaf_map(child, path))
+    elif isinstance(value, str):
+        leaves[prefix] = value
+    return leaves
 
 
 def _leaf_strings(value: object, prefix: str = "") -> list[tuple[str, object]]:
@@ -193,6 +212,7 @@ def validate() -> list[str]:
         return errors
 
     english_keys = _key_paths(english)
+    english_leaves = _leaf_map(english)
     for name, data in loaded.items():
         if name == "en.json":
             continue
@@ -203,6 +223,16 @@ def validate() -> list[str]:
             errors.append(f"{name} missing keys: " + ", ".join(missing))
         if extra:
             errors.append(f"{name} extra keys: " + ", ".join(extra))
+        leaves = _leaf_map(data)
+        for path, english_text in english_leaves.items():
+            translated = leaves.get(path)
+            if translated is None:
+                continue
+            if _placeholders(english_text) != _placeholders(translated):
+                errors.append(
+                    f"{name} {path} placeholders {sorted(_placeholders(translated))} "
+                    f"do not match English {sorted(_placeholders(english_text))}"
+                )
     return errors
 
 
