@@ -175,7 +175,8 @@
       "already_configured": "Den här kombinationen av bil och laddare är redan konfigurerad."
     },
     "abort": {
-      "already_configured": "Den här kombinationen av bil och laddare är redan konfigurerad."
+      "already_configured": "Den här kombinationen av bil och laddare är redan konfigurerad.",
+      "reconfigure_successful": "ChargePlan har konfigurerats om."
     }
   },
   "options": {
@@ -452,7 +453,7 @@
       "title": "Fördröjd påfyllning är tillgänglig för {name}",
       "fix_flow": {
         "step": {
-          "init": {
+          "confirm": {
             "title": "Fördröjd påfyllning",
             "description": "ChargePlan kan först ladda till en lägre laddnivå och göra ett högre kalendermål klart kort före avfärd. Slå på det nu, ställ in hållnivån, eller ignorera meddelandet och ställ in det senare under inställningarna.",
             "data": {
@@ -464,6 +465,9 @@
               "top_off_hold_soc": "Laddnivå som ChargePlan når först när kalendermålet är högre, vanligtvis 80 %."
             }
           }
+        },
+        "abort": {
+          "entry_missing": "Den här ChargePlan-bilen är inte längre konfigurerad."
         }
       }
     }

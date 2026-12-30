@@ -6,7 +6,7 @@ from dataclasses import dataclass
 
 from homeassistant.components.number import NumberEntity, NumberEntityDescription, NumberMode
 from homeassistant.config_entries import ConfigEntry
-from homeassistant.const import PERCENTAGE, UnitOfElectricCurrent
+from homeassistant.const import PERCENTAGE, EntityCategory, UnitOfElectricCurrent
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
 from homeassistant.helpers.restore_state import RestoreEntity
@@ -16,7 +16,6 @@ from .const import (
     CONF_FALLBACK_MIN_SOC,
     DEFAULT_FALLBACK_MIN_SOC,
     DEFAULT_MAX_CURRENT,
-    DOMAIN,
 )
 from .coordinator import ChargePlanCoordinator
 from .entity import ChargePlanEntity
@@ -40,6 +39,7 @@ NUMBERS: tuple[PlannerNumberDescription, ...] = (
         native_step=1,
         native_unit_of_measurement=PERCENTAGE,
         mode=NumberMode.BOX,
+        entity_category=EntityCategory.CONFIG,
     ),
     PlannerNumberDescription(
         key="max_charging_current",
@@ -50,6 +50,7 @@ NUMBERS: tuple[PlannerNumberDescription, ...] = (
         native_step=1,
         native_unit_of_measurement=UnitOfElectricCurrent.AMPERE,
         mode=NumberMode.BOX,
+        entity_category=EntityCategory.CONFIG,
     ),
     PlannerNumberDescription(
         key="boost_target_soc",
@@ -60,8 +61,11 @@ NUMBERS: tuple[PlannerNumberDescription, ...] = (
         native_step=1,
         native_unit_of_measurement=PERCENTAGE,
         mode=NumberMode.BOX,
+        entity_category=EntityCategory.CONFIG,
     ),
 )
+
+PARALLEL_UPDATES = 1
 
 
 async def async_setup_entry(
@@ -70,7 +74,7 @@ async def async_setup_entry(
     async_add_entities: AddEntitiesCallback,
 ) -> None:
     """Set up planner numbers."""
-    coordinator: ChargePlanCoordinator = hass.data[DOMAIN]["coordinators"][entry.entry_id]
+    coordinator: ChargePlanCoordinator = entry.runtime_data
     async_add_entities(PlannerNumber(coordinator, description) for description in NUMBERS)
 
 

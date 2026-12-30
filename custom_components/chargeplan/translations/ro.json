@@ -175,7 +175,8 @@
       "already_configured": "Această combinație de mașină și încărcător este deja configurată."
     },
     "abort": {
-      "already_configured": "Această combinație de mașină și încărcător este deja configurată."
+      "already_configured": "Această combinație de mașină și încărcător este deja configurată.",
+      "reconfigure_successful": "ChargePlan a fost reconfigurat."
     }
   },
   "options": {
@@ -452,7 +453,7 @@
       "title": "Completarea întârziată este disponibilă pentru {name}",
       "fix_flow": {
         "step": {
-          "init": {
+          "confirm": {
             "title": "Completare întârziată",
             "description": "ChargePlan poate încărca mai întâi până la un nivel mai mic și poate termina o țintă mai mare din calendar cu puțin înainte de plecare. Activează acum, setează nivelul de menținere sau ignoră acest anunț și configurează mai târziu din opțiuni.",
             "data": {
@@ -464,6 +465,9 @@
               "top_off_hold_soc": "Nivelul de încărcare pe care ChargePlan îl atinge mai întâi când ținta din calendar este mai mare, de obicei 80%."
             }
           }
+        },
+        "abort": {
+          "entry_missing": "Această mașină ChargePlan nu mai este configurată."
         }
       }
     }

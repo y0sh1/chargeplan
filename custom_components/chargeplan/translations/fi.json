@@ -175,7 +175,8 @@
       "already_configured": "Tämä auton ja laturin yhdistelmä on jo määritetty."
     },
     "abort": {
-      "already_configured": "Tämä auton ja laturin yhdistelmä on jo määritetty."
+      "already_configured": "Tämä auton ja laturin yhdistelmä on jo määritetty.",
+      "reconfigure_successful": "ChargePlan määritettiin uudelleen."
     }
   },
   "options": {
@@ -452,7 +453,7 @@
       "title": "Viivästetty täydennyslataus on käytettävissä autolle {name}",
       "fix_flow": {
         "step": {
-          "init": {
+          "confirm": {
             "title": "Viivästetty täydennyslataus",
             "description": "ChargePlan voi ensin ladata alempaan varaustasoon ja viimeistellä korkeamman kalenteritavoitteen vähän ennen lähtöä. Ota se käyttöön nyt, aseta pitotaso tai ohita tämä ilmoitus ja määritä se myöhemmin asetuksista.",
             "data": {
@@ -464,6 +465,9 @@
               "top_off_hold_soc": "Varaustaso, jonka ChargePlan saavuttaa ensin, kun kalenteritavoite on korkeampi, yleensä 80 %."
             }
           }
+        },
+        "abort": {
+          "entry_missing": "Tätä ChargePlan-autoa ei ole enää määritetty."
         }
       }
     }

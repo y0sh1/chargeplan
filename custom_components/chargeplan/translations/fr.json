@@ -175,7 +175,8 @@
       "already_configured": "Cette combinaison de voiture et de borne est déjà configurée."
     },
     "abort": {
-      "already_configured": "Cette combinaison de voiture et de borne est déjà configurée."
+      "already_configured": "Cette combinaison de voiture et de borne est déjà configurée.",
+      "reconfigure_successful": "ChargePlan a été reconfiguré."
     }
   },
   "options": {
@@ -452,7 +453,7 @@
       "title": "Le complément différé est disponible pour {name}",
       "fix_flow": {
         "step": {
-          "init": {
+          "confirm": {
             "title": "Complément différé",
             "description": "ChargePlan peut d'abord charger jusqu'à un niveau plus bas, puis terminer une cible de calendrier plus haute peu avant le départ. Activez-le maintenant, réglez le niveau de maintien, ou ignorez cet avis et configurez-le plus tard dans les options.",
             "data": {
@@ -464,6 +465,9 @@
               "top_off_hold_soc": "Niveau de charge que ChargePlan atteint d'abord lorsque la cible du calendrier est plus haute, en général 80 %."
             }
           }
+        },
+        "abort": {
+          "entry_missing": "Cette voiture ChargePlan n'est plus configurée."
         }
       }
     }

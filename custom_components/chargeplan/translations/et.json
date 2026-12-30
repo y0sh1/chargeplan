@@ -175,7 +175,8 @@
       "already_configured": "See auto ja laadija kombinatsioon on juba seadistatud."
     },
     "abort": {
-      "already_configured": "See auto ja laadija kombinatsioon on juba seadistatud."
+      "already_configured": "See auto ja laadija kombinatsioon on juba seadistatud.",
+      "reconfigure_successful": "ChargePlan seadistati uuesti."
     }
   },
   "options": {
@@ -452,7 +453,7 @@
       "title": "Edasilükatud täislaadimine on saadaval: {name}",
       "fix_flow": {
         "step": {
-          "init": {
+          "confirm": {
             "title": "Edasilükatud täislaadimine",
             "description": "ChargePlan saab esmalt laadida madalama laetuse tasemeni ja lõpetada kõrgema kalendrisihi veidi enne väljasõitu. Lülita see kohe sisse, määra hoiutase või eira seda teadet ja seadista hiljem valikutes.",
             "data": {
@@ -464,6 +465,9 @@
               "top_off_hold_soc": "Laetuse tase, milleni ChargePlan jõuab esimesena, kui kalendri siht on kõrgem, tavaliselt 80%."
             }
           }
+        },
+        "abort": {
+          "entry_missing": "See ChargePlani auto ei ole enam seadistatud."
         }
       }
     }

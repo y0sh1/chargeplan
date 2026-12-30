@@ -1,11 +1,29 @@
 # Changelog
 
-## Unreleased
+## 0.2.1 - 2026-12-30
+
+### Added
+
+- Reconfigure flow so an existing car can change its setup without being removed. The flow updates the unique ID, aborts when that car and charger are already used, and finishes with `reconfigure_successful`.
 
 ### Changed
 
 - Added a Credits section to the README. Thanks to [@frenck](https://github.com/frenck) for the review and suggestions in [hacs/default#17392](https://github.com/hacs/default/pull/17392).
 - Rewrote the non-English translations so they read naturally for Home Assistant users. Keys and placeholders are unchanged.
+- Minimum Home Assistant version is 2026.10.0. Tests run with `pytest-homeassistant-custom-component` 0.13.375 against Home Assistant 2026.10.4. Repair issues pass `config_entry_id` on Home Assistant 2026.11 and later, where that API exists. Options changes reload through `OptionsFlowWithReload`. `strings.json` is not shipped: custom integrations load `translations/en.json`, and Home Assistant does not compile `strings.json` for them.
+
+### Fixed
+
+- The delayed top-off Repairs fix flow now shows its form. Home Assistant starts a repair flow with `{"issue_id": ...}`, so the first step only opens the confirm form. Saving happens after submit, `issue_id` is not stored in options, and the notice stays until the user submits.
+- Preconditioning remembers that ChargePlan started the climate, switch, or button. If the calendar event moves during an active window, or Home Assistant restarts, ChargePlan still turns off only what it started.
+- The delayed top-off upgrade notice is persistent, so it stays visible across a restart until it is fixed or ignored.
+- Charger ownership is restored after a restart, so ChargePlan can stop charging it started when **Allow the planner to stop charging that was started manually** is off.
+- The planned schedule sensor no longer uses a measurement state class without a unit.
+- Service call failures are caught as Home Assistant errors so a missing service cannot take the planner down.
+- Changing the preconditioning entity stops the entity ChargePlan previously started.
+- The estimated session cost sensor uses the monetary `total` state class.
+- Removing a config entry deletes its delayed top-off repair notice.
+- Options changes that swap the SoC sensor or charger update the config entry unique ID.
 
 ## 0.2.0 - 2026-12-29
 

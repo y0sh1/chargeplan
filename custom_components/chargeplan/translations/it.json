@@ -175,7 +175,8 @@
       "already_configured": "Questa combinazione di auto e colonnina è già configurata."
     },
     "abort": {
-      "already_configured": "Questa combinazione di auto e colonnina è già configurata."
+      "already_configured": "Questa combinazione di auto e colonnina è già configurata.",
+      "reconfigure_successful": "ChargePlan è stato riconfigurato."
     }
   },
   "options": {
@@ -452,7 +453,7 @@
       "title": "La ricarica finale differita è disponibile per {name}",
       "fix_flow": {
         "step": {
-          "init": {
+          "confirm": {
             "title": "Ricarica finale differita",
             "description": "ChargePlan può ricaricare prima fino a un livello più basso e completare un obiettivo di calendario più alto poco prima della partenza. Attivalo ora, imposta il livello di mantenimento, oppure ignora questo avviso e configuralo più tardi nelle opzioni.",
             "data": {
@@ -464,6 +465,9 @@
               "top_off_hold_soc": "Livello di carica che ChargePlan raggiunge per primo quando l'obiettivo del calendario è più alto, di solito 80%."
             }
           }
+        },
+        "abort": {
+          "entry_missing": "Questa auto ChargePlan non è più configurata."
         }
       }
     }

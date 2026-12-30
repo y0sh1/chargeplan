@@ -9,6 +9,7 @@ from typing import Any
 
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.core import Event, HomeAssistant, callback
+from homeassistant.exceptions import HomeAssistantError
 from homeassistant.helpers.event import async_track_state_change_event
 from homeassistant.helpers.update_coordinator import DataUpdateCoordinator
 from homeassistant.util import dt as dt_util
@@ -67,7 +68,6 @@ from .const import (
     CONF_TOP_OFF_TAPER_POWER_FACTOR,
     CONF_TOP_OFF_TAPER_START_SOC,
     CONF_VOLTAGE,
-    DATA_COORDINATORS,
     DEFAULT_CALENDAR_REFRESH_MINUTES,
     DEFAULT_CHARGING_EFFICIENCY,
     DEFAULT_FAILSAFE_SAFETY_WINDOW_HOURS,
@@ -203,7 +203,7 @@ class ChargePlanCoordinator(DataUpdateCoordinator[PlannerSnapshot]):
         self._force_calendar = True
         self._force_plan = True
         self._charger = ChargerController(hass, merged_config(entry), entry.entry_id)
-        self._precondition = PreconditioningController()
+        self._precondition = PreconditioningController(hass, entry.entry_id)
         self._solar = self._build_solar_controller()
         self._shutting_down = False
         config = merged_config(entry)
@@ -286,8 +286,8 @@ class ChargePlanCoordinator(DataUpdateCoordinator[PlannerSnapshot]):
 
     async def async_setup(self) -> None:
         """Subscribe to state changes of configured entities."""
-        hass_data = self.hass.data.setdefault(DOMAIN, {})
-        hass_data.setdefault(DATA_COORDINATORS, {})[self.entry.entry_id] = self
+        await self._charger.async_load()
+        await self._precondition.async_load()
         entities = self.tracked_entities()
         if entities:
             self._unsub_state = async_track_state_change_event(
@@ -303,8 +303,6 @@ class ChargePlanCoordinator(DataUpdateCoordinator[PlannerSnapshot]):
         charger = self.config.get(CONF_CHARGER_SWITCH)
         if charger:
             release_charger(self.hass, charger, self.entry.entry_id)
-        coordinators = self.hass.data.get(DOMAIN, {}).get(DATA_COORDINATORS, {})
-        coordinators.pop(self.entry.entry_id, None)
 
     @callback
     def _handle_state_change(self, event: Event) -> None:
@@ -312,7 +310,9 @@ class ChargePlanCoordinator(DataUpdateCoordinator[PlannerSnapshot]):
         if entity_id == self.config.get(CONF_CALENDAR_ENTITY):
             self._force_calendar = True
         self._force_plan = True
-        self.hass.async_create_task(self.async_request_refresh())
+        self.hass.async_create_task(
+            self.async_request_refresh(), "chargeplan state refresh"
+        )
 
     def request_recalculate(self) -> None:
         """Force a new plan on the next refresh."""
@@ -881,6 +881,6 @@ class ChargePlanCoordinator(DataUpdateCoordinator[PlannerSnapshot]):
                 blocking=True,
             )
             return True
-        except Exception:  # noqa: BLE001
+        except HomeAssistantError:
             _LOGGER.warning("Failed to raise car charge limit %s", entity_id, exc_info=True)
             return False

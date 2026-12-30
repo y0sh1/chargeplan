@@ -175,7 +175,8 @@
       "already_configured": "Šis automobilio ir įkroviklio derinys jau nustatytas."
     },
     "abort": {
-      "already_configured": "Šis automobilio ir įkroviklio derinys jau nustatytas."
+      "already_configured": "Šis automobilio ir įkroviklio derinys jau nustatytas.",
+      "reconfigure_successful": "ChargePlan buvo sukonfigūruotas iš naujo."
     }
   },
   "options": {
@@ -452,7 +453,7 @@
       "title": "Atidėtas papildymas galimas: {name}",
       "fix_flow": {
         "step": {
-          "init": {
+          "confirm": {
             "title": "Atidėtas papildymas",
             "description": "ChargePlan pirmiausia gali įkrauti iki žemesnio įkrovos lygio ir užbaigti aukštesnį kalendoriaus tikslą prieš pat išvykimą. Įjunk tai dabar, nustatyk laikymo lygį arba nepaisyk šio pranešimo ir nustatyk vėliau parinktyse.",
             "data": {
@@ -464,6 +465,9 @@
               "top_off_hold_soc": "Įkrovos lygis, kurį ChargePlan pasiekia pirmiausia, kai kalendoriaus tikslas aukštesnis, paprastai 80 %."
             }
           }
+        },
+        "abort": {
+          "entry_missing": "Šis ChargePlan automobilis nebėra sukonfigūruotas."
         }
       }
     }

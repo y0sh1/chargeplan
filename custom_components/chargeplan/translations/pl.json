@@ -175,7 +175,8 @@
       "already_configured": "Ten samochód i ta ładowarka są już skonfigurowane."
     },
     "abort": {
-      "already_configured": "Ten samochód i ta ładowarka są już skonfigurowane."
+      "already_configured": "Ten samochód i ta ładowarka są już skonfigurowane.",
+      "reconfigure_successful": "ChargePlan został ponownie skonfigurowany."
     }
   },
   "options": {
@@ -452,7 +453,7 @@
       "title": "Opóźnione doładowanie jest dostępne dla {name}",
       "fix_flow": {
         "step": {
-          "init": {
+          "confirm": {
             "title": "Opóźnione doładowanie",
             "description": "ChargePlan może najpierw naładować do niższego poziomu, a wyższy cel z kalendarza dokończyć krótko przed wyjazdem. Włącz to teraz, ustaw poziom utrzymania albo zignoruj to powiadomienie i skonfiguruj później w opcjach.",
             "data": {
@@ -464,6 +465,9 @@
               "top_off_hold_soc": "Stan naładowania, do którego ChargePlan ładuje najpierw, gdy cel z kalendarza jest wyższy, zwykle 80%."
             }
           }
+        },
+        "abort": {
+          "entry_missing": "Ten samochód ChargePlan nie jest już skonfigurowany."
         }
       }
     }

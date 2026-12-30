@@ -175,7 +175,8 @@
       "already_configured": "Denne kombinasjonen av bil og lader er allerede satt opp."
     },
     "abort": {
-      "already_configured": "Denne kombinasjonen av bil og lader er allerede satt opp."
+      "already_configured": "Denne kombinasjonen av bil og lader er allerede satt opp.",
+      "reconfigure_successful": "ChargePlan er konfigurert på nytt."
     }
   },
   "options": {
@@ -452,7 +453,7 @@
       "title": "Utsatt etterfylling er tilgjengelig for {name}",
       "fix_flow": {
         "step": {
-          "init": {
+          "confirm": {
             "title": "Utsatt etterfylling",
             "description": "ChargePlan kan først lade til et lavere ladenivå og gjøre et høyere kalendermål ferdig kort før avreise. Slå det på nå, sett holdenivået, eller ignorer meldingen og sett det opp senere under innstillingene.",
             "data": {
@@ -464,6 +465,9 @@
               "top_off_hold_soc": "Ladenivå som ChargePlan når først når kalendermålet er høyere, vanligvis 80 %."
             }
           }
+        },
+        "abort": {
+          "entry_missing": "Denne ChargePlan-bilen er ikke lenger konfigurert."
         }
       }
     }

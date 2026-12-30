@@ -513,6 +513,28 @@ class ChargePlanConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
 
     def __init__(self) -> None:
         self._data: dict[str, Any] = {}
+        self._reconfigure = False
+
+    def _form_defaults(self, user_input: dict[str, Any] | None) -> dict[str, Any] | None:
+        if user_input is not None:
+            return user_input
+        if self._reconfigure:
+            return self._data
+        return None
+
+    def _store_step(self, step_id: str, cleaned: dict[str, Any]) -> None:
+        if self._reconfigure:
+            for key in OPTIONAL_FIELDS_BY_STEP.get(step_id, ()):
+                if key not in cleaned:
+                    self._data[key] = ""
+        self._data.update(cleaned)
+
+    async def async_step_reconfigure(self, user_input: dict[str, Any] | None = None):
+        """Start reconfiguration. Home Assistant may pass unexpected first input."""
+        entry = self._get_reconfigure_entry()
+        self._reconfigure = True
+        self._data = {**entry.data, **entry.options}
+        return await self.async_step_user()
 
     async def async_step_user(self, user_input: dict[str, Any] | None = None):
         errors: dict[str, str] = {}
@@ -524,9 +546,13 @@ class ChargePlanConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
                 (CONF_SOC_SENSOR, CONF_LOCATION_ENTITY, CONF_HOME_ZONE),
             )
             if not errors:
-                self._data.update(cleaned)
+                self._store_step("user", cleaned)
                 return await self.async_step_charger()
-        return self.async_show_form(step_id="user", data_schema=ev_schema(user_input), errors=errors)
+        return self.async_show_form(
+            step_id="user",
+            data_schema=ev_schema(self._form_defaults(user_input)),
+            errors=errors,
+        )
 
     async def async_step_charger(self, user_input: dict[str, Any] | None = None):
         errors: dict[str, str] = {}
@@ -536,14 +562,22 @@ class ChargePlanConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
                 self.hass, {**self._data, **cleaned}, (CONF_CHARGER_SWITCH,)
             )
             if not errors:
+                current_id = (
+                    self._get_reconfigure_entry().entry_id if self._reconfigure else None
+                )
                 if _duplicate_entry(
-                    self.hass, self._data[CONF_SOC_SENSOR], cleaned[CONF_CHARGER_SWITCH]
+                    self.hass,
+                    self._data[CONF_SOC_SENSOR],
+                    cleaned[CONF_CHARGER_SWITCH],
+                    current_id,
                 ):
                     return self.async_abort(reason="already_configured")
-                self._data.update(cleaned)
+                self._store_step("charger", cleaned)
                 return await self.async_step_prices()
         return self.async_show_form(
-            step_id="charger", data_schema=charger_schema(user_input), errors=errors
+            step_id="charger",
+            data_schema=charger_schema(self._form_defaults(user_input)),
+            errors=errors,
         )
 
     async def async_step_prices(self, user_input: dict[str, Any] | None = None):
@@ -554,10 +588,12 @@ class ChargePlanConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
                 self.hass, {**self._data, **cleaned}, (CONF_PRICE_SENSOR,)
             )
             if not errors:
-                self._data.update(cleaned)
+                self._store_step("prices", cleaned)
                 return await self.async_step_calendar()
         return self.async_show_form(
-            step_id="prices", data_schema=prices_schema(user_input), errors=errors
+            step_id="prices",
+            data_schema=prices_schema(self._form_defaults(user_input)),
+            errors=errors,
         )
 
     async def async_step_calendar(self, user_input: dict[str, Any] | None = None):
@@ -568,10 +604,12 @@ class ChargePlanConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
                 self.hass, {**self._data, **cleaned}, (CONF_CALENDAR_ENTITY,)
             )
             if not errors:
-                self._data.update(cleaned)
+                self._store_step("calendar", cleaned)
                 return await self.async_step_solar()
         return self.async_show_form(
-            step_id="calendar", data_schema=calendar_schema(user_input), errors=errors
+            step_id="calendar",
+            data_schema=calendar_schema(self._form_defaults(user_input)),
+            errors=errors,
         )
 
     async def async_step_solar(self, user_input: dict[str, Any] | None = None):
@@ -580,10 +618,12 @@ class ChargePlanConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
             cleaned = _clean(user_input)
             errors = validate_entities(self.hass, {**self._data, **cleaned})
             if not errors:
-                self._data.update(cleaned)
+                self._store_step("solar", cleaned)
                 return await self.async_step_preconditioning()
         return self.async_show_form(
-            step_id="solar", data_schema=solar_schema(user_input), errors=errors
+            step_id="solar",
+            data_schema=solar_schema(self._form_defaults(user_input)),
+            errors=errors,
         )
 
     async def async_step_preconditioning(self, user_input: dict[str, Any] | None = None):
@@ -592,11 +632,11 @@ class ChargePlanConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
             cleaned = _clean(user_input)
             errors = validate_entities(self.hass, {**self._data, **cleaned})
             if not errors:
-                self._data.update(cleaned)
+                self._store_step("preconditioning", cleaned)
                 return await self.async_step_top_off()
         return self.async_show_form(
             step_id="preconditioning",
-            data_schema=precondition_schema(user_input),
+            data_schema=precondition_schema(self._form_defaults(user_input)),
             errors=errors,
         )
 
@@ -604,6 +644,32 @@ class ChargePlanConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
         if user_input is not None:
             self._data.update(_clean(user_input))
             unique = f"{self._data[CONF_SOC_SENSOR]}|{self._data[CONF_CHARGER_SWITCH]}"
+            if self._reconfigure:
+                entry = self._get_reconfigure_entry()
+                if _duplicate_entry(
+                    self.hass,
+                    self._data[CONF_SOC_SENSOR],
+                    self._data[CONF_CHARGER_SWITCH],
+                    entry.entry_id,
+                ):
+                    return self.async_abort(reason="already_configured")
+                await self.async_set_unique_id(unique)
+                data = {
+                    **self._data,
+                    CONF_LAST_NOTIFIED_FEATURE: entry.data.get(
+                        CONF_LAST_NOTIFIED_FEATURE,
+                        entry.options.get(
+                            CONF_LAST_NOTIFIED_FEATURE, FEATURE_DELAYED_TOP_OFF
+                        ),
+                    ),
+                }
+                return self.async_update_reload_and_abort(
+                    entry,
+                    unique_id=unique,
+                    title=self._data[CONF_CAR_NAME],
+                    data=data,
+                    options={},
+                )
             await self.async_set_unique_id(unique)
             self._abort_if_unique_id_configured()
             data = {
@@ -611,7 +677,10 @@ class ChargePlanConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
                 CONF_LAST_NOTIFIED_FEATURE: FEATURE_DELAYED_TOP_OFF,
             }
             return self.async_create_entry(title=self._data[CONF_CAR_NAME], data=data)
-        return self.async_show_form(step_id="top_off", data_schema=top_off_schema(user_input))
+        return self.async_show_form(
+            step_id="top_off",
+            data_schema=top_off_schema(self._form_defaults(user_input)),
+        )
 
     @staticmethod
     @callback
@@ -619,7 +688,7 @@ class ChargePlanConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
         return ChargePlanOptionsFlow()
 
 
-class ChargePlanOptionsFlow(config_entries.OptionsFlow):
+class ChargePlanOptionsFlow(config_entries.OptionsFlowWithReload):
     """Allow changing every setting after setup."""
 
     def _current(self) -> dict[str, Any]:
@@ -685,6 +754,14 @@ class ChargePlanOptionsFlow(config_entries.OptionsFlow):
                 ):
                     errors["base"] = "already_configured"
                 else:
+                    unique = (
+                        f"{merged.get(CONF_SOC_SENSOR, '')}|"
+                        f"{merged.get(CONF_CHARGER_SWITCH, '')}"
+                    )
+                    if unique != "|":
+                        self.hass.config_entries.async_update_entry(
+                            self.config_entry, unique_id=unique
+                        )
                     return self.async_create_entry(title="", data=merged)
         return self.async_show_form(
             step_id=step_id, data_schema=schema_fn(current), errors=errors

@@ -175,7 +175,8 @@
       "already_configured": "This car and charger combination is already configured."
     },
     "abort": {
-      "already_configured": "This car and charger combination is already configured."
+      "already_configured": "This car and charger combination is already configured.",
+      "reconfigure_successful": "ChargePlan was reconfigured."
     }
   },
   "options": {
@@ -452,7 +453,7 @@
       "title": "Delayed top-off is available for {name}",
       "fix_flow": {
         "step": {
-          "init": {
+          "confirm": {
             "title": "Delayed top-off",
             "description": "ChargePlan can hold at a lower state of charge and finish a higher calendar target shortly before departure. Enable it now, set the hold level, or ignore this notice and configure it later in the options.",
             "data": {
@@ -464,6 +465,9 @@
               "top_off_hold_soc": "State of charge ChargePlan reaches first when the calendar target is higher, typically 80%."
             }
           }
+        },
+        "abort": {
+          "entry_missing": "This ChargePlan car is no longer configured."
         }
       }
     }

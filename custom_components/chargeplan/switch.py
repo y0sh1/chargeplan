@@ -7,14 +7,15 @@ from typing import Any
 
 from homeassistant.components.switch import SwitchEntity, SwitchEntityDescription
 from homeassistant.config_entries import ConfigEntry
-from homeassistant.const import STATE_ON
+from homeassistant.const import STATE_ON, EntityCategory
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
 from homeassistant.helpers.restore_state import RestoreEntity
 
-from .const import DOMAIN
 from .coordinator import ChargePlanCoordinator
 from .entity import ChargePlanEntity
+
+PARALLEL_UPDATES = 1
 
 
 @dataclass(frozen=True, kw_only=True)
@@ -32,36 +33,42 @@ SWITCHES: tuple[PlannerSwitchDescription, ...] = (
         translation_key="planner_enabled",
         setting="planner_enabled",
         default=True,
+        entity_category=EntityCategory.CONFIG,
     ),
     PlannerSwitchDescription(
         key="solar_surplus_enabled",
         translation_key="solar_surplus_enabled",
         setting="solar_enabled",
         default=False,
+        entity_category=EntityCategory.CONFIG,
     ),
     PlannerSwitchDescription(
         key="negative_price_enabled",
         translation_key="negative_price_enabled",
         setting="negative_price_enabled",
         default=False,
+        entity_category=EntityCategory.CONFIG,
     ),
     PlannerSwitchDescription(
         key="auto_raise_charge_limit",
         translation_key="auto_raise_charge_limit",
         setting="auto_raise_enabled",
         default=False,
+        entity_category=EntityCategory.CONFIG,
     ),
     PlannerSwitchDescription(
         key="preconditioning_enabled",
         translation_key="preconditioning_enabled",
         setting="preconditioning_enabled",
         default=False,
+        entity_category=EntityCategory.CONFIG,
     ),
     PlannerSwitchDescription(
         key="delayed_top_off_enabled",
         translation_key="delayed_top_off_enabled",
         setting="delayed_top_off_enabled",
         default=False,
+        entity_category=EntityCategory.CONFIG,
     ),
     PlannerSwitchDescription(
         key="boost",
@@ -79,7 +86,7 @@ async def async_setup_entry(
     async_add_entities: AddEntitiesCallback,
 ) -> None:
     """Set up planner switches."""
-    coordinator: ChargePlanCoordinator = hass.data[DOMAIN]["coordinators"][entry.entry_id]
+    coordinator: ChargePlanCoordinator = entry.runtime_data
     async_add_entities(PlannerSwitch(coordinator, description) for description in SWITCHES)
 
 

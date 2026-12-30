@@ -175,7 +175,8 @@
       "already_configured": "Ova kombinacija auta i punjača već je postavljena."
     },
     "abort": {
-      "already_configured": "Ova kombinacija auta i punjača već je postavljena."
+      "already_configured": "Ova kombinacija auta i punjača već je postavljena.",
+      "reconfigure_successful": "ChargePlan je ponovno konfiguriran."
     }
   },
   "options": {
@@ -452,7 +453,7 @@
       "title": "Odgođeno dopunjavanje dostupno je za {name}",
       "fix_flow": {
         "step": {
-          "init": {
+          "confirm": {
             "title": "Odgođeno dopunjavanje",
             "description": "ChargePlan može prvo puniti do niže napunjenosti i viši cilj iz kalendara dovršiti kratko prije polaska. Uključi sada, postavi razinu zadržavanja ili zanemari ovu obavijest i kasnije podesi u opcijama.",
             "data": {
@@ -464,6 +465,9 @@
               "top_off_hold_soc": "Napunjenost koju ChargePlan prvo doseže ako je cilj iz kalendara viši, obično 80 %."
             }
           }
+        },
+        "abort": {
+          "entry_missing": "Ovaj ChargePlan automobil više nije konfiguriran."
         }
       }
     }

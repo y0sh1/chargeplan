@@ -175,7 +175,8 @@
       "already_configured": "Ta kombinacija avta in polnilnika je že nastavljena."
     },
     "abort": {
-      "already_configured": "Ta kombinacija avta in polnilnika je že nastavljena."
+      "already_configured": "Ta kombinacija avta in polnilnika je že nastavljena.",
+      "reconfigure_successful": "ChargePlan je bil znova nastavljen."
     }
   },
   "options": {
@@ -452,7 +453,7 @@
       "title": "Zakasnjeno dopolnjevanje je na voljo za {name}",
       "fix_flow": {
         "step": {
-          "init": {
+          "confirm": {
             "title": "Zakasnjeno dopolnjevanje",
             "description": "ChargePlan lahko najprej napolni do nižje napolnjenosti in višji cilj iz koledarja dokonča tik pred odhodom. Vklopi zdaj, nastavi raven zadržanja ali prezri to obvestilo in nastavi pozneje v možnostih.",
             "data": {
@@ -464,6 +465,9 @@
               "top_off_hold_soc": "Napolnjenost, ki jo ChargePlan doseže najprej, če je cilj iz koledarja višji, običajno 80 %."
             }
           }
+        },
+        "abort": {
+          "entry_missing": "Ta avtomobil ChargePlan ni več nastavljen."
         }
       }
     }

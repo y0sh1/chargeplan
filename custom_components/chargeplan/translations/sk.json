@@ -175,7 +175,8 @@
       "already_configured": "Táto kombinácia auta a nabíjačky je už nastavená."
     },
     "abort": {
-      "already_configured": "Táto kombinácia auta a nabíjačky je už nastavená."
+      "already_configured": "Táto kombinácia auta a nabíjačky je už nastavená.",
+      "reconfigure_successful": "ChargePlan bol znova nastavený."
     }
   },
   "options": {
@@ -452,7 +453,7 @@
       "title": "Odložené dobitie je k dispozícii pre {name}",
       "fix_flow": {
         "step": {
-          "init": {
+          "confirm": {
             "title": "Odložené dobitie",
             "description": "ChargePlan môže najprv nabiť na nižší stav nabitia a vyšší cieľ z kalendára dokončiť krátko pred odjazdom. Zapni to teraz, nastav udržiavaciu úroveň, alebo toto oznámenie ignoruj a nastav to neskôr v možnostiach.",
             "data": {
@@ -464,6 +465,9 @@
               "top_off_hold_soc": "Stav nabitia, ktorý ChargePlan dosiahne najprv, keď je cieľ v kalendári vyšší, zvyčajne 80 %."
             }
           }
+        },
+        "abort": {
+          "entry_missing": "Toto vozidlo ChargePlan už nie je nastavené."
         }
       }
     }

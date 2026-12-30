@@ -7,7 +7,7 @@ from typing import Any
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.core import HomeAssistant
 
-from .const import DATA_COORDINATORS, DOMAIN
+from .const import DOMAIN
 from .coordinator import ChargePlanCoordinator
 from .helpers import merged_config
 
@@ -16,9 +16,7 @@ async def async_get_config_entry_diagnostics(
     hass: HomeAssistant, entry: ConfigEntry
 ) -> dict[str, Any]:
     """Return diagnostics for a config entry. This integration stores no secrets."""
-    coordinator: ChargePlanCoordinator | None = (
-        hass.data.get(DOMAIN, {}).get(DATA_COORDINATORS, {}).get(entry.entry_id)
-    )
+    coordinator: ChargePlanCoordinator | None = getattr(entry, "runtime_data", None)
     snapshot = coordinator.snapshot if coordinator else None
     settings = coordinator.settings if coordinator else None
     chargers = hass.data.get(DOMAIN, {}).get("chargers", {})

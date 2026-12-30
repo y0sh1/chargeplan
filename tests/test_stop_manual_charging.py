@@ -29,7 +29,7 @@ async def test_external_charging_outside_planned_slots(
     entry.add_to_hass(hass)
     assert await hass.config_entries.async_setup(entry.entry_id)
     await hass.async_block_till_done()
-    coordinator = hass.data[DOMAIN]["coordinators"][entry.entry_id]
+    coordinator = entry.runtime_data
 
     # The charger starts automatically when the car is plugged in.
     hass.states.async_set("binary_sensor.car_a_plugged", "on")

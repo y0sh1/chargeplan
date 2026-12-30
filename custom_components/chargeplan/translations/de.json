@@ -175,7 +175,8 @@
       "already_configured": "Diese Kombination aus Auto und Ladestation ist schon eingerichtet."
     },
     "abort": {
-      "already_configured": "Diese Kombination aus Auto und Ladestation ist schon eingerichtet."
+      "already_configured": "Diese Kombination aus Auto und Ladestation ist schon eingerichtet.",
+      "reconfigure_successful": "ChargePlan wurde neu eingerichtet."
     }
   },
   "options": {
@@ -452,7 +453,7 @@
       "title": "Verzögertes Nachladen ist verfügbar für {name}",
       "fix_flow": {
         "step": {
-          "init": {
+          "confirm": {
             "title": "Verzögertes Nachladen",
             "description": "ChargePlan kann zuerst bis zu einem niedrigeren Ladezustand laden und ein höheres Kalenderziel kurz vor der Abfahrt fertigstellen. Schalte es jetzt ein, setze den Haltewert, oder ignoriere diesen Hinweis und richte es später in den Optionen ein.",
             "data": {
@@ -464,6 +465,9 @@
               "top_off_hold_soc": "Ladezustand, den ChargePlan zuerst erreicht, wenn das Kalenderziel höher liegt, meist 80 %."
             }
           }
+        },
+        "abort": {
+          "entry_missing": "Dieses ChargePlan-Fahrzeug ist nicht mehr eingerichtet."
         }
       }
     }

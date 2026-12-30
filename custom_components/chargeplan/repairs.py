@@ -9,6 +9,7 @@ import voluptuous as vol
 from homeassistant.components.repairs import RepairsFlow
 from homeassistant.core import HomeAssistant
 from homeassistant.data_entry_flow import FlowResult
+from homeassistant.exceptions import HomeAssistantError
 from homeassistant.helpers import entity_registry as er
 
 from .const import (
@@ -25,19 +26,35 @@ _LOGGER = logging.getLogger(__name__)
 class DelayedTopOffRepairFlow(RepairsFlow):
     """Let the user enable delayed top-off or dismiss the upgrade notice."""
 
-    def __init__(self, entry_id: str | None) -> None:
+    def __init__(self, entry_id: str | None = None) -> None:
         self._entry_id = entry_id
 
-    async def async_step_init(self, user_input: dict[str, Any] | None = None) -> FlowResult:
+    def _resolve_entry_id(self) -> str | None:
+        data = getattr(self, "data", None)
+        if isinstance(data, dict) and data.get("entry_id"):
+            return str(data["entry_id"])
+        return self._entry_id
+
+    async def async_step_init(
+        self, user_input: dict[str, Any] | None = None
+    ) -> FlowResult:
+        """Start the fix. Home Assistant passes {"issue_id": ...} here."""
+        return await self.async_step_confirm()
+
+    async def async_step_confirm(
+        self, user_input: dict[str, Any] | None = None
+    ) -> FlowResult:
+        """Show the delayed top-off form and save the user's choice."""
+        entry_id = self._resolve_entry_id()
         entry = (
-            self.hass.config_entries.async_get_entry(self._entry_id)
-            if self._entry_id
-            else None
+            self.hass.config_entries.async_get_entry(entry_id) if entry_id else None
         )
-        current = {**(entry.data if entry else {}), **(entry.options if entry else {})}
-        if user_input is not None and entry is not None:
-            options = {**entry.data, **entry.options, **user_input}
-            options.pop("enable_delayed_top_off", None)
+        if entry is None:
+            return self.async_abort(reason="entry_missing")
+
+        if user_input is not None:
+            options = dict(entry.options)
+            options[CONF_TOP_OFF_HOLD_SOC] = user_input[CONF_TOP_OFF_HOLD_SOC]
             options[CONF_LAST_NOTIFIED_FEATURE] = FEATURE_DELAYED_TOP_OFF
             if user_input.get("enable_delayed_top_off"):
                 registry = er.async_get(self.hass)
@@ -49,18 +66,20 @@ class DelayedTopOffRepairFlow(RepairsFlow):
                         await self.hass.services.async_call(
                             "switch", "turn_on", {"entity_id": entity_id}, blocking=True
                         )
-                    except Exception:  # noqa: BLE001
+                    except HomeAssistantError:
                         _LOGGER.warning(
                             "Failed to enable delayed top-off switch %s",
                             entity_id,
                             exc_info=True,
                         )
             self.hass.config_entries.async_update_entry(entry, options=options)
+            self.hass.config_entries.async_schedule_reload(entry.entry_id)
             return self.async_create_entry(data={})
 
+        current = {**entry.data, **entry.options}
         hold = current.get(CONF_TOP_OFF_HOLD_SOC, DEFAULT_TOP_OFF_HOLD_SOC)
         return self.async_show_form(
-            step_id="init",
+            step_id="confirm",
             data_schema=vol.Schema(
                 {
                     vol.Required(

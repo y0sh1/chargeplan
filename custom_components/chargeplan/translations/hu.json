@@ -175,7 +175,8 @@
       "already_configured": "Ez az autó- és töltőkombináció már be van állítva."
     },
     "abort": {
-      "already_configured": "Ez az autó- és töltőkombináció már be van állítva."
+      "already_configured": "Ez az autó- és töltőkombináció már be van állítva.",
+      "reconfigure_successful": "A ChargePlan újra be lett állítva."
     }
   },
   "options": {
@@ -452,7 +453,7 @@
       "title": "A késleltetett rátöltés elérhető ehhez: {name}",
       "fix_flow": {
         "step": {
-          "init": {
+          "confirm": {
             "title": "Késleltetett rátöltés",
             "description": "A ChargePlan először alacsonyabb töltöttségig tölthet, majd a magasabb naptári célt nem sokkal indulás előtt éri el. Kapcsold be most, állítsd be a tartási szintet, vagy hagyd figyelmen kívül ezt a jelzést, és később állítsd be a beállításokban.",
             "data": {
@@ -464,6 +465,9 @@
               "top_off_hold_soc": "Töltöttség, amelyet a ChargePlan először elér, ha a naptári cél magasabb, jellemzően 80%."
             }
           }
+        },
+        "abort": {
+          "entry_missing": "Ez a ChargePlan autó már nincs beállítva."
         }
       }
     }

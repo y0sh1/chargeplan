@@ -175,7 +175,8 @@
       "already_configured": "Šī auto un lādētāja kombinācija jau ir iestatīta."
     },
     "abort": {
-      "already_configured": "Šī auto un lādētāja kombinācija jau ir iestatīta."
+      "already_configured": "Šī auto un lādētāja kombinācija jau ir iestatīta.",
+      "reconfigure_successful": "ChargePlan tika pārkonfigurēts."
     }
   },
   "options": {
@@ -452,7 +453,7 @@
       "title": "Atlikta papildu uzlāde ir pieejama: {name}",
       "fix_flow": {
         "step": {
-          "init": {
+          "confirm": {
             "title": "Atlikta papildu uzlāde",
             "description": "ChargePlan vispirms var uzlādēt līdz zemākam uzlādes līmenim un pabeigt augstāku kalendāra mērķi īsi pirms izbraukšanas. Ieslēdz to tagad, iestati uzturēšanas līmeni vai ignorē šo paziņojumu un iestati vēlāk opcijās.",
             "data": {
@@ -464,6 +465,9 @@
               "top_off_hold_soc": "Uzlādes līmenis, ko ChargePlan sasniedz vispirms, ja kalendāra mērķis ir augstāks, parasti 80%."
             }
           }
+        },
+        "abort": {
+          "entry_missing": "Šī ChargePlan automašīna vairs nav konfigurēta."
         }
       }
     }

@@ -21,7 +21,7 @@ async def _entry(hass: HomeAssistant, data=None, events=None, **kwargs):
     entry.add_to_hass(hass)
     assert await hass.config_entries.async_setup(entry.entry_id)
     await hass.async_block_till_done()
-    return entry, hass.data[DOMAIN]["coordinators"][entry.entry_id], calls, now
+    return entry, entry.runtime_data, calls, now
 
 
 async def test_cheapest_slot_charging_before_event_end(hass: HomeAssistant) -> None:
@@ -80,8 +80,8 @@ async def test_two_cars_shared_charger_conflict(hass: HomeAssistant) -> None:
     entry_b.add_to_hass(hass)
     assert await hass.config_entries.async_setup(entry_b.entry_id)
     await hass.async_block_till_done()
-    coord_a = hass.data[DOMAIN]["coordinators"][entry_a.entry_id]
-    coord_b = hass.data[DOMAIN]["coordinators"][entry_b.entry_id]
+    coord_a = entry_a.runtime_data
+    coord_b = entry_b.runtime_data
     await coord_a.async_refresh()
     await coord_b.async_refresh()
     assert coord_a.data.mode == "charger_conflict"
@@ -269,8 +269,8 @@ async def test_preconditioning_requires_shared_charger_ownership(hass: HomeAssis
     entry_b.add_to_hass(hass)
     assert await hass.config_entries.async_setup(entry_b.entry_id)
     await hass.async_block_till_done()
-    coord_a = hass.data[DOMAIN]["coordinators"][entry_a.entry_id]
-    coord_b = hass.data[DOMAIN]["coordinators"][entry_b.entry_id]
+    coord_a = entry_a.runtime_data
+    coord_b = entry_b.runtime_data
     coord_a.settings.preconditioning_enabled = True
     coord_b.settings.preconditioning_enabled = True
     _pin_calendar(coord_a, target_soc=90, minutes=10, summary="Car A 90%")

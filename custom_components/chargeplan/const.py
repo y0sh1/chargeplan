@@ -172,7 +172,6 @@ CHARGE_LIMIT_SERVICE_FAILED = "service_failed"
 
 # hass.data keys
 DATA_CHARGERS = "chargers"
-DATA_COORDINATORS = "coordinators"
 
 UPDATE_INTERVAL = timedelta(minutes=1)
 ZONNEPLAN_PRICE_SCALE = 1e7

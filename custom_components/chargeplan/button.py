@@ -4,16 +4,19 @@ from __future__ import annotations
 
 from homeassistant.components.button import ButtonEntity, ButtonEntityDescription
 from homeassistant.config_entries import ConfigEntry
+from homeassistant.const import EntityCategory
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
 
-from .const import DOMAIN
 from .coordinator import ChargePlanCoordinator
 from .entity import ChargePlanEntity
+
+PARALLEL_UPDATES = 1
 
 RECALCULATE = ButtonEntityDescription(
     key="recalculate_schedule",
     translation_key="recalculate_schedule",
+    entity_category=EntityCategory.CONFIG,
 )
 
 
@@ -23,7 +26,7 @@ async def async_setup_entry(
     async_add_entities: AddEntitiesCallback,
 ) -> None:
     """Set up planner buttons."""
-    coordinator: ChargePlanCoordinator = hass.data[DOMAIN]["coordinators"][entry.entry_id]
+    coordinator: ChargePlanCoordinator = entry.runtime_data
     async_add_entities([RecalculateButton(coordinator)])
 
 

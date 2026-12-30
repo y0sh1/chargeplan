@@ -175,7 +175,8 @@
       "already_configured": "Aquesta combinació de cotxe i carregador ja està configurada."
     },
     "abort": {
-      "already_configured": "Aquesta combinació de cotxe i carregador ja està configurada."
+      "already_configured": "Aquesta combinació de cotxe i carregador ja està configurada.",
+      "reconfigure_successful": "ChargePlan s'ha reconfigurat."
     }
   },
   "options": {
@@ -452,7 +453,7 @@
       "title": "La càrrega final diferida està disponible per a {name}",
       "fix_flow": {
         "step": {
-          "init": {
+          "confirm": {
             "title": "Càrrega final diferida",
             "description": "ChargePlan pot carregar primer fins a un nivell més baix i acabar un objectiu de calendari més alt poc abans de sortir. Activa-ho ara, fixa el nivell de manteniment, o ignora aquest avís i configura-ho més tard a les opcions.",
             "data": {
@@ -464,6 +465,9 @@
               "top_off_hold_soc": "Nivell de càrrega que ChargePlan assoleix primer quan l'objectiu del calendari és més alt, normalment 80 %."
             }
           }
+        },
+        "abort": {
+          "entry_missing": "Aquest cotxe de ChargePlan ja no està configurat."
         }
       }
     }

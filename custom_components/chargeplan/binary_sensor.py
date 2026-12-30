@@ -10,12 +10,14 @@ from homeassistant.components.binary_sensor import (
     BinarySensorEntityDescription,
 )
 from homeassistant.config_entries import ConfigEntry
+from homeassistant.const import EntityCategory
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
 
-from .const import DOMAIN
 from .coordinator import ChargePlanCoordinator
 from .entity import ChargePlanEntity
+
+PARALLEL_UPDATES = 0
 
 
 @dataclass(frozen=True, kw_only=True)
@@ -27,6 +29,7 @@ BINARY_SENSORS: tuple[PlannerBinarySensorDescription, ...] = (
     PlannerBinarySensorDescription(
         key="charge_limit_warning",
         translation_key="charge_limit_warning",
+        entity_category=EntityCategory.DIAGNOSTIC,
     ),
     PlannerBinarySensorDescription(
         key="car_home_and_plugged_in",
@@ -35,6 +38,7 @@ BINARY_SENSORS: tuple[PlannerBinarySensorDescription, ...] = (
     PlannerBinarySensorDescription(
         key="failsafe_active",
         translation_key="failsafe_active",
+        entity_category=EntityCategory.DIAGNOSTIC,
     ),
 )
 
@@ -45,7 +49,7 @@ async def async_setup_entry(
     async_add_entities: AddEntitiesCallback,
 ) -> None:
     """Set up planner binary sensors."""
-    coordinator: ChargePlanCoordinator = hass.data[DOMAIN]["coordinators"][entry.entry_id]
+    coordinator: ChargePlanCoordinator = entry.runtime_data
     async_add_entities(
         PlannerBinarySensor(coordinator, description) for description in BINARY_SENSORS
     )

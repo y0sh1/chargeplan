@@ -175,7 +175,8 @@
       "already_configured": "Deze combinatie van auto en laadpaal is al ingesteld."
     },
     "abort": {
-      "already_configured": "Deze combinatie van auto en laadpaal is al ingesteld."
+      "already_configured": "Deze combinatie van auto en laadpaal is al ingesteld.",
+      "reconfigure_successful": "ChargePlan is opnieuw ingesteld."
     }
   },
   "options": {
@@ -452,7 +453,7 @@
       "title": "Uitgesteld bijladen is beschikbaar voor {name}",
       "fix_flow": {
         "step": {
-          "init": {
+          "confirm": {
             "title": "Uitgesteld bijladen",
             "description": "ChargePlan kan eerst tot een lagere laadstatus laden en een hoger kalenderdoel kort voor vertrek afmaken. Zet het nu aan, stel het vasthoudniveau in, of negeer deze melding en stel het later in bij de opties.",
             "data": {
@@ -464,6 +465,9 @@
               "top_off_hold_soc": "Laadstatus die ChargePlan eerst bereikt als het kalenderdoel hoger is, meestal 80%."
             }
           }
+        },
+        "abort": {
+          "entry_missing": "Deze ChargePlan-auto is niet meer geconfigureerd."
         }
       }
     }
