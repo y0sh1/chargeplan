@@ -56,6 +56,7 @@ SENSORS: tuple[PlannerSensorDescription, ...] = (
         translation_key="estimated_session_cost",
         native_unit_of_measurement="EUR",
         device_class=SensorDeviceClass.MONETARY,
+        state_class=SensorStateClass.TOTAL,
         entity_category=EntityCategory.DIAGNOSTIC,
     ),
     PlannerSensorDescription(

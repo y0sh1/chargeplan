@@ -175,7 +175,8 @@
       "already_configured": "Diese Kombination aus Auto und Ladestation ist schon eingerichtet."
     },
     "abort": {
-      "already_configured": "Diese Kombination aus Auto und Ladestation ist schon eingerichtet."
+      "already_configured": "Diese Kombination aus Auto und Ladestation ist schon eingerichtet.",
+      "reconfigure_successful": "ChargePlan wurde neu eingerichtet."
     }
   },
   "options": {

@@ -175,7 +175,8 @@
       "already_configured": "Cette combinaison de voiture et de borne est déjà configurée."
     },
     "abort": {
-      "already_configured": "Cette combinaison de voiture et de borne est déjà configurée."
+      "already_configured": "Cette combinaison de voiture et de borne est déjà configurée.",
+      "reconfigure_successful": "ChargePlan a été reconfiguré."
     }
   },
   "options": {

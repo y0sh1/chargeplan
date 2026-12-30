@@ -10,8 +10,8 @@ from homeassistant.core import Event, HomeAssistant
 
 from .const import DATA_CHARGERS, DATA_COORDINATORS, DOMAIN, PLATFORMS
 from .coordinator import ChargePlanCoordinator
+from .upgrade_notice import async_delete_entry_issue, async_notify_delayed_top_off
 from .upgrade_notice import async_migrate_entry as async_migrate_entry
-from .upgrade_notice import async_notify_delayed_top_off
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -65,6 +65,7 @@ async def async_remove_entry(hass: HomeAssistant, entry: ConfigEntry) -> None:
     await controller.async_load()
     entity_id = merged_config(entry).get("precondition_entity")
     await controller.async_stop(hass, entity_id)
+    async_delete_entry_issue(hass, entry)
 
 
 async def _async_reload_entry(hass: HomeAssistant, entry: ConfigEntry) -> None:

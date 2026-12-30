@@ -175,7 +175,8 @@
       "already_configured": "Šī auto un lādētāja kombinācija jau ir iestatīta."
     },
     "abort": {
-      "already_configured": "Šī auto un lādētāja kombinācija jau ir iestatīta."
+      "already_configured": "Šī auto un lādētāja kombinācija jau ir iestatīta.",
+      "reconfigure_successful": "ChargePlan tika pārkonfigurēts."
     }
   },
   "options": {

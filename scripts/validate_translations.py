@@ -205,6 +205,8 @@ def validate() -> list[str]:
             errors.append(
                 f"{name} missing issues.delayed_top_off_available.fix_flow.abort.entry_missing"
             )
+        if "reconfigure_successful" not in data.get("config", {}).get("abort", {}):
+            errors.append(f"{name} missing config.abort.reconfigure_successful")
 
     english = loaded.get("en.json")
     if english is None:

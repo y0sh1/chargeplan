@@ -175,7 +175,8 @@
       "already_configured": "Deze combinatie van auto en laadpaal is al ingesteld."
     },
     "abort": {
-      "already_configured": "Deze combinatie van auto en laadpaal is al ingesteld."
+      "already_configured": "Deze combinatie van auto en laadpaal is al ingesteld.",
+      "reconfigure_successful": "ChargePlan is opnieuw ingesteld."
     }
   },
   "options": {

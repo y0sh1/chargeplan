@@ -175,7 +175,8 @@
       "already_configured": "Ez az autó- és töltőkombináció már be van állítva."
     },
     "abort": {
-      "already_configured": "Ez az autó- és töltőkombináció már be van állítva."
+      "already_configured": "Ez az autó- és töltőkombináció már be van állítva.",
+      "reconfigure_successful": "A ChargePlan újra be lett állítva."
     }
   },
   "options": {

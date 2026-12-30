@@ -128,6 +128,12 @@ class PreconditioningController:
         """Turn on a switch/climate entity or press a button once per window."""
         if not entity_id:
             return
+        if (
+            self.started_by_us
+            and self.started_entity
+            and self.started_entity != entity_id
+        ):
+            await self.async_stop(hass, self.started_entity)
         domain = entity_id.split(".", 1)[0]
         owned = self._owns(entity_id)
         try:
@@ -224,7 +230,9 @@ class PreconditioningController:
 
     async def async_stop(self, hass: HomeAssistant, entity_id: str | None) -> None:
         """Turn off a switch or climate entity only if this integration started it."""
-        target = entity_id or self.started_entity
+        target = self.started_entity or entity_id
+        if entity_id and self.started_entity and entity_id != self.started_entity:
+            target = self.started_entity
         if not target or not self.started_by_us:
             self.button_pressed_for = None
             self.started_for = None

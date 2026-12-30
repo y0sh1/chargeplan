@@ -175,7 +175,8 @@
       "already_configured": "Aquesta combinació de cotxe i carregador ja està configurada."
     },
     "abort": {
-      "already_configured": "Aquesta combinació de cotxe i carregador ja està configurada."
+      "already_configured": "Aquesta combinació de cotxe i carregador ja està configurada.",
+      "reconfigure_successful": "ChargePlan s'ha reconfigurat."
     }
   },
   "options": {

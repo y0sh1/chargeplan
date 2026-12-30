@@ -175,7 +175,8 @@
       "already_configured": "Ova kombinacija auta i punjača već je postavljena."
     },
     "abort": {
-      "already_configured": "Ova kombinacija auta i punjača već je postavljena."
+      "already_configured": "Ova kombinacija auta i punjača već je postavljena.",
+      "reconfigure_successful": "ChargePlan je ponovno konfiguriran."
     }
   },
   "options": {

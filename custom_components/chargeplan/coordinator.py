@@ -315,7 +315,9 @@ class ChargePlanCoordinator(DataUpdateCoordinator[PlannerSnapshot]):
         if entity_id == self.config.get(CONF_CALENDAR_ENTITY):
             self._force_calendar = True
         self._force_plan = True
-        self.hass.async_create_task(self.async_request_refresh())
+        self.hass.async_create_task(
+            self.async_request_refresh(), "chargeplan state refresh"
+        )
 
     def request_recalculate(self) -> None:
         """Force a new plan on the next refresh."""

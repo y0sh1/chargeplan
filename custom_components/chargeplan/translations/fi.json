@@ -175,7 +175,8 @@
       "already_configured": "Tämä auton ja laturin yhdistelmä on jo määritetty."
     },
     "abort": {
-      "already_configured": "Tämä auton ja laturin yhdistelmä on jo määritetty."
+      "already_configured": "Tämä auton ja laturin yhdistelmä on jo määritetty.",
+      "reconfigure_successful": "ChargePlan määritettiin uudelleen."
     }
   },
   "options": {

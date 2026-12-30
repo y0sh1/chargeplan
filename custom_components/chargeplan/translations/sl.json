@@ -175,7 +175,8 @@
       "already_configured": "Ta kombinacija avta in polnilnika je že nastavljena."
     },
     "abort": {
-      "already_configured": "Ta kombinacija avta in polnilnika je že nastavljena."
+      "already_configured": "Ta kombinacija avta in polnilnika je že nastavljena.",
+      "reconfigure_successful": "ChargePlan je bil znova nastavljen."
     }
   },
   "options": {

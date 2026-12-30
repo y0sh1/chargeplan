@@ -48,6 +48,10 @@ async def test_entities_created_and_diagnostics(hass: HomeAssistant) -> None:
     surplus = hass.states.get("sensor.car_a_available_solar_surplus")
     assert surplus is not None
     assert float(surplus.state) == 0.0
+    cost = hass.states.get("sensor.car_a_estimated_session_cost")
+    assert cost is not None
+    assert cost.attributes.get("state_class") == "total"
+    assert cost.attributes.get("device_class") == "monetary"
 
     diagnostics = await async_get_config_entry_diagnostics(hass, entry)
     assert diagnostics["entry"]["data"]["car_name"] == "Car A"

@@ -175,7 +175,8 @@
       "already_configured": "Denne kombination af bil og lader er allerede sat op."
     },
     "abort": {
-      "already_configured": "Denne kombination af bil og lader er allerede sat op."
+      "already_configured": "Denne kombination af bil og lader er allerede sat op.",
+      "reconfigure_successful": "ChargePlan er blevet omkonfigureret."
     }
   },
   "options": {

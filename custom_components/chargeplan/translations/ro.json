@@ -175,7 +175,8 @@
       "already_configured": "Această combinație de mașină și încărcător este deja configurată."
     },
     "abort": {
-      "already_configured": "Această combinație de mașină și încărcător este deja configurată."
+      "already_configured": "Această combinație de mașină și încărcător este deja configurată.",
+      "reconfigure_successful": "ChargePlan a fost reconfigurat."
     }
   },
   "options": {

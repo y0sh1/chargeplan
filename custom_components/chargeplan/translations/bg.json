@@ -175,7 +175,8 @@
       "already_configured": "Тази комбинация от автомобил и зарядно вече е настроена."
     },
     "abort": {
-      "already_configured": "Тази комбинация от автомобил и зарядно вече е настроена."
+      "already_configured": "Тази комбинация от автомобил и зарядно вече е настроена.",
+      "reconfigure_successful": "ChargePlan беше пренастроен."
     }
   },
   "options": {

@@ -175,7 +175,8 @@
       "already_configured": "Šis automobilio ir įkroviklio derinys jau nustatytas."
     },
     "abort": {
-      "already_configured": "Šis automobilio ir įkroviklio derinys jau nustatytas."
+      "already_configured": "Šis automobilio ir įkroviklio derinys jau nustatytas.",
+      "reconfigure_successful": "ChargePlan buvo sukonfigūruotas iš naujo."
     }
   },
   "options": {

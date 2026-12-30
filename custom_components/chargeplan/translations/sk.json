@@ -175,7 +175,8 @@
       "already_configured": "Táto kombinácia auta a nabíjačky je už nastavená."
     },
     "abort": {
-      "already_configured": "Táto kombinácia auta a nabíjačky je už nastavená."
+      "already_configured": "Táto kombinácia auta a nabíjačky je už nastavená.",
+      "reconfigure_successful": "ChargePlan bol znova nastavený."
     }
   },
   "options": {

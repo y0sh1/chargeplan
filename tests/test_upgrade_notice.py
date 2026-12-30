@@ -72,6 +72,20 @@ async def test_new_install_does_not_show_upgrade_notice(hass: HomeAssistant) -> 
     assert ir.async_get(hass).async_get_issue(DOMAIN, issue_id_for_entry(entry.entry_id)) is None
 
 
+async def test_removing_entry_deletes_upgrade_notice(hass: HomeAssistant) -> None:
+    register_core_services(hass, events=[])
+    await async_setup_base_entities(hass)
+    entry = MockConfigEntry(domain=DOMAIN, title="Car A", data=BASE_CONFIG, minor_version=1)
+    entry.add_to_hass(hass)
+    assert await hass.config_entries.async_setup(entry.entry_id)
+    await hass.async_block_till_done()
+    issue_id = issue_id_for_entry(entry.entry_id)
+    assert ir.async_get(hass).async_get_issue(DOMAIN, issue_id) is not None
+    assert await hass.config_entries.async_remove(entry.entry_id)
+    await hass.async_block_till_done()
+    assert ir.async_get(hass).async_get_issue(DOMAIN, issue_id) is None
+
+
 async def test_repair_flow_can_enable_delayed_top_off(hass: HomeAssistant) -> None:
     register_core_services(hass, events=[])
     await async_setup_base_entities(hass)

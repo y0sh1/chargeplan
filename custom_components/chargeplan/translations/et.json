@@ -175,7 +175,8 @@
       "already_configured": "See auto ja laadija kombinatsioon on juba seadistatud."
     },
     "abort": {
-      "already_configured": "See auto ja laadija kombinatsioon on juba seadistatud."
+      "already_configured": "See auto ja laadija kombinatsioon on juba seadistatud.",
+      "reconfigure_successful": "ChargePlan seadistati uuesti."
     }
   },
   "options": {

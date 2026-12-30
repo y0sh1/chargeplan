@@ -437,7 +437,7 @@ HACS installs custom integrations from GitHub:
 1. Add [https://github.com/y0sh1/chargeplan](https://github.com/y0sh1/chargeplan) as a HACS custom repository of type Integration.
 2. Or copy `custom_components/chargeplan/` into `config/custom_components/` and restart Home Assistant.
 
-Minimum Home Assistant version: 2024.12.0. Translations: 25 European languages (`bg`, `ca`, `cs`, `da`, `de`, `el`, `en`, `es`, `et`, `fi`, `fr`, `hr`, `hu`, `it`, `lt`, `lv`, `nb`, `nl`, `pl`, `pt`, `ro`, `sk`, `sl`, `sv`, `uk`).
+Minimum Home Assistant version: 2025.1.0. Repair issues are linked to their config entry on Home Assistant 2026.11 and later. Translations: 25 European languages (`bg`, `ca`, `cs`, `da`, `de`, `el`, `en`, `es`, `et`, `fi`, `fr`, `hr`, `hu`, `it`, `lt`, `lv`, `nb`, `nl`, `pl`, `pt`, `ro`, `sk`, `sl`, `sv`, `uk`).
 
 ### Testing and CI
 
