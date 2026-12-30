@@ -3,169 +3,169 @@
     "step": {
       "user": {
         "title": "Elbil och plats",
-        "description": "Konfigurera bilen, batteriet och hur planeraren upptäcker att bilen är hemma och ansluten. Om ingen anslutningssensor är angiven antar planeraren att bilen är ansluten när den är hemma. Stäng av bilens inbyggda laddtimer.",
+        "description": "Ange bilen, batteriet och hur planeraren ser att bilen är hemma och ansluten. Utan anslutningssensor utgår planeraren från att bilen är ansluten när den är hemma. Stäng av bilens inbyggda laddtidur.",
         "data": {
-          "car_name": "Bilnamn",
-          "soc_sensor": "Sensor för laddningsnivå",
+          "car_name": "Bilens namn",
+          "soc_sensor": "Sensor för laddnivå",
           "battery_capacity_kwh": "Användbar batterikapacitet (kWh)",
           "location_entity": "Platsentitet",
           "home_zone": "Hemzon",
           "connection_sensor": "Anslutningssensor (valfritt)",
-          "connected_states": "Anslutna tillstånd för en statussensor",
-          "car_charge_limit_entity": "Entitet för bilens laddgräns (valfritt)",
-          "car_charge_timer_entity": "Entitet för bilens laddtimer (valfritt)"
+          "connected_states": "Tillstånd som betyder ansluten",
+          "car_charge_limit_entity": "Bilens laddgräns (valfritt)",
+          "car_charge_timer_entity": "Bilens laddtidur (valfritt)"
         },
         "data_description": {
           "car_name": "Visningsnamn för den här bilens enhet och entiteter, till exempel Polestar 2.",
-          "soc_sensor": "Sensor som rapporterar bilbatteriets laddningsnivå i procent, till exempel sensor.polestar_battery.",
-          "battery_capacity_kwh": "Användbar batterikapacitet som används för att uppskatta återstående laddenergi och laddtid, till exempel 60 kWh.",
-          "location_entity": "Device tracker- eller person-entitet som används för att avgöra om bilen är hemma, till exempel device_tracker.polestar.",
-          "home_zone": "Zon som räknas som hem; planeraren agerar bara när platsentiteten är i den här zonen, vanligtvis zone.home.",
-          "connection_sensor": "Valfri binär sensor eller laddarstatussensor som visar att bilen är inkopplad; lämna tomt för att anta att bilen är ansluten när den är hemma.",
-          "connected_states": "Kommaseparerade statusvärden som betyder att bilen är ansluten när anslutningssensorn är en statussensor, till exempel connected,charging,waiting.",
-          "car_charge_limit_entity": "Valfri number- eller sensorentitet med bilens egen laddgräns så att planeraren inte laddar över den, till exempel number.polestar_charge_limit.",
-          "car_charge_timer_entity": "Valfri brytare eller binär sensor som är på medan bilens inbyggda laddtimer är aktiv, så att planeraren kan varna för att billiga tidsfönster kan vara blockerade."
+          "soc_sensor": "Sensor som visar bilens laddnivå i procent, till exempel sensor.polestar_battery.",
+          "battery_capacity_kwh": "Användbar batterikapacitet för att uppskatta återstående laddenergi och laddtid, till exempel 60 kWh.",
+          "location_entity": "Enhetsspårare eller person som planeraren använder för att se om bilen är hemma, till exempel device_tracker.polestar.",
+          "home_zone": "Zon som räknas som hem. Planeraren gör bara något när platsentiteten är i den här zonen, vanligtvis zone.home.",
+          "connection_sensor": "Valfri binär sensor eller statussensor på laddaren som visar att bilen är ansluten. Lämna fältet tomt så att planeraren antar anslutning när bilen är hemma.",
+          "connected_states": "Statusvärden åtskilda med komma som betyder att bilen är ansluten när anslutningssensorn är en statussensor, till exempel connected,charging,waiting.",
+          "car_charge_limit_entity": "Valfri number- eller sensor-entitet med bilens egen laddgräns, så att planeraren inte laddar över den, till exempel number.polestar_charge_limit.",
+          "car_charge_timer_entity": "Valfri brytare eller binär sensor som är på medan bilens inbyggda laddtidur är aktivt. Då kan planeraren varna för att billiga tider kan vara blockerade."
         }
       },
       "charger": {
-        "title": "Laddare och fasstyrning",
-        "description": "Välj laddarens brytare och valfria styrningar för ström, effekt och faser.",
+        "title": "Laddare och faser",
+        "description": "Välj laddarens brytare och den valfria styrningen av ström, effekt och faser.",
         "data": {
-          "charger_switch": "Laddarbrytare",
-          "charger_power_sensor": "Effektsensor för laddaren (valfritt)",
+          "charger_switch": "Laddarens brytare",
+          "charger_power_sensor": "Laddarens effektsensor (valfritt)",
           "charger_current_entity": "Entitet för laddström (valfritt)",
           "phases": "Antal faser",
           "voltage": "Spänning (V)",
           "charging_efficiency": "Laddverkningsgrad",
-          "phase_mode_entity": "Entitet för faslägesstyrning (valfritt)",
+          "phase_mode_entity": "Styrning av fasläge (valfritt)",
           "phase_1_value": "Värde för 1 fas",
           "phase_3_value": "Värde för 3 faser",
-          "stop_manual_charging": "Tillåt planeraren att stoppa laddning som startats manuellt"
+          "stop_manual_charging": "Låt planeraren stoppa laddning som startats manuellt"
         },
         "data_description": {
-          "charger_switch": "Brytare som startar och stoppar laddning på wallboxen, till exempel switch.wallbox.",
-          "charger_power_sensor": "Valfri sensor för aktuell laddareffekt i W eller kW, så att solöverskottet även räknar effekt som redan går in i bilen, till exempel sensor.wallbox_power.",
+          "charger_switch": "Brytare som planeraren använder för att starta och stoppa laddning på laddboxen, till exempel switch.wallbox.",
+          "charger_power_sensor": "Valfri sensor för aktuell laddeffekt i W eller kW. Då räknar solöverskottet också med den effekt som redan går in i bilen, till exempel sensor.wallbox_power.",
           "charger_current_entity": "Valfri number-entitet som ställer in laddströmmen i ampere, vanligtvis mellan 6 A och 16 A.",
-          "phases": "Antal faser som laddaren använder när laddeffekt och laddtid uppskattas, vanligtvis 3.",
+          "phases": "Antal faser som planeraren använder för att uppskatta laddeffekt och laddtid, vanligtvis 3.",
           "voltage": "Nätspänning som tillsammans med faser och ström används för att uppskatta laddeffekten, vanligtvis 230 V.",
-          "charging_efficiency": "Andel av nätenergin som når batteriet när laddtiden uppskattas, vanligtvis 0,90.",
-          "phase_mode_entity": "Valfri select-, number-, switch- eller sensorentitet som växlar laddaren mellan 1-fas- och 3-fasladdning.",
-          "phase_1_value": "Värde som skrivs till faslägesentiteten för 1-fasladdning, vanligtvis 1.",
-          "phase_3_value": "Värde som skrivs till faslägesentiteten för 3-fasladdning, vanligtvis 3.",
-          "stop_manual_charging": "Aktiverat som standard. Många laddare utan RFID eller auktorisering, till exempel Zaptec Go eller Easee, börjar ladda automatiskt när du ansluter bilen. Låt det här alternativet vara aktiverat så att ChargePlan pausar dessa och manuellt startade laddsessioner utanför de planerade laddtiderna. Inaktivera det för att bara stoppa laddning som ChargePlan själv har startat. Du kan alltid använda **Boost / Ladda nu** för att ladda direkt."
+          "charging_efficiency": "Andel av nätenergin som når batteriet, använd när laddtiden uppskattas, vanligtvis 0,90.",
+          "phase_mode_entity": "Valfri select-, number-, switch- eller sensor-entitet som växlar laddaren mellan laddning på 1 fas och 3 faser.",
+          "phase_1_value": "Värde som skrivs till fasläget vid laddning på 1 fas, vanligtvis 1.",
+          "phase_3_value": "Värde som skrivs till fasläget vid laddning på 3 faser, vanligtvis 3.",
+          "stop_manual_charging": "På som standard. Många laddare utan RFID eller godkännande, till exempel Zaptec Go eller Easee, startar automatiskt när du sätter i kontakten. Låt det vara på så att ChargePlan pausar de sessionerna och sessioner du själv har startat utanför de planerade laddtiderna. Stäng av det om planeraren bara ska stoppa laddning som ChargePlan själv har startat. Med **Ladda nu** kan du alltid ladda direkt."
         }
       },
       "prices": {
         "title": "Dynamiska priser",
-        "description": "Välj prissensor och adapter. Fälten för den generiska adaptern används när den adaptern är vald.",
+        "description": "Välj prissensorn och hur priserna läses. Fälten för den generiska adaptern gäller bara när du väljer den adaptern.",
         "data": {
           "price_sensor": "Prissensor",
           "price_adapter": "Prisadapter",
-          "generic_attribute": "Generiskt attributnamn",
-          "generic_start_field": "Generiskt startfält",
-          "generic_end_field": "Generiskt slutfält",
-          "generic_price_field": "Generiskt prisfält",
-          "generic_price_multiplier": "Generisk prismultiplikator",
-          "negative_price_cap_soc": "Tak för laddningsnivå vid negativt pris (%)",
-          "failsafe_safety_window_hours": "Fail-safe-säkerhetsfönster vid saknade priser (timmar)",
-          "boost_target_soc": "Målladdningsnivå för boost (valfritt)"
+          "generic_attribute": "Namn på det generiska attributet",
+          "generic_start_field": "Fält för starttid",
+          "generic_end_field": "Fält för sluttid",
+          "generic_price_field": "Fält för pris",
+          "generic_price_multiplier": "Faktor för generiska priser",
+          "negative_price_cap_soc": "Högsta laddnivå vid negativt pris (%)",
+          "failsafe_safety_window_hours": "Nödladdning vid saknade priser (timmar)",
+          "boost_target_soc": "Mål för laddnivå vid Ladda nu (valfritt)"
         },
         "data_description": {
-          "price_sensor": "Sensor som tillhandahåller dynamiska elpriser, till exempel sensor.zonneplan_current_quarter_hourly_electricity_tariff.",
-          "price_adapter": "Tolk för prissensorns format: automatisk, Zonneplan, Tibber, Nord Pool eller generisk.",
-          "generic_attribute": "Attribut som innehåller prislistan när den generiska adaptern är vald, till exempel forecast.",
+          "price_sensor": "Sensor med dynamiska elpriser, till exempel sensor.zonneplan_current_quarter_hourly_electricity_tariff.",
+          "price_adapter": "Sätt att läsa prissensorns format: automatiskt, Zonneplan, Tibber, Nord Pool eller generiskt.",
+          "generic_attribute": "Attribut med prislistan när den generiska adaptern är vald, till exempel forecast.",
           "generic_start_field": "Fältnamn för starttiden i varje generiskt prisobjekt, till exempel start.",
           "generic_end_field": "Fältnamn för sluttiden i varje generiskt prisobjekt, till exempel end.",
-          "generic_price_field": "Fältnamn för prisvärdet i varje generiskt prisobjekt, till exempel price.",
-          "generic_price_multiplier": "Faktor som används för att omvandla generiska priser till euro per kWh, vanligtvis 1,0 eller 0,01.",
-          "negative_price_cap_soc": "Högsta laddningsnivå som bilen får nå när den bara laddar för att priset är noll eller negativt, vanligtvis 100 %.",
-          "failsafe_safety_window_hours": "Om priser saknas så nära tidsfristen laddar planeraren omedelbart, vanligtvis 6 timmar.",
-          "boost_target_soc": "Valfri laddningsnivå där boostladdningen stoppas; lämna tomt för att använda kalendermålet, bilgränsen eller 100 %."
+          "generic_price_field": "Fältnamn för priset i varje generiskt prisobjekt, till exempel price.",
+          "generic_price_multiplier": "Faktor som räknar om generiska priser till euro per kWh, vanligtvis 1,0 eller 0,01.",
+          "negative_price_cap_soc": "Högsta laddnivå bilen får nå när den bara laddar för att priset är noll eller negativt, vanligtvis 100 %.",
+          "failsafe_safety_window_hours": "Om priser saknas så nära tidsfristen laddar planeraren direkt, vanligtvis 6 timmar.",
+          "boost_target_soc": "Valfri laddnivå där Ladda nu stoppar. Lämna fältet tomt för att använda kalendermålet, bilens gräns eller 100 %."
         }
       },
       "calendar": {
         "title": "Kalender och standardvärden",
-        "description": "Händelsens sluttid är tidsfristen för laddmålet. Heldagshändelser använder den konfigurerade tidsfristtiden.",
+        "description": "Händelsens sluttid är tidsfristen då bilen ska vara laddad. Heldagshändelser använder den inställda tiden.",
         "data": {
           "calendar_entity": "Kalenderentitet",
           "calendar_keyword": "Nyckelordsfilter (valfritt)",
           "lookahead_days": "Antal dagar framåt",
           "all_day_deadline_time": "Tidsfrist för heldagshändelser",
-          "fallback_behavior": "Reservläge när ingen händelse finns",
-          "fallback_min_soc": "Minsta reservladdningsnivå (%)",
-          "calendar_refresh_minutes": "Uppdateringsintervall för kalendern (minuter)"
+          "fallback_behavior": "Vad som händer utan händelse",
+          "fallback_min_soc": "Lägsta laddnivå utan händelse (%)",
+          "calendar_refresh_minutes": "Uppdatera kalender (minuter)"
         },
         "data_description": {
-          "calendar_entity": "Kalender som innehåller laddmålshändelser, till exempel calendar.ev_charging.",
-          "calendar_keyword": "Valfri text som måste finnas i händelsens sammanfattning så att den här bilen ignorerar andra händelser, till exempel EV eller Bil A.",
-          "lookahead_days": "Hur många dagar framåt planeraren letar efter nästa matchande kalenderhändelse, vanligtvis 7.",
-          "all_day_deadline_time": "Lokal tid som används som laddtidsfrist för heldagshändelser, vanligtvis 08:00:00.",
+          "calendar_entity": "Kalender med händelser för laddmålet, till exempel calendar.ev_charging.",
+          "calendar_keyword": "Valfri text som måste stå i händelsens titel, så att den här bilen ignorerar andra händelser, till exempel EV eller Bil A.",
+          "lookahead_days": "Hur många dagar framåt planeraren letar efter nästa passande kalenderhändelse, vanligtvis 7.",
+          "all_day_deadline_time": "Lokal tid som gäller som laddtidsfrist för heldagshändelser, vanligtvis 08:00:00.",
           "fallback_behavior": "Vad planeraren gör när det inte finns någon kommande kalenderhändelse: idle, minimum_soc eller negative_price_only.",
-          "fallback_min_soc": "Minsta laddningsnivå som bilen behåller när det inte finns någon kalenderhändelse och reservbeteendet är minimum_soc, vanligtvis 50 %.",
+          "fallback_min_soc": "Lägsta laddnivå som bilen håller när det inte finns någon kalenderhändelse och reserven är minimum_soc, vanligtvis 50 %.",
           "calendar_refresh_minutes": "Hur ofta planeraren läser in kalenderhändelser igen, vanligtvis 15 minuter."
         }
       },
       "solar": {
         "title": "Solöverskott",
-        "description": "Solladdning är valfri och förblir avstängd tills du aktiverar brytaren för solöverskott. Ange en tecknad nettoeffektsensor, eller separata import- och exportsensorer.",
+        "description": "Laddning på solöverskott är av tills du slår på brytaren för solöverskott. Ange en nettoeffektsensor med tecken, eller separata sensorer för import och export.",
         "data": {
-          "p1_net_power_sensor": "P1-nettoeffektsensor (valfritt)",
-          "p1_import_power_sensor": "P1-importeffektsensor (valfritt)",
-          "p1_export_power_sensor": "P1-exporteffektsensor (valfritt)",
+          "p1_net_power_sensor": "P1-sensor för nettoeffekt (valfritt)",
+          "p1_import_power_sensor": "P1-sensor för importeffekt (valfritt)",
+          "p1_export_power_sensor": "P1-sensor för exporteffekt (valfritt)",
           "pv_power_sensor": "Effektsensor för PV-växelriktare (valfritt)",
           "solar_start_threshold_w": "Starttröskel (W)",
           "solar_stop_threshold_w": "Stopptröskel (W)",
-          "solar_min_on_seconds": "Minsta påtid (sekunder)",
-          "solar_min_off_seconds": "Minsta avtid (sekunder)",
-          "solar_smoothing_samples": "Utjämningsprover för överskott",
-          "phase_switch_cooldown_seconds": "Väntetid för fasväxling (sekunder)"
+          "solar_min_on_seconds": "Kortaste tid på (sekunder)",
+          "solar_min_off_seconds": "Kortaste tid av (sekunder)",
+          "solar_smoothing_samples": "Mätvärden för att jämna ut överskottet",
+          "phase_switch_cooldown_seconds": "Väntetid vid fasbyte (sekunder)"
         },
         "data_description": {
-          "p1_net_power_sensor": "Valfri tecknad P1-nettoeffektsensor, positiv vid import och negativ vid export, till exempel sensor.p1_net_power.",
-          "p1_import_power_sensor": "Valfri P1-importeffektsensor som används tillsammans med exportsensorn när ingen nettoeffektsensor är angiven.",
-          "p1_export_power_sensor": "Valfri P1-exporteffektsensor som används tillsammans med importsensorn när ingen nettoeffektsensor är angiven.",
-          "pv_power_sensor": "Valfri effektsensor för PV-växelriktaren som begränsar solöverskottet; unavailable eller unknown behandlas som 0 W, vilket är vanligt på natten.",
-          "solar_start_threshold_w": "Överskott som måste finnas innan solladdningen startar, vanligtvis 1400 W.",
-          "solar_stop_threshold_w": "Överskott under vilket solladdningen stoppas, vanligtvis 1200 W; värdet bör ligga under starttröskeln.",
-          "solar_min_on_seconds": "Minsta tid som solladdningen förblir på efter start, vanligtvis 60 sekunder.",
-          "solar_min_off_seconds": "Minsta tid som solladdningen förblir av efter stopp, vanligtvis 60 sekunder.",
-          "solar_smoothing_samples": "Antal senaste överskottsprover som medelvärdesbildas för att minska flimmer, vanligtvis 3.",
-          "phase_switch_cooldown_seconds": "Minsta väntetid mellan växling från 1-fas- till 3-fasladdning eller tillbaka, vanligtvis 300 sekunder."
+          "p1_net_power_sensor": "Valfri P1-sensor för nettoeffekt med tecken: positiv vid import, negativ vid export, till exempel sensor.p1_net_power.",
+          "p1_import_power_sensor": "Valfri P1-sensor för importeffekt, tillsammans med exportsensorn när ingen nettoeffektsensor är angiven.",
+          "p1_export_power_sensor": "Valfri P1-sensor för exporteffekt, tillsammans med importsensorn när ingen nettoeffektsensor är angiven.",
+          "pv_power_sensor": "Valfri effektsensor för PV-växelriktaren som begränsar solöverskottet. Otillgänglig eller okänd räknas som 0 W, vilket är vanligt på natten.",
+          "solar_start_threshold_w": "Överskott som måste finnas innan laddning på solel startar, vanligtvis 1400 W.",
+          "solar_stop_threshold_w": "Överskott där laddning på solel stoppar, vanligtvis 1200 W. Värdet ska ligga under starttröskeln.",
+          "solar_min_on_seconds": "Kortaste tid som laddning på solel är på efter att den startat, vanligtvis 60 sekunder.",
+          "solar_min_off_seconds": "Kortaste tid som laddning på solel är av efter att den stoppat, vanligtvis 60 sekunder.",
+          "solar_smoothing_samples": "Antal senaste överskottsvärden som medelvärdesbildas, så att laddningen inte slås av och på hela tiden, vanligtvis 3.",
+          "phase_switch_cooldown_seconds": "Kortaste väntetid mellan byte från laddning på 1 fas till 3 faser eller tillbaka, vanligtvis 300 sekunder."
         }
       },
       "preconditioning": {
-        "title": "Förkonditionering",
-        "description": "Valfri förkonditionering av kupén före kalenderhändelsens sluttid.",
+        "title": "Förklimatisering",
+        "description": "Valfri uppvärmning eller kylning av kupén före kalenderhändelsens sluttid.",
         "data": {
-          "precondition_entity": "Entitet för förkonditionering (valfritt)",
-          "precondition_lead_minutes": "Försprång före händelsens slut (minuter)",
+          "precondition_entity": "Entitet för förklimatisering (valfritt)",
+          "precondition_lead_minutes": "Tid före händelsens slut (minuter)",
           "precondition_hvac_mode": "Klimatläge",
-          "precondition_keyword": "Nyckelord för förkonditionering (valfritt)"
+          "precondition_keyword": "Nyckelord för förklimatisering (valfritt)"
         },
         "data_description": {
-          "precondition_entity": "Valfri brytare, climate- eller button-entitet som används för att värma eller kyla kupén före avfärd.",
-          "precondition_lead_minutes": "Hur många minuter före kalenderhändelsens sluttid förkonditioneringen får starta, vanligtvis 20.",
-          "precondition_hvac_mode": "Hur ChargePlan startar en climate-entitet. turn_on använder climate.turn_on. Andra värden ställer in det HVAC-läget om entiteten stöder det.",
-          "precondition_keyword": "Valfritt extra nyckelord som måste matcha kalenderhändelsen innan förkonditioneringen körs, till exempel Preheat."
+          "precondition_entity": "Valfri brytare, termostat eller knapp för att värma eller kyla kupén före avfärd.",
+          "precondition_lead_minutes": "Hur många minuter före kalenderhändelsens sluttid förklimatiseringen får starta, vanligtvis 20.",
+          "precondition_hvac_mode": "Hur ChargePlan startar en termostat. turn_on använder climate.turn_on. Andra värden ställer in det HVAC-läget om termostaten stöder det.",
+          "precondition_keyword": "Valfritt extra nyckelord som måste passa kalenderhändelsen innan förklimatiseringen startar, till exempel Preheat."
         }
       },
       "top_off": {
-        "title": "Fördröjd påfyllnad",
+        "title": "Fördröjd påfyllning",
         "data": {
           "top_off_hold_soc": "Hållnivå (%)",
-          "top_off_min_lead_minutes": "Minsta framförhållning för påfyllnad (minuter)",
-          "top_off_taper_start_soc": "Taper-start SoC (%)",
-          "top_off_taper_power_factor": "Taper-effektfaktor",
-          "top_off_ready_before_minutes": "Klar före avresa (minuter)"
+          "top_off_min_lead_minutes": "Kortaste tid för påfyllning (minuter)",
+          "top_off_taper_start_soc": "Start på långsammare laddning (%)",
+          "top_off_taper_power_factor": "Effektfaktor vid långsammare laddning",
+          "top_off_ready_before_minutes": "Klar före avfärd (minuter)"
         },
         "data_description": {
-          "top_off_hold_soc": "Laddnivå som ChargePlan når först när fördröjd påfyllnad är på och kalendermålet är högre, vanligtvis 80 %.",
-          "top_off_min_lead_minutes": "Senaste start för påfyllnadsfönstret före kalenderhändelsens slut, vanligtvis 45. Fönstret startar tidigare om den återstående laddningen behöver mer tid.",
-          "top_off_taper_start_soc": "Laddnivå över vilken laddning antas gå långsammare nära toppen av batteriet, vanligtvis 90 %.",
-          "top_off_taper_power_factor": "Andel av full laddeffekt över taper-start vid uppskattning av påfyllnads- och fail-safe-tid, vanligtvis 0,5.",
-          "top_off_ready_before_minutes": "Hur många minuter före kalenderhändelsens slut påfyllnaden ska vara klar. Start är deadline minus denna marginal minus beräknad taper-medveten laddtid, och aldrig senare än minsta framförhållning. Standard 30, intervall 0-120."
+          "top_off_hold_soc": "Laddnivå som ChargePlan når först när fördröjd påfyllning är på och kalendermålet är högre, vanligtvis 80 %.",
+          "top_off_min_lead_minutes": "Senaste start för påfyllningsfönstret före kalenderhändelsens sluttid, vanligtvis 45. Fönstret startar tidigare om den återstående laddningen tar längre tid.",
+          "top_off_taper_start_soc": "Laddnivå där laddningen antas gå långsammare när batteriet nästan är fullt, vanligtvis 90 %.",
+          "top_off_taper_power_factor": "Andel av full laddeffekt över starten på långsammare laddning, använd när påfyllnings- och nödladdningstid uppskattas, vanligtvis 0,5.",
+          "top_off_ready_before_minutes": "Hur många minuter före kalenderhändelsens sluttid påfyllningen ska vara klar. Starten är tidsfristen minus den här marginalen minus den uppskattade laddtiden med långsammare laddning, och aldrig senare än den kortaste tiden för påfyllning. Standard 30, intervall 0-120."
         },
-        "description": "Valfri batterivård: ladda först bara till hållnivån och fyll sedan på strax före avresa."
+        "description": "Valfri batterivård: ladda först bara till hållnivån och fyll på resten kort före avfärd."
       }
     },
     "error": {
@@ -181,68 +181,68 @@
   "options": {
     "step": {
       "init": {
-        "title": "Alternativ för ChargePlan",
-        "description": "Välj vilken inställningsgrupp du vill ändra.",
+        "title": "ChargePlan-inställningar",
+        "description": "Välj vilken grupp inställningar du vill ändra.",
         "menu_options": {
           "user": "Elbil och plats",
-          "charger": "Laddare och fasstyrning",
+          "charger": "Laddare och faser",
           "prices": "Dynamiska priser",
           "calendar": "Kalender och standardvärden",
           "solar": "Solöverskott",
-          "preconditioning": "Förkonditionering",
-          "top_off": "Fördröjd påfyllnad"
+          "preconditioning": "Förklimatisering",
+          "top_off": "Fördröjd påfyllning"
         }
       },
       "user": {
         "title": "Elbil och plats",
         "data": {
-          "car_name": "Bilnamn",
-          "soc_sensor": "Sensor för laddningsnivå",
+          "car_name": "Bilens namn",
+          "soc_sensor": "Sensor för laddnivå",
           "battery_capacity_kwh": "Användbar batterikapacitet (kWh)",
           "location_entity": "Platsentitet",
           "home_zone": "Hemzon",
           "connection_sensor": "Anslutningssensor (valfritt)",
-          "connected_states": "Anslutna tillstånd för en statussensor",
-          "car_charge_limit_entity": "Entitet för bilens laddgräns (valfritt)",
-          "car_charge_timer_entity": "Entitet för bilens laddtimer (valfritt)"
+          "connected_states": "Tillstånd som betyder ansluten",
+          "car_charge_limit_entity": "Bilens laddgräns (valfritt)",
+          "car_charge_timer_entity": "Bilens laddtidur (valfritt)"
         },
         "data_description": {
           "car_name": "Visningsnamn för den här bilens enhet och entiteter, till exempel Polestar 2.",
-          "soc_sensor": "Sensor som rapporterar bilbatteriets laddningsnivå i procent, till exempel sensor.polestar_battery.",
-          "battery_capacity_kwh": "Användbar batterikapacitet som används för att uppskatta återstående laddenergi och laddtid, till exempel 60 kWh.",
-          "location_entity": "Device tracker- eller person-entitet som används för att avgöra om bilen är hemma, till exempel device_tracker.polestar.",
-          "home_zone": "Zon som räknas som hem; planeraren agerar bara när platsentiteten är i den här zonen, vanligtvis zone.home.",
-          "connection_sensor": "Valfri binär sensor eller laddarstatussensor som visar att bilen är inkopplad; lämna tomt för att anta att bilen är ansluten när den är hemma.",
-          "connected_states": "Kommaseparerade statusvärden som betyder att bilen är ansluten när anslutningssensorn är en statussensor, till exempel connected,charging,waiting.",
-          "car_charge_limit_entity": "Valfri number- eller sensorentitet med bilens egen laddgräns så att planeraren inte laddar över den, till exempel number.polestar_charge_limit.",
-          "car_charge_timer_entity": "Valfri brytare eller binär sensor som är på medan bilens inbyggda laddtimer är aktiv, så att planeraren kan varna för att billiga tidsfönster kan vara blockerade."
+          "soc_sensor": "Sensor som visar bilens laddnivå i procent, till exempel sensor.polestar_battery.",
+          "battery_capacity_kwh": "Användbar batterikapacitet för att uppskatta återstående laddenergi och laddtid, till exempel 60 kWh.",
+          "location_entity": "Enhetsspårare eller person som planeraren använder för att se om bilen är hemma, till exempel device_tracker.polestar.",
+          "home_zone": "Zon som räknas som hem. Planeraren gör bara något när platsentiteten är i den här zonen, vanligtvis zone.home.",
+          "connection_sensor": "Valfri binär sensor eller statussensor på laddaren som visar att bilen är ansluten. Lämna fältet tomt så att planeraren antar anslutning när bilen är hemma.",
+          "connected_states": "Statusvärden åtskilda med komma som betyder att bilen är ansluten när anslutningssensorn är en statussensor, till exempel connected,charging,waiting.",
+          "car_charge_limit_entity": "Valfri number- eller sensor-entitet med bilens egen laddgräns, så att planeraren inte laddar över den, till exempel number.polestar_charge_limit.",
+          "car_charge_timer_entity": "Valfri brytare eller binär sensor som är på medan bilens inbyggda laddtidur är aktivt. Då kan planeraren varna för att billiga tider kan vara blockerade."
         }
       },
       "charger": {
-        "title": "Laddare och fasstyrning",
+        "title": "Laddare och faser",
         "data": {
-          "charger_switch": "Laddarbrytare",
-          "charger_power_sensor": "Effektsensor för laddaren (valfritt)",
+          "charger_switch": "Laddarens brytare",
+          "charger_power_sensor": "Laddarens effektsensor (valfritt)",
           "charger_current_entity": "Entitet för laddström (valfritt)",
           "phases": "Antal faser",
           "voltage": "Spänning (V)",
           "charging_efficiency": "Laddverkningsgrad",
-          "phase_mode_entity": "Entitet för faslägesstyrning (valfritt)",
+          "phase_mode_entity": "Styrning av fasläge (valfritt)",
           "phase_1_value": "Värde för 1 fas",
           "phase_3_value": "Värde för 3 faser",
-          "stop_manual_charging": "Tillåt planeraren att stoppa laddning som startats manuellt"
+          "stop_manual_charging": "Låt planeraren stoppa laddning som startats manuellt"
         },
         "data_description": {
-          "charger_switch": "Brytare som startar och stoppar laddning på wallboxen, till exempel switch.wallbox.",
-          "charger_power_sensor": "Valfri sensor för aktuell laddareffekt i W eller kW, så att solöverskottet även räknar effekt som redan går in i bilen, till exempel sensor.wallbox_power.",
+          "charger_switch": "Brytare som planeraren använder för att starta och stoppa laddning på laddboxen, till exempel switch.wallbox.",
+          "charger_power_sensor": "Valfri sensor för aktuell laddeffekt i W eller kW. Då räknar solöverskottet också med den effekt som redan går in i bilen, till exempel sensor.wallbox_power.",
           "charger_current_entity": "Valfri number-entitet som ställer in laddströmmen i ampere, vanligtvis mellan 6 A och 16 A.",
-          "phases": "Antal faser som laddaren använder när laddeffekt och laddtid uppskattas, vanligtvis 3.",
+          "phases": "Antal faser som planeraren använder för att uppskatta laddeffekt och laddtid, vanligtvis 3.",
           "voltage": "Nätspänning som tillsammans med faser och ström används för att uppskatta laddeffekten, vanligtvis 230 V.",
-          "charging_efficiency": "Andel av nätenergin som når batteriet när laddtiden uppskattas, vanligtvis 0,90.",
-          "phase_mode_entity": "Valfri select-, number-, switch- eller sensorentitet som växlar laddaren mellan 1-fas- och 3-fasladdning.",
-          "phase_1_value": "Värde som skrivs till faslägesentiteten för 1-fasladdning, vanligtvis 1.",
-          "phase_3_value": "Värde som skrivs till faslägesentiteten för 3-fasladdning, vanligtvis 3.",
-          "stop_manual_charging": "Aktiverat som standard. Många laddare utan RFID eller auktorisering, till exempel Zaptec Go eller Easee, börjar ladda automatiskt när du ansluter bilen. Låt det här alternativet vara aktiverat så att ChargePlan pausar dessa och manuellt startade laddsessioner utanför de planerade laddtiderna. Inaktivera det för att bara stoppa laddning som ChargePlan själv har startat. Du kan alltid använda **Boost / Ladda nu** för att ladda direkt."
+          "charging_efficiency": "Andel av nätenergin som når batteriet, använd när laddtiden uppskattas, vanligtvis 0,90.",
+          "phase_mode_entity": "Valfri select-, number-, switch- eller sensor-entitet som växlar laddaren mellan laddning på 1 fas och 3 faser.",
+          "phase_1_value": "Värde som skrivs till fasläget vid laddning på 1 fas, vanligtvis 1.",
+          "phase_3_value": "Värde som skrivs till fasläget vid laddning på 3 faser, vanligtvis 3.",
+          "stop_manual_charging": "På som standard. Många laddare utan RFID eller godkännande, till exempel Zaptec Go eller Easee, startar automatiskt när du sätter i kontakten. Låt det vara på så att ChargePlan pausar de sessionerna och sessioner du själv har startat utanför de planerade laddtiderna. Stäng av det om planeraren bara ska stoppa laddning som ChargePlan själv har startat. Med **Ladda nu** kan du alltid ladda direkt."
         }
       },
       "prices": {
@@ -250,26 +250,26 @@
         "data": {
           "price_sensor": "Prissensor",
           "price_adapter": "Prisadapter",
-          "generic_attribute": "Generiskt attributnamn",
-          "generic_start_field": "Generiskt startfält",
-          "generic_end_field": "Generiskt slutfält",
-          "generic_price_field": "Generiskt prisfält",
-          "generic_price_multiplier": "Generisk prismultiplikator",
-          "negative_price_cap_soc": "Tak för laddningsnivå vid negativt pris (%)",
-          "failsafe_safety_window_hours": "Fail-safe-säkerhetsfönster vid saknade priser (timmar)",
-          "boost_target_soc": "Målladdningsnivå för boost (valfritt)"
+          "generic_attribute": "Namn på det generiska attributet",
+          "generic_start_field": "Fält för starttid",
+          "generic_end_field": "Fält för sluttid",
+          "generic_price_field": "Fält för pris",
+          "generic_price_multiplier": "Faktor för generiska priser",
+          "negative_price_cap_soc": "Högsta laddnivå vid negativt pris (%)",
+          "failsafe_safety_window_hours": "Nödladdning vid saknade priser (timmar)",
+          "boost_target_soc": "Mål för laddnivå vid Ladda nu (valfritt)"
         },
         "data_description": {
-          "price_sensor": "Sensor som tillhandahåller dynamiska elpriser, till exempel sensor.zonneplan_current_quarter_hourly_electricity_tariff.",
-          "price_adapter": "Tolk för prissensorns format: automatisk, Zonneplan, Tibber, Nord Pool eller generisk.",
-          "generic_attribute": "Attribut som innehåller prislistan när den generiska adaptern är vald, till exempel forecast.",
+          "price_sensor": "Sensor med dynamiska elpriser, till exempel sensor.zonneplan_current_quarter_hourly_electricity_tariff.",
+          "price_adapter": "Sätt att läsa prissensorns format: automatiskt, Zonneplan, Tibber, Nord Pool eller generiskt.",
+          "generic_attribute": "Attribut med prislistan när den generiska adaptern är vald, till exempel forecast.",
           "generic_start_field": "Fältnamn för starttiden i varje generiskt prisobjekt, till exempel start.",
           "generic_end_field": "Fältnamn för sluttiden i varje generiskt prisobjekt, till exempel end.",
-          "generic_price_field": "Fältnamn för prisvärdet i varje generiskt prisobjekt, till exempel price.",
-          "generic_price_multiplier": "Faktor som används för att omvandla generiska priser till euro per kWh, vanligtvis 1,0 eller 0,01.",
-          "negative_price_cap_soc": "Högsta laddningsnivå som bilen får nå när den bara laddar för att priset är noll eller negativt, vanligtvis 100 %.",
-          "failsafe_safety_window_hours": "Om priser saknas så nära tidsfristen laddar planeraren omedelbart, vanligtvis 6 timmar.",
-          "boost_target_soc": "Valfri laddningsnivå där boostladdningen stoppas; lämna tomt för att använda kalendermålet, bilgränsen eller 100 %."
+          "generic_price_field": "Fältnamn för priset i varje generiskt prisobjekt, till exempel price.",
+          "generic_price_multiplier": "Faktor som räknar om generiska priser till euro per kWh, vanligtvis 1,0 eller 0,01.",
+          "negative_price_cap_soc": "Högsta laddnivå bilen får nå när den bara laddar för att priset är noll eller negativt, vanligtvis 100 %.",
+          "failsafe_safety_window_hours": "Om priser saknas så nära tidsfristen laddar planeraren direkt, vanligtvis 6 timmar.",
+          "boost_target_soc": "Valfri laddnivå där Ladda nu stoppar. Lämna fältet tomt för att använda kalendermålet, bilens gräns eller 100 %."
         }
       },
       "calendar": {
@@ -279,77 +279,77 @@
           "calendar_keyword": "Nyckelordsfilter (valfritt)",
           "lookahead_days": "Antal dagar framåt",
           "all_day_deadline_time": "Tidsfrist för heldagshändelser",
-          "fallback_behavior": "Reservläge när ingen händelse finns",
-          "fallback_min_soc": "Minsta reservladdningsnivå (%)",
-          "calendar_refresh_minutes": "Uppdateringsintervall för kalendern (minuter)"
+          "fallback_behavior": "Vad som händer utan händelse",
+          "fallback_min_soc": "Lägsta laddnivå utan händelse (%)",
+          "calendar_refresh_minutes": "Uppdatera kalender (minuter)"
         },
         "data_description": {
-          "calendar_entity": "Kalender som innehåller laddmålshändelser, till exempel calendar.ev_charging.",
-          "calendar_keyword": "Valfri text som måste finnas i händelsens sammanfattning så att den här bilen ignorerar andra händelser, till exempel EV eller Bil A.",
-          "lookahead_days": "Hur många dagar framåt planeraren letar efter nästa matchande kalenderhändelse, vanligtvis 7.",
-          "all_day_deadline_time": "Lokal tid som används som laddtidsfrist för heldagshändelser, vanligtvis 08:00:00.",
+          "calendar_entity": "Kalender med händelser för laddmålet, till exempel calendar.ev_charging.",
+          "calendar_keyword": "Valfri text som måste stå i händelsens titel, så att den här bilen ignorerar andra händelser, till exempel EV eller Bil A.",
+          "lookahead_days": "Hur många dagar framåt planeraren letar efter nästa passande kalenderhändelse, vanligtvis 7.",
+          "all_day_deadline_time": "Lokal tid som gäller som laddtidsfrist för heldagshändelser, vanligtvis 08:00:00.",
           "fallback_behavior": "Vad planeraren gör när det inte finns någon kommande kalenderhändelse: idle, minimum_soc eller negative_price_only.",
-          "fallback_min_soc": "Minsta laddningsnivå som bilen behåller när det inte finns någon kalenderhändelse och reservbeteendet är minimum_soc, vanligtvis 50 %.",
+          "fallback_min_soc": "Lägsta laddnivå som bilen håller när det inte finns någon kalenderhändelse och reserven är minimum_soc, vanligtvis 50 %.",
           "calendar_refresh_minutes": "Hur ofta planeraren läser in kalenderhändelser igen, vanligtvis 15 minuter."
         }
       },
       "solar": {
         "title": "Solöverskott",
         "data": {
-          "p1_net_power_sensor": "P1-nettoeffektsensor (valfritt)",
-          "p1_import_power_sensor": "P1-importeffektsensor (valfritt)",
-          "p1_export_power_sensor": "P1-exporteffektsensor (valfritt)",
+          "p1_net_power_sensor": "P1-sensor för nettoeffekt (valfritt)",
+          "p1_import_power_sensor": "P1-sensor för importeffekt (valfritt)",
+          "p1_export_power_sensor": "P1-sensor för exporteffekt (valfritt)",
           "pv_power_sensor": "Effektsensor för PV-växelriktare (valfritt)",
           "solar_start_threshold_w": "Starttröskel (W)",
           "solar_stop_threshold_w": "Stopptröskel (W)",
-          "solar_min_on_seconds": "Minsta påtid (sekunder)",
-          "solar_min_off_seconds": "Minsta avtid (sekunder)",
-          "solar_smoothing_samples": "Utjämningsprover för överskott",
-          "phase_switch_cooldown_seconds": "Väntetid för fasväxling (sekunder)"
+          "solar_min_on_seconds": "Kortaste tid på (sekunder)",
+          "solar_min_off_seconds": "Kortaste tid av (sekunder)",
+          "solar_smoothing_samples": "Mätvärden för att jämna ut överskottet",
+          "phase_switch_cooldown_seconds": "Väntetid vid fasbyte (sekunder)"
         },
         "data_description": {
-          "p1_net_power_sensor": "Valfri tecknad P1-nettoeffektsensor, positiv vid import och negativ vid export, till exempel sensor.p1_net_power.",
-          "p1_import_power_sensor": "Valfri P1-importeffektsensor som används tillsammans med exportsensorn när ingen nettoeffektsensor är angiven.",
-          "p1_export_power_sensor": "Valfri P1-exporteffektsensor som används tillsammans med importsensorn när ingen nettoeffektsensor är angiven.",
-          "pv_power_sensor": "Valfri effektsensor för PV-växelriktaren som begränsar solöverskottet; unavailable eller unknown behandlas som 0 W, vilket är vanligt på natten.",
-          "solar_start_threshold_w": "Överskott som måste finnas innan solladdningen startar, vanligtvis 1400 W.",
-          "solar_stop_threshold_w": "Överskott under vilket solladdningen stoppas, vanligtvis 1200 W; värdet bör ligga under starttröskeln.",
-          "solar_min_on_seconds": "Minsta tid som solladdningen förblir på efter start, vanligtvis 60 sekunder.",
-          "solar_min_off_seconds": "Minsta tid som solladdningen förblir av efter stopp, vanligtvis 60 sekunder.",
-          "solar_smoothing_samples": "Antal senaste överskottsprover som medelvärdesbildas för att minska flimmer, vanligtvis 3.",
-          "phase_switch_cooldown_seconds": "Minsta väntetid mellan växling från 1-fas- till 3-fasladdning eller tillbaka, vanligtvis 300 sekunder."
+          "p1_net_power_sensor": "Valfri P1-sensor för nettoeffekt med tecken: positiv vid import, negativ vid export, till exempel sensor.p1_net_power.",
+          "p1_import_power_sensor": "Valfri P1-sensor för importeffekt, tillsammans med exportsensorn när ingen nettoeffektsensor är angiven.",
+          "p1_export_power_sensor": "Valfri P1-sensor för exporteffekt, tillsammans med importsensorn när ingen nettoeffektsensor är angiven.",
+          "pv_power_sensor": "Valfri effektsensor för PV-växelriktaren som begränsar solöverskottet. Otillgänglig eller okänd räknas som 0 W, vilket är vanligt på natten.",
+          "solar_start_threshold_w": "Överskott som måste finnas innan laddning på solel startar, vanligtvis 1400 W.",
+          "solar_stop_threshold_w": "Överskott där laddning på solel stoppar, vanligtvis 1200 W. Värdet ska ligga under starttröskeln.",
+          "solar_min_on_seconds": "Kortaste tid som laddning på solel är på efter att den startat, vanligtvis 60 sekunder.",
+          "solar_min_off_seconds": "Kortaste tid som laddning på solel är av efter att den stoppat, vanligtvis 60 sekunder.",
+          "solar_smoothing_samples": "Antal senaste överskottsvärden som medelvärdesbildas, så att laddningen inte slås av och på hela tiden, vanligtvis 3.",
+          "phase_switch_cooldown_seconds": "Kortaste väntetid mellan byte från laddning på 1 fas till 3 faser eller tillbaka, vanligtvis 300 sekunder."
         }
       },
       "preconditioning": {
-        "title": "Förkonditionering",
+        "title": "Förklimatisering",
         "data": {
-          "precondition_entity": "Entitet för förkonditionering (valfritt)",
-          "precondition_lead_minutes": "Försprång före händelsens slut (minuter)",
+          "precondition_entity": "Entitet för förklimatisering (valfritt)",
+          "precondition_lead_minutes": "Tid före händelsens slut (minuter)",
           "precondition_hvac_mode": "Klimatläge",
-          "precondition_keyword": "Nyckelord för förkonditionering (valfritt)"
+          "precondition_keyword": "Nyckelord för förklimatisering (valfritt)"
         },
         "data_description": {
-          "precondition_entity": "Valfri brytare, climate- eller button-entitet som används för att värma eller kyla kupén före avfärd.",
-          "precondition_lead_minutes": "Hur många minuter före kalenderhändelsens sluttid förkonditioneringen får starta, vanligtvis 20.",
-          "precondition_hvac_mode": "Hur ChargePlan startar en climate-entitet. turn_on använder climate.turn_on. Andra värden ställer in det HVAC-läget om entiteten stöder det.",
-          "precondition_keyword": "Valfritt extra nyckelord som måste matcha kalenderhändelsen innan förkonditioneringen körs, till exempel Preheat."
+          "precondition_entity": "Valfri brytare, termostat eller knapp för att värma eller kyla kupén före avfärd.",
+          "precondition_lead_minutes": "Hur många minuter före kalenderhändelsens sluttid förklimatiseringen får starta, vanligtvis 20.",
+          "precondition_hvac_mode": "Hur ChargePlan startar en termostat. turn_on använder climate.turn_on. Andra värden ställer in det HVAC-läget om termostaten stöder det.",
+          "precondition_keyword": "Valfritt extra nyckelord som måste passa kalenderhändelsen innan förklimatiseringen startar, till exempel Preheat."
         }
       },
       "top_off": {
-        "title": "Fördröjd påfyllnad",
+        "title": "Fördröjd påfyllning",
         "data": {
           "top_off_hold_soc": "Hållnivå (%)",
-          "top_off_min_lead_minutes": "Minsta framförhållning för påfyllnad (minuter)",
-          "top_off_taper_start_soc": "Taper-start SoC (%)",
-          "top_off_taper_power_factor": "Taper-effektfaktor",
-          "top_off_ready_before_minutes": "Klar före avresa (minuter)"
+          "top_off_min_lead_minutes": "Kortaste tid för påfyllning (minuter)",
+          "top_off_taper_start_soc": "Start på långsammare laddning (%)",
+          "top_off_taper_power_factor": "Effektfaktor vid långsammare laddning",
+          "top_off_ready_before_minutes": "Klar före avfärd (minuter)"
         },
         "data_description": {
-          "top_off_hold_soc": "Laddnivå som ChargePlan når först när fördröjd påfyllnad är på och kalendermålet är högre, vanligtvis 80 %.",
-          "top_off_min_lead_minutes": "Senaste start för påfyllnadsfönstret före kalenderhändelsens slut, vanligtvis 45. Fönstret startar tidigare om den återstående laddningen behöver mer tid.",
-          "top_off_taper_start_soc": "Laddnivå över vilken laddning antas gå långsammare nära toppen av batteriet, vanligtvis 90 %.",
-          "top_off_taper_power_factor": "Andel av full laddeffekt över taper-start vid uppskattning av påfyllnads- och fail-safe-tid, vanligtvis 0,5.",
-          "top_off_ready_before_minutes": "Hur många minuter före kalenderhändelsens slut påfyllnaden ska vara klar. Start är deadline minus denna marginal minus beräknad taper-medveten laddtid, och aldrig senare än minsta framförhållning. Standard 30, intervall 0-120."
+          "top_off_hold_soc": "Laddnivå som ChargePlan når först när fördröjd påfyllning är på och kalendermålet är högre, vanligtvis 80 %.",
+          "top_off_min_lead_minutes": "Senaste start för påfyllningsfönstret före kalenderhändelsens sluttid, vanligtvis 45. Fönstret startar tidigare om den återstående laddningen tar längre tid.",
+          "top_off_taper_start_soc": "Laddnivå där laddningen antas gå långsammare när batteriet nästan är fullt, vanligtvis 90 %.",
+          "top_off_taper_power_factor": "Andel av full laddeffekt över starten på långsammare laddning, använd när påfyllnings- och nödladdningstid uppskattas, vanligtvis 0,5.",
+          "top_off_ready_before_minutes": "Hur många minuter före kalenderhändelsens sluttid påfyllningen ska vara klar. Starten är tidsfristen minus den här marginalen minus den uppskattade laddtiden med långsammare laddning, och aldrig senare än den kortaste tiden för påfyllning. Standard 30, intervall 0-120."
         }
       }
     },
@@ -363,57 +363,57 @@
   "entity": {
     "switch": {
       "planner_enabled": {
-        "name": "Planerare aktiverad"
+        "name": "Planerare påslagen"
       },
       "solar_surplus_enabled": {
-        "name": "Solöverskott aktiverat"
+        "name": "Laddning på solöverskott påslagen"
       },
       "negative_price_enabled": {
-        "name": "Laddning vid negativt pris aktiverad"
+        "name": "Laddning vid negativt pris påslagen"
       },
       "auto_raise_charge_limit": {
-        "name": "Automatisk höjning av bilens laddgräns aktiverad"
+        "name": "Höj bilens laddgräns automatiskt"
       },
       "preconditioning_enabled": {
-        "name": "Förkonditionering aktiverad"
+        "name": "Förklimatisering påslagen"
       },
       "delayed_top_off_enabled": {
-        "name": "Fördröjd påfyllnad aktiverad"
+        "name": "Fördröjd påfyllning påslagen"
       },
       "boost": {
-        "name": "Boost / Ladda nu"
+        "name": "Ladda nu"
       }
     },
     "sensor": {
       "charging_mode": {
         "name": "Laddläge",
         "state": {
-          "idle": "Vilande",
-          "away": "Borta",
-          "unplugged": "Urkopplad",
-          "dynamic_planned": "Dynamiskt planerad",
+          "idle": "Inaktiv",
+          "away": "Inte hemma",
+          "unplugged": "Inte ansluten",
+          "dynamic_planned": "Planerad efter pris",
           "solar_surplus": "Solöverskott",
           "negative_price": "Negativt pris",
-          "target_reached": "Mål uppnått",
-          "charger_conflict": "Laddarkonflikt",
-          "boost": "Boost",
-          "failsafe": "Fail-safe",
-          "preconditioning": "Förkonditionering",
+          "target_reached": "Mål nått",
+          "charger_conflict": "Konflikt med laddaren",
+          "boost": "Ladda nu",
+          "failsafe": "Nödladdning",
+          "preconditioning": "Förklimatisering",
           "holding": "Håller",
-          "top_off": "Påfyllnad"
+          "top_off": "Påfyllning"
         }
       },
       "next_departure": {
-        "name": "Nästa avresetidsfrist"
+        "name": "Nästa avfärdstidsfrist"
       },
       "target_soc": {
-        "name": "Målladdningsnivå"
+        "name": "Mål för laddnivå"
       },
       "planned_schedule": {
         "name": "Planerat schema"
       },
       "estimated_session_cost": {
-        "name": "Beräknad sessionskostnad"
+        "name": "Uppskattad laddkostnad"
       },
       "available_solar_surplus": {
         "name": "Tillgängligt solöverskott"
@@ -421,24 +421,24 @@
     },
     "binary_sensor": {
       "charge_limit_warning": {
-        "name": "Varning för laddgräns"
+        "name": "Varning om laddgräns"
       },
       "car_home_and_plugged_in": {
-        "name": "Bilen hemma och inkopplad"
+        "name": "Bil hemma och ansluten"
       },
       "failsafe_active": {
-        "name": "Schemavarning"
+        "name": "Varning om schema"
       }
     },
     "number": {
       "fallback_min_soc": {
-        "name": "Minsta reservladdningsnivå"
+        "name": "Lägsta laddnivå utan händelse"
       },
       "max_charging_current": {
         "name": "Maximal laddström"
       },
       "boost_target_soc": {
-        "name": "Målladdningsnivå för boost"
+        "name": "Mål för laddnivå vid Ladda nu"
       }
     },
     "button": {
@@ -449,18 +449,18 @@
   },
   "issues": {
     "delayed_top_off_available": {
-      "title": "Fördröjd påfyllnad är tillgänglig för {name}",
+      "title": "Fördröjd påfyllning är tillgänglig för {name}",
       "fix_flow": {
         "step": {
           "init": {
-            "title": "Fördröjd påfyllnad",
-            "description": "ChargePlan kan först ladda till en lägre nivå och nå ett högre kalendermål strax före avresa. Aktivera nu, ange hållnivån eller ignorera det här meddelandet och konfigurera senare i alternativen.",
+            "title": "Fördröjd påfyllning",
+            "description": "ChargePlan kan först ladda till en lägre laddnivå och göra ett högre kalendermål klart kort före avfärd. Slå på det nu, ställ in hållnivån, eller ignorera meddelandet och ställ in det senare under inställningarna.",
             "data": {
-              "enable_delayed_top_off": "Aktivera fördröjd påfyllnad",
+              "enable_delayed_top_off": "Slå på fördröjd påfyllning",
               "top_off_hold_soc": "Hållnivå (%)"
             },
             "data_description": {
-              "enable_delayed_top_off": "Slå på brytaren Fördröjd påfyllnad aktiverad för den här bilen.",
+              "enable_delayed_top_off": "Slå på brytaren Fördröjd påfyllning påslagen för den här bilen.",
               "top_off_hold_soc": "Laddnivå som ChargePlan når först när kalendermålet är högre, vanligtvis 80 %."
             }
           }

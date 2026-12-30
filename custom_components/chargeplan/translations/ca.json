@@ -2,34 +2,34 @@
   "config": {
     "step": {
       "user": {
-        "title": "Vehicle elèctric i ubicació",
-        "description": "Configura el vehicle, la bateria i com el planificador detecta que el cotxe és a casa i connectat. Si no hi ha cap sensor de connexió, el planificador assumeix que el cotxe està connectat quan és a casa. Desactiva el temporitzador de càrrega integrat del vehicle.",
+        "title": "Cotxe i ubicació",
+        "description": "Indica el cotxe, la bateria i com el planificador detecta que el cotxe és a casa i connectat. Si no hi ha sensor de connexió, el planificador dona per fet que el cotxe està connectat quan és a casa. Desactiva el temporitzador de càrrega del cotxe.",
         "data": {
-          "car_name": "Nom del vehicle",
-          "soc_sensor": "Sensor d'estat de càrrega",
+          "car_name": "Nom del cotxe",
+          "soc_sensor": "Sensor del nivell de càrrega",
           "battery_capacity_kwh": "Capacitat útil de la bateria (kWh)",
           "location_entity": "Entitat d'ubicació",
           "home_zone": "Zona de casa",
           "connection_sensor": "Sensor de connexió (opcional)",
-          "connected_states": "Estats connectats per a un sensor d'estat",
-          "car_charge_limit_entity": "Entitat de límit de càrrega del vehicle (opcional)",
-          "car_charge_timer_entity": "Entitat del temporitzador de càrrega del vehicle (opcional)"
+          "connected_states": "Estats que signifiquen connectat",
+          "car_charge_limit_entity": "Límit de càrrega del cotxe (opcional)",
+          "car_charge_timer_entity": "Temporitzador de càrrega del cotxe (opcional)"
         },
         "data_description": {
-          "car_name": "Nom visible del dispositiu i les entitats d'aquest vehicle, per exemple Polestar 2.",
-          "soc_sensor": "Sensor que informa de l'estat de càrrega de la bateria del vehicle en percentatge, per exemple sensor.polestar_battery.",
-          "battery_capacity_kwh": "Capacitat útil de la bateria usada per estimar l'energia i el temps de càrrega restants, per exemple 60 kWh.",
-          "location_entity": "Entitat device tracker o person usada per decidir si el vehicle és a casa, per exemple device_tracker.polestar.",
-          "home_zone": "Zona que compta com a casa; el planificador només actua quan l'entitat d'ubicació és en aquesta zona, normalment zone.home.",
-          "connection_sensor": "Sensor binari o sensor d'estat del carregador opcional que indica que el vehicle està endollat; deixa'l buit per assumir que el vehicle està connectat quan és a casa.",
-          "connected_states": "Valors d'estat separats per comes que signifiquen que el vehicle està connectat quan el sensor de connexió és un sensor d'estat, per exemple connected,charging,waiting.",
-          "car_charge_limit_entity": "Entitat number o sensor opcional amb el límit de càrrega propi del vehicle perquè el planificador no carregui per sobre, per exemple number.polestar_charge_limit.",
-          "car_charge_timer_entity": "Interruptor o sensor binari opcional que està actiu mentre el temporitzador de càrrega integrat del vehicle està en marxa, perquè el planificador pugui avisar que les franges barates poden estar bloquejades."
+          "car_name": "Nom visible del dispositiu i de les entitats d'aquest cotxe, per exemple Polestar 2.",
+          "soc_sensor": "Sensor que indica el nivell de càrrega de la bateria en percentatge, per exemple sensor.polestar_battery.",
+          "battery_capacity_kwh": "Capacitat útil de la bateria per estimar l'energia i el temps de càrrega que falten, per exemple 60 kWh.",
+          "location_entity": "Seguiment de dispositiu o persona amb què el planificador sap si el cotxe és a casa, per exemple device_tracker.polestar.",
+          "home_zone": "Zona que compta com a casa. El planificador només actua si l'entitat d'ubicació és en aquesta zona, normalment zone.home.",
+          "connection_sensor": "Sensor binari o sensor d'estat del carregador opcional que indica que el cotxe està endollat. Deixa'l buit per donar per fet que el cotxe està connectat quan és a casa.",
+          "connected_states": "Valors d'estat separats per comes que signifiquen que el cotxe està connectat quan el sensor de connexió és un sensor d'estat, per exemple connected,charging,waiting.",
+          "car_charge_limit_entity": "Entitat number o sensor opcional amb el límit de càrrega del cotxe, perquè el planificador no carregui per sobre, per exemple number.polestar_charge_limit.",
+          "car_charge_timer_entity": "Interruptor o sensor binari opcional que està engegat mentre el temporitzador de càrrega del cotxe és actiu. Així el planificador pot avisar que les hores barates poden estar bloquejades."
         }
       },
       "charger": {
-        "title": "Carregador i control de fases",
-        "description": "Selecciona l'interruptor del carregador i els controls opcionals de corrent, potència i fases.",
+        "title": "Carregador i fases",
+        "description": "Tria l'interruptor del carregador i els controls opcionals de corrent, potència i fases.",
         "data": {
           "charger_switch": "Interruptor del carregador",
           "charger_power_sensor": "Sensor de potència del carregador (opcional)",
@@ -37,145 +37,145 @@
           "phases": "Nombre de fases",
           "voltage": "Tensió (V)",
           "charging_efficiency": "Eficiència de càrrega",
-          "phase_mode_entity": "Entitat de control del mode de fase (opcional)",
-          "phase_1_value": "Valor monofàsic",
-          "phase_3_value": "Valor trifàsic",
-          "stop_manual_charging": "Permetre que el planificador aturi una càrrega iniciada manualment"
+          "phase_mode_entity": "Control del mode de fase (opcional)",
+          "phase_1_value": "Valor per a 1 fase",
+          "phase_3_value": "Valor per a 3 fases",
+          "stop_manual_charging": "Permetre que el planificador aturi una càrrega iniciada a mà"
         },
         "data_description": {
-          "charger_switch": "Interruptor que inicia i atura la càrrega al wallbox, per exemple switch.wallbox.",
-          "charger_power_sensor": "Sensor opcional de la potència actual del carregador en W o kW, perquè l'excedent solar continuï comptant la potència que ja entra al vehicle, per exemple sensor.wallbox_power.",
-          "charger_current_entity": "Entitat number opcional que estableix el corrent de càrrega en amperes, normalment entre 6 A i 16 A.",
-          "phases": "Nombre de fases que usa el carregador en estimar la potència i la durada de la càrrega, normalment 3.",
-          "voltage": "Tensió de xarxa usada juntament amb les fases i el corrent per estimar la potència de càrrega, normalment 230 V.",
-          "charging_efficiency": "Fracció de l'energia de xarxa que arriba a la bateria en estimar el temps de càrrega, normalment 0,90.",
+          "charger_switch": "Interruptor amb què el planificador inicia i atura la càrrega al carregador, per exemple switch.wallbox.",
+          "charger_power_sensor": "Sensor opcional de la potència actual del carregador en W o kW. Així l'excedent solar també compta la potència que ja entra al cotxe, per exemple sensor.wallbox_power.",
+          "charger_current_entity": "Entitat number opcional que fixa el corrent de càrrega en amperes, normalment entre 6 A i 16 A.",
+          "phases": "Nombre de fases que s'usa per estimar la potència i la durada de la càrrega, normalment 3.",
+          "voltage": "Tensió de xarxa que, juntament amb les fases i el corrent, serveix per estimar la potència de càrrega, normalment 230 V.",
+          "charging_efficiency": "Part de l'energia de xarxa que arriba a la bateria, usada per estimar el temps de càrrega, normalment 0,90.",
           "phase_mode_entity": "Entitat select, number, switch o sensor opcional que canvia el carregador entre càrrega monofàsica i trifàsica.",
-          "phase_1_value": "Valor escrit a l'entitat de mode de fase per a càrrega monofàsica, normalment 1.",
-          "phase_3_value": "Valor escrit a l'entitat de mode de fase per a càrrega trifàsica, normalment 3.",
-          "stop_manual_charging": "Activat per defecte. Molts carregadors sense RFID ni autorització, com ara Zaptec Go o Easee, comencen a carregar automàticament quan connectes el cotxe. Mantén aquesta opció activada perquè ChargePlan pausi aquestes sessions i les que hagis iniciat manualment fora dels horaris de càrrega planificats. Desactiva-la perquè només aturi la càrrega iniciada per ChargePlan. Sempre pots utilitzar **Boost / Carregar ara** per carregar immediatament."
+          "phase_1_value": "Valor que s'escriu al mode de fase per a càrrega monofàsica, normalment 1.",
+          "phase_3_value": "Valor que s'escriu al mode de fase per a càrrega trifàsica, normalment 3.",
+          "stop_manual_charging": "Activat per defecte. Molts carregadors sense RFID ni autorització, com Zaptec Go o Easee, comencen a carregar tan bon punt endolles el cotxe. Deixa-ho activat perquè ChargePlan pausi aquestes sessions, i les que has iniciat a mà, fora de les hores previstes. Desactiva-ho si el planificador només ha d'aturar la càrrega que ha iniciat ChargePlan. Sempre pots usar **Carregar ara** per carregar de seguida."
         }
       },
       "prices": {
         "title": "Preus dinàmics",
-        "description": "Selecciona el sensor de preus i l'adaptador. Els camps de l'adaptador genèric s'usen quan aquest adaptador està seleccionat.",
+        "description": "Tria el sensor de preus i com es llegeixen. Els camps de l'adaptador genèric només s'usen si tries aquest adaptador.",
         "data": {
           "price_sensor": "Sensor de preus",
           "price_adapter": "Adaptador de preus",
-          "generic_attribute": "Nom d'atribut genèric",
-          "generic_start_field": "Camp d'inici genèric",
-          "generic_end_field": "Camp de fi genèric",
-          "generic_price_field": "Camp de preu genèric",
-          "generic_price_multiplier": "Multiplicador de preu genèric",
-          "negative_price_cap_soc": "Sostre d'estat de càrrega amb preu negatiu (%)",
-          "failsafe_safety_window_hours": "Finestra de seguretat fail-safe per preus absents (hores)",
-          "boost_target_soc": "Estat de càrrega objectiu del boost (opcional)"
+          "generic_attribute": "Nom de l'atribut genèric",
+          "generic_start_field": "Camp d'inici",
+          "generic_end_field": "Camp de fi",
+          "generic_price_field": "Camp de preu",
+          "generic_price_multiplier": "Multiplicador de preus genèrics",
+          "negative_price_cap_soc": "Nivell de càrrega màxim amb preu negatiu (%)",
+          "failsafe_safety_window_hours": "Càrrega de seguretat si falten preus (hores)",
+          "boost_target_soc": "Nivell de càrrega objectiu en carregar ara (opcional)"
         },
         "data_description": {
-          "price_sensor": "Sensor que proporciona preus dinàmics de l'electricitat, per exemple sensor.zonneplan_current_quarter_hourly_electricity_tariff.",
-          "price_adapter": "Analitzador del format del sensor de preus: automàtic, Zonneplan, Tibber, Nord Pool o genèric.",
-          "generic_attribute": "Atribut que conté la llista de preus quan està seleccionat l'adaptador genèric, per exemple forecast.",
-          "generic_start_field": "Nom del camp de l'hora d'inici de cada element de preu genèric, per exemple start.",
-          "generic_end_field": "Nom del camp de l'hora de fi de cada element de preu genèric, per exemple end.",
-          "generic_price_field": "Nom del camp del valor de preu de cada element de preu genèric, per exemple price.",
-          "generic_price_multiplier": "Factor aplicat als preus genèrics per convertir-los a euros per kWh, normalment 1,0 o 0,01.",
-          "negative_price_cap_soc": "Estat de càrrega màxim que el vehicle pot assolir quan només carrega perquè el preu és zero o negatiu, normalment 100 %.",
+          "price_sensor": "Sensor amb preus dinàmics de l'electricitat, per exemple sensor.zonneplan_current_quarter_hourly_electricity_tariff.",
+          "price_adapter": "Manera de llegir el format del sensor de preus: automàtic, Zonneplan, Tibber, Nord Pool o genèric.",
+          "generic_attribute": "Atribut amb la llista de preus quan es tria l'adaptador genèric, per exemple forecast.",
+          "generic_start_field": "Nom del camp d'inici en cada preu genèric, per exemple start.",
+          "generic_end_field": "Nom del camp de fi en cada preu genèric, per exemple end.",
+          "generic_price_field": "Nom del camp de preu en cada preu genèric, per exemple price.",
+          "generic_price_multiplier": "Factor per convertir els preus genèrics a euros per kWh, normalment 1,0 o 0,01.",
+          "negative_price_cap_soc": "Nivell de càrrega més alt que el cotxe pot assolir quan només carrega perquè el preu és zero o negatiu, normalment 100 %.",
           "failsafe_safety_window_hours": "Si falten preus tan a prop del termini, el planificador carrega de seguida, normalment 6 hores.",
-          "boost_target_soc": "Estat de càrrega opcional en què s'atura la càrrega boost; deixa'l buit per usar l'objectiu del calendari, el límit del vehicle o el 100 %."
+          "boost_target_soc": "Nivell de càrrega opcional en què s'atura carregar ara. Deixa'l buit per usar l'objectiu del calendari, el límit del cotxe o el 100 %."
         }
       },
       "calendar": {
         "title": "Calendari i valors predeterminats",
-        "description": "L'hora de fi de l'esdeveniment és el termini de l'objectiu de càrrega. Els esdeveniments de tot el dia usen l'hora de termini configurada.",
+        "description": "L'hora de fi de l'esdeveniment és el termini per tenir el cotxe carregat. Els esdeveniments de tot el dia usen l'hora configurada.",
         "data": {
           "calendar_entity": "Entitat de calendari",
           "calendar_keyword": "Filtre per paraula clau (opcional)",
-          "lookahead_days": "Dies d'anticipació",
-          "all_day_deadline_time": "Hora de termini per a esdeveniments de tot el dia",
-          "fallback_behavior": "Alternativa quan no hi ha cap esdeveniment",
-          "fallback_min_soc": "Estat de càrrega mínim d'alternativa (%)",
-          "calendar_refresh_minutes": "Interval d'actualització del calendari (minuts)"
+          "lookahead_days": "Dies d'antelació",
+          "all_day_deadline_time": "Hora límit dels esdeveniments de tot el dia",
+          "fallback_behavior": "Què fer si no hi ha esdeveniment",
+          "fallback_min_soc": "Nivell de càrrega mínim sense esdeveniment (%)",
+          "calendar_refresh_minutes": "Actualitzar el calendari (minuts)"
         },
         "data_description": {
-          "calendar_entity": "Calendari que conté els esdeveniments d'objectiu de càrrega, per exemple calendar.ev_charging.",
-          "calendar_keyword": "Text opcional que ha d'aparèixer al resum de l'esdeveniment perquè aquest vehicle ignori altres esdeveniments, per exemple EV o Cotxe A.",
-          "lookahead_days": "Quants dies d'antelació busca el planificador el següent esdeveniment de calendari coincident, normalment 7.",
-          "all_day_deadline_time": "Hora local usada com a termini de càrrega per a esdeveniments de tot el dia, normalment 08:00:00.",
-          "fallback_behavior": "Què fa el planificador quan no hi ha cap esdeveniment de calendari proper: idle, minimum_soc o negative_price_only.",
-          "fallback_min_soc": "Estat de càrrega mínim que manté el vehicle quan no hi ha esdeveniment de calendari i el comportament d'alternativa és minimum_soc, normalment 50 %.",
-          "calendar_refresh_minutes": "Amb quina freqüència el planificador torna a carregar els esdeveniments del calendari, normalment 15 minuts."
+          "calendar_entity": "Calendari amb els esdeveniments de l'objectiu de càrrega, per exemple calendar.ev_charging.",
+          "calendar_keyword": "Text opcional que ha d'aparèixer al títol de l'esdeveniment perquè aquest cotxe ignori els altres, per exemple EV o Cotxe A.",
+          "lookahead_days": "Quants dies endavant busca el planificador el següent esdeveniment que coincideixi, normalment 7.",
+          "all_day_deadline_time": "Hora local que s'usa com a termini de càrrega per a esdeveniments de tot el dia, normalment 08:00:00.",
+          "fallback_behavior": "Què fa el planificador si no hi ha un esdeveniment proper: idle, minimum_soc o negative_price_only.",
+          "fallback_min_soc": "Nivell de càrrega mínim que manté el cotxe si no hi ha esdeveniment i el comportament és minimum_soc, normalment 50 %.",
+          "calendar_refresh_minutes": "Cada quant el planificador torna a llegir els esdeveniments del calendari, normalment 15 minuts."
         }
       },
       "solar": {
         "title": "Excedent solar",
-        "description": "La càrrega solar és opcional i roman desactivada fins que activis l'interruptor d'excedent solar. Indica un sensor de potència neta amb signe, o sensors d'importació i exportació per separat.",
+        "description": "La càrrega amb excedent solar roman apagada fins que activis l'interruptor d'excedent solar. Indica un sensor de potència neta amb signe, o sensors separats d'importació i exportació.",
         "data": {
           "p1_net_power_sensor": "Sensor de potència neta P1 (opcional)",
-          "p1_import_power_sensor": "Sensor de potència d'importació P1 (opcional)",
-          "p1_export_power_sensor": "Sensor de potència d'exportació P1 (opcional)",
-          "pv_power_sensor": "Sensor de potència de l'inversor FV (opcional)",
+          "p1_import_power_sensor": "Sensor de potència importada P1 (opcional)",
+          "p1_export_power_sensor": "Sensor de potència exportada P1 (opcional)",
+          "pv_power_sensor": "Sensor de potència de l'inversor PV (opcional)",
           "solar_start_threshold_w": "Llindar d'inici (W)",
           "solar_stop_threshold_w": "Llindar d'aturada (W)",
-          "solar_min_on_seconds": "Durada mínima d'encesa (segons)",
-          "solar_min_off_seconds": "Durada mínima d'apagada (segons)",
-          "solar_smoothing_samples": "Mostres de suavitzat de l'excedent",
-          "phase_switch_cooldown_seconds": "Temps d'espera del canvi de fase (segons)"
+          "solar_min_on_seconds": "Temps mínim engegat (segons)",
+          "solar_min_off_seconds": "Temps mínim apagat (segons)",
+          "solar_smoothing_samples": "Mostres per suavitzar l'excedent",
+          "phase_switch_cooldown_seconds": "Espera en canviar de fase (segons)"
         },
         "data_description": {
-          "p1_net_power_sensor": "Sensor opcional de potència neta P1 amb signe, positiu en importar i negatiu en exportar, per exemple sensor.p1_net_power.",
-          "p1_import_power_sensor": "Sensor opcional de potència d'importació P1 usat juntament amb el sensor d'exportació quan no hi ha sensor de potència neta.",
-          "p1_export_power_sensor": "Sensor opcional de potència d'exportació P1 usat juntament amb el sensor d'importació quan no hi ha sensor de potència neta.",
-          "pv_power_sensor": "Sensor opcional de potència de l'inversor FV que limita l'excedent solar; unavailable o unknown es tracta com a 0 W, cosa habitual de nit.",
-          "solar_start_threshold_w": "Excedent que ha d'estar disponible abans d'iniciar la càrrega solar, normalment 1400 W.",
-          "solar_stop_threshold_w": "Excedent per sota del qual s'atura la càrrega solar, normalment 1200 W; aquest valor ha de romandre per sota del llindar d'inici.",
-          "solar_min_on_seconds": "Temps mínim que la càrrega solar roman activa després d'iniciar-se, normalment 60 segons.",
-          "solar_min_off_seconds": "Temps mínim que la càrrega solar roman inactiva després d'aturar-se, normalment 60 segons.",
-          "solar_smoothing_samples": "Nombre de mostres recents d'excedent que es mitjanen per reduir el parpelleig, normalment 3.",
-          "phase_switch_cooldown_seconds": "Espera mínima entre el canvi de càrrega monofàsica a trifàsica o a l'inrevés, normalment 300 segons."
+          "p1_net_power_sensor": "Sensor opcional de potència neta P1 amb signe: positiu en importar i negatiu en exportar, per exemple sensor.p1_net_power.",
+          "p1_import_power_sensor": "Sensor opcional de potència importada P1, usat juntament amb el d'exportació si no hi ha sensor de potència neta.",
+          "p1_export_power_sensor": "Sensor opcional de potència exportada P1, usat juntament amb el d'importació si no hi ha sensor de potència neta.",
+          "pv_power_sensor": "Sensor opcional de potència de l'inversor PV que limita l'excedent solar. No disponible o desconegut compta com a 0 W, cosa habitual de nit.",
+          "solar_start_threshold_w": "Excedent que ha d'estar disponible abans de començar a carregar amb energia solar, normalment 1400 W.",
+          "solar_stop_threshold_w": "Excedent per sota del qual s'atura la càrrega solar, normalment 1200 W. Aquest valor ha de quedar per sota del llindar d'inici.",
+          "solar_min_on_seconds": "Temps mínim que la càrrega solar roman engegada després de començar, normalment 60 segons.",
+          "solar_min_off_seconds": "Temps mínim que la càrrega solar roman apagada després d'aturar-se, normalment 60 segons.",
+          "solar_smoothing_samples": "Nombre de mostres recents d'excedent que es mitjanen per evitar engegades i apagades constants, normalment 3.",
+          "phase_switch_cooldown_seconds": "Espera mínima entre passar de càrrega monofàsica a trifàsica o a l'inrevés, normalment 300 segons."
         }
       },
       "preconditioning": {
-        "title": "Precondicionament",
-        "description": "Precondicionament opcional de l'habitacle abans de l'hora de fi de l'esdeveniment del calendari.",
+        "title": "Preparar l'habitacle",
+        "description": "Escalfar o refredar l'habitacle, si vols, abans de l'hora de fi de l'esdeveniment.",
         "data": {
-          "precondition_entity": "Entitat de precondicionament (opcional)",
+          "precondition_entity": "Entitat per preparar l'habitacle (opcional)",
           "precondition_lead_minutes": "Antelació abans de la fi de l'esdeveniment (minuts)",
           "precondition_hvac_mode": "Mode de climatització",
-          "precondition_keyword": "Paraula clau de precondicionament (opcional)"
+          "precondition_keyword": "Paraula clau per preparar l'habitacle (opcional)"
         },
         "data_description": {
-          "precondition_entity": "Interruptor, entitat climate o button opcional usat per escalfar o refredar l'habitacle abans de la sortida.",
-          "precondition_lead_minutes": "Quants minuts abans de l'hora de fi de l'esdeveniment del calendari pot començar el precondicionament, normalment 20.",
-          "precondition_hvac_mode": "Com ChargePlan inicia una entitat climate. turn_on usa climate.turn_on. Altres valors estableixen aquest mode HVAC si l'entitat el admet.",
-          "precondition_keyword": "Paraula clau addicional opcional que ha de coincidir amb l'esdeveniment del calendari abans d'executar el precondicionament, per exemple Preheat."
+          "precondition_entity": "Interruptor, termòstat o botó opcional per escalfar o refredar l'habitacle abans de sortir.",
+          "precondition_lead_minutes": "Quants minuts abans de la fi de l'esdeveniment pot començar la preparació de l'habitacle, normalment 20.",
+          "precondition_hvac_mode": "Com ChargePlan engega un termòstat. turn_on usa climate.turn_on. Els altres valors posen aquest mode HVAC si el termòstat l'admet.",
+          "precondition_keyword": "Paraula clau opcional que ha de coincidir amb l'esdeveniment abans de preparar l'habitacle, per exemple Preheat."
         }
       },
       "top_off": {
-        "title": "Recàrrega diferida",
+        "title": "Càrrega final diferida",
         "data": {
-          "top_off_hold_soc": "Nivell d'espera (%)",
-          "top_off_min_lead_minutes": "Antelació mínima de recàrrega (minuts)",
-          "top_off_taper_start_soc": "SoC d'inici del taper (%)",
-          "top_off_taper_power_factor": "Factor de potència del taper",
-          "top_off_ready_before_minutes": "Llest abans de la sortida (minuts)"
+          "top_off_hold_soc": "Nivell de manteniment (%)",
+          "top_off_min_lead_minutes": "Temps mínim per a la càrrega final (minuts)",
+          "top_off_taper_start_soc": "Inici de la càrrega més lenta (%)",
+          "top_off_taper_power_factor": "Factor de potència en la càrrega més lenta",
+          "top_off_ready_before_minutes": "Llest abans de sortir (minuts)"
         },
         "data_description": {
-          "top_off_hold_soc": "Estat de càrrega que ChargePlan assoleix primer quan la recàrrega diferida és activa i l'objectiu del calendari és més alt, normalment 80 %.",
-          "top_off_min_lead_minutes": "Inici més tardà de la finestra de recàrrega abans del final de l'esdeveniment, normalment 45. La finestra comença abans si la càrrega restant necessita més temps.",
-          "top_off_taper_start_soc": "Estat de càrrega per sobre del qual s'assumeix que la càrrega s'alenteix a prop del límit superior de la bateria, normalment 90 %.",
-          "top_off_taper_power_factor": "Fracció de la potència de càrrega completa usada per sobre de l'inici del taper en estimar la recàrrega i el fail-safe, normalment 0,5.",
-          "top_off_ready_before_minutes": "Quants minuts abans del final de l'esdeveniment ha d'haver acabat la recàrrega. L'inici és el termini menys aquest marge menys el temps de càrrega estimat amb taper, i mai més tard que l'antelació mínima. Per defecte 30, interval 0-120."
+          "top_off_hold_soc": "Nivell de càrrega que ChargePlan assoleix primer quan la càrrega final diferida és activa i l'objectiu del calendari és més alt, normalment 80 %.",
+          "top_off_min_lead_minutes": "Inici més tardà de la finestra de càrrega final abans de la fi de l'esdeveniment, normalment 45. La finestra comença abans si la càrrega restant necessita més temps.",
+          "top_off_taper_start_soc": "Nivell de càrrega per sobre del qual es considera que la càrrega s'alenteix a prop del màxim de la bateria, normalment 90 %.",
+          "top_off_taper_power_factor": "Part de la potència de càrrega completa per sobre de l'inici de la càrrega més lenta, usada per estimar el temps de càrrega final i de seguretat, normalment 0,5.",
+          "top_off_ready_before_minutes": "Quants minuts abans de la fi de l'esdeveniment ha d'estar acabada la càrrega final. L'inici és el termini menys aquest marge menys el temps de càrrega estimat amb la càrrega més lenta, i mai més tard que el temps mínim. Per defecte 30, interval 0-120."
         },
-        "description": "Cura opcional de la bateria: carregar primer només fins al nivell d'espera i completar poc abans de la sortida."
+        "description": "Cura opcional de la bateria: carrega primer només fins al nivell de manteniment i completa la resta poc abans de sortir."
       }
     },
     "error": {
       "entity_not_found": "L'entitat seleccionada no existeix.",
-      "invalid_domain": "L'entitat seleccionada té el domini incorrecte.",
+      "invalid_domain": "L'entitat seleccionada no pertany al domini correcte.",
       "entity_required": "Aquesta entitat és obligatòria.",
-      "already_configured": "Aquesta combinació de vehicle i carregador ja està configurada."
+      "already_configured": "Aquesta combinació de cotxe i carregador ja està configurada."
     },
     "abort": {
-      "already_configured": "Aquesta combinació de vehicle i carregador ja està configurada."
+      "already_configured": "Aquesta combinació de cotxe i carregador ja està configurada."
     }
   },
   "options": {
@@ -184,42 +184,42 @@
         "title": "Opcions de ChargePlan",
         "description": "Tria el grup d'ajustos que vols canviar.",
         "menu_options": {
-          "user": "Vehicle elèctric i ubicació",
-          "charger": "Carregador i control de fases",
+          "user": "Cotxe i ubicació",
+          "charger": "Carregador i fases",
           "prices": "Preus dinàmics",
           "calendar": "Calendari i valors predeterminats",
           "solar": "Excedent solar",
-          "preconditioning": "Precondicionament",
-          "top_off": "Recàrrega diferida"
+          "preconditioning": "Preparar l'habitacle",
+          "top_off": "Càrrega final diferida"
         }
       },
       "user": {
-        "title": "Vehicle elèctric i ubicació",
+        "title": "Cotxe i ubicació",
         "data": {
-          "car_name": "Nom del vehicle",
-          "soc_sensor": "Sensor d'estat de càrrega",
+          "car_name": "Nom del cotxe",
+          "soc_sensor": "Sensor del nivell de càrrega",
           "battery_capacity_kwh": "Capacitat útil de la bateria (kWh)",
           "location_entity": "Entitat d'ubicació",
           "home_zone": "Zona de casa",
           "connection_sensor": "Sensor de connexió (opcional)",
-          "connected_states": "Estats connectats per a un sensor d'estat",
-          "car_charge_limit_entity": "Entitat de límit de càrrega del vehicle (opcional)",
-          "car_charge_timer_entity": "Entitat del temporitzador de càrrega del vehicle (opcional)"
+          "connected_states": "Estats que signifiquen connectat",
+          "car_charge_limit_entity": "Límit de càrrega del cotxe (opcional)",
+          "car_charge_timer_entity": "Temporitzador de càrrega del cotxe (opcional)"
         },
         "data_description": {
-          "car_name": "Nom visible del dispositiu i les entitats d'aquest vehicle, per exemple Polestar 2.",
-          "soc_sensor": "Sensor que informa de l'estat de càrrega de la bateria del vehicle en percentatge, per exemple sensor.polestar_battery.",
-          "battery_capacity_kwh": "Capacitat útil de la bateria usada per estimar l'energia i el temps de càrrega restants, per exemple 60 kWh.",
-          "location_entity": "Entitat device tracker o person usada per decidir si el vehicle és a casa, per exemple device_tracker.polestar.",
-          "home_zone": "Zona que compta com a casa; el planificador només actua quan l'entitat d'ubicació és en aquesta zona, normalment zone.home.",
-          "connection_sensor": "Sensor binari o sensor d'estat del carregador opcional que indica que el vehicle està endollat; deixa'l buit per assumir que el vehicle està connectat quan és a casa.",
-          "connected_states": "Valors d'estat separats per comes que signifiquen que el vehicle està connectat quan el sensor de connexió és un sensor d'estat, per exemple connected,charging,waiting.",
-          "car_charge_limit_entity": "Entitat number o sensor opcional amb el límit de càrrega propi del vehicle perquè el planificador no carregui per sobre, per exemple number.polestar_charge_limit.",
-          "car_charge_timer_entity": "Interruptor o sensor binari opcional que està actiu mentre el temporitzador de càrrega integrat del vehicle està en marxa, perquè el planificador pugui avisar que les franges barates poden estar bloquejades."
+          "car_name": "Nom visible del dispositiu i de les entitats d'aquest cotxe, per exemple Polestar 2.",
+          "soc_sensor": "Sensor que indica el nivell de càrrega de la bateria en percentatge, per exemple sensor.polestar_battery.",
+          "battery_capacity_kwh": "Capacitat útil de la bateria per estimar l'energia i el temps de càrrega que falten, per exemple 60 kWh.",
+          "location_entity": "Seguiment de dispositiu o persona amb què el planificador sap si el cotxe és a casa, per exemple device_tracker.polestar.",
+          "home_zone": "Zona que compta com a casa. El planificador només actua si l'entitat d'ubicació és en aquesta zona, normalment zone.home.",
+          "connection_sensor": "Sensor binari o sensor d'estat del carregador opcional que indica que el cotxe està endollat. Deixa'l buit per donar per fet que el cotxe està connectat quan és a casa.",
+          "connected_states": "Valors d'estat separats per comes que signifiquen que el cotxe està connectat quan el sensor de connexió és un sensor d'estat, per exemple connected,charging,waiting.",
+          "car_charge_limit_entity": "Entitat number o sensor opcional amb el límit de càrrega del cotxe, perquè el planificador no carregui per sobre, per exemple number.polestar_charge_limit.",
+          "car_charge_timer_entity": "Interruptor o sensor binari opcional que està engegat mentre el temporitzador de càrrega del cotxe és actiu. Així el planificador pot avisar que les hores barates poden estar bloquejades."
         }
       },
       "charger": {
-        "title": "Carregador i control de fases",
+        "title": "Carregador i fases",
         "data": {
           "charger_switch": "Interruptor del carregador",
           "charger_power_sensor": "Sensor de potència del carregador (opcional)",
@@ -227,22 +227,22 @@
           "phases": "Nombre de fases",
           "voltage": "Tensió (V)",
           "charging_efficiency": "Eficiència de càrrega",
-          "phase_mode_entity": "Entitat de control del mode de fase (opcional)",
-          "phase_1_value": "Valor monofàsic",
-          "phase_3_value": "Valor trifàsic",
-          "stop_manual_charging": "Permetre que el planificador aturi una càrrega iniciada manualment"
+          "phase_mode_entity": "Control del mode de fase (opcional)",
+          "phase_1_value": "Valor per a 1 fase",
+          "phase_3_value": "Valor per a 3 fases",
+          "stop_manual_charging": "Permetre que el planificador aturi una càrrega iniciada a mà"
         },
         "data_description": {
-          "charger_switch": "Interruptor que inicia i atura la càrrega al wallbox, per exemple switch.wallbox.",
-          "charger_power_sensor": "Sensor opcional de la potència actual del carregador en W o kW, perquè l'excedent solar continuï comptant la potència que ja entra al vehicle, per exemple sensor.wallbox_power.",
-          "charger_current_entity": "Entitat number opcional que estableix el corrent de càrrega en amperes, normalment entre 6 A i 16 A.",
-          "phases": "Nombre de fases que usa el carregador en estimar la potència i la durada de la càrrega, normalment 3.",
-          "voltage": "Tensió de xarxa usada juntament amb les fases i el corrent per estimar la potència de càrrega, normalment 230 V.",
-          "charging_efficiency": "Fracció de l'energia de xarxa que arriba a la bateria en estimar el temps de càrrega, normalment 0,90.",
+          "charger_switch": "Interruptor amb què el planificador inicia i atura la càrrega al carregador, per exemple switch.wallbox.",
+          "charger_power_sensor": "Sensor opcional de la potència actual del carregador en W o kW. Així l'excedent solar també compta la potència que ja entra al cotxe, per exemple sensor.wallbox_power.",
+          "charger_current_entity": "Entitat number opcional que fixa el corrent de càrrega en amperes, normalment entre 6 A i 16 A.",
+          "phases": "Nombre de fases que s'usa per estimar la potència i la durada de la càrrega, normalment 3.",
+          "voltage": "Tensió de xarxa que, juntament amb les fases i el corrent, serveix per estimar la potència de càrrega, normalment 230 V.",
+          "charging_efficiency": "Part de l'energia de xarxa que arriba a la bateria, usada per estimar el temps de càrrega, normalment 0,90.",
           "phase_mode_entity": "Entitat select, number, switch o sensor opcional que canvia el carregador entre càrrega monofàsica i trifàsica.",
-          "phase_1_value": "Valor escrit a l'entitat de mode de fase per a càrrega monofàsica, normalment 1.",
-          "phase_3_value": "Valor escrit a l'entitat de mode de fase per a càrrega trifàsica, normalment 3.",
-          "stop_manual_charging": "Activat per defecte. Molts carregadors sense RFID ni autorització, com ara Zaptec Go o Easee, comencen a carregar automàticament quan connectes el cotxe. Mantén aquesta opció activada perquè ChargePlan pausi aquestes sessions i les que hagis iniciat manualment fora dels horaris de càrrega planificats. Desactiva-la perquè només aturi la càrrega iniciada per ChargePlan. Sempre pots utilitzar **Boost / Carregar ara** per carregar immediatament."
+          "phase_1_value": "Valor que s'escriu al mode de fase per a càrrega monofàsica, normalment 1.",
+          "phase_3_value": "Valor que s'escriu al mode de fase per a càrrega trifàsica, normalment 3.",
+          "stop_manual_charging": "Activat per defecte. Molts carregadors sense RFID ni autorització, com Zaptec Go o Easee, comencen a carregar tan bon punt endolles el cotxe. Deixa-ho activat perquè ChargePlan pausi aquestes sessions, i les que has iniciat a mà, fora de les hores previstes. Desactiva-ho si el planificador només ha d'aturar la càrrega que ha iniciat ChargePlan. Sempre pots usar **Carregar ara** per carregar de seguida."
         }
       },
       "prices": {
@@ -250,26 +250,26 @@
         "data": {
           "price_sensor": "Sensor de preus",
           "price_adapter": "Adaptador de preus",
-          "generic_attribute": "Nom d'atribut genèric",
-          "generic_start_field": "Camp d'inici genèric",
-          "generic_end_field": "Camp de fi genèric",
-          "generic_price_field": "Camp de preu genèric",
-          "generic_price_multiplier": "Multiplicador de preu genèric",
-          "negative_price_cap_soc": "Sostre d'estat de càrrega amb preu negatiu (%)",
-          "failsafe_safety_window_hours": "Finestra de seguretat fail-safe per preus absents (hores)",
-          "boost_target_soc": "Estat de càrrega objectiu del boost (opcional)"
+          "generic_attribute": "Nom de l'atribut genèric",
+          "generic_start_field": "Camp d'inici",
+          "generic_end_field": "Camp de fi",
+          "generic_price_field": "Camp de preu",
+          "generic_price_multiplier": "Multiplicador de preus genèrics",
+          "negative_price_cap_soc": "Nivell de càrrega màxim amb preu negatiu (%)",
+          "failsafe_safety_window_hours": "Càrrega de seguretat si falten preus (hores)",
+          "boost_target_soc": "Nivell de càrrega objectiu en carregar ara (opcional)"
         },
         "data_description": {
-          "price_sensor": "Sensor que proporciona preus dinàmics de l'electricitat, per exemple sensor.zonneplan_current_quarter_hourly_electricity_tariff.",
-          "price_adapter": "Analitzador del format del sensor de preus: automàtic, Zonneplan, Tibber, Nord Pool o genèric.",
-          "generic_attribute": "Atribut que conté la llista de preus quan està seleccionat l'adaptador genèric, per exemple forecast.",
-          "generic_start_field": "Nom del camp de l'hora d'inici de cada element de preu genèric, per exemple start.",
-          "generic_end_field": "Nom del camp de l'hora de fi de cada element de preu genèric, per exemple end.",
-          "generic_price_field": "Nom del camp del valor de preu de cada element de preu genèric, per exemple price.",
-          "generic_price_multiplier": "Factor aplicat als preus genèrics per convertir-los a euros per kWh, normalment 1,0 o 0,01.",
-          "negative_price_cap_soc": "Estat de càrrega màxim que el vehicle pot assolir quan només carrega perquè el preu és zero o negatiu, normalment 100 %.",
+          "price_sensor": "Sensor amb preus dinàmics de l'electricitat, per exemple sensor.zonneplan_current_quarter_hourly_electricity_tariff.",
+          "price_adapter": "Manera de llegir el format del sensor de preus: automàtic, Zonneplan, Tibber, Nord Pool o genèric.",
+          "generic_attribute": "Atribut amb la llista de preus quan es tria l'adaptador genèric, per exemple forecast.",
+          "generic_start_field": "Nom del camp d'inici en cada preu genèric, per exemple start.",
+          "generic_end_field": "Nom del camp de fi en cada preu genèric, per exemple end.",
+          "generic_price_field": "Nom del camp de preu en cada preu genèric, per exemple price.",
+          "generic_price_multiplier": "Factor per convertir els preus genèrics a euros per kWh, normalment 1,0 o 0,01.",
+          "negative_price_cap_soc": "Nivell de càrrega més alt que el cotxe pot assolir quan només carrega perquè el preu és zero o negatiu, normalment 100 %.",
           "failsafe_safety_window_hours": "Si falten preus tan a prop del termini, el planificador carrega de seguida, normalment 6 hores.",
-          "boost_target_soc": "Estat de càrrega opcional en què s'atura la càrrega boost; deixa'l buit per usar l'objectiu del calendari, el límit del vehicle o el 100 %."
+          "boost_target_soc": "Nivell de càrrega opcional en què s'atura carregar ara. Deixa'l buit per usar l'objectiu del calendari, el límit del cotxe o el 100 %."
         }
       },
       "calendar": {
@@ -277,87 +277,87 @@
         "data": {
           "calendar_entity": "Entitat de calendari",
           "calendar_keyword": "Filtre per paraula clau (opcional)",
-          "lookahead_days": "Dies d'anticipació",
-          "all_day_deadline_time": "Hora de termini per a esdeveniments de tot el dia",
-          "fallback_behavior": "Alternativa quan no hi ha cap esdeveniment",
-          "fallback_min_soc": "Estat de càrrega mínim d'alternativa (%)",
-          "calendar_refresh_minutes": "Interval d'actualització del calendari (minuts)"
+          "lookahead_days": "Dies d'antelació",
+          "all_day_deadline_time": "Hora límit dels esdeveniments de tot el dia",
+          "fallback_behavior": "Què fer si no hi ha esdeveniment",
+          "fallback_min_soc": "Nivell de càrrega mínim sense esdeveniment (%)",
+          "calendar_refresh_minutes": "Actualitzar el calendari (minuts)"
         },
         "data_description": {
-          "calendar_entity": "Calendari que conté els esdeveniments d'objectiu de càrrega, per exemple calendar.ev_charging.",
-          "calendar_keyword": "Text opcional que ha d'aparèixer al resum de l'esdeveniment perquè aquest vehicle ignori altres esdeveniments, per exemple EV o Cotxe A.",
-          "lookahead_days": "Quants dies d'antelació busca el planificador el següent esdeveniment de calendari coincident, normalment 7.",
-          "all_day_deadline_time": "Hora local usada com a termini de càrrega per a esdeveniments de tot el dia, normalment 08:00:00.",
-          "fallback_behavior": "Què fa el planificador quan no hi ha cap esdeveniment de calendari proper: idle, minimum_soc o negative_price_only.",
-          "fallback_min_soc": "Estat de càrrega mínim que manté el vehicle quan no hi ha esdeveniment de calendari i el comportament d'alternativa és minimum_soc, normalment 50 %.",
-          "calendar_refresh_minutes": "Amb quina freqüència el planificador torna a carregar els esdeveniments del calendari, normalment 15 minuts."
+          "calendar_entity": "Calendari amb els esdeveniments de l'objectiu de càrrega, per exemple calendar.ev_charging.",
+          "calendar_keyword": "Text opcional que ha d'aparèixer al títol de l'esdeveniment perquè aquest cotxe ignori els altres, per exemple EV o Cotxe A.",
+          "lookahead_days": "Quants dies endavant busca el planificador el següent esdeveniment que coincideixi, normalment 7.",
+          "all_day_deadline_time": "Hora local que s'usa com a termini de càrrega per a esdeveniments de tot el dia, normalment 08:00:00.",
+          "fallback_behavior": "Què fa el planificador si no hi ha un esdeveniment proper: idle, minimum_soc o negative_price_only.",
+          "fallback_min_soc": "Nivell de càrrega mínim que manté el cotxe si no hi ha esdeveniment i el comportament és minimum_soc, normalment 50 %.",
+          "calendar_refresh_minutes": "Cada quant el planificador torna a llegir els esdeveniments del calendari, normalment 15 minuts."
         }
       },
       "solar": {
         "title": "Excedent solar",
         "data": {
           "p1_net_power_sensor": "Sensor de potència neta P1 (opcional)",
-          "p1_import_power_sensor": "Sensor de potència d'importació P1 (opcional)",
-          "p1_export_power_sensor": "Sensor de potència d'exportació P1 (opcional)",
-          "pv_power_sensor": "Sensor de potència de l'inversor FV (opcional)",
+          "p1_import_power_sensor": "Sensor de potència importada P1 (opcional)",
+          "p1_export_power_sensor": "Sensor de potència exportada P1 (opcional)",
+          "pv_power_sensor": "Sensor de potència de l'inversor PV (opcional)",
           "solar_start_threshold_w": "Llindar d'inici (W)",
           "solar_stop_threshold_w": "Llindar d'aturada (W)",
-          "solar_min_on_seconds": "Durada mínima d'encesa (segons)",
-          "solar_min_off_seconds": "Durada mínima d'apagada (segons)",
-          "solar_smoothing_samples": "Mostres de suavitzat de l'excedent",
-          "phase_switch_cooldown_seconds": "Temps d'espera del canvi de fase (segons)"
+          "solar_min_on_seconds": "Temps mínim engegat (segons)",
+          "solar_min_off_seconds": "Temps mínim apagat (segons)",
+          "solar_smoothing_samples": "Mostres per suavitzar l'excedent",
+          "phase_switch_cooldown_seconds": "Espera en canviar de fase (segons)"
         },
         "data_description": {
-          "p1_net_power_sensor": "Sensor opcional de potència neta P1 amb signe, positiu en importar i negatiu en exportar, per exemple sensor.p1_net_power.",
-          "p1_import_power_sensor": "Sensor opcional de potència d'importació P1 usat juntament amb el sensor d'exportació quan no hi ha sensor de potència neta.",
-          "p1_export_power_sensor": "Sensor opcional de potència d'exportació P1 usat juntament amb el sensor d'importació quan no hi ha sensor de potència neta.",
-          "pv_power_sensor": "Sensor opcional de potència de l'inversor FV que limita l'excedent solar; unavailable o unknown es tracta com a 0 W, cosa habitual de nit.",
-          "solar_start_threshold_w": "Excedent que ha d'estar disponible abans d'iniciar la càrrega solar, normalment 1400 W.",
-          "solar_stop_threshold_w": "Excedent per sota del qual s'atura la càrrega solar, normalment 1200 W; aquest valor ha de romandre per sota del llindar d'inici.",
-          "solar_min_on_seconds": "Temps mínim que la càrrega solar roman activa després d'iniciar-se, normalment 60 segons.",
-          "solar_min_off_seconds": "Temps mínim que la càrrega solar roman inactiva després d'aturar-se, normalment 60 segons.",
-          "solar_smoothing_samples": "Nombre de mostres recents d'excedent que es mitjanen per reduir el parpelleig, normalment 3.",
-          "phase_switch_cooldown_seconds": "Espera mínima entre el canvi de càrrega monofàsica a trifàsica o a l'inrevés, normalment 300 segons."
+          "p1_net_power_sensor": "Sensor opcional de potència neta P1 amb signe: positiu en importar i negatiu en exportar, per exemple sensor.p1_net_power.",
+          "p1_import_power_sensor": "Sensor opcional de potència importada P1, usat juntament amb el d'exportació si no hi ha sensor de potència neta.",
+          "p1_export_power_sensor": "Sensor opcional de potència exportada P1, usat juntament amb el d'importació si no hi ha sensor de potència neta.",
+          "pv_power_sensor": "Sensor opcional de potència de l'inversor PV que limita l'excedent solar. No disponible o desconegut compta com a 0 W, cosa habitual de nit.",
+          "solar_start_threshold_w": "Excedent que ha d'estar disponible abans de començar a carregar amb energia solar, normalment 1400 W.",
+          "solar_stop_threshold_w": "Excedent per sota del qual s'atura la càrrega solar, normalment 1200 W. Aquest valor ha de quedar per sota del llindar d'inici.",
+          "solar_min_on_seconds": "Temps mínim que la càrrega solar roman engegada després de començar, normalment 60 segons.",
+          "solar_min_off_seconds": "Temps mínim que la càrrega solar roman apagada després d'aturar-se, normalment 60 segons.",
+          "solar_smoothing_samples": "Nombre de mostres recents d'excedent que es mitjanen per evitar engegades i apagades constants, normalment 3.",
+          "phase_switch_cooldown_seconds": "Espera mínima entre passar de càrrega monofàsica a trifàsica o a l'inrevés, normalment 300 segons."
         }
       },
       "preconditioning": {
-        "title": "Precondicionament",
+        "title": "Preparar l'habitacle",
         "data": {
-          "precondition_entity": "Entitat de precondicionament (opcional)",
+          "precondition_entity": "Entitat per preparar l'habitacle (opcional)",
           "precondition_lead_minutes": "Antelació abans de la fi de l'esdeveniment (minuts)",
           "precondition_hvac_mode": "Mode de climatització",
-          "precondition_keyword": "Paraula clau de precondicionament (opcional)"
+          "precondition_keyword": "Paraula clau per preparar l'habitacle (opcional)"
         },
         "data_description": {
-          "precondition_entity": "Interruptor, entitat climate o button opcional usat per escalfar o refredar l'habitacle abans de la sortida.",
-          "precondition_lead_minutes": "Quants minuts abans de l'hora de fi de l'esdeveniment del calendari pot començar el precondicionament, normalment 20.",
-          "precondition_hvac_mode": "Com ChargePlan inicia una entitat climate. turn_on usa climate.turn_on. Altres valors estableixen aquest mode HVAC si l'entitat el admet.",
-          "precondition_keyword": "Paraula clau addicional opcional que ha de coincidir amb l'esdeveniment del calendari abans d'executar el precondicionament, per exemple Preheat."
+          "precondition_entity": "Interruptor, termòstat o botó opcional per escalfar o refredar l'habitacle abans de sortir.",
+          "precondition_lead_minutes": "Quants minuts abans de la fi de l'esdeveniment pot començar la preparació de l'habitacle, normalment 20.",
+          "precondition_hvac_mode": "Com ChargePlan engega un termòstat. turn_on usa climate.turn_on. Els altres valors posen aquest mode HVAC si el termòstat l'admet.",
+          "precondition_keyword": "Paraula clau opcional que ha de coincidir amb l'esdeveniment abans de preparar l'habitacle, per exemple Preheat."
         }
       },
       "top_off": {
-        "title": "Recàrrega diferida",
+        "title": "Càrrega final diferida",
         "data": {
-          "top_off_hold_soc": "Nivell d'espera (%)",
-          "top_off_min_lead_minutes": "Antelació mínima de recàrrega (minuts)",
-          "top_off_taper_start_soc": "SoC d'inici del taper (%)",
-          "top_off_taper_power_factor": "Factor de potència del taper",
-          "top_off_ready_before_minutes": "Llest abans de la sortida (minuts)"
+          "top_off_hold_soc": "Nivell de manteniment (%)",
+          "top_off_min_lead_minutes": "Temps mínim per a la càrrega final (minuts)",
+          "top_off_taper_start_soc": "Inici de la càrrega més lenta (%)",
+          "top_off_taper_power_factor": "Factor de potència en la càrrega més lenta",
+          "top_off_ready_before_minutes": "Llest abans de sortir (minuts)"
         },
         "data_description": {
-          "top_off_hold_soc": "Estat de càrrega que ChargePlan assoleix primer quan la recàrrega diferida és activa i l'objectiu del calendari és més alt, normalment 80 %.",
-          "top_off_min_lead_minutes": "Inici més tardà de la finestra de recàrrega abans del final de l'esdeveniment, normalment 45. La finestra comença abans si la càrrega restant necessita més temps.",
-          "top_off_taper_start_soc": "Estat de càrrega per sobre del qual s'assumeix que la càrrega s'alenteix a prop del límit superior de la bateria, normalment 90 %.",
-          "top_off_taper_power_factor": "Fracció de la potència de càrrega completa usada per sobre de l'inici del taper en estimar la recàrrega i el fail-safe, normalment 0,5.",
-          "top_off_ready_before_minutes": "Quants minuts abans del final de l'esdeveniment ha d'haver acabat la recàrrega. L'inici és el termini menys aquest marge menys el temps de càrrega estimat amb taper, i mai més tard que l'antelació mínima. Per defecte 30, interval 0-120."
+          "top_off_hold_soc": "Nivell de càrrega que ChargePlan assoleix primer quan la càrrega final diferida és activa i l'objectiu del calendari és més alt, normalment 80 %.",
+          "top_off_min_lead_minutes": "Inici més tardà de la finestra de càrrega final abans de la fi de l'esdeveniment, normalment 45. La finestra comença abans si la càrrega restant necessita més temps.",
+          "top_off_taper_start_soc": "Nivell de càrrega per sobre del qual es considera que la càrrega s'alenteix a prop del màxim de la bateria, normalment 90 %.",
+          "top_off_taper_power_factor": "Part de la potència de càrrega completa per sobre de l'inici de la càrrega més lenta, usada per estimar el temps de càrrega final i de seguretat, normalment 0,5.",
+          "top_off_ready_before_minutes": "Quants minuts abans de la fi de l'esdeveniment ha d'estar acabada la càrrega final. L'inici és el termini menys aquest marge menys el temps de càrrega estimat amb la càrrega més lenta, i mai més tard que el temps mínim. Per defecte 30, interval 0-120."
         }
       }
     },
     "error": {
       "entity_not_found": "L'entitat seleccionada no existeix.",
-      "invalid_domain": "L'entitat seleccionada té el domini incorrecte.",
+      "invalid_domain": "L'entitat seleccionada no pertany al domini correcte.",
       "entity_required": "Aquesta entitat és obligatòria.",
-      "already_configured": "Aquesta combinació de vehicle i carregador ja està configurada."
+      "already_configured": "Aquesta combinació de cotxe i carregador ja està configurada."
     }
   },
   "entity": {
@@ -366,22 +366,22 @@
         "name": "Planificador activat"
       },
       "solar_surplus_enabled": {
-        "name": "Excedent solar activat"
+        "name": "Càrrega amb excedent solar activada"
       },
       "negative_price_enabled": {
         "name": "Càrrega amb preu negatiu activada"
       },
       "auto_raise_charge_limit": {
-        "name": "Augment automàtic del límit de càrrega del vehicle activat"
+        "name": "Pujar automàticament el límit de càrrega del cotxe"
       },
       "preconditioning_enabled": {
-        "name": "Precondicionament activat"
+        "name": "Preparar l'habitacle activat"
       },
       "delayed_top_off_enabled": {
-        "name": "Recàrrega diferida activada"
+        "name": "Càrrega final diferida activada"
       },
       "boost": {
-        "name": "Boost / Carregar ara"
+        "name": "Carregar ara"
       }
     },
     "sensor": {
@@ -389,31 +389,31 @@
         "name": "Mode de càrrega",
         "state": {
           "idle": "Inactiu",
-          "away": "Absent",
+          "away": "Fora",
           "unplugged": "Desendollat",
-          "dynamic_planned": "Planificat dinàmicament",
+          "dynamic_planned": "Planificat per preu",
           "solar_surplus": "Excedent solar",
           "negative_price": "Preu negatiu",
           "target_reached": "Objectiu assolit",
-          "charger_conflict": "Conflicte de carregador",
-          "boost": "Boost",
-          "failsafe": "Fail-safe",
-          "preconditioning": "Precondicionament",
-          "holding": "En espera",
-          "top_off": "Recàrrega"
+          "charger_conflict": "Conflicte del carregador",
+          "boost": "Càrrega immediata",
+          "failsafe": "Càrrega de seguretat",
+          "preconditioning": "Preparar l'habitacle",
+          "holding": "Mantenint",
+          "top_off": "Càrrega final"
         }
       },
       "next_departure": {
         "name": "Proper termini de sortida"
       },
       "target_soc": {
-        "name": "Estat de càrrega objectiu"
+        "name": "Nivell de càrrega objectiu"
       },
       "planned_schedule": {
-        "name": "Horari planificat"
+        "name": "Horari previst"
       },
       "estimated_session_cost": {
-        "name": "Cost estimat de la sessió"
+        "name": "Cost estimat de la càrrega"
       },
       "available_solar_surplus": {
         "name": "Excedent solar disponible"
@@ -421,24 +421,24 @@
     },
     "binary_sensor": {
       "charge_limit_warning": {
-        "name": "Avís de límit de càrrega"
+        "name": "Avís del límit de càrrega"
       },
       "car_home_and_plugged_in": {
-        "name": "Vehicle a casa i endollat"
+        "name": "Cotxe a casa i endollat"
       },
       "failsafe_active": {
-        "name": "Avís d'horari"
+        "name": "Avís de l'horari"
       }
     },
     "number": {
       "fallback_min_soc": {
-        "name": "Estat de càrrega mínim d'alternativa"
+        "name": "Nivell de càrrega mínim sense esdeveniment"
       },
       "max_charging_current": {
         "name": "Corrent de càrrega màxim"
       },
       "boost_target_soc": {
-        "name": "Estat de càrrega objectiu del boost"
+        "name": "Nivell de càrrega objectiu en carregar ara"
       }
     },
     "button": {
@@ -449,19 +449,19 @@
   },
   "issues": {
     "delayed_top_off_available": {
-      "title": "La recàrrega diferida està disponible per a {name}",
+      "title": "La càrrega final diferida està disponible per a {name}",
       "fix_flow": {
         "step": {
           "init": {
-            "title": "Recàrrega diferida",
-            "description": "ChargePlan pot carregar primer fins a un nivell més baix i completar un objectiu més alt poc abans de la sortida. Activeu-la ara, definiu el nivell d'espera o ignoreu aquest avís i configureu-la més tard a les opcions.",
+            "title": "Càrrega final diferida",
+            "description": "ChargePlan pot carregar primer fins a un nivell més baix i acabar un objectiu de calendari més alt poc abans de sortir. Activa-ho ara, fixa el nivell de manteniment, o ignora aquest avís i configura-ho més tard a les opcions.",
             "data": {
-              "enable_delayed_top_off": "Activa la recàrrega diferida",
-              "top_off_hold_soc": "Nivell d'espera (%)"
+              "enable_delayed_top_off": "Activar la càrrega final diferida",
+              "top_off_hold_soc": "Nivell de manteniment (%)"
             },
             "data_description": {
-              "enable_delayed_top_off": "Activeu l'interruptor Recàrrega diferida activada per a aquest cotxe.",
-              "top_off_hold_soc": "Estat de càrrega que ChargePlan assoleix primer quan l'objectiu del calendari és més alt, normalment 80 %."
+              "enable_delayed_top_off": "Activa l'interruptor Càrrega final diferida activada per a aquest cotxe.",
+              "top_off_hold_soc": "Nivell de càrrega que ChargePlan assoleix primer quan l'objectiu del calendari és més alt, normalment 80 %."
             }
           }
         }

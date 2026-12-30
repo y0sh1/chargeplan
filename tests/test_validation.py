@@ -76,3 +76,13 @@ def test_translations_match_english_keys_and_helper_texts() -> None:
                     continue
                 assert set(payload["data"]) == set(payload["data_description"])
                 assert set(payload["data"]) == set(english[flow]["step"][step]["data"])
+
+
+def test_translations_keep_english_placeholders() -> None:
+    english = json.loads((TRANSLATIONS / "en.json").read_text(encoding="utf-8"))
+    english_title = english["issues"]["delayed_top_off_available"]["title"]
+    assert "{name}" in english_title
+    for path in translation_files():
+        data = json.loads(path.read_text(encoding="utf-8"))
+        assert "{name}" in data["issues"]["delayed_top_off_available"]["title"]
+    assert validate() == []

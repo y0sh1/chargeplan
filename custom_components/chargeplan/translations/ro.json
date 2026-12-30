@@ -2,175 +2,175 @@
   "config": {
     "step": {
       "user": {
-        "title": "Mașină electrică și locație",
-        "description": "Configurează mașina, bateria și modul în care planificatorul detectează că mașina este acasă și conectată. Dacă nu este setat niciun senzor de conexiune, planificatorul presupune că mașina este conectată când este acasă. Dezactivează temporizatorul de încărcare încorporat al mașinii.",
+        "title": "Mașină și locație",
+        "description": "Indică mașina, bateria și cum vede planificatorul că mașina este acasă și conectată. Fără senzor de conectare, planificatorul presupune că mașina este conectată când este acasă. Oprește programul de încărcare din mașină.",
         "data": {
           "car_name": "Numele mașinii",
-          "soc_sensor": "Senzor de stare de încărcare",
+          "soc_sensor": "Senzor de nivel de încărcare",
           "battery_capacity_kwh": "Capacitate utilă a bateriei (kWh)",
           "location_entity": "Entitate de locație",
-          "home_zone": "Zonă acasă",
-          "connection_sensor": "Senzor de conexiune (opțional)",
-          "connected_states": "Stări de conectare pentru un senzor de status",
-          "car_charge_limit_entity": "Entitate limită de încărcare a mașinii (opțional)",
-          "car_charge_timer_entity": "Entitate temporizator de încărcare a mașinii (opțional)"
+          "home_zone": "Zona de acasă",
+          "connection_sensor": "Senzor de conectare (opțional)",
+          "connected_states": "Stări care înseamnă conectat",
+          "car_charge_limit_entity": "Limita de încărcare a mașinii (opțional)",
+          "car_charge_timer_entity": "Programul de încărcare al mașinii (opțional)"
         },
         "data_description": {
-          "car_name": "Numele afișat pentru dispozitivul și entitățile acestei mașini, de exemplu Polestar 2.",
-          "soc_sensor": "Senzor care raportează starea de încărcare a bateriei mașinii în procente, de exemplu sensor.polestar_battery.",
-          "battery_capacity_kwh": "Capacitate utilă a bateriei folosită pentru a estima energia și timpul de încărcare rămase, de exemplu 60 kWh.",
-          "location_entity": "Entitate device tracker sau person folosită pentru a decide dacă mașina este acasă, de exemplu device_tracker.polestar.",
-          "home_zone": "Zonă care contează ca acasă; planificatorul acționează doar când entitatea de locație este în această zonă, de obicei zone.home.",
-          "connection_sensor": "Senzor binar opțional sau senzor de status al încărcătorului care arată că mașina este conectată la priză; lasă gol pentru a presupune că mașina este conectată când este acasă.",
-          "connected_states": "Valori de status separate prin virgulă care înseamnă că mașina este conectată când senzorul de conexiune este un senzor de status, de exemplu connected,charging,waiting.",
-          "car_charge_limit_entity": "Entitate number sau sensor opțională cu limita de încărcare proprie a mașinii, astfel încât planificatorul să nu încarce peste ea, de exemplu number.polestar_charge_limit.",
-          "car_charge_timer_entity": "Comutator sau senzor binar opțional care este pornit cât timp temporizatorul de încărcare încorporat al mașinii este activ, astfel încât planificatorul să poată avertiza că intervalele ieftine pot fi blocate."
+          "car_name": "Numele afișat al dispozitivului și al entităților acestei mașini, de exemplu Polestar 2.",
+          "soc_sensor": "Senzor care indică nivelul de încărcare al bateriei în procente, de exemplu sensor.polestar_battery.",
+          "battery_capacity_kwh": "Capacitate utilă a bateriei pentru a estima energia și timpul de încărcare rămase, de exemplu 60 kWh.",
+          "location_entity": "Urmăritor de dispozitiv sau persoană cu care planificatorul știe dacă mașina este acasă, de exemplu device_tracker.polestar.",
+          "home_zone": "Zonă considerată acasă. Planificatorul acționează doar dacă entitatea de locație este în această zonă, de obicei zone.home.",
+          "connection_sensor": "Senzor binar sau senzor de stare al încărcătorului, opțional, care arată că mașina este conectată. Lasă gol ca planificatorul să presupună conectarea când mașina este acasă.",
+          "connected_states": "Valori de stare separate prin virgulă care înseamnă că mașina este conectată când senzorul de conectare este un senzor de stare, de exemplu connected,charging,waiting.",
+          "car_charge_limit_entity": "Entitate number sau sensor opțională cu limita de încărcare a mașinii, ca planificatorul să nu încarce peste ea, de exemplu number.polestar_charge_limit.",
+          "car_charge_timer_entity": "Comutator sau senzor binar opțional, pornit cât timp programul de încărcare din mașină este activ. Planificatorul poate atunci avertiza că orele ieftine pot fi blocate."
         }
       },
       "charger": {
-        "title": "Încărcător și control al fazelor",
-        "description": "Selectează comutatorul încărcătorului și controalele opționale de curent, putere și faze.",
+        "title": "Încărcător și faze",
+        "description": "Alege comutatorul încărcătorului și comenzile opționale de curent, putere și faze.",
         "data": {
           "charger_switch": "Comutatorul încărcătorului",
           "charger_power_sensor": "Senzor de putere al încărcătorului (opțional)",
           "charger_current_entity": "Entitate pentru curentul de încărcare (opțional)",
           "phases": "Număr de faze",
           "voltage": "Tensiune (V)",
-          "charging_efficiency": "Eficiență de încărcare",
-          "phase_mode_entity": "Entitate de control al modului de fază (opțional)",
+          "charging_efficiency": "Randament de încărcare",
+          "phase_mode_entity": "Comanda modului de fază (opțional)",
           "phase_1_value": "Valoare pentru 1 fază",
           "phase_3_value": "Valoare pentru 3 faze",
-          "stop_manual_charging": "Permite planificatorului să oprească încărcarea pornită manual"
+          "stop_manual_charging": "Permite planificatorului să oprească o încărcare pornită manual"
         },
         "data_description": {
-          "charger_switch": "Comutator care pornește și oprește încărcarea pe wallbox, de exemplu switch.wallbox.",
-          "charger_power_sensor": "Senzor opțional pentru puterea curentă a încărcătorului în W sau kW, astfel încât surplusul solar să țină cont și de puterea care merge deja în mașină, de exemplu sensor.wallbox_power.",
+          "charger_switch": "Comutator cu care planificatorul pornește și oprește încărcarea pe încărcător, de exemplu switch.wallbox.",
+          "charger_power_sensor": "Senzor opțional pentru puterea actuală a încărcătorului în W sau kW. Astfel surplusul solar ține cont și de puterea care merge deja în mașină, de exemplu sensor.wallbox_power.",
           "charger_current_entity": "Entitate number opțională care setează curentul de încărcare în amperi, de obicei între 6 A și 16 A.",
-          "phases": "Numărul de faze pe care încărcătorul le folosește la estimarea puterii și duratei de încărcare, de obicei 3.",
-          "voltage": "Tensiunea rețelei folosită împreună cu fazele și curentul pentru a estima puterea de încărcare, de obicei 230 V.",
-          "charging_efficiency": "Fracțiunea din energia rețelei care ajunge în baterie la estimarea timpului de încărcare, de obicei 0,90.",
-          "phase_mode_entity": "Entitate select, number, switch sau sensor opțională care comută încărcătorul între încărcarea pe 1 fază și pe 3 faze.",
-          "phase_1_value": "Valoare scrisă în entitatea de mod de fază pentru încărcarea pe 1 fază, de obicei 1.",
-          "phase_3_value": "Valoare scrisă în entitatea de mod de fază pentru încărcarea pe 3 faze, de obicei 3.",
-          "stop_manual_charging": "Activat în mod implicit. Multe încărcătoare fără RFID sau autorizare, precum Zaptec Go sau Easee, încep automat încărcarea când conectezi mașina. Lasă această opțiune activată pentru ca ChargePlan să suspende aceste sesiuni și sesiunile pornite manual în afara intervalelor de încărcare planificate. Dezactiveaz-o pentru a opri doar încărcarea pornită de ChargePlan. Poți folosi oricând **Boost / Încarcă acum** pentru a încărca imediat."
+          "phases": "Numărul de faze cu care planificatorul estimează puterea și durata încărcării, de obicei 3.",
+          "voltage": "Tensiunea rețelei care, împreună cu fazele și curentul, estimează puterea de încărcare, de obicei 230 V.",
+          "charging_efficiency": "Partea din energia rețelei care ajunge în baterie, folosită la estimarea timpului de încărcare, de obicei 0,90.",
+          "phase_mode_entity": "Entitate select, number, switch sau sensor opțională care trece încărcătorul între încărcarea pe 1 fază și pe 3 faze.",
+          "phase_1_value": "Valoare scrisă în modul de fază pentru încărcarea pe 1 fază, de obicei 1.",
+          "phase_3_value": "Valoare scrisă în modul de fază pentru încărcarea pe 3 faze, de obicei 3.",
+          "stop_manual_charging": "Activat implicit. Multe încărcătoare fără RFID sau autorizare, precum Zaptec Go sau Easee, încep să încarce imediat ce conectezi mașina. Lasă opțiunea activată ca ChargePlan să pună pe pauză aceste sesiuni și sesiunile pornite manual, în afara orelor planificate. Dezactiveaz-o dacă planificatorul trebuie să oprească doar încărcarea pornită de ChargePlan. Cu **Încarcă acum** poți încărca oricând imediat."
         }
       },
       "prices": {
         "title": "Prețuri dinamice",
-        "description": "Selectează senzorul de preț și adaptorul. Câmpurile adaptorului generic sunt folosite când este selectat adaptorul generic.",
+        "description": "Alege senzorul de prețuri și modul de citire a prețurilor. Câmpurile adaptorului generic se folosesc doar dacă alegi acest adaptor.",
         "data": {
-          "price_sensor": "Senzor de preț",
-          "price_adapter": "Adaptor de preț",
-          "generic_attribute": "Nume atribut generic",
-          "generic_start_field": "Câmp generic de start",
-          "generic_end_field": "Câmp generic de sfârșit",
-          "generic_price_field": "Câmp generic de preț",
-          "generic_price_multiplier": "Multiplicator generic de preț",
-          "negative_price_cap_soc": "Plafon stare de încărcare la preț negativ (%)",
-          "failsafe_safety_window_hours": "Fereastră de siguranță fail-safe pentru prețuri lipsă (ore)",
-          "boost_target_soc": "Stare de încărcare țintă boost (opțional)"
+          "price_sensor": "Senzor de prețuri",
+          "price_adapter": "Adaptor de prețuri",
+          "generic_attribute": "Numele atributului generic",
+          "generic_start_field": "Câmp pentru ora de început",
+          "generic_end_field": "Câmp pentru ora de sfârșit",
+          "generic_price_field": "Câmp pentru preț",
+          "generic_price_multiplier": "Multiplicator pentru prețurile generice",
+          "negative_price_cap_soc": "Nivel maxim de încărcare la preț negativ (%)",
+          "failsafe_safety_window_hours": "Încărcare de siguranță dacă lipsesc prețurile (ore)",
+          "boost_target_soc": "Nivel țintă de încărcare la încărcare acum (opțional)"
         },
         "data_description": {
-          "price_sensor": "Senzor care furnizează prețuri dinamice la electricitate, de exemplu sensor.zonneplan_current_quarter_hourly_electricity_tariff.",
-          "price_adapter": "Parser pentru formatul senzorului de preț: automat, Zonneplan, Tibber, Nord Pool sau generic.",
-          "generic_attribute": "Atribut care conține lista de prețuri când este selectat adaptorul generic, de exemplu forecast.",
-          "generic_start_field": "Numele câmpului pentru ora de start a intervalului în fiecare element generic de preț, de exemplu start.",
-          "generic_end_field": "Numele câmpului pentru ora de sfârșit a intervalului în fiecare element generic de preț, de exemplu end.",
-          "generic_price_field": "Numele câmpului pentru valoarea prețului în fiecare element generic de preț, de exemplu price.",
-          "generic_price_multiplier": "Factor aplicat prețurilor generice pentru a le converti în euro pe kWh, de obicei 1,0 sau 0,01.",
-          "negative_price_cap_soc": "Cea mai mare stare de încărcare pe care mașina o poate atinge când încarcă doar pentru că prețul este zero sau negativ, de obicei 100%.",
+          "price_sensor": "Senzor cu prețuri dinamice la electricitate, de exemplu sensor.zonneplan_current_quarter_hourly_electricity_tariff.",
+          "price_adapter": "Modul de citire a formatului senzorului de prețuri: automat, Zonneplan, Tibber, Nord Pool sau generic.",
+          "generic_attribute": "Atribut cu lista de prețuri când este ales adaptorul generic, de exemplu forecast.",
+          "generic_start_field": "Numele câmpului pentru ora de început în fiecare preț generic, de exemplu start.",
+          "generic_end_field": "Numele câmpului pentru ora de sfârșit în fiecare preț generic, de exemplu end.",
+          "generic_price_field": "Numele câmpului pentru preț în fiecare preț generic, de exemplu price.",
+          "generic_price_multiplier": "Factor pentru convertirea prețurilor generice în euro pe kWh, de obicei 1,0 sau 0,01.",
+          "negative_price_cap_soc": "Cel mai mare nivel de încărcare pe care mașina îl poate atinge când încarcă doar pentru că prețul este zero sau negativ, de obicei 100%.",
           "failsafe_safety_window_hours": "Dacă prețurile lipsesc atât de aproape de termen, planificatorul încarcă imediat, de obicei 6 ore.",
-          "boost_target_soc": "Stare de încărcare opțională la care se oprește încărcarea boost; lasă gol pentru a folosi ținta din calendar, limita mașinii sau 100%."
+          "boost_target_soc": "Nivel de încărcare opțional la care se oprește încărcarea acum. Lasă gol pentru a folosi ținta din calendar, limita mașinii sau 100%."
         }
       },
       "calendar": {
         "title": "Calendar și valori implicite",
-        "description": "Ora de sfârșit a evenimentului este termenul țintei de încărcare. Evenimentele de o zi întreagă folosesc ora de termen configurată.",
+        "description": "Ora de sfârșit a evenimentului este termenul până la care mașina trebuie să fie încărcată. Evenimentele de o zi întreagă folosesc ora setată.",
         "data": {
-          "calendar_entity": "Entitate calendar",
-          "calendar_keyword": "Filtru cuvânt-cheie (opțional)",
-          "lookahead_days": "Zile de anticipare",
-          "all_day_deadline_time": "Ora termenului pentru evenimente de o zi întreagă",
-          "fallback_behavior": "Comportament de rezervă când nu există eveniment",
-          "fallback_min_soc": "Stare minimă de încărcare de rezervă (%)",
-          "calendar_refresh_minutes": "Interval de reîmprospătare a calendarului (minute)"
+          "calendar_entity": "Entitate de calendar",
+          "calendar_keyword": "Filtru după cuvânt-cheie (opțional)",
+          "lookahead_days": "Zile în avans",
+          "all_day_deadline_time": "Ora termenului pentru evenimentele de o zi întreagă",
+          "fallback_behavior": "Ce se întâmplă dacă nu există eveniment",
+          "fallback_min_soc": "Nivel minim de încărcare fără eveniment (%)",
+          "calendar_refresh_minutes": "Actualizarea calendarului (minute)"
         },
         "data_description": {
-          "calendar_entity": "Calendar care conține evenimentele țintă de încărcare, de exemplu calendar.ev_charging.",
-          "calendar_keyword": "Text opțional care trebuie să apară în rezumatul evenimentului, astfel încât această mașină să ignore celelalte evenimente, de exemplu EV sau Mașina A.",
-          "lookahead_days": "Câte zile înainte caută planificatorul următorul eveniment de calendar potrivit, de obicei 7.",
+          "calendar_entity": "Calendar cu evenimentele pentru ținta de încărcare, de exemplu calendar.ev_charging.",
+          "calendar_keyword": "Text opțional care trebuie să apară în titlul evenimentului, ca această mașină să ignore celelalte evenimente, de exemplu EV sau Mașina A.",
+          "lookahead_days": "Câte zile înainte caută planificatorul următorul eveniment potrivit din calendar, de obicei 7.",
           "all_day_deadline_time": "Ora locală folosită ca termen de încărcare pentru evenimentele de o zi întreagă, de obicei 08:00:00.",
-          "fallback_behavior": "Ce face planificatorul când nu există niciun eveniment de calendar viitor: idle, minimum_soc sau negative_price_only.",
-          "fallback_min_soc": "Starea minimă de încărcare pe care mașina o păstrează când nu există eveniment de calendar și comportamentul de rezervă este minimum_soc, de obicei 50%.",
+          "fallback_behavior": "Ce face planificatorul dacă nu există un eveniment viitor în calendar: idle, minimum_soc sau negative_price_only.",
+          "fallback_min_soc": "Nivelul minim de încărcare pe care mașina îl păstrează dacă nu există eveniment în calendar și comportamentul de rezervă este minimum_soc, de obicei 50%.",
           "calendar_refresh_minutes": "Cât de des reîncarcă planificatorul evenimentele din calendar, de obicei 15 minute."
         }
       },
       "solar": {
         "title": "Surplus solar",
-        "description": "Încărcarea solară este opțională și rămâne oprită până activezi comutatorul de surplus solar. Furnizează un senzor de putere netă cu semn sau senzori separați de import și export.",
+        "description": "Încărcarea pe surplus solar rămâne oprită până activezi comutatorul de surplus solar. Indică un senzor de putere netă cu semn sau senzori separați de import și export.",
         "data": {
-          "p1_net_power_sensor": "Senzor putere netă P1 (opțional)",
-          "p1_import_power_sensor": "Senzor putere import P1 (opțional)",
-          "p1_export_power_sensor": "Senzor putere export P1 (opțional)",
-          "pv_power_sensor": "Senzor putere invertor PV (opțional)",
+          "p1_net_power_sensor": "Senzor de putere netă P1 (opțional)",
+          "p1_import_power_sensor": "Senzor de putere importată P1 (opțional)",
+          "p1_export_power_sensor": "Senzor de putere exportată P1 (opțional)",
+          "pv_power_sensor": "Senzor de putere al invertorului PV (opțional)",
           "solar_start_threshold_w": "Prag de pornire (W)",
           "solar_stop_threshold_w": "Prag de oprire (W)",
-          "solar_min_on_seconds": "Durată minimă pornit (secunde)",
-          "solar_min_off_seconds": "Durată minimă oprit (secunde)",
-          "solar_smoothing_samples": "Eșantioane de netezire a surplusului",
-          "phase_switch_cooldown_seconds": "Pauză la schimbarea fazei (secunde)"
+          "solar_min_on_seconds": "Timp minim pornit (secunde)",
+          "solar_min_off_seconds": "Timp minim oprit (secunde)",
+          "solar_smoothing_samples": "Măsurători pentru netezirea surplusului",
+          "phase_switch_cooldown_seconds": "Așteptare la schimbarea fazei (secunde)"
         },
         "data_description": {
-          "p1_net_power_sensor": "Senzor opțional de putere netă P1 cu semn, pozitiv la import și negativ la export, de exemplu sensor.p1_net_power.",
-          "p1_import_power_sensor": "Senzor opțional de putere de import P1 folosit împreună cu senzorul de export când nu este setat un senzor de putere netă.",
-          "p1_export_power_sensor": "Senzor opțional de putere de export P1 folosit împreună cu senzorul de import când nu este setat un senzor de putere netă.",
-          "pv_power_sensor": "Senzor opțional de putere al invertorului PV care plafonează surplusul solar; unavailable sau unknown este tratat ca 0 W, ceea ce este frecvent noaptea.",
-          "solar_start_threshold_w": "Surplusul care trebuie să fie disponibil înainte să pornească încărcarea solară, de obicei 1400 W.",
-          "solar_stop_threshold_w": "Surplusul sub care încărcarea solară se oprește, de obicei 1200 W; această valoare trebuie să rămână sub pragul de pornire.",
-          "solar_min_on_seconds": "Timpul minim cât încărcarea solară rămâne pornită după ce pornește, de obicei 60 de secunde.",
-          "solar_min_off_seconds": "Timpul minim cât încărcarea solară rămâne oprită după ce se oprește, de obicei 60 de secunde.",
-          "solar_smoothing_samples": "Numărul de eșantioane recente de surplus mediate pentru a reduce pâlpâirea, de obicei 3.",
-          "phase_switch_cooldown_seconds": "Așteptarea minimă între comutarea de la încărcarea pe 1 fază la 3 faze sau invers, de obicei 300 de secunde."
+          "p1_net_power_sensor": "Senzor opțional de putere netă P1 cu semn: pozitiv la import, negativ la export, de exemplu sensor.p1_net_power.",
+          "p1_import_power_sensor": "Senzor opțional de putere importată P1, împreună cu senzorul de export, dacă nu există senzor de putere netă.",
+          "p1_export_power_sensor": "Senzor opțional de putere exportată P1, împreună cu senzorul de import, dacă nu există senzor de putere netă.",
+          "pv_power_sensor": "Senzor opțional de putere al invertorului PV care limitează surplusul solar. Indisponibil sau necunoscut contează ca 0 W, ceea ce este frecvent noaptea.",
+          "solar_start_threshold_w": "Surplusul care trebuie să fie disponibil înainte să înceapă încărcarea pe energie solară, de obicei 1400 W.",
+          "solar_stop_threshold_w": "Surplusul sub care se oprește încărcarea pe energie solară, de obicei 1200 W. Această valoare trebuie să rămână sub pragul de pornire.",
+          "solar_min_on_seconds": "Timpul minim cât încărcarea pe energie solară rămâne pornită după start, de obicei 60 de secunde.",
+          "solar_min_off_seconds": "Timpul minim cât încărcarea pe energie solară rămâne oprită după oprire, de obicei 60 de secunde.",
+          "solar_smoothing_samples": "Numărul de măsurători recente de surplus mediate, ca încărcarea să nu pornească și să se oprească prea des, de obicei 3.",
+          "phase_switch_cooldown_seconds": "Așteptarea minimă între trecerea de la încărcarea pe 1 fază la 3 faze sau invers, de obicei 300 de secunde."
         }
       },
       "preconditioning": {
-        "title": "Precondiționare",
-        "description": "Precondiționare opțională a habitaclului înainte de ora de sfârșit a evenimentului din calendar.",
+        "title": "Pregătirea habitaclului",
+        "description": "Încălzirea sau răcirea habitaclului, dacă vrei, înainte de ora de sfârșit a evenimentului din calendar.",
         "data": {
-          "precondition_entity": "Entitate de precondiționare (opțional)",
-          "precondition_lead_minutes": "Timp de avans înainte de sfârșitul evenimentului (minute)",
-          "precondition_hvac_mode": "Mod climat",
-          "precondition_keyword": "Cuvânt-cheie de precondiționare (opțional)"
+          "precondition_entity": "Entitate pentru pregătirea habitaclului (opțional)",
+          "precondition_lead_minutes": "Timp înainte de sfârșitul evenimentului (minute)",
+          "precondition_hvac_mode": "Mod HVAC",
+          "precondition_keyword": "Cuvânt-cheie pentru pregătirea habitaclului (opțional)"
         },
         "data_description": {
-          "precondition_entity": "Comutator, entitate climate sau button opțional folosit pentru a încălzi sau răci habitaclul înainte de plecare.",
-          "precondition_lead_minutes": "Câte minute înainte de ora de sfârșit a evenimentului din calendar poate porni precondiționarea, de obicei 20.",
-          "precondition_hvac_mode": "Cum pornește ChargePlan o entitate climate. turn_on folosește climate.turn_on. Alte valori setează acel mod HVAC dacă entitatea îl acceptă.",
-          "precondition_keyword": "Cuvânt-cheie extra opțional care trebuie să corespundă evenimentului din calendar înainte să ruleze precondiționarea, de exemplu Preheat."
+          "precondition_entity": "Comutator, termostat sau buton opțional pentru a încălzi sau răci habitaclul înainte de plecare.",
+          "precondition_lead_minutes": "Câte minute înainte de ora de sfârșit a evenimentului din calendar poate începe pregătirea habitaclului, de obicei 20.",
+          "precondition_hvac_mode": "Cum pornește ChargePlan un termostat. turn_on folosește climate.turn_on. Celelalte valori setează acel mod HVAC dacă termostatul îl acceptă.",
+          "precondition_keyword": "Cuvânt-cheie extra opțional care trebuie să corespundă evenimentului din calendar înainte să înceapă pregătirea habitaclului, de exemplu Preheat."
         }
       },
       "top_off": {
         "title": "Completare întârziată",
         "data": {
           "top_off_hold_soc": "Nivel de menținere (%)",
-          "top_off_min_lead_minutes": "Avans minim pentru completare (minute)",
-          "top_off_taper_start_soc": "SoC de început taper (%)",
-          "top_off_taper_power_factor": "Factor de putere taper",
+          "top_off_min_lead_minutes": "Timp minim pentru completare (minute)",
+          "top_off_taper_start_soc": "Începutul încărcării mai lente (%)",
+          "top_off_taper_power_factor": "Factor de putere la încărcarea mai lentă",
           "top_off_ready_before_minutes": "Gata înainte de plecare (minute)"
         },
         "data_description": {
-          "top_off_hold_soc": "Starea de încărcare pe care ChargePlan o atinge mai întâi când completarea întârziată este activă și ținta din calendar este mai mare, de obicei 80%.",
-          "top_off_min_lead_minutes": "Cel mai târziu început al ferestrei de completare înainte de sfârșitul evenimentului, de obicei 45. Fereastra începe mai devreme dacă încărcarea rămasă cere mai mult timp.",
-          "top_off_taper_start_soc": "Starea de încărcare peste care se presupune că încărcarea încetinește aproape de vârful bateriei, de obicei 90%.",
-          "top_off_taper_power_factor": "Fracțiunea din puterea de încărcare completă folosită peste începutul taper la estimarea completării și a fail-safe, de obicei 0,5.",
-          "top_off_ready_before_minutes": "Cu câte minute înainte de sfârșitul evenimentului trebuie terminată completarea. Începutul este termenul minus această marjă minus timpul de încărcare estimat cu taper, și niciodată mai târziu decât avansul minim. Implicit 30, interval 0-120."
+          "top_off_hold_soc": "Nivelul de încărcare pe care ChargePlan îl atinge mai întâi când completarea întârziată este activată și ținta din calendar este mai mare, de obicei 80%.",
+          "top_off_min_lead_minutes": "Cel mai târziu început al ferestrei de completare înainte de sfârșitul evenimentului din calendar, de obicei 45. Fereastra începe mai devreme dacă încărcarea rămasă cere mai mult timp.",
+          "top_off_taper_start_soc": "Nivelul de încărcare peste care se consideră că încărcarea încetinește aproape de vârful bateriei, de obicei 90%.",
+          "top_off_taper_power_factor": "Partea din puterea de încărcare completă peste începutul încărcării mai lente, folosită la estimarea timpului de completare și de încărcare de siguranță, de obicei 0,5.",
+          "top_off_ready_before_minutes": "Cu câte minute înainte de sfârșitul evenimentului din calendar trebuie terminată completarea. Începutul este termenul minus această marjă minus timpul de încărcare estimat cu încărcarea mai lentă și niciodată mai târziu decât timpul minim pentru completare. Implicit 30, interval 0-120."
         },
-        "description": "Îngrijire opțională a bateriei: încarcă mai întâi doar până la nivelul de menținere, apoi completează cu puțin înainte de plecare."
+        "description": "Îngrijire opțională a bateriei: încarcă mai întâi doar până la nivelul de menținere, apoi completează restul cu puțin înainte de plecare."
       }
     },
     "error": {
       "entity_not_found": "Entitatea selectată nu există.",
-      "invalid_domain": "Entitatea selectată are domeniul greșit.",
+      "invalid_domain": "Entitatea selectată nu aparține domeniului corect.",
       "entity_required": "Această entitate este obligatorie.",
       "already_configured": "Această combinație de mașină și încărcător este deja configurată."
     },
@@ -182,180 +182,180 @@
     "step": {
       "init": {
         "title": "Opțiuni ChargePlan",
-        "description": "Alege grupul de setări de modificat.",
+        "description": "Alege grupul de setări pe care vrei să-l modifici.",
         "menu_options": {
-          "user": "Mașină electrică și locație",
-          "charger": "Încărcător și control al fazelor",
+          "user": "Mașină și locație",
+          "charger": "Încărcător și faze",
           "prices": "Prețuri dinamice",
           "calendar": "Calendar și valori implicite",
           "solar": "Surplus solar",
-          "preconditioning": "Precondiționare",
+          "preconditioning": "Pregătirea habitaclului",
           "top_off": "Completare întârziată"
         }
       },
       "user": {
-        "title": "Mașină electrică și locație",
+        "title": "Mașină și locație",
         "data": {
           "car_name": "Numele mașinii",
-          "soc_sensor": "Senzor de stare de încărcare",
+          "soc_sensor": "Senzor de nivel de încărcare",
           "battery_capacity_kwh": "Capacitate utilă a bateriei (kWh)",
           "location_entity": "Entitate de locație",
-          "home_zone": "Zonă acasă",
-          "connection_sensor": "Senzor de conexiune (opțional)",
-          "connected_states": "Stări de conectare pentru un senzor de status",
-          "car_charge_limit_entity": "Entitate limită de încărcare a mașinii (opțional)",
-          "car_charge_timer_entity": "Entitate temporizator de încărcare a mașinii (opțional)"
+          "home_zone": "Zona de acasă",
+          "connection_sensor": "Senzor de conectare (opțional)",
+          "connected_states": "Stări care înseamnă conectat",
+          "car_charge_limit_entity": "Limita de încărcare a mașinii (opțional)",
+          "car_charge_timer_entity": "Programul de încărcare al mașinii (opțional)"
         },
         "data_description": {
-          "car_name": "Numele afișat pentru dispozitivul și entitățile acestei mașini, de exemplu Polestar 2.",
-          "soc_sensor": "Senzor care raportează starea de încărcare a bateriei mașinii în procente, de exemplu sensor.polestar_battery.",
-          "battery_capacity_kwh": "Capacitate utilă a bateriei folosită pentru a estima energia și timpul de încărcare rămase, de exemplu 60 kWh.",
-          "location_entity": "Entitate device tracker sau person folosită pentru a decide dacă mașina este acasă, de exemplu device_tracker.polestar.",
-          "home_zone": "Zonă care contează ca acasă; planificatorul acționează doar când entitatea de locație este în această zonă, de obicei zone.home.",
-          "connection_sensor": "Senzor binar opțional sau senzor de status al încărcătorului care arată că mașina este conectată la priză; lasă gol pentru a presupune că mașina este conectată când este acasă.",
-          "connected_states": "Valori de status separate prin virgulă care înseamnă că mașina este conectată când senzorul de conexiune este un senzor de status, de exemplu connected,charging,waiting.",
-          "car_charge_limit_entity": "Entitate number sau sensor opțională cu limita de încărcare proprie a mașinii, astfel încât planificatorul să nu încarce peste ea, de exemplu number.polestar_charge_limit.",
-          "car_charge_timer_entity": "Comutator sau senzor binar opțional care este pornit cât timp temporizatorul de încărcare încorporat al mașinii este activ, astfel încât planificatorul să poată avertiza că intervalele ieftine pot fi blocate."
+          "car_name": "Numele afișat al dispozitivului și al entităților acestei mașini, de exemplu Polestar 2.",
+          "soc_sensor": "Senzor care indică nivelul de încărcare al bateriei în procente, de exemplu sensor.polestar_battery.",
+          "battery_capacity_kwh": "Capacitate utilă a bateriei pentru a estima energia și timpul de încărcare rămase, de exemplu 60 kWh.",
+          "location_entity": "Urmăritor de dispozitiv sau persoană cu care planificatorul știe dacă mașina este acasă, de exemplu device_tracker.polestar.",
+          "home_zone": "Zonă considerată acasă. Planificatorul acționează doar dacă entitatea de locație este în această zonă, de obicei zone.home.",
+          "connection_sensor": "Senzor binar sau senzor de stare al încărcătorului, opțional, care arată că mașina este conectată. Lasă gol ca planificatorul să presupună conectarea când mașina este acasă.",
+          "connected_states": "Valori de stare separate prin virgulă care înseamnă că mașina este conectată când senzorul de conectare este un senzor de stare, de exemplu connected,charging,waiting.",
+          "car_charge_limit_entity": "Entitate number sau sensor opțională cu limita de încărcare a mașinii, ca planificatorul să nu încarce peste ea, de exemplu number.polestar_charge_limit.",
+          "car_charge_timer_entity": "Comutator sau senzor binar opțional, pornit cât timp programul de încărcare din mașină este activ. Planificatorul poate atunci avertiza că orele ieftine pot fi blocate."
         }
       },
       "charger": {
-        "title": "Încărcător și control al fazelor",
+        "title": "Încărcător și faze",
         "data": {
           "charger_switch": "Comutatorul încărcătorului",
           "charger_power_sensor": "Senzor de putere al încărcătorului (opțional)",
           "charger_current_entity": "Entitate pentru curentul de încărcare (opțional)",
           "phases": "Număr de faze",
           "voltage": "Tensiune (V)",
-          "charging_efficiency": "Eficiență de încărcare",
-          "phase_mode_entity": "Entitate de control al modului de fază (opțional)",
+          "charging_efficiency": "Randament de încărcare",
+          "phase_mode_entity": "Comanda modului de fază (opțional)",
           "phase_1_value": "Valoare pentru 1 fază",
           "phase_3_value": "Valoare pentru 3 faze",
-          "stop_manual_charging": "Permite planificatorului să oprească încărcarea pornită manual"
+          "stop_manual_charging": "Permite planificatorului să oprească o încărcare pornită manual"
         },
         "data_description": {
-          "charger_switch": "Comutator care pornește și oprește încărcarea pe wallbox, de exemplu switch.wallbox.",
-          "charger_power_sensor": "Senzor opțional pentru puterea curentă a încărcătorului în W sau kW, astfel încât surplusul solar să țină cont și de puterea care merge deja în mașină, de exemplu sensor.wallbox_power.",
+          "charger_switch": "Comutator cu care planificatorul pornește și oprește încărcarea pe încărcător, de exemplu switch.wallbox.",
+          "charger_power_sensor": "Senzor opțional pentru puterea actuală a încărcătorului în W sau kW. Astfel surplusul solar ține cont și de puterea care merge deja în mașină, de exemplu sensor.wallbox_power.",
           "charger_current_entity": "Entitate number opțională care setează curentul de încărcare în amperi, de obicei între 6 A și 16 A.",
-          "phases": "Numărul de faze pe care încărcătorul le folosește la estimarea puterii și duratei de încărcare, de obicei 3.",
-          "voltage": "Tensiunea rețelei folosită împreună cu fazele și curentul pentru a estima puterea de încărcare, de obicei 230 V.",
-          "charging_efficiency": "Fracțiunea din energia rețelei care ajunge în baterie la estimarea timpului de încărcare, de obicei 0,90.",
-          "phase_mode_entity": "Entitate select, number, switch sau sensor opțională care comută încărcătorul între încărcarea pe 1 fază și pe 3 faze.",
-          "phase_1_value": "Valoare scrisă în entitatea de mod de fază pentru încărcarea pe 1 fază, de obicei 1.",
-          "phase_3_value": "Valoare scrisă în entitatea de mod de fază pentru încărcarea pe 3 faze, de obicei 3.",
-          "stop_manual_charging": "Activat în mod implicit. Multe încărcătoare fără RFID sau autorizare, precum Zaptec Go sau Easee, încep automat încărcarea când conectezi mașina. Lasă această opțiune activată pentru ca ChargePlan să suspende aceste sesiuni și sesiunile pornite manual în afara intervalelor de încărcare planificate. Dezactiveaz-o pentru a opri doar încărcarea pornită de ChargePlan. Poți folosi oricând **Boost / Încarcă acum** pentru a încărca imediat."
+          "phases": "Numărul de faze cu care planificatorul estimează puterea și durata încărcării, de obicei 3.",
+          "voltage": "Tensiunea rețelei care, împreună cu fazele și curentul, estimează puterea de încărcare, de obicei 230 V.",
+          "charging_efficiency": "Partea din energia rețelei care ajunge în baterie, folosită la estimarea timpului de încărcare, de obicei 0,90.",
+          "phase_mode_entity": "Entitate select, number, switch sau sensor opțională care trece încărcătorul între încărcarea pe 1 fază și pe 3 faze.",
+          "phase_1_value": "Valoare scrisă în modul de fază pentru încărcarea pe 1 fază, de obicei 1.",
+          "phase_3_value": "Valoare scrisă în modul de fază pentru încărcarea pe 3 faze, de obicei 3.",
+          "stop_manual_charging": "Activat implicit. Multe încărcătoare fără RFID sau autorizare, precum Zaptec Go sau Easee, încep să încarce imediat ce conectezi mașina. Lasă opțiunea activată ca ChargePlan să pună pe pauză aceste sesiuni și sesiunile pornite manual, în afara orelor planificate. Dezactiveaz-o dacă planificatorul trebuie să oprească doar încărcarea pornită de ChargePlan. Cu **Încarcă acum** poți încărca oricând imediat."
         }
       },
       "prices": {
         "title": "Prețuri dinamice",
         "data": {
-          "price_sensor": "Senzor de preț",
-          "price_adapter": "Adaptor de preț",
-          "generic_attribute": "Nume atribut generic",
-          "generic_start_field": "Câmp generic de start",
-          "generic_end_field": "Câmp generic de sfârșit",
-          "generic_price_field": "Câmp generic de preț",
-          "generic_price_multiplier": "Multiplicator generic de preț",
-          "negative_price_cap_soc": "Plafon stare de încărcare la preț negativ (%)",
-          "failsafe_safety_window_hours": "Fereastră de siguranță fail-safe pentru prețuri lipsă (ore)",
-          "boost_target_soc": "Stare de încărcare țintă boost (opțional)"
+          "price_sensor": "Senzor de prețuri",
+          "price_adapter": "Adaptor de prețuri",
+          "generic_attribute": "Numele atributului generic",
+          "generic_start_field": "Câmp pentru ora de început",
+          "generic_end_field": "Câmp pentru ora de sfârșit",
+          "generic_price_field": "Câmp pentru preț",
+          "generic_price_multiplier": "Multiplicator pentru prețurile generice",
+          "negative_price_cap_soc": "Nivel maxim de încărcare la preț negativ (%)",
+          "failsafe_safety_window_hours": "Încărcare de siguranță dacă lipsesc prețurile (ore)",
+          "boost_target_soc": "Nivel țintă de încărcare la încărcare acum (opțional)"
         },
         "data_description": {
-          "price_sensor": "Senzor care furnizează prețuri dinamice la electricitate, de exemplu sensor.zonneplan_current_quarter_hourly_electricity_tariff.",
-          "price_adapter": "Parser pentru formatul senzorului de preț: automat, Zonneplan, Tibber, Nord Pool sau generic.",
-          "generic_attribute": "Atribut care conține lista de prețuri când este selectat adaptorul generic, de exemplu forecast.",
-          "generic_start_field": "Numele câmpului pentru ora de start a intervalului în fiecare element generic de preț, de exemplu start.",
-          "generic_end_field": "Numele câmpului pentru ora de sfârșit a intervalului în fiecare element generic de preț, de exemplu end.",
-          "generic_price_field": "Numele câmpului pentru valoarea prețului în fiecare element generic de preț, de exemplu price.",
-          "generic_price_multiplier": "Factor aplicat prețurilor generice pentru a le converti în euro pe kWh, de obicei 1,0 sau 0,01.",
-          "negative_price_cap_soc": "Cea mai mare stare de încărcare pe care mașina o poate atinge când încarcă doar pentru că prețul este zero sau negativ, de obicei 100%.",
+          "price_sensor": "Senzor cu prețuri dinamice la electricitate, de exemplu sensor.zonneplan_current_quarter_hourly_electricity_tariff.",
+          "price_adapter": "Modul de citire a formatului senzorului de prețuri: automat, Zonneplan, Tibber, Nord Pool sau generic.",
+          "generic_attribute": "Atribut cu lista de prețuri când este ales adaptorul generic, de exemplu forecast.",
+          "generic_start_field": "Numele câmpului pentru ora de început în fiecare preț generic, de exemplu start.",
+          "generic_end_field": "Numele câmpului pentru ora de sfârșit în fiecare preț generic, de exemplu end.",
+          "generic_price_field": "Numele câmpului pentru preț în fiecare preț generic, de exemplu price.",
+          "generic_price_multiplier": "Factor pentru convertirea prețurilor generice în euro pe kWh, de obicei 1,0 sau 0,01.",
+          "negative_price_cap_soc": "Cel mai mare nivel de încărcare pe care mașina îl poate atinge când încarcă doar pentru că prețul este zero sau negativ, de obicei 100%.",
           "failsafe_safety_window_hours": "Dacă prețurile lipsesc atât de aproape de termen, planificatorul încarcă imediat, de obicei 6 ore.",
-          "boost_target_soc": "Stare de încărcare opțională la care se oprește încărcarea boost; lasă gol pentru a folosi ținta din calendar, limita mașinii sau 100%."
+          "boost_target_soc": "Nivel de încărcare opțional la care se oprește încărcarea acum. Lasă gol pentru a folosi ținta din calendar, limita mașinii sau 100%."
         }
       },
       "calendar": {
         "title": "Calendar și valori implicite",
         "data": {
-          "calendar_entity": "Entitate calendar",
-          "calendar_keyword": "Filtru cuvânt-cheie (opțional)",
-          "lookahead_days": "Zile de anticipare",
-          "all_day_deadline_time": "Ora termenului pentru evenimente de o zi întreagă",
-          "fallback_behavior": "Comportament de rezervă când nu există eveniment",
-          "fallback_min_soc": "Stare minimă de încărcare de rezervă (%)",
-          "calendar_refresh_minutes": "Interval de reîmprospătare a calendarului (minute)"
+          "calendar_entity": "Entitate de calendar",
+          "calendar_keyword": "Filtru după cuvânt-cheie (opțional)",
+          "lookahead_days": "Zile în avans",
+          "all_day_deadline_time": "Ora termenului pentru evenimentele de o zi întreagă",
+          "fallback_behavior": "Ce se întâmplă dacă nu există eveniment",
+          "fallback_min_soc": "Nivel minim de încărcare fără eveniment (%)",
+          "calendar_refresh_minutes": "Actualizarea calendarului (minute)"
         },
         "data_description": {
-          "calendar_entity": "Calendar care conține evenimentele țintă de încărcare, de exemplu calendar.ev_charging.",
-          "calendar_keyword": "Text opțional care trebuie să apară în rezumatul evenimentului, astfel încât această mașină să ignore celelalte evenimente, de exemplu EV sau Mașina A.",
-          "lookahead_days": "Câte zile înainte caută planificatorul următorul eveniment de calendar potrivit, de obicei 7.",
+          "calendar_entity": "Calendar cu evenimentele pentru ținta de încărcare, de exemplu calendar.ev_charging.",
+          "calendar_keyword": "Text opțional care trebuie să apară în titlul evenimentului, ca această mașină să ignore celelalte evenimente, de exemplu EV sau Mașina A.",
+          "lookahead_days": "Câte zile înainte caută planificatorul următorul eveniment potrivit din calendar, de obicei 7.",
           "all_day_deadline_time": "Ora locală folosită ca termen de încărcare pentru evenimentele de o zi întreagă, de obicei 08:00:00.",
-          "fallback_behavior": "Ce face planificatorul când nu există niciun eveniment de calendar viitor: idle, minimum_soc sau negative_price_only.",
-          "fallback_min_soc": "Starea minimă de încărcare pe care mașina o păstrează când nu există eveniment de calendar și comportamentul de rezervă este minimum_soc, de obicei 50%.",
+          "fallback_behavior": "Ce face planificatorul dacă nu există un eveniment viitor în calendar: idle, minimum_soc sau negative_price_only.",
+          "fallback_min_soc": "Nivelul minim de încărcare pe care mașina îl păstrează dacă nu există eveniment în calendar și comportamentul de rezervă este minimum_soc, de obicei 50%.",
           "calendar_refresh_minutes": "Cât de des reîncarcă planificatorul evenimentele din calendar, de obicei 15 minute."
         }
       },
       "solar": {
         "title": "Surplus solar",
         "data": {
-          "p1_net_power_sensor": "Senzor putere netă P1 (opțional)",
-          "p1_import_power_sensor": "Senzor putere import P1 (opțional)",
-          "p1_export_power_sensor": "Senzor putere export P1 (opțional)",
-          "pv_power_sensor": "Senzor putere invertor PV (opțional)",
+          "p1_net_power_sensor": "Senzor de putere netă P1 (opțional)",
+          "p1_import_power_sensor": "Senzor de putere importată P1 (opțional)",
+          "p1_export_power_sensor": "Senzor de putere exportată P1 (opțional)",
+          "pv_power_sensor": "Senzor de putere al invertorului PV (opțional)",
           "solar_start_threshold_w": "Prag de pornire (W)",
           "solar_stop_threshold_w": "Prag de oprire (W)",
-          "solar_min_on_seconds": "Durată minimă pornit (secunde)",
-          "solar_min_off_seconds": "Durată minimă oprit (secunde)",
-          "solar_smoothing_samples": "Eșantioane de netezire a surplusului",
-          "phase_switch_cooldown_seconds": "Pauză la schimbarea fazei (secunde)"
+          "solar_min_on_seconds": "Timp minim pornit (secunde)",
+          "solar_min_off_seconds": "Timp minim oprit (secunde)",
+          "solar_smoothing_samples": "Măsurători pentru netezirea surplusului",
+          "phase_switch_cooldown_seconds": "Așteptare la schimbarea fazei (secunde)"
         },
         "data_description": {
-          "p1_net_power_sensor": "Senzor opțional de putere netă P1 cu semn, pozitiv la import și negativ la export, de exemplu sensor.p1_net_power.",
-          "p1_import_power_sensor": "Senzor opțional de putere de import P1 folosit împreună cu senzorul de export când nu este setat un senzor de putere netă.",
-          "p1_export_power_sensor": "Senzor opțional de putere de export P1 folosit împreună cu senzorul de import când nu este setat un senzor de putere netă.",
-          "pv_power_sensor": "Senzor opțional de putere al invertorului PV care plafonează surplusul solar; unavailable sau unknown este tratat ca 0 W, ceea ce este frecvent noaptea.",
-          "solar_start_threshold_w": "Surplusul care trebuie să fie disponibil înainte să pornească încărcarea solară, de obicei 1400 W.",
-          "solar_stop_threshold_w": "Surplusul sub care încărcarea solară se oprește, de obicei 1200 W; această valoare trebuie să rămână sub pragul de pornire.",
-          "solar_min_on_seconds": "Timpul minim cât încărcarea solară rămâne pornită după ce pornește, de obicei 60 de secunde.",
-          "solar_min_off_seconds": "Timpul minim cât încărcarea solară rămâne oprită după ce se oprește, de obicei 60 de secunde.",
-          "solar_smoothing_samples": "Numărul de eșantioane recente de surplus mediate pentru a reduce pâlpâirea, de obicei 3.",
-          "phase_switch_cooldown_seconds": "Așteptarea minimă între comutarea de la încărcarea pe 1 fază la 3 faze sau invers, de obicei 300 de secunde."
+          "p1_net_power_sensor": "Senzor opțional de putere netă P1 cu semn: pozitiv la import, negativ la export, de exemplu sensor.p1_net_power.",
+          "p1_import_power_sensor": "Senzor opțional de putere importată P1, împreună cu senzorul de export, dacă nu există senzor de putere netă.",
+          "p1_export_power_sensor": "Senzor opțional de putere exportată P1, împreună cu senzorul de import, dacă nu există senzor de putere netă.",
+          "pv_power_sensor": "Senzor opțional de putere al invertorului PV care limitează surplusul solar. Indisponibil sau necunoscut contează ca 0 W, ceea ce este frecvent noaptea.",
+          "solar_start_threshold_w": "Surplusul care trebuie să fie disponibil înainte să înceapă încărcarea pe energie solară, de obicei 1400 W.",
+          "solar_stop_threshold_w": "Surplusul sub care se oprește încărcarea pe energie solară, de obicei 1200 W. Această valoare trebuie să rămână sub pragul de pornire.",
+          "solar_min_on_seconds": "Timpul minim cât încărcarea pe energie solară rămâne pornită după start, de obicei 60 de secunde.",
+          "solar_min_off_seconds": "Timpul minim cât încărcarea pe energie solară rămâne oprită după oprire, de obicei 60 de secunde.",
+          "solar_smoothing_samples": "Numărul de măsurători recente de surplus mediate, ca încărcarea să nu pornească și să se oprească prea des, de obicei 3.",
+          "phase_switch_cooldown_seconds": "Așteptarea minimă între trecerea de la încărcarea pe 1 fază la 3 faze sau invers, de obicei 300 de secunde."
         }
       },
       "preconditioning": {
-        "title": "Precondiționare",
+        "title": "Pregătirea habitaclului",
         "data": {
-          "precondition_entity": "Entitate de precondiționare (opțional)",
-          "precondition_lead_minutes": "Timp de avans înainte de sfârșitul evenimentului (minute)",
-          "precondition_hvac_mode": "Mod climat",
-          "precondition_keyword": "Cuvânt-cheie de precondiționare (opțional)"
+          "precondition_entity": "Entitate pentru pregătirea habitaclului (opțional)",
+          "precondition_lead_minutes": "Timp înainte de sfârșitul evenimentului (minute)",
+          "precondition_hvac_mode": "Mod HVAC",
+          "precondition_keyword": "Cuvânt-cheie pentru pregătirea habitaclului (opțional)"
         },
         "data_description": {
-          "precondition_entity": "Comutator, entitate climate sau button opțional folosit pentru a încălzi sau răci habitaclul înainte de plecare.",
-          "precondition_lead_minutes": "Câte minute înainte de ora de sfârșit a evenimentului din calendar poate porni precondiționarea, de obicei 20.",
-          "precondition_hvac_mode": "Cum pornește ChargePlan o entitate climate. turn_on folosește climate.turn_on. Alte valori setează acel mod HVAC dacă entitatea îl acceptă.",
-          "precondition_keyword": "Cuvânt-cheie extra opțional care trebuie să corespundă evenimentului din calendar înainte să ruleze precondiționarea, de exemplu Preheat."
+          "precondition_entity": "Comutator, termostat sau buton opțional pentru a încălzi sau răci habitaclul înainte de plecare.",
+          "precondition_lead_minutes": "Câte minute înainte de ora de sfârșit a evenimentului din calendar poate începe pregătirea habitaclului, de obicei 20.",
+          "precondition_hvac_mode": "Cum pornește ChargePlan un termostat. turn_on folosește climate.turn_on. Celelalte valori setează acel mod HVAC dacă termostatul îl acceptă.",
+          "precondition_keyword": "Cuvânt-cheie extra opțional care trebuie să corespundă evenimentului din calendar înainte să înceapă pregătirea habitaclului, de exemplu Preheat."
         }
       },
       "top_off": {
         "title": "Completare întârziată",
         "data": {
           "top_off_hold_soc": "Nivel de menținere (%)",
-          "top_off_min_lead_minutes": "Avans minim pentru completare (minute)",
-          "top_off_taper_start_soc": "SoC de început taper (%)",
-          "top_off_taper_power_factor": "Factor de putere taper",
+          "top_off_min_lead_minutes": "Timp minim pentru completare (minute)",
+          "top_off_taper_start_soc": "Începutul încărcării mai lente (%)",
+          "top_off_taper_power_factor": "Factor de putere la încărcarea mai lentă",
           "top_off_ready_before_minutes": "Gata înainte de plecare (minute)"
         },
         "data_description": {
-          "top_off_hold_soc": "Starea de încărcare pe care ChargePlan o atinge mai întâi când completarea întârziată este activă și ținta din calendar este mai mare, de obicei 80%.",
-          "top_off_min_lead_minutes": "Cel mai târziu început al ferestrei de completare înainte de sfârșitul evenimentului, de obicei 45. Fereastra începe mai devreme dacă încărcarea rămasă cere mai mult timp.",
-          "top_off_taper_start_soc": "Starea de încărcare peste care se presupune că încărcarea încetinește aproape de vârful bateriei, de obicei 90%.",
-          "top_off_taper_power_factor": "Fracțiunea din puterea de încărcare completă folosită peste începutul taper la estimarea completării și a fail-safe, de obicei 0,5.",
-          "top_off_ready_before_minutes": "Cu câte minute înainte de sfârșitul evenimentului trebuie terminată completarea. Începutul este termenul minus această marjă minus timpul de încărcare estimat cu taper, și niciodată mai târziu decât avansul minim. Implicit 30, interval 0-120."
+          "top_off_hold_soc": "Nivelul de încărcare pe care ChargePlan îl atinge mai întâi când completarea întârziată este activată și ținta din calendar este mai mare, de obicei 80%.",
+          "top_off_min_lead_minutes": "Cel mai târziu început al ferestrei de completare înainte de sfârșitul evenimentului din calendar, de obicei 45. Fereastra începe mai devreme dacă încărcarea rămasă cere mai mult timp.",
+          "top_off_taper_start_soc": "Nivelul de încărcare peste care se consideră că încărcarea încetinește aproape de vârful bateriei, de obicei 90%.",
+          "top_off_taper_power_factor": "Partea din puterea de încărcare completă peste începutul încărcării mai lente, folosită la estimarea timpului de completare și de încărcare de siguranță, de obicei 0,5.",
+          "top_off_ready_before_minutes": "Cu câte minute înainte de sfârșitul evenimentului din calendar trebuie terminată completarea. Începutul este termenul minus această marjă minus timpul de încărcare estimat cu încărcarea mai lentă și niciodată mai târziu decât timpul minim pentru completare. Implicit 30, interval 0-120."
         }
       }
     },
     "error": {
       "entity_not_found": "Entitatea selectată nu există.",
-      "invalid_domain": "Entitatea selectată are domeniul greșit.",
+      "invalid_domain": "Entitatea selectată nu aparține domeniului corect.",
       "entity_required": "Această entitate este obligatorie.",
       "already_configured": "Această combinație de mașină și încărcător este deja configurată."
     }
@@ -366,22 +366,22 @@
         "name": "Planificator activat"
       },
       "solar_surplus_enabled": {
-        "name": "Surplus solar activat"
+        "name": "Încărcare pe surplus solar activată"
       },
       "negative_price_enabled": {
         "name": "Încărcare la preț negativ activată"
       },
       "auto_raise_charge_limit": {
-        "name": "Ridicare automată a limitei de încărcare a mașinii activată"
+        "name": "Ridică automat limita de încărcare a mașinii"
       },
       "preconditioning_enabled": {
-        "name": "Precondiționare activată"
+        "name": "Pregătirea habitaclului activată"
       },
       "delayed_top_off_enabled": {
         "name": "Completare întârziată activată"
       },
       "boost": {
-        "name": "Boost / Încarcă acum"
+        "name": "Încarcă acum"
       }
     },
     "sensor": {
@@ -391,14 +391,14 @@
           "idle": "Inactiv",
           "away": "Plecat",
           "unplugged": "Deconectat",
-          "dynamic_planned": "Planificat dinamic",
+          "dynamic_planned": "Planificat după preț",
           "solar_surplus": "Surplus solar",
           "negative_price": "Preț negativ",
           "target_reached": "Țintă atinsă",
-          "charger_conflict": "Conflict încărcător",
-          "boost": "Boost",
-          "failsafe": "Fail-safe",
-          "preconditioning": "Precondiționare",
+          "charger_conflict": "Conflict cu încărcătorul",
+          "boost": "Încarcă acum",
+          "failsafe": "Încărcare de siguranță",
+          "preconditioning": "Pregătirea habitaclului",
           "holding": "Menținere",
           "top_off": "Completare"
         }
@@ -407,13 +407,13 @@
         "name": "Următorul termen de plecare"
       },
       "target_soc": {
-        "name": "Stare de încărcare țintă"
+        "name": "Nivel țintă de încărcare"
       },
       "planned_schedule": {
         "name": "Program planificat"
       },
       "estimated_session_cost": {
-        "name": "Cost estimat al sesiunii"
+        "name": "Cost estimat al încărcării"
       },
       "available_solar_surplus": {
         "name": "Surplus solar disponibil"
@@ -421,24 +421,24 @@
     },
     "binary_sensor": {
       "charge_limit_warning": {
-        "name": "Avertizare limită de încărcare"
+        "name": "Avertizare pentru limita de încărcare"
       },
       "car_home_and_plugged_in": {
-        "name": "Mașină acasă și conectată"
+        "name": "Mașina este acasă și conectată"
       },
       "failsafe_active": {
-        "name": "Avertizare program"
+        "name": "Avertizare pentru program"
       }
     },
     "number": {
       "fallback_min_soc": {
-        "name": "Stare minimă de încărcare de rezervă"
+        "name": "Nivel minim de încărcare fără eveniment"
       },
       "max_charging_current": {
         "name": "Curent maxim de încărcare"
       },
       "boost_target_soc": {
-        "name": "Stare de încărcare țintă boost"
+        "name": "Nivel țintă de încărcare la încărcare acum"
       }
     },
     "button": {
@@ -454,14 +454,14 @@
         "step": {
           "init": {
             "title": "Completare întârziată",
-            "description": "ChargePlan poate încărca mai întâi până la un nivel mai mic și poate atinge o țintă mai mare din calendar cu puțin înainte de plecare. Activați acum, setați nivelul de menținere sau ignorați această notificare și configurați mai târziu din opțiuni.",
+            "description": "ChargePlan poate încărca mai întâi până la un nivel mai mic și poate termina o țintă mai mare din calendar cu puțin înainte de plecare. Activează acum, setează nivelul de menținere sau ignoră acest anunț și configurează mai târziu din opțiuni.",
             "data": {
               "enable_delayed_top_off": "Activează completarea întârziată",
               "top_off_hold_soc": "Nivel de menținere (%)"
             },
             "data_description": {
-              "enable_delayed_top_off": "Porniți comutatorul Completare întârziată activată pentru această mașină.",
-              "top_off_hold_soc": "Starea de încărcare pe care ChargePlan o atinge mai întâi când ținta din calendar este mai mare, de obicei 80%."
+              "enable_delayed_top_off": "Pornește comutatorul Completare întârziată activată pentru această mașină.",
+              "top_off_hold_soc": "Nivelul de încărcare pe care ChargePlan îl atinge mai întâi când ținta din calendar este mai mare, de obicei 80%."
             }
           }
         }
