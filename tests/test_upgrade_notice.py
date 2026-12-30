@@ -109,7 +109,7 @@ async def test_repair_flow_can_enable_delayed_top_off(hass: HomeAssistant) -> No
     )
     assert result["type"] == "create_entry"
     await hass.async_block_till_done()
-    coordinator = hass.data[DOMAIN]["coordinators"][entry.entry_id]
+    coordinator = entry.runtime_data
     assert coordinator.settings.delayed_top_off_enabled is True
     assert entry.options["top_off_hold_soc"] == 85
     assert "issue_id" not in entry.options
@@ -144,5 +144,5 @@ async def test_repair_flow_manager_shows_form_until_submit(hass: HomeAssistant) 
     assert ir.async_get(hass).async_get_issue(DOMAIN, issue_id) is None
     assert "issue_id" not in entry.options
     assert entry.options["top_off_hold_soc"] == 82
-    coordinator = hass.data[DOMAIN]["coordinators"][entry.entry_id]
+    coordinator = entry.runtime_data
     assert coordinator.settings.delayed_top_off_enabled is True

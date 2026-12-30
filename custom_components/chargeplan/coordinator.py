@@ -68,7 +68,6 @@ from .const import (
     CONF_TOP_OFF_TAPER_POWER_FACTOR,
     CONF_TOP_OFF_TAPER_START_SOC,
     CONF_VOLTAGE,
-    DATA_COORDINATORS,
     DEFAULT_CALENDAR_REFRESH_MINUTES,
     DEFAULT_CHARGING_EFFICIENCY,
     DEFAULT_FAILSAFE_SAFETY_WINDOW_HOURS,
@@ -287,8 +286,6 @@ class ChargePlanCoordinator(DataUpdateCoordinator[PlannerSnapshot]):
 
     async def async_setup(self) -> None:
         """Subscribe to state changes of configured entities."""
-        hass_data = self.hass.data.setdefault(DOMAIN, {})
-        hass_data.setdefault(DATA_COORDINATORS, {})[self.entry.entry_id] = self
         await self._charger.async_load()
         await self._precondition.async_load()
         entities = self.tracked_entities()
@@ -306,8 +303,6 @@ class ChargePlanCoordinator(DataUpdateCoordinator[PlannerSnapshot]):
         charger = self.config.get(CONF_CHARGER_SWITCH)
         if charger:
             release_charger(self.hass, charger, self.entry.entry_id)
-        coordinators = self.hass.data.get(DOMAIN, {}).get(DATA_COORDINATORS, {})
-        coordinators.pop(self.entry.entry_id, None)
 
     @callback
     def _handle_state_change(self, event: Event) -> None:

@@ -73,6 +73,7 @@ class DelayedTopOffRepairFlow(RepairsFlow):
                             exc_info=True,
                         )
             self.hass.config_entries.async_update_entry(entry, options=options)
+            self.hass.config_entries.async_schedule_reload(entry.entry_id)
             return self.async_create_entry(data={})
 
         current = {**entry.data, **entry.options}

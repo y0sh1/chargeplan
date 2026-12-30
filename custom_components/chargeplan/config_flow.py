@@ -688,7 +688,7 @@ class ChargePlanConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
         return ChargePlanOptionsFlow()
 
 
-class ChargePlanOptionsFlow(config_entries.OptionsFlow):
+class ChargePlanOptionsFlow(config_entries.OptionsFlowWithReload):
     """Allow changing every setting after setup."""
 
     def _current(self) -> dict[str, Any]:

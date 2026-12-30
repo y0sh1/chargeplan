@@ -30,4 +30,4 @@ def test_manifest_and_hacs_metadata() -> None:
     assert manifest["integration_type"] == "device"
     assert manifest["version"] == "0.2.1"
     assert hacs["name"] == "ChargePlan"
-    assert hacs["homeassistant"] == "2025.1.0"
+    assert hacs["homeassistant"] == "2026.10.0"

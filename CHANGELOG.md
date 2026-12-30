@@ -10,7 +10,7 @@
 
 - Added a Credits section to the README. Thanks to [@frenck](https://github.com/frenck) for the review and suggestions in [hacs/default#17392](https://github.com/hacs/default/pull/17392).
 - Rewrote the non-English translations so they read naturally for Home Assistant users. Keys and placeholders are unchanged.
-- Minimum Home Assistant version is 2025.1.0. Repair issues pass `config_entry_id` on Home Assistant 2026.11 and later, where that API exists. `strings.json` is not shipped: custom integrations load `translations/en.json`, and Home Assistant does not compile `strings.json` for them.
+- Minimum Home Assistant version is 2026.10.0. Tests run with `pytest-homeassistant-custom-component` 0.13.375 against Home Assistant 2026.10.4. Repair issues pass `config_entry_id` on Home Assistant 2026.11 and later, where that API exists. Options changes reload through `OptionsFlowWithReload`. `strings.json` is not shipped: custom integrations load `translations/en.json`, and Home Assistant does not compile `strings.json` for them.
 
 ### Fixed
 

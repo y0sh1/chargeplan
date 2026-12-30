@@ -20,7 +20,7 @@ async def _setup_entry(hass: HomeAssistant, events=None, **entity_kwargs):
     entry.add_to_hass(hass)
     assert await hass.config_entries.async_setup(entry.entry_id)
     await hass.async_block_till_done()
-    coordinator = hass.data[DOMAIN]["coordinators"][entry.entry_id]
+    coordinator = entry.runtime_data
     return entry, coordinator, calls, now
 
 
@@ -136,7 +136,7 @@ async def test_unavailable_pv_caps_surplus_at_zero(hass: HomeAssistant) -> None:
     entry.add_to_hass(hass)
     assert await hass.config_entries.async_setup(entry.entry_id)
     await hass.async_block_till_done()
-    coordinator = hass.data[DOMAIN]["coordinators"][entry.entry_id]
+    coordinator = entry.runtime_data
     await coordinator.async_refresh()
     assert coordinator.data.surplus_w == 0.0
 

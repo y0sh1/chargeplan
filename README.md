@@ -35,7 +35,7 @@ Local Home Assistant control for any car, charger, calendar, and price sensor.
 
 ## What's new
 
-Version 0.2.1 fixes the delayed top-off Repairs form and keeps preconditioning ownership when the calendar event moves or Home Assistant restarts.
+Version 0.2.1 fixes the delayed top-off Repairs form, keeps preconditioning ownership when the calendar event moves or Home Assistant restarts, and requires Home Assistant 2026.10.0 or newer.
 
 Version 0.2.0 includes:
 
@@ -437,11 +437,11 @@ HACS installs custom integrations from GitHub:
 1. Add [https://github.com/y0sh1/chargeplan](https://github.com/y0sh1/chargeplan) as a HACS custom repository of type Integration.
 2. Or copy `custom_components/chargeplan/` into `config/custom_components/` and restart Home Assistant.
 
-Minimum Home Assistant version: 2025.1.0. Repair issues are linked to their config entry on Home Assistant 2026.11 and later. Translations: 25 European languages (`bg`, `ca`, `cs`, `da`, `de`, `el`, `en`, `es`, `et`, `fi`, `fr`, `hr`, `hu`, `it`, `lt`, `lv`, `nb`, `nl`, `pl`, `pt`, `ro`, `sk`, `sl`, `sv`, `uk`).
+Minimum Home Assistant version: 2026.10.0. Repair issues are linked to their config entry on Home Assistant 2026.11 and later. Translations: 25 European languages (`bg`, `ca`, `cs`, `da`, `de`, `el`, `en`, `es`, `et`, `fi`, `fr`, `hr`, `hu`, `it`, `lt`, `lv`, `nb`, `nl`, `pl`, `pt`, `ro`, `sk`, `sl`, `sv`, `uk`).
 
 ### Testing and CI
 
-- Tests use `pytest` and `pytest-homeassistant-custom-component`.
+- Tests use `pytest` and `pytest-homeassistant-custom-component` 0.13.375, which runs against Home Assistant 2026.10.4. Home Assistant 2026.10 requires Python 3.14.2 or newer.
 - Coverage includes the planner, partial-price planning, price adapters, calendar parser, solar surplus (including the `>= 0 W` clamp and unavailable PV sensor), presence, charge limit, shared charger conflict, config flow, preconditioning, delayed top-off, the one-time upgrade notice, boost, fail-safe, entities, and diagnostics.
 - `.gitlab-ci.yml` runs `ruff`, `pytest`, hassfest, HACS, and translation validation.
 - `.github/workflows/validate.yml` runs hassfest and HACS validation on GitHub.
