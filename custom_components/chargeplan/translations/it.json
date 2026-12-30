@@ -452,7 +452,7 @@
       "title": "Il rabbocco ritardato è disponibile per {name}",
       "fix_flow": {
         "step": {
-          "init": {
+          "confirm": {
             "title": "Rabbocco ritardato",
             "description": "ChargePlan può caricare prima fino a un livello più basso e completare un obiettivo più alto poco prima della partenza. Attivalo ora, imposta il livello di mantenimento oppure ignora questo avviso e configuralo più tardi nelle opzioni.",
             "data": {
@@ -464,6 +464,9 @@
               "top_off_hold_soc": "Stato di carica che ChargePlan raggiunge per primo quando l'obiettivo del calendario è più alto, di solito 80%."
             }
           }
+        },
+        "abort": {
+          "entry_missing": "Questa auto ChargePlan non è più configurata."
         }
       }
     }

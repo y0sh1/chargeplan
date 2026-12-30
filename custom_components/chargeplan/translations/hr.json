@@ -452,7 +452,7 @@
       "title": "Odgođeno dopunjavanje dostupno je za {name}",
       "fix_flow": {
         "step": {
-          "init": {
+          "confirm": {
             "title": "Odgođeno dopunjavanje",
             "description": "ChargePlan može prvo puniti do niže razine i viši kalendarski cilj dovršiti kratko prije polaska. Uključite sada, postavite razinu zadržavanja ili zanemarite ovu obavijest i kasnije podesite u opcijama.",
             "data": {
@@ -464,6 +464,9 @@
               "top_off_hold_soc": "Stanje napunjenosti koje ChargePlan prvo doseže kada je kalendarski cilj viši, obično 80 %."
             }
           }
+        },
+        "abort": {
+          "entry_missing": "Ovaj ChargePlan automobil više nije konfiguriran."
         }
       }
     }

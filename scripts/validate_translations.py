@@ -169,6 +169,23 @@ def validate() -> list[str]:
             for key in keys:
                 if key not in entities:
                     errors.append(f"{name} missing entity.{platform}.{key}")
+        fix_flow = (
+            data.get("issues", {})
+            .get("delayed_top_off_available", {})
+            .get("fix_flow", {})
+        )
+        steps = fix_flow.get("step", {})
+        if "confirm" not in steps:
+            errors.append(f"{name} missing issues.delayed_top_off_available.fix_flow.step.confirm")
+        if "init" in steps:
+            errors.append(
+                f"{name} still has issues.delayed_top_off_available.fix_flow.step.init"
+            )
+        abort = fix_flow.get("abort", {})
+        if "entry_missing" not in abort:
+            errors.append(
+                f"{name} missing issues.delayed_top_off_available.fix_flow.abort.entry_missing"
+            )
 
     english = loaded.get("en.json")
     if english is None:

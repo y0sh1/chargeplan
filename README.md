@@ -35,6 +35,8 @@ Local Home Assistant control for any car, charger, calendar, and price sensor.
 
 ## What's new
 
+Version 0.2.1 fixes the delayed top-off Repairs form and keeps preconditioning ownership when the calendar event moves or Home Assistant restarts.
+
 Version 0.2.0 includes:
 
 - **Delayed top-off** is available as an opt-in feature. After upgrading an existing car, Home Assistant shows a one-time Repairs notice so you can enable it or ignore it. New installs that just finished setup do not see that notice. Top-off timing accounts for slower charging near the top of the battery and finishes a configurable number of minutes before departure.
@@ -42,7 +44,7 @@ Version 0.2.0 includes:
 - **Stop manual charging** is on by default, so chargers that start automatically when a car is plugged in are paused outside planned charging times.
 - Home detection works with custom zones, charger current and phase commands are sent only when the value changes, and optional settings can be cleared in the options flow.
 
-See [CHANGELOG.md](CHANGELOG.md) for the 0.2.0 release notes.
+See [CHANGELOG.md](CHANGELOG.md) for the release notes.
 
 ## Quick start
 

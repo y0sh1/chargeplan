@@ -132,3 +132,62 @@ async def test_switch_already_on_is_not_turned_off(hass: HomeAssistant) -> None:
     assert controller.started_by_us is False
     await controller.async_stop(hass, "switch.precondition")
     assert hass.states.get("switch.precondition").state == "on"
+
+
+async def test_moved_window_keeps_ownership_of_switch_we_started(
+    hass: HomeAssistant,
+) -> None:
+    from tests.conftest import async_add_fake_entities
+
+    await async_add_fake_entities(hass, extra_switches=["switch.precondition"])
+    controller = PreconditioningController()
+    await controller.async_start(hass, "switch.precondition", DEADLINE)
+    await hass.async_block_till_done()
+    assert controller.started_by_us is True
+    await controller.async_start(
+        hass, "switch.precondition", DEADLINE + timedelta(minutes=20)
+    )
+    assert controller.started_by_us is True
+    await controller.async_stop(hass, "switch.precondition")
+    await hass.async_block_till_done()
+    assert hass.states.get("switch.precondition").state == "off"
+
+
+async def test_moved_window_keeps_ownership_of_climate_we_started(
+    hass: HomeAssistant,
+) -> None:
+    from tests.conftest import async_add_fake_entities
+
+    await async_add_fake_entities(hass, climates=["climate.car"])
+    controller = PreconditioningController()
+    await controller.async_start(hass, "climate.car", DEADLINE)
+    await hass.async_block_till_done()
+    assert hass.states.get("climate.car").state == "heat"
+    assert controller.started_by_us is True
+
+    moved = DEADLINE + timedelta(minutes=30)
+    await controller.async_start(hass, "climate.car", moved)
+    assert controller.started_by_us is True
+    await controller.async_stop(hass, "climate.car")
+    await hass.async_block_till_done()
+    assert hass.states.get("climate.car").state == "off"
+
+
+async def test_restart_keeps_ownership_of_climate_we_started(hass: HomeAssistant) -> None:
+    from tests.conftest import async_add_fake_entities
+
+    await async_add_fake_entities(hass, climates=["climate.car"])
+    first = PreconditioningController(hass, "entry-a")
+    await first.async_load()
+    await first.async_start(hass, "climate.car", DEADLINE)
+    await hass.async_block_till_done()
+    assert first.started_by_us is True
+
+    restored = PreconditioningController(hass, "entry-a")
+    await restored.async_load()
+    assert restored.started_by_us is True
+    await restored.async_start(hass, "climate.car", DEADLINE + timedelta(minutes=15))
+    assert restored.started_by_us is True
+    await restored.async_stop(hass, "climate.car")
+    await hass.async_block_till_done()
+    assert hass.states.get("climate.car").state == "off"

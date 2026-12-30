@@ -44,14 +44,27 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
 
 async def async_unload_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
     """Unload a config entry and release its charger claim."""
-    coordinator: ChargePlanCoordinator | None = hass.data.get(DOMAIN, {}).get(
-        DATA_COORDINATORS, {}
-    ).get(entry.entry_id)
+    coordinator: ChargePlanCoordinator | None = getattr(entry, "runtime_data", None)
+    if coordinator is None:
+        coordinator = hass.data.get(DOMAIN, {}).get(DATA_COORDINATORS, {}).get(
+            entry.entry_id
+        )
     unload_ok = await hass.config_entries.async_unload_platforms(entry, PLATFORMS)
     if unload_ok and coordinator is not None:
         await coordinator.async_shutdown_coordinator()
         hass.data.get(DOMAIN, {}).get(DATA_COORDINATORS, {}).pop(entry.entry_id, None)
     return unload_ok
+
+
+async def async_remove_entry(hass: HomeAssistant, entry: ConfigEntry) -> None:
+    """Turn off preconditioning that ChargePlan started when the entry is removed."""
+    from .helpers import merged_config
+    from .preconditioning import PreconditioningController
+
+    controller = PreconditioningController(hass, entry.entry_id)
+    await controller.async_load()
+    entity_id = merged_config(entry).get("precondition_entity")
+    await controller.async_stop(hass, entity_id)
 
 
 async def _async_reload_entry(hass: HomeAssistant, entry: ConfigEntry) -> None:

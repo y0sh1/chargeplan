@@ -452,7 +452,7 @@
       "title": "Completarea întârziată este disponibilă pentru {name}",
       "fix_flow": {
         "step": {
-          "init": {
+          "confirm": {
             "title": "Completare întârziată",
             "description": "ChargePlan poate încărca mai întâi până la un nivel mai mic și poate atinge o țintă mai mare din calendar cu puțin înainte de plecare. Activați acum, setați nivelul de menținere sau ignorați această notificare și configurați mai târziu din opțiuni.",
             "data": {
@@ -464,6 +464,9 @@
               "top_off_hold_soc": "Starea de încărcare pe care ChargePlan o atinge mai întâi când ținta din calendar este mai mare, de obicei 80%."
             }
           }
+        },
+        "abort": {
+          "entry_missing": "Această mașină ChargePlan nu mai este configurată."
         }
       }
     }

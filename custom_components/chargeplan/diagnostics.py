@@ -16,9 +16,11 @@ async def async_get_config_entry_diagnostics(
     hass: HomeAssistant, entry: ConfigEntry
 ) -> dict[str, Any]:
     """Return diagnostics for a config entry. This integration stores no secrets."""
-    coordinator: ChargePlanCoordinator | None = (
-        hass.data.get(DOMAIN, {}).get(DATA_COORDINATORS, {}).get(entry.entry_id)
-    )
+    coordinator: ChargePlanCoordinator | None = getattr(entry, "runtime_data", None)
+    if coordinator is None:
+        coordinator = (
+            hass.data.get(DOMAIN, {}).get(DATA_COORDINATORS, {}).get(entry.entry_id)
+        )
     snapshot = coordinator.snapshot if coordinator else None
     settings = coordinator.settings if coordinator else None
     chargers = hass.data.get(DOMAIN, {}).get("chargers", {})

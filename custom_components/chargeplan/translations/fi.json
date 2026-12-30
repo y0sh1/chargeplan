@@ -452,7 +452,7 @@
       "title": "Viivästetty täydennys on saatavilla kohteelle {name}",
       "fix_flow": {
         "step": {
-          "init": {
+          "confirm": {
             "title": "Viivästetty täydennys",
             "description": "ChargePlan voi ladata ensin alemmalle tasolle ja saavuttaa korkeamman kalenteritavoitteen juuri ennen lähtöä. Ota käyttöön nyt, aseta pitotaso tai ohita tämä ilmoitus ja määritä myöhemmin asetuksista.",
             "data": {
@@ -464,6 +464,9 @@
               "top_off_hold_soc": "Varaustaso, jonka ChargePlan saavuttaa ensin, kun kalenteritavoite on korkeampi, yleensä 80 %."
             }
           }
+        },
+        "abort": {
+          "entry_missing": "Tätä ChargePlan-autoa ei ole enää määritetty."
         }
       }
     }

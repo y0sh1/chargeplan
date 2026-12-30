@@ -8,6 +8,8 @@ from typing import Any
 
 from homeassistant.const import STATE_ON
 from homeassistant.core import HomeAssistant
+from homeassistant.exceptions import HomeAssistantError
+from homeassistant.helpers.storage import Store
 
 from .const import DATA_CHARGERS, DOMAIN
 
@@ -91,6 +93,17 @@ class ChargerController:
         self.config = config
         self.entry_id = entry_id
         self.started_by_us = False
+        self._store: Store[dict[str, Any]] = Store(
+            hass, 1, f"{DOMAIN}.{entry_id}.charger"
+        )
+
+    async def async_load(self) -> None:
+        """Restore whether this entry started the charger before a restart."""
+        data = await self._store.async_load() or {}
+        self.started_by_us = bool(data.get("started_by_us"))
+
+    async def _async_save(self) -> None:
+        await self._store.async_save({"started_by_us": self.started_by_us})
 
     @property
     def charger_switch(self) -> str:
@@ -120,6 +133,7 @@ class ChargerController:
             if not self.charger_is_on():
                 await self._async_call("switch", "turn_on", self.charger_switch)
                 self.started_by_us = True
+                await self._async_save()
             elif not self.started_by_us:
                 # Charger was already on; treat continued control as ours only if we started it.
                 pass
@@ -130,12 +144,14 @@ class ChargerController:
         if self.charger_is_on() and (self.started_by_us or stop_manual):
             await self._async_call("switch", "turn_off", self.charger_switch)
             self.started_by_us = False
+            await self._async_save()
 
     async def async_release(self, *, stop_if_started: bool) -> None:
         """Release ownership. Optionally stop charging that this entry started."""
         if stop_if_started and self.started_by_us and self.charger_is_on():
             await self._async_call("switch", "turn_off", self.charger_switch)
         self.started_by_us = False
+        await self._async_save()
         release_charger(self.hass, self.charger_switch, self.entry_id)
 
     async def _async_set_current(self, current_a: float) -> None:
@@ -205,7 +221,7 @@ class ChargerController:
             data.update(extra)
         try:
             await self.hass.services.async_call(domain, service, data, blocking=True)
-        except Exception:  # noqa: BLE001
+        except HomeAssistantError:
             _LOGGER.warning(
                 "Failed to call %s.%s for %s", domain, service, entity_id, exc_info=True
             )

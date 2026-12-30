@@ -452,7 +452,7 @@
       "title": "Aizkavēta papildināšana ir pieejama ierīcei {name}",
       "fix_flow": {
         "step": {
-          "init": {
+          "confirm": {
             "title": "Aizkavēta papildināšana",
             "description": "ChargePlan vispirms var uzlādēt līdz zemākam līmenim un augstāku kalendāra mērķi pabeigt īsi pirms izbraukšanas. Ieslēdziet tagad, iestatiet noturēšanas līmeni vai ignorējiet šo paziņojumu un konfigurējiet vēlāk opcijās.",
             "data": {
@@ -464,6 +464,9 @@
               "top_off_hold_soc": "Uzlādes līmenis, ko ChargePlan sasniedz vispirms, ja kalendāra mērķis ir augstāks, parasti 80%."
             }
           }
+        },
+        "abort": {
+          "entry_missing": "Šī ChargePlan automašīna vairs nav konfigurēta."
         }
       }
     }

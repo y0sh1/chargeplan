@@ -43,7 +43,7 @@ def async_notify_delayed_top_off(hass: HomeAssistant, entry: ConfigEntry) -> Non
         DOMAIN,
         issue_id_for_entry(entry.entry_id),
         is_fixable=True,
-        is_persistent=False,
+        is_persistent=True,
         severity=ir.IssueSeverity.WARNING,
         translation_key=ISSUE_DELAYED_TOP_OFF,
         translation_placeholders={"name": entry.title},

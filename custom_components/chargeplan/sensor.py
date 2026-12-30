@@ -12,13 +12,15 @@ from homeassistant.components.sensor import (
     SensorStateClass,
 )
 from homeassistant.config_entries import ConfigEntry
-from homeassistant.const import PERCENTAGE, UnitOfPower
+from homeassistant.const import PERCENTAGE, EntityCategory, UnitOfPower
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
 
-from .const import CHARGING_MODES, DOMAIN
+from .const import CHARGING_MODES
 from .coordinator import ChargePlanCoordinator
 from .entity import ChargePlanEntity
+
+PARALLEL_UPDATES = 0
 
 
 @dataclass(frozen=True, kw_only=True)
@@ -47,13 +49,14 @@ SENSORS: tuple[PlannerSensorDescription, ...] = (
     PlannerSensorDescription(
         key="planned_schedule",
         translation_key="planned_schedule",
-        state_class=SensorStateClass.MEASUREMENT,
+        entity_category=EntityCategory.DIAGNOSTIC,
     ),
     PlannerSensorDescription(
         key="estimated_session_cost",
         translation_key="estimated_session_cost",
         native_unit_of_measurement="EUR",
         device_class=SensorDeviceClass.MONETARY,
+        entity_category=EntityCategory.DIAGNOSTIC,
     ),
     PlannerSensorDescription(
         key="available_solar_surplus",
@@ -71,7 +74,7 @@ async def async_setup_entry(
     async_add_entities: AddEntitiesCallback,
 ) -> None:
     """Set up planner sensors."""
-    coordinator: ChargePlanCoordinator = hass.data[DOMAIN]["coordinators"][entry.entry_id]
+    coordinator: ChargePlanCoordinator = entry.runtime_data
     async_add_entities(PlannerSensor(coordinator, description) for description in SENSORS)
 
 

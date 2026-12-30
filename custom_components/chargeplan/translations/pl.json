@@ -452,7 +452,7 @@
       "title": "Opóźnione doładowanie jest dostępne dla {name}",
       "fix_flow": {
         "step": {
-          "init": {
+          "confirm": {
             "title": "Opóźnione doładowanie",
             "description": "ChargePlan może najpierw naładować do niższego poziomu i dokończyć wyższy cel z kalendarza krótko przed wyjazdem. Włącz teraz, ustaw poziom wstrzymania albo zignoruj to powiadomienie i skonfiguruj później w opcjach.",
             "data": {
@@ -464,6 +464,9 @@
               "top_off_hold_soc": "Stan naładowania, który ChargePlan osiąga najpierw, gdy cel z kalendarza jest wyższy, zwykle 80%."
             }
           }
+        },
+        "abort": {
+          "entry_missing": "Ten samochód ChargePlan nie jest już skonfigurowany."
         }
       }
     }

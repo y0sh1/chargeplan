@@ -452,7 +452,7 @@
       "title": "Odložené dobitie je k dispozícii pre {name}",
       "fix_flow": {
         "step": {
-          "init": {
+          "confirm": {
             "title": "Odložené dobitie",
             "description": "ChargePlan môže najprv nabiť na nižšiu úroveň a vyšší cieľ z kalendára dokončiť krátko pred odchodom. Zapnite ho teraz, nastavte udržiavaciu úroveň, alebo toto oznámenie ignorujte a nastavte neskôr v možnostiach.",
             "data": {
@@ -464,6 +464,9 @@
               "top_off_hold_soc": "Stav nabitia, ktorý ChargePlan dosiahne najprv, keď je cieľ v kalendári vyšší, zvyčajne 80 %."
             }
           }
+        },
+        "abort": {
+          "entry_missing": "Toto vozidlo ChargePlan už nie je nastavené."
         }
       }
     }

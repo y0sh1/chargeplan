@@ -9,8 +9,12 @@ from custom_components.chargeplan.const import (
 )
 from custom_components.chargeplan.repairs import async_create_fix_flow
 from custom_components.chargeplan.upgrade_notice import issue_id_for_entry
+from homeassistant.components.repairs import DOMAIN as REPAIRS_DOMAIN
+from homeassistant.components.repairs import repairs_flow_manager
 from homeassistant.core import HomeAssistant
+from homeassistant.data_entry_flow import FlowResultType
 from homeassistant.helpers import issue_registry as ir
+from homeassistant.setup import async_setup_component
 from pytest_homeassistant_custom_component.common import MockConfigEntry
 
 from tests.conftest import BASE_CONFIG, async_setup_base_entities, register_core_services
@@ -28,6 +32,7 @@ async def test_upgrade_creates_one_time_repair_issue(hass: HomeAssistant) -> Non
     issue = ir.async_get(hass).async_get_issue(DOMAIN, issue_id_for_entry(entry.entry_id))
     assert issue is not None
     assert issue.translation_key == "delayed_top_off_available"
+    assert issue.is_persistent is True
     assert entry.minor_version == 2
     assert entry.data[CONF_LAST_NOTIFIED_FEATURE] == FEATURE_DELAYED_TOP_OFF
 
@@ -75,13 +80,17 @@ async def test_repair_flow_can_enable_delayed_top_off(hass: HomeAssistant) -> No
     assert await hass.config_entries.async_setup(entry.entry_id)
     await hass.async_block_till_done()
 
-    flow = await async_create_fix_flow(
-        hass, issue_id_for_entry(entry.entry_id), {"entry_id": entry.entry_id}
-    )
+    issue_id = issue_id_for_entry(entry.entry_id)
+    flow = await async_create_fix_flow(hass, issue_id, {"entry_id": entry.entry_id})
     flow.hass = hass
-    result = await flow.async_step_init()
+    flow.data = {"entry_id": entry.entry_id}
+    # Home Assistant starts a repair flow with {"issue_id": ...} as the first input.
+    result = await flow.async_step_init({"issue_id": issue_id})
     assert result["type"] == "form"
-    result = await flow.async_step_init(
+    assert result["step_id"] == "confirm"
+    assert ir.async_get(hass).async_get_issue(DOMAIN, issue_id) is not None
+    assert "issue_id" not in entry.options
+    result = await flow.async_step_confirm(
         {"enable_delayed_top_off": True, "top_off_hold_soc": 85}
     )
     assert result["type"] == "create_entry"
@@ -89,3 +98,37 @@ async def test_repair_flow_can_enable_delayed_top_off(hass: HomeAssistant) -> No
     coordinator = hass.data[DOMAIN]["coordinators"][entry.entry_id]
     assert coordinator.settings.delayed_top_off_enabled is True
     assert entry.options["top_off_hold_soc"] == 85
+    assert "issue_id" not in entry.options
+    assert "enable_delayed_top_off" not in entry.options
+
+
+async def test_repair_flow_manager_shows_form_until_submit(hass: HomeAssistant) -> None:
+    register_core_services(hass, events=[])
+    await async_setup_base_entities(hass)
+    assert await async_setup_component(hass, REPAIRS_DOMAIN, {})
+    entry = MockConfigEntry(domain=DOMAIN, title="Car A", data=BASE_CONFIG, minor_version=1)
+    entry.add_to_hass(hass)
+    assert await hass.config_entries.async_setup(entry.entry_id)
+    await hass.async_block_till_done()
+
+    issue_id = issue_id_for_entry(entry.entry_id)
+    manager = repairs_flow_manager(hass)
+    assert manager is not None
+    result = await manager.async_init(DOMAIN, data={"issue_id": issue_id})
+    assert result["type"] == FlowResultType.FORM
+    assert result["step_id"] == "confirm"
+    assert ir.async_get(hass).async_get_issue(DOMAIN, issue_id) is not None
+    assert entry.options.get("issue_id") is None
+    assert hass.states.get("switch.car_a_delayed_top_off_enabled").state == "off"
+
+    result = await manager.async_configure(
+        result["flow_id"],
+        {"enable_delayed_top_off": True, "top_off_hold_soc": 82},
+    )
+    assert result["type"] == FlowResultType.CREATE_ENTRY
+    await hass.async_block_till_done()
+    assert ir.async_get(hass).async_get_issue(DOMAIN, issue_id) is None
+    assert "issue_id" not in entry.options
+    assert entry.options["top_off_hold_soc"] == 82
+    coordinator = hass.data[DOMAIN]["coordinators"][entry.entry_id]
+    assert coordinator.settings.delayed_top_off_enabled is True

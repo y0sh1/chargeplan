@@ -452,7 +452,7 @@
       "title": "Zakasnjeno dopolnjevanje je na voljo za {name}",
       "fix_flow": {
         "step": {
-          "init": {
+          "confirm": {
             "title": "Zakasnjeno dopolnjevanje",
             "description": "ChargePlan lahko najprej napolni do nižje ravni in višji koledarski cilj dokonča tik pred odhodom. Vklopite zdaj, nastavite raven zadržanja ali prezrite to obvestilo in nastavite pozneje v možnostih.",
             "data": {
@@ -464,6 +464,9 @@
               "top_off_hold_soc": "Stanje napolnjenosti, ki ga ChargePlan doseže najprej, ko je koledarski cilj višji, običajno 80 %."
             }
           }
+        },
+        "abort": {
+          "entry_missing": "Ta avtomobil ChargePlan ni več nastavljen."
         }
       }
     }

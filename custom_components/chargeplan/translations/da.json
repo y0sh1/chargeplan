@@ -452,7 +452,7 @@
       "title": "Forsinket efterfyldning er tilgængelig for {name}",
       "fix_flow": {
         "step": {
-          "init": {
+          "confirm": {
             "title": "Forsinket efterfyldning",
             "description": "ChargePlan kan først lade til et lavere niveau og nå et højere kalendermål kort før afgang. Slå det til nu, sæt holdniveauet, eller ignorer denne besked og konfigurer det senere i indstillingerne.",
             "data": {
@@ -464,6 +464,9 @@
               "top_off_hold_soc": "Ladetilstand som ChargePlan når først, når kalendermålet er højere, typisk 80 %."
             }
           }
+        },
+        "abort": {
+          "entry_missing": "Denne ChargePlan-bil er ikke længere konfigureret."
         }
       }
     }

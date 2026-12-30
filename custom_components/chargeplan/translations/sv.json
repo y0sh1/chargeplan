@@ -452,7 +452,7 @@
       "title": "Fördröjd påfyllnad är tillgänglig för {name}",
       "fix_flow": {
         "step": {
-          "init": {
+          "confirm": {
             "title": "Fördröjd påfyllnad",
             "description": "ChargePlan kan först ladda till en lägre nivå och nå ett högre kalendermål strax före avresa. Aktivera nu, ange hållnivån eller ignorera det här meddelandet och konfigurera senare i alternativen.",
             "data": {
@@ -464,6 +464,9 @@
               "top_off_hold_soc": "Laddnivå som ChargePlan når först när kalendermålet är högre, vanligtvis 80 %."
             }
           }
+        },
+        "abort": {
+          "entry_missing": "Den här ChargePlan-bilen är inte längre konfigurerad."
         }
       }
     }

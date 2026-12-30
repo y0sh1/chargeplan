@@ -9,6 +9,7 @@ from datetime import date, datetime, time, timedelta
 from typing import Any
 
 from homeassistant.core import HomeAssistant
+from homeassistant.exceptions import HomeAssistantError
 from homeassistant.util import dt as dt_util
 
 from .const import (
@@ -222,7 +223,7 @@ async def async_fetch_calendar_events(
             blocking=True,
             return_response=True,
         )
-    except Exception:  # noqa: BLE001 - calendar integrations vary
+    except HomeAssistantError:
         _LOGGER.warning("Failed to read calendar events from %s", calendar_entity, exc_info=True)
         return None
 

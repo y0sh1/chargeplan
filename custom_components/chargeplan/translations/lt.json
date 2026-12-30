@@ -452,7 +452,7 @@
       "title": "Atidėtas papildymas galimas įrenginiui {name}",
       "fix_flow": {
         "step": {
-          "init": {
+          "confirm": {
             "title": "Atidėtas papildymas",
             "description": "ChargePlan pirmiausia gali įkrauti iki žemesnio lygio ir aukštesnį kalendoriaus tikslą užbaigti prieš pat išvykimą. Įjunkite dabar, nustatykite laikymo lygį arba nepaisykite šio pranešimo ir sukonfigūruokite vėliau parinktyse.",
             "data": {
@@ -464,6 +464,9 @@
               "top_off_hold_soc": "Įkrovos lygis, kurį ChargePlan pasiekia pirmiausia, kai kalendoriaus tikslas yra aukštesnis, paprastai 80 %."
             }
           }
+        },
+        "abort": {
+          "entry_missing": "Šis ChargePlan automobilis nebėra sukonfigūruotas."
         }
       }
     }

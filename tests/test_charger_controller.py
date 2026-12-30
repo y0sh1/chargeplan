@@ -118,3 +118,37 @@ async def test_unchanged_current_is_not_written_again(hass: HomeAssistant) -> No
     )
     await hass.async_block_till_done()
     assert writes == [10.0]
+
+
+async def test_charger_ownership_survives_restart(hass: HomeAssistant) -> None:
+    from tests.conftest import async_add_fake_entities
+
+    register_core_services(hass)
+    await async_add_fake_entities(hass, charger_on=False)
+    first = ChargerController(
+        hass, {"charger_switch": "switch.wallbox"}, "entry-a"
+    )
+    await first.async_load()
+    await first.async_apply(
+        should_charge=True,
+        current_a=None,
+        phases=None,
+        stop_manual=False,
+        allow_commands=True,
+    )
+    assert first.started_by_us is True
+    assert hass.states.get("switch.wallbox").state == "on"
+
+    restored = ChargerController(
+        hass, {"charger_switch": "switch.wallbox"}, "entry-a"
+    )
+    await restored.async_load()
+    assert restored.started_by_us is True
+    await restored.async_apply(
+        should_charge=False,
+        current_a=None,
+        phases=None,
+        stop_manual=False,
+        allow_commands=True,
+    )
+    assert hass.states.get("switch.wallbox").state == "off"
