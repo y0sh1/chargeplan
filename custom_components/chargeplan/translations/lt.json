@@ -40,7 +40,8 @@
           "phase_mode_entity": "Fazių režimo valdymas (nebūtina)",
           "phase_1_value": "Reikšmė 1 fazei",
           "phase_3_value": "Reikšmė 3 fazėms",
-          "stop_manual_charging": "Leisti planuokliui stabdyti rankiniu būdu pradėtą įkrovimą"
+          "stop_manual_charging": "Leisti planuokliui stabdyti rankiniu būdu pradėtą įkrovimą",
+          "command_confirmation_minutes": "Komandų patvirtinimo laikas (minutės)"
         },
         "data_description": {
           "charger_switch": "Jungiklis, kuriuo planuoklis pradeda ir stabdo įkrovimą įkroviklyje, pavyzdžiui, switch.wallbox.",
@@ -52,7 +53,8 @@
           "phase_mode_entity": "Nebūtinas select, number, switch arba sensor subjektas, kuris perjungia įkroviklį tarp 1 fazės ir 3 fazių įkrovimo.",
           "phase_1_value": "Reikšmė, įrašoma į fazių režimą 1 fazės įkrovimui, paprastai 1.",
           "phase_3_value": "Reikšmė, įrašoma į fazių režimą 3 fazių įkrovimui, paprastai 3.",
-          "stop_manual_charging": "Įjungta pagal numatymą. Daugelis įkroviklių be RFID ar leidimo, pavyzdžiui, Zaptec Go arba Easee, pradeda krauti iškart prijungus automobilį. Palik tai įjungta, kad ChargePlan pristabdytų šiuos ir rankiniu būdu pradėtus seansus ne suplanuotu įkrovimo metu. Išjunk, jei planuoklis turi stabdyti tik ChargePlan pradėtą įkrovimą. Su **Įkrauti dabar** visada gali krauti iškart."
+          "stop_manual_charging": "Įjungta pagal numatymą. Daugelis įkroviklių be RFID ar leidimo, pavyzdžiui, Zaptec Go arba Easee, pradeda krauti iškart prijungus automobilį. Palik tai įjungta, kad ChargePlan pristabdytų šiuos ir rankiniu būdu pradėtus seansus ne suplanuotu įkrovimo metu. Išjunk, jei planuoklis turi stabdyti tik ChargePlan pradėtą įkrovimą. Su **Įkrauti dabar** visada gali krauti iškart.",
+          "command_confirmation_minutes": "Kiek ChargePlan laukia, kol automobilis, įkroviklis, klimatas ar įkrovimo riba praneš prašomą būseną, prieš siųsdamas tą pačią komandą dar kartą. Numatyta 10 minučių, intervalas 2-30. Pasirinkite reikšmę, ilgesnę už automobilio debesies intervalą."
         }
       },
       "prices": {
@@ -231,7 +233,8 @@
           "phase_mode_entity": "Fazių režimo valdymas (nebūtina)",
           "phase_1_value": "Reikšmė 1 fazei",
           "phase_3_value": "Reikšmė 3 fazėms",
-          "stop_manual_charging": "Leisti planuokliui stabdyti rankiniu būdu pradėtą įkrovimą"
+          "stop_manual_charging": "Leisti planuokliui stabdyti rankiniu būdu pradėtą įkrovimą",
+          "command_confirmation_minutes": "Komandų patvirtinimo laikas (minutės)"
         },
         "data_description": {
           "charger_switch": "Jungiklis, kuriuo planuoklis pradeda ir stabdo įkrovimą įkroviklyje, pavyzdžiui, switch.wallbox.",
@@ -243,7 +246,8 @@
           "phase_mode_entity": "Nebūtinas select, number, switch arba sensor subjektas, kuris perjungia įkroviklį tarp 1 fazės ir 3 fazių įkrovimo.",
           "phase_1_value": "Reikšmė, įrašoma į fazių režimą 1 fazės įkrovimui, paprastai 1.",
           "phase_3_value": "Reikšmė, įrašoma į fazių režimą 3 fazių įkrovimui, paprastai 3.",
-          "stop_manual_charging": "Įjungta pagal numatymą. Daugelis įkroviklių be RFID ar leidimo, pavyzdžiui, Zaptec Go arba Easee, pradeda krauti iškart prijungus automobilį. Palik tai įjungta, kad ChargePlan pristabdytų šiuos ir rankiniu būdu pradėtus seansus ne suplanuotu įkrovimo metu. Išjunk, jei planuoklis turi stabdyti tik ChargePlan pradėtą įkrovimą. Su **Įkrauti dabar** visada gali krauti iškart."
+          "stop_manual_charging": "Įjungta pagal numatymą. Daugelis įkroviklių be RFID ar leidimo, pavyzdžiui, Zaptec Go arba Easee, pradeda krauti iškart prijungus automobilį. Palik tai įjungta, kad ChargePlan pristabdytų šiuos ir rankiniu būdu pradėtus seansus ne suplanuotu įkrovimo metu. Išjunk, jei planuoklis turi stabdyti tik ChargePlan pradėtą įkrovimą. Su **Įkrauti dabar** visada gali krauti iškart.",
+          "command_confirmation_minutes": "Kiek ChargePlan laukia, kol automobilis, įkroviklis, klimatas ar įkrovimo riba praneš prašomą būseną, prieš siųsdamas tą pačią komandą dar kartą. Numatyta 10 minučių, intervalas 2-30. Pasirinkite reikšmę, ilgesnę už automobilio debesies intervalą."
         }
       },
       "prices": {

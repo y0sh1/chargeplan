@@ -40,7 +40,8 @@
           "phase_mode_entity": "Bediening van de fasemodus (optioneel)",
           "phase_1_value": "Waarde voor 1 fase",
           "phase_3_value": "Waarde voor 3 fasen",
-          "stop_manual_charging": "Laat de planner laden stoppen dat handmatig is gestart"
+          "stop_manual_charging": "Laat de planner laden stoppen dat handmatig is gestart",
+          "command_confirmation_minutes": "Bevestigingstijd voor commando's (minuten)"
         },
         "data_description": {
           "charger_switch": "Schakelaar waarmee de planner het laden op de laadpaal start en stopt, bijvoorbeeld switch.wallbox.",
@@ -52,7 +53,8 @@
           "phase_mode_entity": "Optionele select-, number-, switch- of sensor-entiteit waarmee de laadpaal wisselt tussen laden op 1 fase en 3 fasen.",
           "phase_1_value": "Waarde die voor laden op 1 fase naar de fasemodus wordt geschreven, meestal 1.",
           "phase_3_value": "Waarde die voor laden op 3 fasen naar de fasemodus wordt geschreven, meestal 3.",
-          "stop_manual_charging": "Standaard ingeschakeld. Veel laadpalen zonder RFID of autorisatie, zoals Zaptec Go of Easee, beginnen automatisch met laden zodra je de auto aansluit. Laat dit aan zodat ChargePlan deze sessies, en sessies die je zelf startte, buiten de geplande laaduren pauzeert. Zet het uit als de planner alleen laden mag stoppen dat ChargePlan zelf startte. Met **Nu laden** kun je altijd meteen laden."
+          "stop_manual_charging": "Standaard ingeschakeld. Veel laadpalen zonder RFID of autorisatie, zoals Zaptec Go of Easee, beginnen automatisch met laden zodra je de auto aansluit. Laat dit aan zodat ChargePlan deze sessies, en sessies die je zelf startte, buiten de geplande laaduren pauzeert. Zet het uit als de planner alleen laden mag stoppen dat ChargePlan zelf startte. Met **Nu laden** kun je altijd meteen laden.",
+          "command_confirmation_minutes": "Hoe lang ChargePlan wacht tot een auto, laadpaal, klimaat- of laadlimietentiteit de gevraagde toestand meldt voordat hetzelfde commando opnieuw wordt gestuurd. Standaard 10 minuten, bereik 2-30. Kies een waarde die langer is dan het cloud-interval van de auto."
         }
       },
       "prices": {
@@ -231,7 +233,8 @@
           "phase_mode_entity": "Bediening van de fasemodus (optioneel)",
           "phase_1_value": "Waarde voor 1 fase",
           "phase_3_value": "Waarde voor 3 fasen",
-          "stop_manual_charging": "Laat de planner laden stoppen dat handmatig is gestart"
+          "stop_manual_charging": "Laat de planner laden stoppen dat handmatig is gestart",
+          "command_confirmation_minutes": "Bevestigingstijd voor commando's (minuten)"
         },
         "data_description": {
           "charger_switch": "Schakelaar waarmee de planner het laden op de laadpaal start en stopt, bijvoorbeeld switch.wallbox.",
@@ -243,7 +246,8 @@
           "phase_mode_entity": "Optionele select-, number-, switch- of sensor-entiteit waarmee de laadpaal wisselt tussen laden op 1 fase en 3 fasen.",
           "phase_1_value": "Waarde die voor laden op 1 fase naar de fasemodus wordt geschreven, meestal 1.",
           "phase_3_value": "Waarde die voor laden op 3 fasen naar de fasemodus wordt geschreven, meestal 3.",
-          "stop_manual_charging": "Standaard ingeschakeld. Veel laadpalen zonder RFID of autorisatie, zoals Zaptec Go of Easee, beginnen automatisch met laden zodra je de auto aansluit. Laat dit aan zodat ChargePlan deze sessies, en sessies die je zelf startte, buiten de geplande laaduren pauzeert. Zet het uit als de planner alleen laden mag stoppen dat ChargePlan zelf startte. Met **Nu laden** kun je altijd meteen laden."
+          "stop_manual_charging": "Standaard ingeschakeld. Veel laadpalen zonder RFID of autorisatie, zoals Zaptec Go of Easee, beginnen automatisch met laden zodra je de auto aansluit. Laat dit aan zodat ChargePlan deze sessies, en sessies die je zelf startte, buiten de geplande laaduren pauzeert. Zet het uit als de planner alleen laden mag stoppen dat ChargePlan zelf startte. Met **Nu laden** kun je altijd meteen laden.",
+          "command_confirmation_minutes": "Hoe lang ChargePlan wacht tot een auto, laadpaal, klimaat- of laadlimietentiteit de gevraagde toestand meldt voordat hetzelfde commando opnieuw wordt gestuurd. Standaard 10 minuten, bereik 2-30. Kies een waarde die langer is dan het cloud-interval van de auto."
         }
       },
       "prices": {

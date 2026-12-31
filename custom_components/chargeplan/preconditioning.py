@@ -13,7 +13,8 @@ from homeassistant.exceptions import HomeAssistantError
 from homeassistant.helpers.storage import Store
 from homeassistant.util import dt as dt_util
 
-from .const import DOMAIN
+from .command_confirm import ConfirmTracker, grace_period
+from .const import DEFAULT_COMMAND_CONFIRMATION_MINUTES, DOMAIN
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -73,6 +74,18 @@ def _parse_stored_datetime(value: Any) -> datetime | None:
     return dt_util.parse_datetime(str(value))
 
 
+def _iso(value: datetime | None) -> str | None:
+    if value is None:
+        return None
+    return dt_util.as_utc(value).isoformat()
+
+
+def _same_instant(left: datetime | None, right: datetime | None) -> bool:
+    if left is None or right is None:
+        return left is right
+    return dt_util.as_utc(left) == dt_util.as_utc(right)
+
+
 class PreconditioningController:
     """Start or stop the configured preconditioning entity."""
 
@@ -83,11 +96,29 @@ class PreconditioningController:
         self.started_for: datetime | None = None
         self.started_entity: str | None = None
         self.button_pressed_for: datetime | None = None
+        self.unconfirmed = False
+        self._attempted_for: datetime | None = None
+        self._attempted_entity: str | None = None
+        self._warned_unsupported: set[tuple[str, str]] = set()
+        self._confirm = ConfirmTracker()
+        self._stop_confirm = ConfirmTracker()
+        self._start_error_logged = False
         self._store: Store[dict[str, Any]] | None = None
+        self._saved: dict[str, Any] | None = None
         if hass is not None and entry_id:
             self._store = Store(
                 hass, STORAGE_VERSION, f"{DOMAIN}.{entry_id}.preconditioning"
             )
+
+    def _snapshot(self) -> dict[str, Any]:
+        return {
+            "started_by_us": self.started_by_us,
+            "started_entity": self.started_entity,
+            "started_for": _iso(self.started_for),
+            "button_pressed_for": _iso(self.button_pressed_for),
+            "confirm": self._confirm.as_dict(),
+            "stop_confirm": self._stop_confirm.as_dict(),
+        }
 
     async def async_load(self) -> None:
         """Restore ownership saved before a restart or reload."""
@@ -98,25 +129,56 @@ class PreconditioningController:
         self.started_entity = data.get("started_entity")
         self.started_for = _parse_stored_datetime(data.get("started_for"))
         self.button_pressed_for = _parse_stored_datetime(data.get("button_pressed_for"))
+        self._confirm.load_dict(data.get("confirm") if isinstance(data.get("confirm"), dict) else None)
+        self._stop_confirm.load_dict(
+            data.get("stop_confirm") if isinstance(data.get("stop_confirm"), dict) else None
+        )
+        self._saved = self._snapshot()
 
     async def _async_save(self) -> None:
         if self._store is None:
             return
-        await self._store.async_save(
-            {
-                "started_by_us": self.started_by_us,
-                "started_entity": self.started_entity,
-                "started_for": self.started_for.isoformat() if self.started_for else None,
-                "button_pressed_for": (
-                    self.button_pressed_for.isoformat()
-                    if self.button_pressed_for
-                    else None
-                ),
-            }
-        )
+        data = self._snapshot()
+        if data == self._saved:
+            return
+        await self._store.async_save(data)
+        self._saved = data
 
     def _owns(self, entity_id: str) -> bool:
         return self.started_by_us and self.started_entity == entity_id
+
+    def _window_handled(self, entity_id: str) -> bool:
+        if self.started_for is not None and self.started_entity == entity_id:
+            return True
+        return self._attempted_for is not None and self._attempted_entity == entity_id
+
+    async def _async_mark_window(
+        self, entity_id: str, window_end: datetime | None, *, persist: bool
+    ) -> None:
+        self._attempted_for = window_end
+        self._attempted_entity = entity_id
+        if persist:
+            self.started_for = window_end
+            self.started_entity = entity_id
+            await self._async_save()
+
+    def _entity_in_requested_state(self, hass: HomeAssistant, entity_id: str) -> bool:
+        domain = entity_id.split(".", 1)[0]
+        state = hass.states.get(entity_id)
+        if domain == "climate":
+            return state is not None and _climate_is_active(state.state)
+        if domain == "switch":
+            return state is not None and state.state == STATE_ON
+        return False
+
+    def _flag_unconfirmed(self, entity_id: str) -> None:
+        self.unconfirmed = True
+        if not self._confirm.warning_logged:
+            _LOGGER.warning(
+                "Preconditioning entity %s did not confirm the start command after retries",
+                entity_id,
+            )
+            self._confirm.warning_logged = True
 
     async def async_start(
         self,
@@ -124,62 +186,89 @@ class PreconditioningController:
         entity_id: str | None,
         window_end: datetime | None,
         hvac_mode: str = HVAC_TURN_ON,
+        grace_minutes: int = DEFAULT_COMMAND_CONFIRMATION_MINUTES,
     ) -> None:
         """Turn on a switch/climate entity or press a button once per window."""
         if not entity_id:
             return
+        now = dt_util.now()
+        grace = grace_period(grace_minutes)
         if (
             self.started_by_us
             and self.started_entity
             and self.started_entity != entity_id
         ):
-            await self.async_stop(hass, self.started_entity)
+            await self.async_stop(hass, self.started_entity, grace_minutes)
+        if self.started_entity and self.started_entity != entity_id:
+            self._confirm.reset()
+            self.unconfirmed = False
         domain = entity_id.split(".", 1)[0]
+        if domain != "button":
+            self._confirm.observe(self._entity_in_requested_state(hass, entity_id))
+        if self._confirm.exhausted_without_confirm(now, grace):
+            self._flag_unconfirmed(entity_id)
+            await self._async_mark_window(entity_id, window_end, persist=True)
+            return
+        if self._window_handled(entity_id):
+            if self.started_for is not None and not _same_instant(
+                self.started_for, window_end
+            ):
+                self.started_for = window_end
+                if domain == "button":
+                    self.button_pressed_for = window_end
+                await self._async_save()
+            elif self._attempted_for is not None and not _same_instant(
+                self._attempted_for, window_end
+            ):
+                self._attempted_for = window_end
+            if not self._confirm.should_send(now, grace):
+                return
         owned = self._owns(entity_id)
         try:
             if domain == "button":
-                if self.button_pressed_for == window_end and owned:
+                if self._confirm.seen:
+                    await self._async_mark_window(entity_id, window_end, persist=True)
                     return
-                if owned and self.started_for == window_end:
+                if not self._confirm.should_send(now, grace):
                     return
                 await hass.services.async_call(
                     "button", "press", {"entity_id": entity_id}, blocking=True
                 )
+                self._confirm.record_send(now)
+                self._confirm.observe(True)
                 self.button_pressed_for = window_end
                 self.started_by_us = True
-                self.started_for = window_end
-                self.started_entity = entity_id
-                await self._async_save()
+                await self._async_mark_window(entity_id, window_end, persist=True)
                 return
             if domain == "climate":
                 await self._async_start_climate(
-                    hass, entity_id, hvac_mode, window_end, owned
+                    hass, entity_id, hvac_mode, window_end, owned, now, grace
                 )
                 return
             if domain == "switch":
                 state = hass.states.get(entity_id)
                 if state is not None and state.state == STATE_ON:
-                    if owned:
-                        self.started_for = window_end
-                        self.started_entity = entity_id
-                        await self._async_save()
-                        return
-                    self.started_by_us = False
-                    self.started_for = window_end
-                    self.started_entity = entity_id
-                    await self._async_save()
+                    if not owned and self._confirm.attempts == 0:
+                        self.started_by_us = False
+                    await self._async_mark_window(entity_id, window_end, persist=True)
+                    return
+                if not self._confirm.should_send(now, grace):
+                    await self._async_mark_window(entity_id, window_end, persist=True)
                     return
                 await hass.services.async_call(
                     "switch", "turn_on", {"entity_id": entity_id}, blocking=True
                 )
+                self._confirm.record_send(now)
                 self.started_by_us = True
-                self.started_for = window_end
-                self.started_entity = entity_id
-                await self._async_save()
+                await self._async_mark_window(entity_id, window_end, persist=True)
         except HomeAssistantError:
-            _LOGGER.warning(
-                "Failed to start preconditioning entity %s", entity_id, exc_info=True
-            )
+            self._confirm.record_send(now)
+            if not self._start_error_logged:
+                _LOGGER.warning(
+                    "Failed to start preconditioning entity %s", entity_id, exc_info=True
+                )
+                self._start_error_logged = True
+            await self._async_mark_window(entity_id, window_end, persist=True)
 
     async def _async_start_climate(
         self,
@@ -188,59 +277,119 @@ class PreconditioningController:
         hvac_mode: str,
         window_end: datetime | None,
         owned: bool,
+        now: datetime,
+        grace: timedelta,
     ) -> None:
         state = hass.states.get(entity_id)
         if state is not None and _climate_is_active(state.state):
-            if owned:
-                self.started_for = window_end
-                self.started_entity = entity_id
-                await self._async_save()
-                return
-            self.started_by_us = False
-            self.started_for = window_end
-            self.started_entity = entity_id
-            await self._async_save()
+            if not owned and self._confirm.attempts == 0:
+                self.started_by_us = False
+            await self._async_mark_window(entity_id, window_end, persist=True)
+            return
+        if not self._confirm.should_send(now, grace):
+            await self._async_mark_window(entity_id, window_end, persist=True)
             return
         supported = []
         if state is not None:
             supported = list(state.attributes.get("hvac_modes") or [])
         mode = hvac_mode or HVAC_TURN_ON
         if mode != HVAC_TURN_ON and supported and mode not in supported:
-            _LOGGER.warning(
-                "Climate %s does not support hvac mode %s; using climate.turn_on",
-                entity_id,
-                mode,
-            )
+            warning_key = (entity_id, mode)
+            if warning_key not in self._warned_unsupported:
+                _LOGGER.warning(
+                    "Climate %s does not support hvac mode %s; using climate.turn_on",
+                    entity_id,
+                    mode,
+                )
+                self._warned_unsupported.add(warning_key)
             mode = HVAC_TURN_ON
-        if mode == HVAC_TURN_ON:
-            await hass.services.async_call(
-                "climate", "turn_on", {"entity_id": entity_id}, blocking=True
-            )
-        else:
-            await hass.services.async_call(
-                "climate",
-                "set_hvac_mode",
-                {"entity_id": entity_id, "hvac_mode": mode},
-                blocking=True,
-            )
+        try:
+            if mode == HVAC_TURN_ON:
+                await hass.services.async_call(
+                    "climate", "turn_on", {"entity_id": entity_id}, blocking=True
+                )
+            else:
+                await hass.services.async_call(
+                    "climate",
+                    "set_hvac_mode",
+                    {"entity_id": entity_id, "hvac_mode": mode},
+                    blocking=True,
+                )
+        except HomeAssistantError:
+            self._confirm.record_send(now)
+            if not self._start_error_logged:
+                _LOGGER.warning(
+                    "Failed to start preconditioning entity %s", entity_id, exc_info=True
+                )
+                self._start_error_logged = True
+            await self._async_mark_window(entity_id, window_end, persist=True)
+            return
+        self._confirm.record_send(now)
         self.started_by_us = True
-        self.started_for = window_end
-        self.started_entity = entity_id
-        await self._async_save()
+        await self._async_mark_window(entity_id, window_end, persist=True)
 
-    async def async_stop(self, hass: HomeAssistant, entity_id: str | None) -> None:
+    def _clear_runtime_state(self) -> bool:
+        changed = bool(
+            self.started_by_us
+            or self.started_for is not None
+            or self.started_entity is not None
+            or self.button_pressed_for is not None
+            or self._confirm.attempts
+            or self._stop_confirm.attempts
+        )
+        self.started_by_us = False
+        self.button_pressed_for = None
+        self.started_for = None
+        self.started_entity = None
+        self._attempted_for = None
+        self._attempted_entity = None
+        self.unconfirmed = False
+        self._confirm.reset()
+        self._stop_confirm.reset()
+        self._start_error_logged = False
+        return changed
+
+    async def async_stop(
+        self,
+        hass: HomeAssistant,
+        entity_id: str | None,
+        grace_minutes: int = DEFAULT_COMMAND_CONFIRMATION_MINUTES,
+    ) -> None:
         """Turn off a switch or climate entity only if this integration started it."""
+        now = dt_util.now()
+        grace = grace_period(grace_minutes)
         target = self.started_entity or entity_id
         if entity_id and self.started_entity and entity_id != self.started_entity:
             target = self.started_entity
         if not target or not self.started_by_us:
-            self.button_pressed_for = None
-            self.started_for = None
-            self.started_entity = None
-            self.started_by_us = False
-            await self._async_save()
+            if self._clear_runtime_state():
+                await self._async_save()
             return
         domain = target.split(".", 1)[0]
+        state = hass.states.get(target)
+        if domain == "climate":
+            still_on = state is None or _climate_is_active(state.state)
+        elif domain == "switch":
+            still_on = state is None or state.state == STATE_ON
+        else:
+            still_on = False
+        self._stop_confirm.observe(not still_on)
+        if not still_on or self._stop_confirm.seen:
+            self._clear_runtime_state()
+            await self._async_save()
+            return
+        if self._stop_confirm.exhausted_without_confirm(now, grace):
+            if not self._stop_confirm.warning_logged:
+                _LOGGER.warning(
+                    "Preconditioning entity %s did not confirm the stop command after retries",
+                    target,
+                )
+                self._stop_confirm.warning_logged = True
+            self.unconfirmed = True
+            await self._async_save()
+            return
+        if not self._stop_confirm.should_send(now, grace):
+            return
         try:
             if domain == "climate":
                 try:
@@ -255,17 +404,22 @@ class PreconditioningController:
                         blocking=True,
                     )
             elif domain == "switch":
-                state = hass.states.get(target)
-                if state is None or state.state == STATE_ON:
-                    await hass.services.async_call(
-                        "switch", "turn_off", {"entity_id": target}, blocking=True
-                    )
+                await hass.services.async_call(
+                    "switch", "turn_off", {"entity_id": target}, blocking=True
+                )
+            self._stop_confirm.record_send(now)
         except HomeAssistantError:
+            self._stop_confirm.record_send(now)
             _LOGGER.warning(
                 "Failed to stop preconditioning entity %s", target, exc_info=True
             )
-        self.started_by_us = False
-        self.button_pressed_for = None
-        self.started_for = None
-        self.started_entity = None
+        state = hass.states.get(target)
+        if domain == "climate":
+            confirmed = state is not None and not _climate_is_active(state.state)
+        elif domain == "switch":
+            confirmed = state is not None and state.state != STATE_ON
+        else:
+            confirmed = True
+        if confirmed:
+            self._clear_runtime_state()
         await self._async_save()

@@ -40,7 +40,8 @@
           "phase_mode_entity": "Styring av fasemodus (valgfritt)",
           "phase_1_value": "Verdi for 1 fase",
           "phase_3_value": "Verdi for 3 faser",
-          "stop_manual_charging": "La planleggeren stoppe lading som er startet manuelt"
+          "stop_manual_charging": "La planleggeren stoppe lading som er startet manuelt",
+          "command_confirmation_minutes": "Bekreftelsestid for kommandoer (minutter)"
         },
         "data_description": {
           "charger_switch": "Bryter som planleggeren bruker til å starte og stoppe lading på ladeboksen, for eksempel switch.wallbox.",
@@ -52,7 +53,8 @@
           "phase_mode_entity": "Valgfri select-, number-, switch- eller sensor-entitet som bytter laderen mellom lading på 1 fase og 3 faser.",
           "phase_1_value": "Verdi som skrives til fasemoduset ved lading på 1 fase, vanligvis 1.",
           "phase_3_value": "Verdi som skrives til fasemoduset ved lading på 3 faser, vanligvis 3.",
-          "stop_manual_charging": "På som standard. Mange ladere uten RFID eller godkjenning, for eksempel Zaptec Go eller Easee, starter automatisk når du setter i støpselet. La det stå på, så ChargePlan setter disse øktene og økter du selv har startet, på pause utenfor de planlagte ladetidene. Slå det av hvis planleggeren bare skal stoppe lading som ChargePlan selv har startet. Med **Lad nå** kan du alltid lade med en gang."
+          "stop_manual_charging": "På som standard. Mange ladere uten RFID eller godkjenning, for eksempel Zaptec Go eller Easee, starter automatisk når du setter i støpselet. La det stå på, så ChargePlan setter disse øktene og økter du selv har startet, på pause utenfor de planlagte ladetidene. Slå det av hvis planleggeren bare skal stoppe lading som ChargePlan selv har startet. Med **Lad nå** kan du alltid lade med en gang.",
+          "command_confirmation_minutes": "Hvor lenge ChargePlan venter på at bil, lader, klima eller ladegrense melder ønsket tilstand før samme kommando sendes på nytt. Standard 10 minutter, område 2-30. Velg en verdi som er lengre enn bilens skyintervall."
         }
       },
       "prices": {
@@ -231,7 +233,8 @@
           "phase_mode_entity": "Styring av fasemodus (valgfritt)",
           "phase_1_value": "Verdi for 1 fase",
           "phase_3_value": "Verdi for 3 faser",
-          "stop_manual_charging": "La planleggeren stoppe lading som er startet manuelt"
+          "stop_manual_charging": "La planleggeren stoppe lading som er startet manuelt",
+          "command_confirmation_minutes": "Bekreftelsestid for kommandoer (minutter)"
         },
         "data_description": {
           "charger_switch": "Bryter som planleggeren bruker til å starte og stoppe lading på ladeboksen, for eksempel switch.wallbox.",
@@ -243,7 +246,8 @@
           "phase_mode_entity": "Valgfri select-, number-, switch- eller sensor-entitet som bytter laderen mellom lading på 1 fase og 3 faser.",
           "phase_1_value": "Verdi som skrives til fasemoduset ved lading på 1 fase, vanligvis 1.",
           "phase_3_value": "Verdi som skrives til fasemoduset ved lading på 3 faser, vanligvis 3.",
-          "stop_manual_charging": "På som standard. Mange ladere uten RFID eller godkjenning, for eksempel Zaptec Go eller Easee, starter automatisk når du setter i støpselet. La det stå på, så ChargePlan setter disse øktene og økter du selv har startet, på pause utenfor de planlagte ladetidene. Slå det av hvis planleggeren bare skal stoppe lading som ChargePlan selv har startet. Med **Lad nå** kan du alltid lade med en gang."
+          "stop_manual_charging": "På som standard. Mange ladere uten RFID eller godkjenning, for eksempel Zaptec Go eller Easee, starter automatisk når du setter i støpselet. La det stå på, så ChargePlan setter disse øktene og økter du selv har startet, på pause utenfor de planlagte ladetidene. Slå det av hvis planleggeren bare skal stoppe lading som ChargePlan selv har startet. Med **Lad nå** kan du alltid lade med en gang.",
+          "command_confirmation_minutes": "Hvor lenge ChargePlan venter på at bil, lader, klima eller ladegrense melder ønsket tilstand før samme kommando sendes på nytt. Standard 10 minutter, område 2-30. Velg en verdi som er lengre enn bilens skyintervall."
         }
       },
       "prices": {

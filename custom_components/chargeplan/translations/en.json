@@ -40,7 +40,8 @@
           "phase_mode_entity": "Phase mode control entity (optional)",
           "phase_1_value": "1-phase value",
           "phase_3_value": "3-phase value",
-          "stop_manual_charging": "Allow the planner to stop charging that was started manually"
+          "stop_manual_charging": "Allow the planner to stop charging that was started manually",
+          "command_confirmation_minutes": "Command confirmation time (minutes)"
         },
         "data_description": {
           "charger_switch": "Switch that starts and stops charging on the wallbox, for example switch.wallbox.",
@@ -52,7 +53,8 @@
           "phase_mode_entity": "Optional select, number, switch, or sensor that switches the charger between 1-phase and 3-phase charging.",
           "phase_1_value": "Value written to the phase mode entity for 1-phase charging, typically 1.",
           "phase_3_value": "Value written to the phase mode entity for 3-phase charging, typically 3.",
-          "stop_manual_charging": "Enabled by default. Many chargers without RFID or authorization, such as Zaptec Go or Easee, start charging automatically when you plug in. Keep this enabled so ChargePlan pauses these sessions, and sessions you started manually, outside planned charging slots. Disable it to stop only charging that ChargePlan started. You can always use **Boost / Charge now** to charge immediately."
+          "stop_manual_charging": "Enabled by default. Many chargers without RFID or authorization, such as Zaptec Go or Easee, start charging automatically when you plug in. Keep this enabled so ChargePlan pauses these sessions, and sessions you started manually, outside planned charging slots. Disable it to stop only charging that ChargePlan started. You can always use **Boost / Charge now** to charge immediately.",
+          "command_confirmation_minutes": "How long ChargePlan waits for a car, charger, climate, or charge-limit entity to report the requested state before it retries the same command. Default 10 minutes, range 2-30. Use a value longer than the cloud poll interval of the car."
         }
       },
       "prices": {
@@ -231,7 +233,8 @@
           "phase_mode_entity": "Phase mode control entity (optional)",
           "phase_1_value": "1-phase value",
           "phase_3_value": "3-phase value",
-          "stop_manual_charging": "Allow the planner to stop charging that was started manually"
+          "stop_manual_charging": "Allow the planner to stop charging that was started manually",
+          "command_confirmation_minutes": "Command confirmation time (minutes)"
         },
         "data_description": {
           "charger_switch": "Switch that starts and stops charging on the wallbox, for example switch.wallbox.",
@@ -243,7 +246,8 @@
           "phase_mode_entity": "Optional select, number, switch, or sensor that switches the charger between 1-phase and 3-phase charging.",
           "phase_1_value": "Value written to the phase mode entity for 1-phase charging, typically 1.",
           "phase_3_value": "Value written to the phase mode entity for 3-phase charging, typically 3.",
-          "stop_manual_charging": "Enabled by default. Many chargers without RFID or authorization, such as Zaptec Go or Easee, start charging automatically when you plug in. Keep this enabled so ChargePlan pauses these sessions, and sessions you started manually, outside planned charging slots. Disable it to stop only charging that ChargePlan started. You can always use **Boost / Charge now** to charge immediately."
+          "stop_manual_charging": "Enabled by default. Many chargers without RFID or authorization, such as Zaptec Go or Easee, start charging automatically when you plug in. Keep this enabled so ChargePlan pauses these sessions, and sessions you started manually, outside planned charging slots. Disable it to stop only charging that ChargePlan started. You can always use **Boost / Charge now** to charge immediately.",
+          "command_confirmation_minutes": "How long ChargePlan waits for a car, charger, climate, or charge-limit entity to report the requested state before it retries the same command. Default 10 minutes, range 2-30. Use a value longer than the cloud poll interval of the car."
         }
       },
       "prices": {

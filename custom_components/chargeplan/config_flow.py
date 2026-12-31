@@ -23,6 +23,7 @@ from .const import (
     CONF_CHARGER_POWER_SENSOR,
     CONF_CHARGER_SWITCH,
     CONF_CHARGING_EFFICIENCY,
+    CONF_COMMAND_CONFIRMATION_MINUTES,
     CONF_CONNECTED_STATES,
     CONF_CONNECTION_SENSOR,
     CONF_FAILSAFE_SAFETY_WINDOW_HOURS,
@@ -69,6 +70,7 @@ from .const import (
     DEFAULT_ALL_DAY_DEADLINE_TIME,
     DEFAULT_CALENDAR_REFRESH_MINUTES,
     DEFAULT_CHARGING_EFFICIENCY,
+    DEFAULT_COMMAND_CONFIRMATION_MINUTES,
     DEFAULT_CONNECTED_STATES,
     DEFAULT_FAILSAFE_SAFETY_WINDOW_HOURS,
     DEFAULT_FALLBACK_BEHAVIOR,
@@ -233,6 +235,15 @@ def charger_schema(defaults: dict[str, Any] | None = None) -> vol.Schema:
                 CONF_STOP_MANUAL_CHARGING,
                 default=defaults.get(CONF_STOP_MANUAL_CHARGING, DEFAULT_STOP_MANUAL_CHARGING),
             ): bool,
+            vol.Optional(
+                CONF_COMMAND_CONFIRMATION_MINUTES,
+                description={
+                    "suggested_value": defaults.get(
+                        CONF_COMMAND_CONFIRMATION_MINUTES,
+                        DEFAULT_COMMAND_CONFIRMATION_MINUTES,
+                    )
+                },
+            ): vol.All(vol.Coerce(int), vol.Range(min=2, max=30)),
         }
     )
 

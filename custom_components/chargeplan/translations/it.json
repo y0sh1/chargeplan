@@ -40,7 +40,8 @@
           "phase_mode_entity": "Controllo della modalità di fase (facoltativo)",
           "phase_1_value": "Valore per 1 fase",
           "phase_3_value": "Valore per 3 fasi",
-          "stop_manual_charging": "Consenti al pianificatore di interrompere una ricarica avviata a mano"
+          "stop_manual_charging": "Consenti al pianificatore di interrompere una ricarica avviata a mano",
+          "command_confirmation_minutes": "Tempo di conferma dei comandi (minuti)"
         },
         "data_description": {
           "charger_switch": "Interruttore con cui il pianificatore avvia e interrompe la ricarica sulla colonnina, ad esempio switch.wallbox.",
@@ -52,7 +53,8 @@
           "phase_mode_entity": "Entità select, number, switch o sensor facoltativa che passa la colonnina dalla ricarica monofase a quella trifase.",
           "phase_1_value": "Valore scritto nella modalità di fase per la ricarica monofase, di solito 1.",
           "phase_3_value": "Valore scritto nella modalità di fase per la ricarica trifase, di solito 3.",
-          "stop_manual_charging": "Attivo per impostazione predefinita. Molte colonnine senza RFID né autorizzazione, come Zaptec Go o Easee, iniziano a ricaricare appena colleghi l'auto. Lascialo attivo così ChargePlan mette in pausa queste sessioni, e quelle avviate a mano, fuori dalle ore previste. Disattivalo se il pianificatore deve interrompere solo la ricarica avviata da ChargePlan. Puoi sempre usare **Ricarica ora** per ricaricare subito."
+          "stop_manual_charging": "Attivo per impostazione predefinita. Molte colonnine senza RFID né autorizzazione, come Zaptec Go o Easee, iniziano a ricaricare appena colleghi l'auto. Lascialo attivo così ChargePlan mette in pausa queste sessioni, e quelle avviate a mano, fuori dalle ore previste. Disattivalo se il pianificatore deve interrompere solo la ricarica avviata da ChargePlan. Puoi sempre usare **Ricarica ora** per ricaricare subito.",
+          "command_confirmation_minutes": "Quanto ChargePlan attende che auto, caricatore, clima o limite di carica segnalino lo stato richiesto prima di reinviare lo stesso comando. Predefinito 10 minuti, intervallo 2-30. Usa un valore più lungo dell'intervallo cloud dell'auto."
         }
       },
       "prices": {
@@ -231,7 +233,8 @@
           "phase_mode_entity": "Controllo della modalità di fase (facoltativo)",
           "phase_1_value": "Valore per 1 fase",
           "phase_3_value": "Valore per 3 fasi",
-          "stop_manual_charging": "Consenti al pianificatore di interrompere una ricarica avviata a mano"
+          "stop_manual_charging": "Consenti al pianificatore di interrompere una ricarica avviata a mano",
+          "command_confirmation_minutes": "Tempo di conferma dei comandi (minuti)"
         },
         "data_description": {
           "charger_switch": "Interruttore con cui il pianificatore avvia e interrompe la ricarica sulla colonnina, ad esempio switch.wallbox.",
@@ -243,7 +246,8 @@
           "phase_mode_entity": "Entità select, number, switch o sensor facoltativa che passa la colonnina dalla ricarica monofase a quella trifase.",
           "phase_1_value": "Valore scritto nella modalità di fase per la ricarica monofase, di solito 1.",
           "phase_3_value": "Valore scritto nella modalità di fase per la ricarica trifase, di solito 3.",
-          "stop_manual_charging": "Attivo per impostazione predefinita. Molte colonnine senza RFID né autorizzazione, come Zaptec Go o Easee, iniziano a ricaricare appena colleghi l'auto. Lascialo attivo così ChargePlan mette in pausa queste sessioni, e quelle avviate a mano, fuori dalle ore previste. Disattivalo se il pianificatore deve interrompere solo la ricarica avviata da ChargePlan. Puoi sempre usare **Ricarica ora** per ricaricare subito."
+          "stop_manual_charging": "Attivo per impostazione predefinita. Molte colonnine senza RFID né autorizzazione, come Zaptec Go o Easee, iniziano a ricaricare appena colleghi l'auto. Lascialo attivo così ChargePlan mette in pausa queste sessioni, e quelle avviate a mano, fuori dalle ore previste. Disattivalo se il pianificatore deve interrompere solo la ricarica avviata da ChargePlan. Puoi sempre usare **Ricarica ora** per ricaricare subito.",
+          "command_confirmation_minutes": "Quanto ChargePlan attende che auto, caricatore, clima o limite di carica segnalino lo stato richiesto prima di reinviare lo stesso comando. Predefinito 10 minuti, intervallo 2-30. Usa un valore più lungo dell'intervallo cloud dell'auto."
         }
       },
       "prices": {

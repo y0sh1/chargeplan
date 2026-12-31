@@ -40,7 +40,8 @@
           "phase_mode_entity": "Vaihetilan ohjaus (valinnainen)",
           "phase_1_value": "Arvo 1 vaiheelle",
           "phase_3_value": "Arvo 3 vaiheelle",
-          "stop_manual_charging": "Anna suunnittelijan pysäyttää käsin aloitettu lataus"
+          "stop_manual_charging": "Anna suunnittelijan pysäyttää käsin aloitettu lataus",
+          "command_confirmation_minutes": "Komentojen vahvistusaika (minuuttia)"
         },
         "data_description": {
           "charger_switch": "Kytkin, jolla suunnittelija käynnistää ja pysäyttää latauksen latausasemalla, esimerkiksi switch.wallbox.",
@@ -52,7 +53,8 @@
           "phase_mode_entity": "Valinnainen select-, number-, switch- tai sensor-entiteetti, joka vaihtaa laturin 1-vaiheisen ja 3-vaiheisen latauksen välillä.",
           "phase_1_value": "Arvo, joka kirjoitetaan vaihetilaan 1-vaiheisessa latauksessa, yleensä 1.",
           "phase_3_value": "Arvo, joka kirjoitetaan vaihetilaan 3-vaiheisessa latauksessa, yleensä 3.",
-          "stop_manual_charging": "Oletuksena päällä. Monet laturit ilman RFID:tä tai valtuutusta, kuten Zaptec Go tai Easee, aloittavat latauksen heti, kun kytket auton. Pidä tämä päällä, jotta ChargePlan keskeyttää nämä istunnot ja itse aloittamasi istunnot suunniteltujen latausaikojen ulkopuolella. Poista käytöstä, jos suunnittelijan pitää pysäyttää vain ChargePlanin aloittama lataus. **Lataa nyt** -toiminnolla voit aina ladata heti."
+          "stop_manual_charging": "Oletuksena päällä. Monet laturit ilman RFID:tä tai valtuutusta, kuten Zaptec Go tai Easee, aloittavat latauksen heti, kun kytket auton. Pidä tämä päällä, jotta ChargePlan keskeyttää nämä istunnot ja itse aloittamasi istunnot suunniteltujen latausaikojen ulkopuolella. Poista käytöstä, jos suunnittelijan pitää pysäyttää vain ChargePlanin aloittama lataus. **Lataa nyt** -toiminnolla voit aina ladata heti.",
+          "command_confirmation_minutes": "Kuinka kauan ChargePlan odottaa, että auto, laturi, ilmastointi tai latausraja ilmoittaa pyydetyn tilan, ennen kuin sama komento lähetetään uudelleen. Oletus 10 minuuttia, väli 2-30. Valitse arvo, joka on pidempi kuin auton pilvikyselyn väli."
         }
       },
       "prices": {
@@ -231,7 +233,8 @@
           "phase_mode_entity": "Vaihetilan ohjaus (valinnainen)",
           "phase_1_value": "Arvo 1 vaiheelle",
           "phase_3_value": "Arvo 3 vaiheelle",
-          "stop_manual_charging": "Anna suunnittelijan pysäyttää käsin aloitettu lataus"
+          "stop_manual_charging": "Anna suunnittelijan pysäyttää käsin aloitettu lataus",
+          "command_confirmation_minutes": "Komentojen vahvistusaika (minuuttia)"
         },
         "data_description": {
           "charger_switch": "Kytkin, jolla suunnittelija käynnistää ja pysäyttää latauksen latausasemalla, esimerkiksi switch.wallbox.",
@@ -243,7 +246,8 @@
           "phase_mode_entity": "Valinnainen select-, number-, switch- tai sensor-entiteetti, joka vaihtaa laturin 1-vaiheisen ja 3-vaiheisen latauksen välillä.",
           "phase_1_value": "Arvo, joka kirjoitetaan vaihetilaan 1-vaiheisessa latauksessa, yleensä 1.",
           "phase_3_value": "Arvo, joka kirjoitetaan vaihetilaan 3-vaiheisessa latauksessa, yleensä 3.",
-          "stop_manual_charging": "Oletuksena päällä. Monet laturit ilman RFID:tä tai valtuutusta, kuten Zaptec Go tai Easee, aloittavat latauksen heti, kun kytket auton. Pidä tämä päällä, jotta ChargePlan keskeyttää nämä istunnot ja itse aloittamasi istunnot suunniteltujen latausaikojen ulkopuolella. Poista käytöstä, jos suunnittelijan pitää pysäyttää vain ChargePlanin aloittama lataus. **Lataa nyt** -toiminnolla voit aina ladata heti."
+          "stop_manual_charging": "Oletuksena päällä. Monet laturit ilman RFID:tä tai valtuutusta, kuten Zaptec Go tai Easee, aloittavat latauksen heti, kun kytket auton. Pidä tämä päällä, jotta ChargePlan keskeyttää nämä istunnot ja itse aloittamasi istunnot suunniteltujen latausaikojen ulkopuolella. Poista käytöstä, jos suunnittelijan pitää pysäyttää vain ChargePlanin aloittama lataus. **Lataa nyt** -toiminnolla voit aina ladata heti.",
+          "command_confirmation_minutes": "Kuinka kauan ChargePlan odottaa, että auto, laturi, ilmastointi tai latausraja ilmoittaa pyydetyn tilan, ennen kuin sama komento lähetetään uudelleen. Oletus 10 minuuttia, väli 2-30. Valitse arvo, joka on pidempi kuin auton pilvikyselyn väli."
         }
       },
       "prices": {

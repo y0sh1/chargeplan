@@ -40,7 +40,8 @@
           "phase_mode_entity": "Upravljanje načinom faza (neobavezno)",
           "phase_1_value": "Vrijednost za 1 fazu",
           "phase_3_value": "Vrijednost za 3 faze",
-          "stop_manual_charging": "Dopusti planeru da zaustavi ručno pokrenuto punjenje"
+          "stop_manual_charging": "Dopusti planeru da zaustavi ručno pokrenuto punjenje",
+          "command_confirmation_minutes": "Vrijeme potvrde naredbi (minute)"
         },
         "data_description": {
           "charger_switch": "Prekidač kojim planer pokreće i zaustavlja punjenje na punjaču, na primjer switch.wallbox.",
@@ -52,7 +53,8 @@
           "phase_mode_entity": "Neobavezni entitet select, number, switch ili sensor koji punjač prebacuje između punjenja na 1 fazu i 3 faze.",
           "phase_1_value": "Vrijednost koja se za punjenje na 1 fazu upisuje u način faza, obično 1.",
           "phase_3_value": "Vrijednost koja se za punjenje na 3 faze upisuje u način faza, obično 3.",
-          "stop_manual_charging": "Uključeno prema zadanim postavkama. Mnogi punjači bez RFID-a ili odobrenja, kao što su Zaptec Go ili Easee, počinju puniti čim spojiš auto. Ostavi ovo uključeno da ChargePlan te sesije i sesije koje si pokrenuo ručno pauzira izvan planiranih sati punjenja. Isključi ako planer smije zaustaviti samo punjenje koje je pokrenuo ChargePlan. S **Puni sada** uvijek možeš puniti odmah."
+          "stop_manual_charging": "Uključeno prema zadanim postavkama. Mnogi punjači bez RFID-a ili odobrenja, kao što su Zaptec Go ili Easee, počinju puniti čim spojiš auto. Ostavi ovo uključeno da ChargePlan te sesije i sesije koje si pokrenuo ručno pauzira izvan planiranih sati punjenja. Isključi ako planer smije zaustaviti samo punjenje koje je pokrenuo ChargePlan. S **Puni sada** uvijek možeš puniti odmah.",
+          "command_confirmation_minutes": "Koliko ChargePlan čeka da automobil, punjač, klima ili limit punjenja javi traženo stanje prije ponovnog slanja iste naredbe. Zadano 10 minuta, raspon 2-30. Odaberite vrijednost dulju od cloud intervala automobila."
         }
       },
       "prices": {
@@ -231,7 +233,8 @@
           "phase_mode_entity": "Upravljanje načinom faza (neobavezno)",
           "phase_1_value": "Vrijednost za 1 fazu",
           "phase_3_value": "Vrijednost za 3 faze",
-          "stop_manual_charging": "Dopusti planeru da zaustavi ručno pokrenuto punjenje"
+          "stop_manual_charging": "Dopusti planeru da zaustavi ručno pokrenuto punjenje",
+          "command_confirmation_minutes": "Vrijeme potvrde naredbi (minute)"
         },
         "data_description": {
           "charger_switch": "Prekidač kojim planer pokreće i zaustavlja punjenje na punjaču, na primjer switch.wallbox.",
@@ -243,7 +246,8 @@
           "phase_mode_entity": "Neobavezni entitet select, number, switch ili sensor koji punjač prebacuje između punjenja na 1 fazu i 3 faze.",
           "phase_1_value": "Vrijednost koja se za punjenje na 1 fazu upisuje u način faza, obično 1.",
           "phase_3_value": "Vrijednost koja se za punjenje na 3 faze upisuje u način faza, obično 3.",
-          "stop_manual_charging": "Uključeno prema zadanim postavkama. Mnogi punjači bez RFID-a ili odobrenja, kao što su Zaptec Go ili Easee, počinju puniti čim spojiš auto. Ostavi ovo uključeno da ChargePlan te sesije i sesije koje si pokrenuo ručno pauzira izvan planiranih sati punjenja. Isključi ako planer smije zaustaviti samo punjenje koje je pokrenuo ChargePlan. S **Puni sada** uvijek možeš puniti odmah."
+          "stop_manual_charging": "Uključeno prema zadanim postavkama. Mnogi punjači bez RFID-a ili odobrenja, kao što su Zaptec Go ili Easee, počinju puniti čim spojiš auto. Ostavi ovo uključeno da ChargePlan te sesije i sesije koje si pokrenuo ručno pauzira izvan planiranih sati punjenja. Isključi ako planer smije zaustaviti samo punjenje koje je pokrenuo ChargePlan. S **Puni sada** uvijek možeš puniti odmah.",
+          "command_confirmation_minutes": "Koliko ChargePlan čeka da automobil, punjač, klima ili limit punjenja javi traženo stanje prije ponovnog slanja iste naredbe. Zadano 10 minuta, raspon 2-30. Odaberite vrijednost dulju od cloud intervala automobila."
         }
       },
       "prices": {

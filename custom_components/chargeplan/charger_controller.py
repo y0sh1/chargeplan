@@ -4,14 +4,17 @@ from __future__ import annotations
 
 import logging
 from dataclasses import dataclass, field
+from datetime import timedelta
 from typing import Any
 
 from homeassistant.const import STATE_ON
 from homeassistant.core import HomeAssistant
 from homeassistant.exceptions import HomeAssistantError
 from homeassistant.helpers.storage import Store
+from homeassistant.util import dt as dt_util
 
-from .const import DATA_CHARGERS, DOMAIN
+from .command_confirm import ConfirmTracker, grace_period
+from .const import DATA_CHARGERS, DEFAULT_COMMAND_CONFIRMATION_MINUTES, DOMAIN
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -96,14 +99,51 @@ class ChargerController:
         self._store: Store[dict[str, Any]] = Store(
             hass, 1, f"{DOMAIN}.{entry_id}.charger"
         )
+        self._saved: dict[str, Any] | None = None
+        self._pending_switch: str | None = None
+        self._seen_charger_on = False
+        self._user_stopped_charging = False
+        self._last_current: float | None = None
+        self._last_phase_value: str | None = None
+        self._warned_calls: set[Any] = set()
+        self._on_confirm = ConfirmTracker()
+        self._off_confirm = ConfirmTracker()
+        self._current_confirm = ConfirmTracker()
+        self._phase_confirm = ConfirmTracker()
+        self.unconfirmed = False
+
+    def _grace(self) -> timedelta:
+        return grace_period(
+            self.config.get(
+                "command_confirmation_minutes", DEFAULT_COMMAND_CONFIRMATION_MINUTES
+            )
+        )
+
+    def _snapshot(self) -> dict[str, Any]:
+        return {
+            "started_by_us": self.started_by_us,
+            "on_confirm": self._on_confirm.as_dict(),
+            "off_confirm": self._off_confirm.as_dict(),
+        }
 
     async def async_load(self) -> None:
         """Restore whether this entry started the charger before a restart."""
         data = await self._store.async_load() or {}
         self.started_by_us = bool(data.get("started_by_us"))
+        if isinstance(data.get("on_confirm"), dict):
+            self._on_confirm.load_dict(data.get("on_confirm"))
+        if isinstance(data.get("off_confirm"), dict):
+            self._off_confirm.load_dict(data.get("off_confirm"))
+        self._seen_charger_on = self._on_confirm.seen
+        self._user_stopped_charging = self._on_confirm.override
+        self._saved = self._snapshot()
 
     async def _async_save(self) -> None:
-        await self._store.async_save({"started_by_us": self.started_by_us})
+        data = self._snapshot()
+        if data == self._saved:
+            return
+        await self._store.async_save(data)
+        self._saved = data
 
     @property
     def charger_switch(self) -> str:
@@ -125,36 +165,93 @@ class ChargerController:
         """Apply the desired charger state when this entry is allowed to command it."""
         if not allow_commands:
             return
+        now = dt_util.now()
+        grace = self._grace()
         if should_charge:
+            self._off_confirm.reset()
             if phases is not None:
-                await self._async_set_phases(phases)
+                await self._async_set_phases(phases, now, grace)
             if current_a is not None:
-                await self._async_set_current(current_a)
-            if not self.charger_is_on():
-                await self._async_call("switch", "turn_on", self.charger_switch)
-                self.started_by_us = True
+                await self._async_set_current(current_a, now, grace)
+            self._on_confirm.observe(self.charger_is_on())
+            self._seen_charger_on = self._on_confirm.seen
+            self._user_stopped_charging = self._on_confirm.override
+            if self._user_stopped_charging:
                 await self._async_save()
-            elif not self.started_by_us:
-                # Charger was already on; treat continued control as ours only if we started it.
-                pass
-            else:
-                self.started_by_us = True
+                return
+            if self.charger_is_on():
+                self._pending_switch = None
+                await self._async_save()
+                return
+            if self._on_confirm.exhausted_without_confirm(now, grace):
+                self._flag_unconfirmed("charger switch on")
+                await self._async_save()
+                return
+            if not self._on_confirm.should_send(now, grace):
+                return
+            await self._async_call("switch", "turn_on", self.charger_switch)
+            self._on_confirm.record_send(now)
+            self._pending_switch = "on"
+            self.started_by_us = True
+            await self._async_save()
             return
 
-        if self.charger_is_on() and (self.started_by_us or stop_manual):
-            await self._async_call("switch", "turn_off", self.charger_switch)
+        self._on_confirm.reset()
+        self._user_stopped_charging = False
+        self._seen_charger_on = False
+        self._last_current = None
+        self._last_phase_value = None
+        self._current_confirm.reset()
+        self._phase_confirm.reset()
+        self._off_confirm.observe(not self.charger_is_on())
+        if not self.charger_is_on():
+            self._pending_switch = None
+            if self.started_by_us:
+                self.started_by_us = False
+                await self._async_save()
+            return
+        if not (self.started_by_us or stop_manual):
+            return
+        if self._off_confirm.exhausted_without_confirm(now, grace):
+            self._flag_unconfirmed("charger switch off")
+            return
+        if not self._off_confirm.should_send(now, grace):
+            return
+        await self._async_call("switch", "turn_off", self.charger_switch)
+        self._off_confirm.record_send(now)
+        self._pending_switch = "off"
+        if self.started_by_us:
             self.started_by_us = False
-            await self._async_save()
+        await self._async_save()
 
     async def async_release(self, *, stop_if_started: bool) -> None:
         """Release ownership. Optionally stop charging that this entry started."""
         if stop_if_started and self.started_by_us and self.charger_is_on():
             await self._async_call("switch", "turn_off", self.charger_switch)
         self.started_by_us = False
+        self._pending_switch = None
+        self._seen_charger_on = False
+        self._user_stopped_charging = False
+        self._last_current = None
+        self._last_phase_value = None
+        self._on_confirm.reset()
+        self._off_confirm.reset()
+        self._current_confirm.reset()
+        self._phase_confirm.reset()
         await self._async_save()
         release_charger(self.hass, self.charger_switch, self.entry_id)
 
-    async def _async_set_current(self, current_a: float) -> None:
+    def _flag_unconfirmed(self, label: str) -> None:
+        self.unconfirmed = True
+        if label not in self._warned_calls:
+            _LOGGER.warning(
+                "ChargePlan command was not confirmed after retries: %s", label
+            )
+            self._warned_calls.add(label)
+
+    async def _async_set_current(
+        self, current_a: float, now=None, grace=None
+    ) -> None:
         entity_id = self.config.get("charger_current_entity")
         if not entity_id:
             return
@@ -162,17 +259,31 @@ class ChargerController:
         minimum = float(state.attributes.get("min", 6)) if state else 6
         maximum = float(state.attributes.get("max", 16)) if state else 16
         value = max(minimum, min(maximum, float(current_a)))
+        now = now or dt_util.now()
+        grace = grace or self._grace()
+        if self._last_current is None or abs(self._last_current - value) >= 0.01:
+            self._current_confirm.reset()
+            self._last_current = value
+        matched = False
         if state is not None:
             try:
-                if abs(float(state.state) - value) < 0.01:
-                    return
+                matched = abs(float(state.state) - value) < 0.01
             except (TypeError, ValueError):
-                pass
+                matched = False
+        self._current_confirm.observe(matched)
+        if matched or self._current_confirm.override:
+            return
+        if self._current_confirm.exhausted_without_confirm(now, grace):
+            self._flag_unconfirmed(f"charger current {entity_id}")
+            return
+        if not self._current_confirm.should_send(now, grace):
+            return
         await self._async_call(
             "number", "set_value", entity_id, extra={"value": value}
         )
+        self._current_confirm.record_send(now)
 
-    async def _async_set_phases(self, phases: int) -> None:
+    async def _async_set_phases(self, phases: int, now=None, grace=None) -> None:
         entity_id = self.config.get("phase_mode_entity")
         if not entity_id:
             return
@@ -183,30 +294,45 @@ class ChargerController:
         )
         if value is None:
             return
+        commanded = str(value)
+        now = now or dt_util.now()
+        grace = grace or self._grace()
+        if self._last_phase_value != commanded:
+            self._phase_confirm.reset()
+            self._last_phase_value = commanded
         domain = entity_id.split(".", 1)[0]
         state = self.hass.states.get(entity_id)
+        matched = False
         if domain == "select":
-            if state is not None and state.state == str(value):
-                return
+            matched = state is not None and state.state == str(value)
+        elif domain == "number" and state is not None:
+            try:
+                matched = abs(float(state.state) - float(value)) < 0.01
+            except (TypeError, ValueError):
+                matched = False
+        elif domain == "switch":
+            want_on = phases > 1
+            matched = state is not None and (state.state == STATE_ON) == want_on
+        self._phase_confirm.observe(matched)
+        if matched or self._phase_confirm.override:
+            return
+        if self._phase_confirm.exhausted_without_confirm(now, grace):
+            self._flag_unconfirmed(f"charger phase {entity_id}")
+            return
+        if not self._phase_confirm.should_send(now, grace):
+            return
+        if domain == "select":
             await self._async_call(
                 "select", "select_option", entity_id, extra={"option": str(value)}
             )
         elif domain == "number":
-            if state is not None:
-                try:
-                    if abs(float(state.state) - float(value)) < 0.01:
-                        return
-                except (TypeError, ValueError):
-                    pass
             await self._async_call(
                 "number", "set_value", entity_id, extra={"value": float(value)}
             )
         elif domain == "switch":
-            want_on = phases > 1
-            if state is not None and (state.state == STATE_ON) == want_on:
-                return
-            service = "turn_on" if want_on else "turn_off"
+            service = "turn_on" if phases > 1 else "turn_off"
             await self._async_call("switch", service, entity_id)
+        self._phase_confirm.record_send(now)
 
     async def _async_call(
         self,
@@ -221,7 +347,15 @@ class ChargerController:
             data.update(extra)
         try:
             await self.hass.services.async_call(domain, service, data, blocking=True)
+            self._warned_calls.discard((domain, service, entity_id))
         except HomeAssistantError:
-            _LOGGER.warning(
-                "Failed to call %s.%s for %s", domain, service, entity_id, exc_info=True
-            )
+            warning_key = (domain, service, entity_id)
+            if warning_key not in self._warned_calls:
+                _LOGGER.warning(
+                    "Failed to call %s.%s for %s",
+                    domain,
+                    service,
+                    entity_id,
+                    exc_info=True,
+                )
+                self._warned_calls.add(warning_key)

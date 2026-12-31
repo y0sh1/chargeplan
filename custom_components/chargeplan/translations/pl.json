@@ -40,7 +40,8 @@
           "phase_mode_entity": "Sterowanie trybem faz (opcjonalnie)",
           "phase_1_value": "Wartość dla 1 fazy",
           "phase_3_value": "Wartość dla 3 faz",
-          "stop_manual_charging": "Pozwól planerowi zatrzymać ładowanie uruchomione ręcznie"
+          "stop_manual_charging": "Pozwól planerowi zatrzymać ładowanie uruchomione ręcznie",
+          "command_confirmation_minutes": "Czas potwierdzenia poleceń (minuty)"
         },
         "data_description": {
           "charger_switch": "Przełącznik, którym planer włącza i wyłącza ładowanie na wallboksie, na przykład switch.wallbox.",
@@ -52,7 +53,8 @@
           "phase_mode_entity": "Opcjonalna encja select, number, switch albo sensor, która przełącza ładowarkę między ładowaniem 1-fazowym i 3-fazowym.",
           "phase_1_value": "Wartość zapisywana w encji trybu faz dla ładowania 1-fazowego, zwykle 1.",
           "phase_3_value": "Wartość zapisywana w encji trybu faz dla ładowania 3-fazowego, zwykle 3.",
-          "stop_manual_charging": "Domyślnie włączone. Wiele ładowarek bez RFID albo autoryzacji, na przykład Zaptec Go albo Easee, zaczyna ładować od razu po podłączeniu. Zostaw tę opcję włączoną, żeby ChargePlan wstrzymywał takie sesje oraz sesje uruchomione ręcznie poza zaplanowanymi godzinami. Wyłącz ją, jeśli planer ma zatrzymywać tylko ładowanie, które sam uruchomił. Zawsze możesz użyć **Ładuj teraz**, żeby ładować od razu."
+          "stop_manual_charging": "Domyślnie włączone. Wiele ładowarek bez RFID albo autoryzacji, na przykład Zaptec Go albo Easee, zaczyna ładować od razu po podłączeniu. Zostaw tę opcję włączoną, żeby ChargePlan wstrzymywał takie sesje oraz sesje uruchomione ręcznie poza zaplanowanymi godzinami. Wyłącz ją, jeśli planer ma zatrzymywać tylko ładowanie, które sam uruchomił. Zawsze możesz użyć **Ładuj teraz**, żeby ładować od razu.",
+          "command_confirmation_minutes": "Jak długo ChargePlan czeka, aż samochód, ładowarka, klimatyzacja lub limit ładowania zgłosi żądany stan, zanim wyśle to samo polecenie ponownie. Domyślnie 10 minut, zakres 2-30. Wybierz wartość dłuższą niż interwał chmury samochodu."
         }
       },
       "prices": {
@@ -231,7 +233,8 @@
           "phase_mode_entity": "Sterowanie trybem faz (opcjonalnie)",
           "phase_1_value": "Wartość dla 1 fazy",
           "phase_3_value": "Wartość dla 3 faz",
-          "stop_manual_charging": "Pozwól planerowi zatrzymać ładowanie uruchomione ręcznie"
+          "stop_manual_charging": "Pozwól planerowi zatrzymać ładowanie uruchomione ręcznie",
+          "command_confirmation_minutes": "Czas potwierdzenia poleceń (minuty)"
         },
         "data_description": {
           "charger_switch": "Przełącznik, którym planer włącza i wyłącza ładowanie na wallboksie, na przykład switch.wallbox.",
@@ -243,7 +246,8 @@
           "phase_mode_entity": "Opcjonalna encja select, number, switch albo sensor, która przełącza ładowarkę między ładowaniem 1-fazowym i 3-fazowym.",
           "phase_1_value": "Wartość zapisywana w encji trybu faz dla ładowania 1-fazowego, zwykle 1.",
           "phase_3_value": "Wartość zapisywana w encji trybu faz dla ładowania 3-fazowego, zwykle 3.",
-          "stop_manual_charging": "Domyślnie włączone. Wiele ładowarek bez RFID albo autoryzacji, na przykład Zaptec Go albo Easee, zaczyna ładować od razu po podłączeniu. Zostaw tę opcję włączoną, żeby ChargePlan wstrzymywał takie sesje oraz sesje uruchomione ręcznie poza zaplanowanymi godzinami. Wyłącz ją, jeśli planer ma zatrzymywać tylko ładowanie, które sam uruchomił. Zawsze możesz użyć **Ładuj teraz**, żeby ładować od razu."
+          "stop_manual_charging": "Domyślnie włączone. Wiele ładowarek bez RFID albo autoryzacji, na przykład Zaptec Go albo Easee, zaczyna ładować od razu po podłączeniu. Zostaw tę opcję włączoną, żeby ChargePlan wstrzymywał takie sesje oraz sesje uruchomione ręcznie poza zaplanowanymi godzinami. Wyłącz ją, jeśli planer ma zatrzymywać tylko ładowanie, które sam uruchomił. Zawsze możesz użyć **Ładuj teraz**, żeby ładować od razu.",
+          "command_confirmation_minutes": "Jak długo ChargePlan czeka, aż samochód, ładowarka, klimatyzacja lub limit ładowania zgłosi żądany stan, zanim wyśle to samo polecenie ponownie. Domyślnie 10 minut, zakres 2-30. Wybierz wartość dłuższą niż interwał chmury samochodu."
         }
       },
       "prices": {

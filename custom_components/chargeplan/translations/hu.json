@@ -40,7 +40,8 @@
           "phase_mode_entity": "Fázismód vezérlése (opcionális)",
           "phase_1_value": "Érték 1 fázishoz",
           "phase_3_value": "Érték 3 fázishoz",
-          "stop_manual_charging": "Engedd, hogy a tervező leállítsa a kézzel indított töltést"
+          "stop_manual_charging": "Engedd, hogy a tervező leállítsa a kézzel indított töltést",
+          "command_confirmation_minutes": "Parancsok megerősítési ideje (perc)"
         },
         "data_description": {
           "charger_switch": "Kapcsoló, amellyel a tervező elindítja és leállítja a töltést a töltőn, például switch.wallbox.",
@@ -52,7 +53,8 @@
           "phase_mode_entity": "Opcionális select, number, switch vagy sensor entitás, amely a töltőt 1 fázisú és 3 fázisú töltés között váltja.",
           "phase_1_value": "Érték, amelyet 1 fázisú töltéshez a fázismódba írnak, jellemzően 1.",
           "phase_3_value": "Érték, amelyet 3 fázisú töltéshez a fázismódba írnak, jellemzően 3.",
-          "stop_manual_charging": "Alapértelmezés szerint bekapcsolva. Sok RFID vagy engedélyezés nélküli töltő, például a Zaptec Go vagy az Easee, azonnal tölteni kezd, amikor bedugod az autót. Hagyd bekapcsolva, hogy a ChargePlan ezeket a töltéseket és a kézzel indított töltéseket a tervezett töltési időszakokon kívül szüneteltesse. Kapcsold ki, ha a tervező csak a ChargePlan által indított töltést állíthatja le. A **Töltés most** kapcsolóval bármikor azonnal tölthetsz."
+          "stop_manual_charging": "Alapértelmezés szerint bekapcsolva. Sok RFID vagy engedélyezés nélküli töltő, például a Zaptec Go vagy az Easee, azonnal tölteni kezd, amikor bedugod az autót. Hagyd bekapcsolva, hogy a ChargePlan ezeket a töltéseket és a kézzel indított töltéseket a tervezett töltési időszakokon kívül szüneteltesse. Kapcsold ki, ha a tervező csak a ChargePlan által indított töltést állíthatja le. A **Töltés most** kapcsolóval bármikor azonnal tölthetsz.",
+          "command_confirmation_minutes": "Meddig vár a ChargePlan, hogy az autó, a töltő, a klíma vagy a töltési limit jelentse a kért állapotot, mielőtt ugyanazt a parancsot újra elküldi. Alapértelmezés 10 perc, tartomány 2-30. Válasszon az autó felhős lekérdezési idejénél hosszabb értéket."
         }
       },
       "prices": {
@@ -231,7 +233,8 @@
           "phase_mode_entity": "Fázismód vezérlése (opcionális)",
           "phase_1_value": "Érték 1 fázishoz",
           "phase_3_value": "Érték 3 fázishoz",
-          "stop_manual_charging": "Engedd, hogy a tervező leállítsa a kézzel indított töltést"
+          "stop_manual_charging": "Engedd, hogy a tervező leállítsa a kézzel indított töltést",
+          "command_confirmation_minutes": "Parancsok megerősítési ideje (perc)"
         },
         "data_description": {
           "charger_switch": "Kapcsoló, amellyel a tervező elindítja és leállítja a töltést a töltőn, például switch.wallbox.",
@@ -243,7 +246,8 @@
           "phase_mode_entity": "Opcionális select, number, switch vagy sensor entitás, amely a töltőt 1 fázisú és 3 fázisú töltés között váltja.",
           "phase_1_value": "Érték, amelyet 1 fázisú töltéshez a fázismódba írnak, jellemzően 1.",
           "phase_3_value": "Érték, amelyet 3 fázisú töltéshez a fázismódba írnak, jellemzően 3.",
-          "stop_manual_charging": "Alapértelmezés szerint bekapcsolva. Sok RFID vagy engedélyezés nélküli töltő, például a Zaptec Go vagy az Easee, azonnal tölteni kezd, amikor bedugod az autót. Hagyd bekapcsolva, hogy a ChargePlan ezeket a töltéseket és a kézzel indított töltéseket a tervezett töltési időszakokon kívül szüneteltesse. Kapcsold ki, ha a tervező csak a ChargePlan által indított töltést állíthatja le. A **Töltés most** kapcsolóval bármikor azonnal tölthetsz."
+          "stop_manual_charging": "Alapértelmezés szerint bekapcsolva. Sok RFID vagy engedélyezés nélküli töltő, például a Zaptec Go vagy az Easee, azonnal tölteni kezd, amikor bedugod az autót. Hagyd bekapcsolva, hogy a ChargePlan ezeket a töltéseket és a kézzel indított töltéseket a tervezett töltési időszakokon kívül szüneteltesse. Kapcsold ki, ha a tervező csak a ChargePlan által indított töltést állíthatja le. A **Töltés most** kapcsolóval bármikor azonnal tölthetsz.",
+          "command_confirmation_minutes": "Meddig vár a ChargePlan, hogy az autó, a töltő, a klíma vagy a töltési limit jelentse a kért állapotot, mielőtt ugyanazt a parancsot újra elküldi. Alapértelmezés 10 perc, tartomány 2-30. Válasszon az autó felhős lekérdezési idejénél hosszabb értéket."
         }
       },
       "prices": {

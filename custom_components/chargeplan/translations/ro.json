@@ -40,7 +40,8 @@
           "phase_mode_entity": "Comanda modului de fază (opțional)",
           "phase_1_value": "Valoare pentru 1 fază",
           "phase_3_value": "Valoare pentru 3 faze",
-          "stop_manual_charging": "Permite planificatorului să oprească o încărcare pornită manual"
+          "stop_manual_charging": "Permite planificatorului să oprească o încărcare pornită manual",
+          "command_confirmation_minutes": "Timp de confirmare a comenzilor (minute)"
         },
         "data_description": {
           "charger_switch": "Comutator cu care planificatorul pornește și oprește încărcarea pe încărcător, de exemplu switch.wallbox.",
@@ -52,7 +53,8 @@
           "phase_mode_entity": "Entitate select, number, switch sau sensor opțională care trece încărcătorul între încărcarea pe 1 fază și pe 3 faze.",
           "phase_1_value": "Valoare scrisă în modul de fază pentru încărcarea pe 1 fază, de obicei 1.",
           "phase_3_value": "Valoare scrisă în modul de fază pentru încărcarea pe 3 faze, de obicei 3.",
-          "stop_manual_charging": "Activat implicit. Multe încărcătoare fără RFID sau autorizare, precum Zaptec Go sau Easee, încep să încarce imediat ce conectezi mașina. Lasă opțiunea activată ca ChargePlan să pună pe pauză aceste sesiuni și sesiunile pornite manual, în afara orelor planificate. Dezactiveaz-o dacă planificatorul trebuie să oprească doar încărcarea pornită de ChargePlan. Cu **Încarcă acum** poți încărca oricând imediat."
+          "stop_manual_charging": "Activat implicit. Multe încărcătoare fără RFID sau autorizare, precum Zaptec Go sau Easee, încep să încarce imediat ce conectezi mașina. Lasă opțiunea activată ca ChargePlan să pună pe pauză aceste sesiuni și sesiunile pornite manual, în afara orelor planificate. Dezactiveaz-o dacă planificatorul trebuie să oprească doar încărcarea pornită de ChargePlan. Cu **Încarcă acum** poți încărca oricând imediat.",
+          "command_confirmation_minutes": "Cât așteaptă ChargePlan ca mașina, încărcătorul, climatizarea sau limita de încărcare să raporteze starea cerută înainte de a retrimite aceeași comandă. Implicit 10 minute, interval 2-30. Alegeți o valoare mai mare decât intervalul cloud al mașinii."
         }
       },
       "prices": {
@@ -231,7 +233,8 @@
           "phase_mode_entity": "Comanda modului de fază (opțional)",
           "phase_1_value": "Valoare pentru 1 fază",
           "phase_3_value": "Valoare pentru 3 faze",
-          "stop_manual_charging": "Permite planificatorului să oprească o încărcare pornită manual"
+          "stop_manual_charging": "Permite planificatorului să oprească o încărcare pornită manual",
+          "command_confirmation_minutes": "Timp de confirmare a comenzilor (minute)"
         },
         "data_description": {
           "charger_switch": "Comutator cu care planificatorul pornește și oprește încărcarea pe încărcător, de exemplu switch.wallbox.",
@@ -243,7 +246,8 @@
           "phase_mode_entity": "Entitate select, number, switch sau sensor opțională care trece încărcătorul între încărcarea pe 1 fază și pe 3 faze.",
           "phase_1_value": "Valoare scrisă în modul de fază pentru încărcarea pe 1 fază, de obicei 1.",
           "phase_3_value": "Valoare scrisă în modul de fază pentru încărcarea pe 3 faze, de obicei 3.",
-          "stop_manual_charging": "Activat implicit. Multe încărcătoare fără RFID sau autorizare, precum Zaptec Go sau Easee, încep să încarce imediat ce conectezi mașina. Lasă opțiunea activată ca ChargePlan să pună pe pauză aceste sesiuni și sesiunile pornite manual, în afara orelor planificate. Dezactiveaz-o dacă planificatorul trebuie să oprească doar încărcarea pornită de ChargePlan. Cu **Încarcă acum** poți încărca oricând imediat."
+          "stop_manual_charging": "Activat implicit. Multe încărcătoare fără RFID sau autorizare, precum Zaptec Go sau Easee, încep să încarce imediat ce conectezi mașina. Lasă opțiunea activată ca ChargePlan să pună pe pauză aceste sesiuni și sesiunile pornite manual, în afara orelor planificate. Dezactiveaz-o dacă planificatorul trebuie să oprească doar încărcarea pornită de ChargePlan. Cu **Încarcă acum** poți încărca oricând imediat.",
+          "command_confirmation_minutes": "Cât așteaptă ChargePlan ca mașina, încărcătorul, climatizarea sau limita de încărcare să raporteze starea cerută înainte de a retrimite aceeași comandă. Implicit 10 minute, interval 2-30. Alegeți o valoare mai mare decât intervalul cloud al mașinii."
         }
       },
       "prices": {

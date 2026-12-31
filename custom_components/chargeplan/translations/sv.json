@@ -40,7 +40,8 @@
           "phase_mode_entity": "Styrning av fasläge (valfritt)",
           "phase_1_value": "Värde för 1 fas",
           "phase_3_value": "Värde för 3 faser",
-          "stop_manual_charging": "Låt planeraren stoppa laddning som startats manuellt"
+          "stop_manual_charging": "Låt planeraren stoppa laddning som startats manuellt",
+          "command_confirmation_minutes": "Bekräftelsetid för kommandon (minuter)"
         },
         "data_description": {
           "charger_switch": "Brytare som planeraren använder för att starta och stoppa laddning på laddboxen, till exempel switch.wallbox.",
@@ -52,7 +53,8 @@
           "phase_mode_entity": "Valfri select-, number-, switch- eller sensor-entitet som växlar laddaren mellan laddning på 1 fas och 3 faser.",
           "phase_1_value": "Värde som skrivs till fasläget vid laddning på 1 fas, vanligtvis 1.",
           "phase_3_value": "Värde som skrivs till fasläget vid laddning på 3 faser, vanligtvis 3.",
-          "stop_manual_charging": "På som standard. Många laddare utan RFID eller godkännande, till exempel Zaptec Go eller Easee, startar automatiskt när du sätter i kontakten. Låt det vara på så att ChargePlan pausar de sessionerna och sessioner du själv har startat utanför de planerade laddtiderna. Stäng av det om planeraren bara ska stoppa laddning som ChargePlan själv har startat. Med **Ladda nu** kan du alltid ladda direkt."
+          "stop_manual_charging": "På som standard. Många laddare utan RFID eller godkännande, till exempel Zaptec Go eller Easee, startar automatiskt när du sätter i kontakten. Låt det vara på så att ChargePlan pausar de sessionerna och sessioner du själv har startat utanför de planerade laddtiderna. Stäng av det om planeraren bara ska stoppa laddning som ChargePlan själv har startat. Med **Ladda nu** kan du alltid ladda direkt.",
+          "command_confirmation_minutes": "Hur länge ChargePlan väntar på att bil, laddare, klimat eller laddgräns rapporterar önskat läge innan samma kommando skickas igen. Standard 10 minuter, intervall 2-30. Välj ett värde som är längre än bilens molnintervall."
         }
       },
       "prices": {
@@ -231,7 +233,8 @@
           "phase_mode_entity": "Styrning av fasläge (valfritt)",
           "phase_1_value": "Värde för 1 fas",
           "phase_3_value": "Värde för 3 faser",
-          "stop_manual_charging": "Låt planeraren stoppa laddning som startats manuellt"
+          "stop_manual_charging": "Låt planeraren stoppa laddning som startats manuellt",
+          "command_confirmation_minutes": "Bekräftelsetid för kommandon (minuter)"
         },
         "data_description": {
           "charger_switch": "Brytare som planeraren använder för att starta och stoppa laddning på laddboxen, till exempel switch.wallbox.",
@@ -243,7 +246,8 @@
           "phase_mode_entity": "Valfri select-, number-, switch- eller sensor-entitet som växlar laddaren mellan laddning på 1 fas och 3 faser.",
           "phase_1_value": "Värde som skrivs till fasläget vid laddning på 1 fas, vanligtvis 1.",
           "phase_3_value": "Värde som skrivs till fasläget vid laddning på 3 faser, vanligtvis 3.",
-          "stop_manual_charging": "På som standard. Många laddare utan RFID eller godkännande, till exempel Zaptec Go eller Easee, startar automatiskt när du sätter i kontakten. Låt det vara på så att ChargePlan pausar de sessionerna och sessioner du själv har startat utanför de planerade laddtiderna. Stäng av det om planeraren bara ska stoppa laddning som ChargePlan själv har startat. Med **Ladda nu** kan du alltid ladda direkt."
+          "stop_manual_charging": "På som standard. Många laddare utan RFID eller godkännande, till exempel Zaptec Go eller Easee, startar automatiskt när du sätter i kontakten. Låt det vara på så att ChargePlan pausar de sessionerna och sessioner du själv har startat utanför de planerade laddtiderna. Stäng av det om planeraren bara ska stoppa laddning som ChargePlan själv har startat. Med **Ladda nu** kan du alltid ladda direkt.",
+          "command_confirmation_minutes": "Hur länge ChargePlan väntar på att bil, laddare, klimat eller laddgräns rapporterar önskat läge innan samma kommando skickas igen. Standard 10 minuter, intervall 2-30. Välj ett värde som är längre än bilens molnintervall."
         }
       },
       "prices": {

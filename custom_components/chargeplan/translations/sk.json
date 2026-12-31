@@ -40,7 +40,8 @@
           "phase_mode_entity": "Ovládanie fázového režimu (voliteľné)",
           "phase_1_value": "Hodnota pre 1 fázu",
           "phase_3_value": "Hodnota pre 3 fázy",
-          "stop_manual_charging": "Povoliť plánovaču zastaviť nabíjanie spustené ručne"
+          "stop_manual_charging": "Povoliť plánovaču zastaviť nabíjanie spustené ručne",
+          "command_confirmation_minutes": "Čas potvrdenia príkazov (minúty)"
         },
         "data_description": {
           "charger_switch": "Prepínač, ktorým plánovač spúšťa a zastavuje nabíjanie na nabíjačke, napríklad switch.wallbox.",
@@ -52,7 +53,8 @@
           "phase_mode_entity": "Voliteľná entita select, number, switch alebo sensor, ktorá prepína nabíjačku medzi 1-fázovým a 3-fázovým nabíjaním.",
           "phase_1_value": "Hodnota zapísaná do fázového režimu pre 1-fázové nabíjanie, zvyčajne 1.",
           "phase_3_value": "Hodnota zapísaná do fázového režimu pre 3-fázové nabíjanie, zvyčajne 3.",
-          "stop_manual_charging": "Predvolene zapnuté. Mnohé nabíjačky bez RFID alebo autorizácie, napríklad Zaptec Go alebo Easee, začnú nabíjať hneď po pripojení auta. Nechaj to zapnuté, aby ChargePlan pozastavil tieto aj ručne spustené nabíjania mimo naplánovaných hodín. Vypni to, ak má plánovač zastaviť len nabíjanie, ktoré spustil ChargePlan. Na okamžité nabíjanie môžeš vždy použiť **Nabiť teraz**."
+          "stop_manual_charging": "Predvolene zapnuté. Mnohé nabíjačky bez RFID alebo autorizácie, napríklad Zaptec Go alebo Easee, začnú nabíjať hneď po pripojení auta. Nechaj to zapnuté, aby ChargePlan pozastavil tieto aj ručne spustené nabíjania mimo naplánovaných hodín. Vypni to, ak má plánovač zastaviť len nabíjanie, ktoré spustil ChargePlan. Na okamžité nabíjanie môžeš vždy použiť **Nabiť teraz**.",
+          "command_confirmation_minutes": "Ako dlho ChargePlan čaká, kým auto, nabíjačka, klíma alebo limit nabíjania nahlási požadovaný stav, kým ten istý príkaz odošle znova. Predvolené 10 minút, rozsah 2-30. Zvoľte hodnotu dlhšiu ako cloudový interval auta."
         }
       },
       "prices": {
@@ -231,7 +233,8 @@
           "phase_mode_entity": "Ovládanie fázového režimu (voliteľné)",
           "phase_1_value": "Hodnota pre 1 fázu",
           "phase_3_value": "Hodnota pre 3 fázy",
-          "stop_manual_charging": "Povoliť plánovaču zastaviť nabíjanie spustené ručne"
+          "stop_manual_charging": "Povoliť plánovaču zastaviť nabíjanie spustené ručne",
+          "command_confirmation_minutes": "Čas potvrdenia príkazov (minúty)"
         },
         "data_description": {
           "charger_switch": "Prepínač, ktorým plánovač spúšťa a zastavuje nabíjanie na nabíjačke, napríklad switch.wallbox.",
@@ -243,7 +246,8 @@
           "phase_mode_entity": "Voliteľná entita select, number, switch alebo sensor, ktorá prepína nabíjačku medzi 1-fázovým a 3-fázovým nabíjaním.",
           "phase_1_value": "Hodnota zapísaná do fázového režimu pre 1-fázové nabíjanie, zvyčajne 1.",
           "phase_3_value": "Hodnota zapísaná do fázového režimu pre 3-fázové nabíjanie, zvyčajne 3.",
-          "stop_manual_charging": "Predvolene zapnuté. Mnohé nabíjačky bez RFID alebo autorizácie, napríklad Zaptec Go alebo Easee, začnú nabíjať hneď po pripojení auta. Nechaj to zapnuté, aby ChargePlan pozastavil tieto aj ručne spustené nabíjania mimo naplánovaných hodín. Vypni to, ak má plánovač zastaviť len nabíjanie, ktoré spustil ChargePlan. Na okamžité nabíjanie môžeš vždy použiť **Nabiť teraz**."
+          "stop_manual_charging": "Predvolene zapnuté. Mnohé nabíjačky bez RFID alebo autorizácie, napríklad Zaptec Go alebo Easee, začnú nabíjať hneď po pripojení auta. Nechaj to zapnuté, aby ChargePlan pozastavil tieto aj ručne spustené nabíjania mimo naplánovaných hodín. Vypni to, ak má plánovač zastaviť len nabíjanie, ktoré spustil ChargePlan. Na okamžité nabíjanie môžeš vždy použiť **Nabiť teraz**.",
+          "command_confirmation_minutes": "Ako dlho ChargePlan čaká, kým auto, nabíjačka, klíma alebo limit nabíjania nahlási požadovaný stav, kým ten istý príkaz odošle znova. Predvolené 10 minút, rozsah 2-30. Zvoľte hodnotu dlhšiu ako cloudový interval auta."
         }
       },
       "prices": {

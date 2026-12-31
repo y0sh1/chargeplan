@@ -40,7 +40,8 @@
           "phase_mode_entity": "Fāžu režīma vadība (neobligāti)",
           "phase_1_value": "Vērtība 1 fāzei",
           "phase_3_value": "Vērtība 3 fāzēm",
-          "stop_manual_charging": "Atļaut plānotājam apturēt manuāli sāktu uzlādi"
+          "stop_manual_charging": "Atļaut plānotājam apturēt manuāli sāktu uzlādi",
+          "command_confirmation_minutes": "Komandu apstiprinājuma laiks (minūtes)"
         },
         "data_description": {
           "charger_switch": "Slēdzis, ar kuru plānotājs sāk un aptur uzlādi lādētājā, piemēram, switch.wallbox.",
@@ -52,7 +53,8 @@
           "phase_mode_entity": "Neobligāta select, number, switch vai sensor vienība, kas pārslēdz lādētāju starp 1 fāzes un 3 fāžu uzlādi.",
           "phase_1_value": "Vērtība, kas tiek ierakstīta fāžu režīmā 1 fāzes uzlādei, parasti 1.",
           "phase_3_value": "Vērtība, kas tiek ierakstīta fāžu režīmā 3 fāžu uzlādei, parasti 3.",
-          "stop_manual_charging": "Pēc noklusējuma ieslēgts. Daudzi lādētāji bez RFID vai autorizācijas, piemēram, Zaptec Go vai Easee, sāk uzlādi, tiklīdz pievieno auto. Atstāj to ieslēgtu, lai ChargePlan apturētu šīs sesijas un manuāli sāktās sesijas ārpus plānotajiem uzlādes laikiem. Izslēdz to, ja plānotājam jāaptur tikai ChargePlan sāktā uzlāde. Ar **Uzlādēt tagad** vienmēr vari uzlādēt uzreiz."
+          "stop_manual_charging": "Pēc noklusējuma ieslēgts. Daudzi lādētāji bez RFID vai autorizācijas, piemēram, Zaptec Go vai Easee, sāk uzlādi, tiklīdz pievieno auto. Atstāj to ieslēgtu, lai ChargePlan apturētu šīs sesijas un manuāli sāktās sesijas ārpus plānotajiem uzlādes laikiem. Izslēdz to, ja plānotājam jāaptur tikai ChargePlan sāktā uzlāde. Ar **Uzlādēt tagad** vienmēr vari uzlādēt uzreiz.",
+          "command_confirmation_minutes": "Cik ilgi ChargePlan gaida, līdz auto, lādētājs, klimats vai uzlādes limits paziņo pieprasīto stāvokli, pirms tā pati komanda tiek sūtīta vēlreiz. Noklusējums 10 minūtes, diapazons 2-30. Izvēlieties vērtību, kas ir garāka par auto mākoņa intervālu."
         }
       },
       "prices": {
@@ -231,7 +233,8 @@
           "phase_mode_entity": "Fāžu režīma vadība (neobligāti)",
           "phase_1_value": "Vērtība 1 fāzei",
           "phase_3_value": "Vērtība 3 fāzēm",
-          "stop_manual_charging": "Atļaut plānotājam apturēt manuāli sāktu uzlādi"
+          "stop_manual_charging": "Atļaut plānotājam apturēt manuāli sāktu uzlādi",
+          "command_confirmation_minutes": "Komandu apstiprinājuma laiks (minūtes)"
         },
         "data_description": {
           "charger_switch": "Slēdzis, ar kuru plānotājs sāk un aptur uzlādi lādētājā, piemēram, switch.wallbox.",
@@ -243,7 +246,8 @@
           "phase_mode_entity": "Neobligāta select, number, switch vai sensor vienība, kas pārslēdz lādētāju starp 1 fāzes un 3 fāžu uzlādi.",
           "phase_1_value": "Vērtība, kas tiek ierakstīta fāžu režīmā 1 fāzes uzlādei, parasti 1.",
           "phase_3_value": "Vērtība, kas tiek ierakstīta fāžu režīmā 3 fāžu uzlādei, parasti 3.",
-          "stop_manual_charging": "Pēc noklusējuma ieslēgts. Daudzi lādētāji bez RFID vai autorizācijas, piemēram, Zaptec Go vai Easee, sāk uzlādi, tiklīdz pievieno auto. Atstāj to ieslēgtu, lai ChargePlan apturētu šīs sesijas un manuāli sāktās sesijas ārpus plānotajiem uzlādes laikiem. Izslēdz to, ja plānotājam jāaptur tikai ChargePlan sāktā uzlāde. Ar **Uzlādēt tagad** vienmēr vari uzlādēt uzreiz."
+          "stop_manual_charging": "Pēc noklusējuma ieslēgts. Daudzi lādētāji bez RFID vai autorizācijas, piemēram, Zaptec Go vai Easee, sāk uzlādi, tiklīdz pievieno auto. Atstāj to ieslēgtu, lai ChargePlan apturētu šīs sesijas un manuāli sāktās sesijas ārpus plānotajiem uzlādes laikiem. Izslēdz to, ja plānotājam jāaptur tikai ChargePlan sāktā uzlāde. Ar **Uzlādēt tagad** vienmēr vari uzlādēt uzreiz.",
+          "command_confirmation_minutes": "Cik ilgi ChargePlan gaida, līdz auto, lādētājs, klimats vai uzlādes limits paziņo pieprasīto stāvokli, pirms tā pati komanda tiek sūtīta vēlreiz. Noklusējums 10 minūtes, diapazons 2-30. Izvēlieties vērtību, kas ir garāka par auto mākoņa intervālu."
         }
       },
       "prices": {

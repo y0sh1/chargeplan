@@ -40,7 +40,8 @@
           "phase_mode_entity": "Controlo do modo de fase (opcional)",
           "phase_1_value": "Valor para 1 fase",
           "phase_3_value": "Valor para 3 fases",
-          "stop_manual_charging": "Permitir que o planeador pare um carregamento iniciado à mão"
+          "stop_manual_charging": "Permitir que o planeador pare um carregamento iniciado à mão",
+          "command_confirmation_minutes": "Tempo de confirmação dos comandos (minutos)"
         },
         "data_description": {
           "charger_switch": "Interruptor com que o planeador inicia e para o carregamento no carregador, por exemplo switch.wallbox.",
@@ -52,7 +53,8 @@
           "phase_mode_entity": "Entidade select, number, switch ou sensor opcional que muda o carregador entre carregamento monofásico e trifásico.",
           "phase_1_value": "Valor escrito no modo de fase para carregamento monofásico, normalmente 1.",
           "phase_3_value": "Valor escrito no modo de fase para carregamento trifásico, normalmente 3.",
-          "stop_manual_charging": "Ativado por predefinição. Muitos carregadores sem RFID nem autorização, como Zaptec Go ou Easee, começam a carregar assim que ligas o carro. Deixa isto ativo para o ChargePlan pausar essas sessões, e as que iniciaste à mão, fora das horas previstas. Desativa-o se o planeador só deve parar o carregamento que o ChargePlan iniciou. Podes sempre usar **Carregar agora** para carregar de imediato."
+          "stop_manual_charging": "Ativado por predefinição. Muitos carregadores sem RFID nem autorização, como Zaptec Go ou Easee, começam a carregar assim que ligas o carro. Deixa isto ativo para o ChargePlan pausar essas sessões, e as que iniciaste à mão, fora das horas previstas. Desativa-o se o planeador só deve parar o carregamento que o ChargePlan iniciou. Podes sempre usar **Carregar agora** para carregar de imediato.",
+          "command_confirmation_minutes": "Quanto tempo o ChargePlan espera até o carro, o carregador, o clima ou o limite de carga reportar o estado pedido antes de reenviar o mesmo comando. Predefinição 10 minutos, intervalo 2-30. Use um valor maior do que o intervalo de consulta na nuvem do carro."
         }
       },
       "prices": {
@@ -231,7 +233,8 @@
           "phase_mode_entity": "Controlo do modo de fase (opcional)",
           "phase_1_value": "Valor para 1 fase",
           "phase_3_value": "Valor para 3 fases",
-          "stop_manual_charging": "Permitir que o planeador pare um carregamento iniciado à mão"
+          "stop_manual_charging": "Permitir que o planeador pare um carregamento iniciado à mão",
+          "command_confirmation_minutes": "Tempo de confirmação dos comandos (minutos)"
         },
         "data_description": {
           "charger_switch": "Interruptor com que o planeador inicia e para o carregamento no carregador, por exemplo switch.wallbox.",
@@ -243,7 +246,8 @@
           "phase_mode_entity": "Entidade select, number, switch ou sensor opcional que muda o carregador entre carregamento monofásico e trifásico.",
           "phase_1_value": "Valor escrito no modo de fase para carregamento monofásico, normalmente 1.",
           "phase_3_value": "Valor escrito no modo de fase para carregamento trifásico, normalmente 3.",
-          "stop_manual_charging": "Ativado por predefinição. Muitos carregadores sem RFID nem autorização, como Zaptec Go ou Easee, começam a carregar assim que ligas o carro. Deixa isto ativo para o ChargePlan pausar essas sessões, e as que iniciaste à mão, fora das horas previstas. Desativa-o se o planeador só deve parar o carregamento que o ChargePlan iniciou. Podes sempre usar **Carregar agora** para carregar de imediato."
+          "stop_manual_charging": "Ativado por predefinição. Muitos carregadores sem RFID nem autorização, como Zaptec Go ou Easee, começam a carregar assim que ligas o carro. Deixa isto ativo para o ChargePlan pausar essas sessões, e as que iniciaste à mão, fora das horas previstas. Desativa-o se o planeador só deve parar o carregamento que o ChargePlan iniciou. Podes sempre usar **Carregar agora** para carregar de imediato.",
+          "command_confirmation_minutes": "Quanto tempo o ChargePlan espera até o carro, o carregador, o clima ou o limite de carga reportar o estado pedido antes de reenviar o mesmo comando. Predefinição 10 minutos, intervalo 2-30. Use um valor maior do que o intervalo de consulta na nuvem do carro."
         }
       },
       "prices": {
