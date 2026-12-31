@@ -27,6 +27,8 @@ from .const import (
 
 _LOGGER = logging.getLogger(__name__)
 _PERCENT_RE = re.compile(r"(?<!\d)(\d{1,3})\s*%")
+_WARNED_IGNORED_EVENTS: set[str] = set()
+_WARNED_CALENDAR_FETCH: set[str] = set()
 
 
 @dataclass(slots=True)
@@ -156,10 +158,13 @@ def select_calendar_target(
         target_soc = parse_target_soc(summary, description)
         if target_soc is None:
             ignored += 1
-            _LOGGER.warning(
-                "Ignoring calendar event %r because it has no valid target SoC percentage",
-                summary,
-            )
+            warning_key = str(summary)
+            if warning_key not in _WARNED_IGNORED_EVENTS:
+                _LOGGER.warning(
+                    "Ignoring calendar event %r because it has no valid target SoC percentage",
+                    summary,
+                )
+                _WARNED_IGNORED_EVENTS.add(warning_key)
             continue
         deadline = event_deadline(event, deadline_time)
         if deadline is None or deadline <= now:
@@ -224,8 +229,14 @@ async def async_fetch_calendar_events(
             return_response=True,
         )
     except HomeAssistantError:
-        _LOGGER.warning("Failed to read calendar events from %s", calendar_entity, exc_info=True)
+        if calendar_entity not in _WARNED_CALENDAR_FETCH:
+            _LOGGER.warning(
+                "Failed to read calendar events from %s", calendar_entity, exc_info=True
+            )
+            _WARNED_CALENDAR_FETCH.add(calendar_entity)
         return None
+
+    _WARNED_CALENDAR_FETCH.discard(calendar_entity)
 
     if not isinstance(response, dict):
         return []

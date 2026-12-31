@@ -35,6 +35,8 @@ Local Home Assistant control for any car, charger, calendar, and price sensor.
 
 ## What's new
 
+Version 0.2.2 sends the preconditioning command once per window, leaves a climate or switch off if it is turned off during that window, and writes ownership to disk only when a stored value changes.
+
 Version 0.2.1 fixes the delayed top-off Repairs form, keeps preconditioning ownership when the calendar event moves or Home Assistant restarts, and requires Home Assistant 2026.10.0 or newer.
 
 Version 0.2.0 includes:
@@ -298,7 +300,7 @@ If current SoC is unknown and the deadline is inside the safety window, the plan
 
 ### Preconditioning
 
-Preconditioning starts `lead_time` before the event **end time** and ends at that end time. A `switch.*` entity is turned on at the start of the window. A `climate.*` entity is started with `climate.turn_on` by default, or with the configured HVAC mode when the entity supports it. The command is sent once per window. A `button.*` entity is pressed once. While the car is plugged in and this entry owns the charger, the charger is switched on for the whole window even if the target SoC is already reached, so cabin climate can draw from the grid. When preconditioning is the only reason to enable the charger, ChargePlan uses the charger minimum current (typically 6 A). Planned charging, solar surplus, boost, fail-safe, and negative-price charging keep their own current. After the window ends, the charger returns to normal planner behaviour.
+Preconditioning starts `lead_time` before the event **end time** and ends at that end time. A `switch.*` entity is turned on at the start of the window. A `climate.*` entity is started with `climate.turn_on` by default, or with the configured HVAC mode when the entity supports it. The command is sent once per window. If the car is slow to report the new state, or somebody turns the climate or switch off during the window, ChargePlan does not send the start command again. If the calendar event moves, only the stored window end is updated. A `button.*` entity is pressed once. While the car is plugged in and this entry owns the charger, the charger is switched on for the whole window even if the target SoC is already reached, so cabin climate can draw from the grid. When preconditioning is the only reason to enable the charger, ChargePlan uses the charger minimum current (typically 6 A). Planned charging, solar surplus, boost, fail-safe, and negative-price charging keep their own current. After the window ends, the charger returns to normal planner behaviour.
 
 If the car’s own charge limit equals the current SoC, some cars refuse to draw power even with the charger on. Raise the car limit above the current SoC so climate can use wall power.
 
@@ -442,7 +444,7 @@ Minimum Home Assistant version: 2026.10.0. Repair issues are linked to their con
 ### Testing and CI
 
 - Tests use `pytest` and `pytest-homeassistant-custom-component` 0.13.375, which runs against Home Assistant 2026.10.4. Home Assistant 2026.10 requires Python 3.14.2 or newer.
-- Coverage includes the planner, partial-price planning, price adapters, calendar parser, solar surplus (including the `>= 0 W` clamp and unavailable PV sensor), presence, charge limit, shared charger conflict, config flow, preconditioning, delayed top-off, the one-time upgrade notice, boost, fail-safe, entities, and diagnostics.
+- Coverage includes the planner, partial-price planning, price adapters, calendar parser, solar surplus (including the `>= 0 W` clamp and unavailable PV sensor), presence, charge limit, shared charger conflict, config flow, preconditioning, delayed top-off, the one-time upgrade notice, boost, fail-safe, entities, diagnostics, and the HACS review regression suite.
 - `.gitlab-ci.yml` runs `ruff`, `pytest`, hassfest, HACS, and translation validation.
 - `.github/workflows/validate.yml` runs hassfest and HACS validation on GitHub.
 - `.github/workflows/release.yml` creates a GitHub Release when a version tag (`v*`) is pushed.

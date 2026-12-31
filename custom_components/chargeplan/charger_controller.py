@@ -96,14 +96,26 @@ class ChargerController:
         self._store: Store[dict[str, Any]] = Store(
             hass, 1, f"{DOMAIN}.{entry_id}.charger"
         )
+        self._saved: dict[str, Any] | None = None
+        self._pending_switch: str | None = None
+        self._seen_charger_on = False
+        self._user_stopped_charging = False
+        self._last_current: float | None = None
+        self._last_phase_value: str | None = None
+        self._warned_calls: set[tuple[str, str, str]] = set()
 
     async def async_load(self) -> None:
         """Restore whether this entry started the charger before a restart."""
         data = await self._store.async_load() or {}
         self.started_by_us = bool(data.get("started_by_us"))
+        self._saved = {"started_by_us": self.started_by_us}
 
     async def _async_save(self) -> None:
-        await self._store.async_save({"started_by_us": self.started_by_us})
+        data = {"started_by_us": self.started_by_us}
+        if data == self._saved:
+            return
+        await self._store.async_save(data)
+        self._saved = data
 
     @property
     def charger_switch(self) -> str:
@@ -126,31 +138,58 @@ class ChargerController:
         if not allow_commands:
             return
         if should_charge:
+            if self._user_stopped_charging:
+                return
             if phases is not None:
                 await self._async_set_phases(phases)
             if current_a is not None:
                 await self._async_set_current(current_a)
-            if not self.charger_is_on():
-                await self._async_call("switch", "turn_on", self.charger_switch)
-                self.started_by_us = True
-                await self._async_save()
-            elif not self.started_by_us:
-                # Charger was already on; treat continued control as ours only if we started it.
-                pass
-            else:
-                self.started_by_us = True
+            if self.charger_is_on():
+                self._pending_switch = None
+                self._seen_charger_on = True
+                return
+            if self._seen_charger_on and self.started_by_us:
+                # ChargePlan started the charger and it later went off: leave the user change.
+                self._user_stopped_charging = True
+                self._pending_switch = None
+                return
+            if self._pending_switch == "on":
+                return
+            await self._async_call("switch", "turn_on", self.charger_switch)
+            self._pending_switch = "on"
+            self.started_by_us = True
+            await self._async_save()
             return
 
-        if self.charger_is_on() and (self.started_by_us or stop_manual):
+        self._user_stopped_charging = False
+        self._seen_charger_on = False
+        self._last_current = None
+        self._last_phase_value = None
+        if not self.charger_is_on():
+            self._pending_switch = None
+            if self.started_by_us:
+                self.started_by_us = False
+                await self._async_save()
+            return
+        if self._pending_switch == "off":
+            return
+        if self.started_by_us or stop_manual:
             await self._async_call("switch", "turn_off", self.charger_switch)
-            self.started_by_us = False
-            await self._async_save()
+            self._pending_switch = "off"
+            if self.started_by_us:
+                self.started_by_us = False
+                await self._async_save()
 
     async def async_release(self, *, stop_if_started: bool) -> None:
         """Release ownership. Optionally stop charging that this entry started."""
         if stop_if_started and self.started_by_us and self.charger_is_on():
             await self._async_call("switch", "turn_off", self.charger_switch)
         self.started_by_us = False
+        self._pending_switch = None
+        self._seen_charger_on = False
+        self._user_stopped_charging = False
+        self._last_current = None
+        self._last_phase_value = None
         await self._async_save()
         release_charger(self.hass, self.charger_switch, self.entry_id)
 
@@ -162,15 +201,19 @@ class ChargerController:
         minimum = float(state.attributes.get("min", 6)) if state else 6
         maximum = float(state.attributes.get("max", 16)) if state else 16
         value = max(minimum, min(maximum, float(current_a)))
+        if self._last_current is not None and abs(self._last_current - value) < 0.01:
+            return
         if state is not None:
             try:
                 if abs(float(state.state) - value) < 0.01:
+                    self._last_current = value
                     return
             except (TypeError, ValueError):
                 pass
         await self._async_call(
             "number", "set_value", entity_id, extra={"value": value}
         )
+        self._last_current = value
 
     async def _async_set_phases(self, phases: int) -> None:
         entity_id = self.config.get("phase_mode_entity")
@@ -183,30 +226,39 @@ class ChargerController:
         )
         if value is None:
             return
+        commanded = str(value)
+        if self._last_phase_value == commanded:
+            return
         domain = entity_id.split(".", 1)[0]
         state = self.hass.states.get(entity_id)
         if domain == "select":
             if state is not None and state.state == str(value):
+                self._last_phase_value = commanded
                 return
             await self._async_call(
                 "select", "select_option", entity_id, extra={"option": str(value)}
             )
+            self._last_phase_value = commanded
         elif domain == "number":
             if state is not None:
                 try:
                     if abs(float(state.state) - float(value)) < 0.01:
+                        self._last_phase_value = commanded
                         return
                 except (TypeError, ValueError):
                     pass
             await self._async_call(
                 "number", "set_value", entity_id, extra={"value": float(value)}
             )
+            self._last_phase_value = commanded
         elif domain == "switch":
             want_on = phases > 1
             if state is not None and (state.state == STATE_ON) == want_on:
+                self._last_phase_value = commanded
                 return
             service = "turn_on" if want_on else "turn_off"
             await self._async_call("switch", service, entity_id)
+            self._last_phase_value = commanded
 
     async def _async_call(
         self,
@@ -221,7 +273,15 @@ class ChargerController:
             data.update(extra)
         try:
             await self.hass.services.async_call(domain, service, data, blocking=True)
+            self._warned_calls.discard((domain, service, entity_id))
         except HomeAssistantError:
-            _LOGGER.warning(
-                "Failed to call %s.%s for %s", domain, service, entity_id, exc_info=True
-            )
+            warning_key = (domain, service, entity_id)
+            if warning_key not in self._warned_calls:
+                _LOGGER.warning(
+                    "Failed to call %s.%s for %s",
+                    domain,
+                    service,
+                    entity_id,
+                    exc_info=True,
+                )
+                self._warned_calls.add(warning_key)

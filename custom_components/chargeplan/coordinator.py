@@ -206,6 +206,9 @@ class ChargePlanCoordinator(DataUpdateCoordinator[PlannerSnapshot]):
         self._precondition = PreconditioningController(hass, entry.entry_id)
         self._solar = self._build_solar_controller()
         self._shutting_down = False
+        self._last_limit_raise: float | None = None
+        self._limit_raise_failed_value: float | None = None
+        self._limit_raise_warning_logged = False
         config = merged_config(entry)
         self.settings.fallback_min_soc = float(
             config.get(CONF_FALLBACK_MIN_SOC, DEFAULT_FALLBACK_MIN_SOC)
@@ -379,6 +382,18 @@ class ChargePlanCoordinator(DataUpdateCoordinator[PlannerSnapshot]):
         snapshot.adapter = adapter_name
 
         car_limit, limit_domain, limit_min, limit_max, limit_step = self._read_car_limit()
+        if (
+            car_limit is not None
+            and self._last_limit_raise is not None
+            and car_limit + 1e-9 >= self._last_limit_raise
+        ):
+            self._last_limit_raise = None
+        if (
+            car_limit is not None
+            and self._limit_raise_failed_value is not None
+            and abs(car_limit - self._limit_raise_failed_value) >= 0.01
+        ):
+            self._limit_raise_failed_value = None
         calendar_soc = calendar_target.target_soc
         fallback = config.get(CONF_FALLBACK_BEHAVIOR, DEFAULT_FALLBACK_BEHAVIOR)
         planning_target = resolve_effective_target(
@@ -873,6 +888,13 @@ class ChargePlanCoordinator(DataUpdateCoordinator[PlannerSnapshot]):
         entity_id = self.config.get(CONF_CAR_CHARGE_LIMIT_ENTITY)
         if not entity_id or not entity_id.startswith("number."):
             return False
+        if self._last_limit_raise is not None and abs(self._last_limit_raise - value) < 0.01:
+            return True
+        if (
+            self._limit_raise_failed_value is not None
+            and abs(self._limit_raise_failed_value - value) < 0.01
+        ):
+            return False
         try:
             await self.hass.services.async_call(
                 "number",
@@ -880,7 +902,15 @@ class ChargePlanCoordinator(DataUpdateCoordinator[PlannerSnapshot]):
                 {"entity_id": entity_id, "value": value},
                 blocking=True,
             )
+            self._last_limit_raise = value
+            self._limit_raise_failed_value = None
+            self._limit_raise_warning_logged = False
             return True
         except HomeAssistantError:
-            _LOGGER.warning("Failed to raise car charge limit %s", entity_id, exc_info=True)
+            self._limit_raise_failed_value = value
+            if not self._limit_raise_warning_logged:
+                _LOGGER.warning(
+                    "Failed to raise car charge limit %s", entity_id, exc_info=True
+                )
+                self._limit_raise_warning_logged = True
             return False
