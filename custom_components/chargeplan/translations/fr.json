@@ -40,7 +40,8 @@
           "phase_mode_entity": "Commande du mode de phase (facultatif)",
           "phase_1_value": "Valeur pour 1 phase",
           "phase_3_value": "Valeur pour 3 phases",
-          "stop_manual_charging": "Autoriser le planificateur à arrêter une charge démarrée manuellement"
+          "stop_manual_charging": "Autoriser le planificateur à arrêter une charge démarrée manuellement",
+          "command_confirmation_minutes": "Délai de confirmation des commandes (minutes)"
         },
         "data_description": {
           "charger_switch": "Interrupteur avec lequel le planificateur démarre et arrête la charge sur la borne, par exemple switch.wallbox.",
@@ -52,7 +53,8 @@
           "phase_mode_entity": "Entité select, number, switch ou sensor facultative qui fait passer la borne de la charge monophasée à la charge triphasée.",
           "phase_1_value": "Valeur écrite dans le mode de phase pour la charge monophasée, en général 1.",
           "phase_3_value": "Valeur écrite dans le mode de phase pour la charge triphasée, en général 3.",
-          "stop_manual_charging": "Activé par défaut. Beaucoup de bornes sans RFID ni autorisation, comme Zaptec Go ou Easee, commencent à charger dès que vous branchez la voiture. Laissez cette option activée pour que ChargePlan mette en pause ces sessions, et celles que vous avez démarrées à la main, en dehors des heures prévues. Désactivez-la pour n'arrêter que la charge démarrée par ChargePlan. Vous pouvez toujours utiliser **Charger maintenant** pour charger tout de suite."
+          "stop_manual_charging": "Activé par défaut. Beaucoup de bornes sans RFID ni autorisation, comme Zaptec Go ou Easee, commencent à charger dès que vous branchez la voiture. Laissez cette option activée pour que ChargePlan mette en pause ces sessions, et celles que vous avez démarrées à la main, en dehors des heures prévues. Désactivez-la pour n'arrêter que la charge démarrée par ChargePlan. Vous pouvez toujours utiliser **Charger maintenant** pour charger tout de suite.",
+          "command_confirmation_minutes": "Durée pendant laquelle ChargePlan attend qu'une voiture, une borne, une entité climat ou de limite de charge signale l'état demandé avant de renvoyer la même commande. Valeur par défaut 10 minutes, plage 2-30. Choisissez une valeur plus longue que l'intervalle cloud de la voiture."
         }
       },
       "prices": {
@@ -231,7 +233,8 @@
           "phase_mode_entity": "Commande du mode de phase (facultatif)",
           "phase_1_value": "Valeur pour 1 phase",
           "phase_3_value": "Valeur pour 3 phases",
-          "stop_manual_charging": "Autoriser le planificateur à arrêter une charge démarrée manuellement"
+          "stop_manual_charging": "Autoriser le planificateur à arrêter une charge démarrée manuellement",
+          "command_confirmation_minutes": "Délai de confirmation des commandes (minutes)"
         },
         "data_description": {
           "charger_switch": "Interrupteur avec lequel le planificateur démarre et arrête la charge sur la borne, par exemple switch.wallbox.",
@@ -243,7 +246,8 @@
           "phase_mode_entity": "Entité select, number, switch ou sensor facultative qui fait passer la borne de la charge monophasée à la charge triphasée.",
           "phase_1_value": "Valeur écrite dans le mode de phase pour la charge monophasée, en général 1.",
           "phase_3_value": "Valeur écrite dans le mode de phase pour la charge triphasée, en général 3.",
-          "stop_manual_charging": "Activé par défaut. Beaucoup de bornes sans RFID ni autorisation, comme Zaptec Go ou Easee, commencent à charger dès que vous branchez la voiture. Laissez cette option activée pour que ChargePlan mette en pause ces sessions, et celles que vous avez démarrées à la main, en dehors des heures prévues. Désactivez-la pour n'arrêter que la charge démarrée par ChargePlan. Vous pouvez toujours utiliser **Charger maintenant** pour charger tout de suite."
+          "stop_manual_charging": "Activé par défaut. Beaucoup de bornes sans RFID ni autorisation, comme Zaptec Go ou Easee, commencent à charger dès que vous branchez la voiture. Laissez cette option activée pour que ChargePlan mette en pause ces sessions, et celles que vous avez démarrées à la main, en dehors des heures prévues. Désactivez-la pour n'arrêter que la charge démarrée par ChargePlan. Vous pouvez toujours utiliser **Charger maintenant** pour charger tout de suite.",
+          "command_confirmation_minutes": "Durée pendant laquelle ChargePlan attend qu'une voiture, une borne, une entité climat ou de limite de charge signale l'état demandé avant de renvoyer la même commande. Valeur par défaut 10 minutes, plage 2-30. Choisissez une valeur plus longue que l'intervalle cloud de la voiture."
         }
       },
       "prices": {

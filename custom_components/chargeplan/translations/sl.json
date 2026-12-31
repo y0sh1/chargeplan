@@ -40,7 +40,8 @@
           "phase_mode_entity": "Krmiljenje načina faz (izbirno)",
           "phase_1_value": "Vrednost za 1 fazo",
           "phase_3_value": "Vrednost za 3 faze",
-          "stop_manual_charging": "Dovoli načrtovalniku, da ustavi ročno zagnano polnjenje"
+          "stop_manual_charging": "Dovoli načrtovalniku, da ustavi ročno zagnano polnjenje",
+          "command_confirmation_minutes": "Čas potrditve ukazov (minute)"
         },
         "data_description": {
           "charger_switch": "Stikalo, s katerim načrtovalnik zažene in ustavi polnjenje na polnilniku, na primer switch.wallbox.",
@@ -52,7 +53,8 @@
           "phase_mode_entity": "Izbirna entiteta select, number, switch ali sensor, ki polnilnik preklaplja med polnjenjem na 1 fazo in 3 faze.",
           "phase_1_value": "Vrednost, ki se za polnjenje na 1 fazo zapiše v način faz, običajno 1.",
           "phase_3_value": "Vrednost, ki se za polnjenje na 3 faze zapiše v način faz, običajno 3.",
-          "stop_manual_charging": "Privzeto vklopljeno. Številni polnilniki brez RFID ali odobritve, kot sta Zaptec Go ali Easee, začnejo polniti takoj, ko priklopiš avto. Pusti to vklopljeno, da ChargePlan te seje in seje, ki si jih zagnal ročno, začasno ustavi zunaj načrtovanih ur polnjenja. Izklopi, če naj načrtovalnik ustavi samo polnjenje, ki ga je zagnal ChargePlan. Z **Polni zdaj** lahko vedno polniš takoj."
+          "stop_manual_charging": "Privzeto vklopljeno. Številni polnilniki brez RFID ali odobritve, kot sta Zaptec Go ali Easee, začnejo polniti takoj, ko priklopiš avto. Pusti to vklopljeno, da ChargePlan te seje in seje, ki si jih zagnal ročno, začasno ustavi zunaj načrtovanih ur polnjenja. Izklopi, če naj načrtovalnik ustavi samo polnjenje, ki ga je zagnal ChargePlan. Z **Polni zdaj** lahko vedno polniš takoj.",
+          "command_confirmation_minutes": "Kako dolgo ChargePlan čaka, da avto, polnilnik, klima ali omejitev polnjenja sporoči zahtevano stanje, preden isti ukaz pošlje znova. Privzeto 10 minut, razpon 2-30. Izberite vrednost, daljšo od intervala oblaka avtomobila."
         }
       },
       "prices": {
@@ -231,7 +233,8 @@
           "phase_mode_entity": "Krmiljenje načina faz (izbirno)",
           "phase_1_value": "Vrednost za 1 fazo",
           "phase_3_value": "Vrednost za 3 faze",
-          "stop_manual_charging": "Dovoli načrtovalniku, da ustavi ročno zagnano polnjenje"
+          "stop_manual_charging": "Dovoli načrtovalniku, da ustavi ročno zagnano polnjenje",
+          "command_confirmation_minutes": "Čas potrditve ukazov (minute)"
         },
         "data_description": {
           "charger_switch": "Stikalo, s katerim načrtovalnik zažene in ustavi polnjenje na polnilniku, na primer switch.wallbox.",
@@ -243,7 +246,8 @@
           "phase_mode_entity": "Izbirna entiteta select, number, switch ali sensor, ki polnilnik preklaplja med polnjenjem na 1 fazo in 3 faze.",
           "phase_1_value": "Vrednost, ki se za polnjenje na 1 fazo zapiše v način faz, običajno 1.",
           "phase_3_value": "Vrednost, ki se za polnjenje na 3 faze zapiše v način faz, običajno 3.",
-          "stop_manual_charging": "Privzeto vklopljeno. Številni polnilniki brez RFID ali odobritve, kot sta Zaptec Go ali Easee, začnejo polniti takoj, ko priklopiš avto. Pusti to vklopljeno, da ChargePlan te seje in seje, ki si jih zagnal ročno, začasno ustavi zunaj načrtovanih ur polnjenja. Izklopi, če naj načrtovalnik ustavi samo polnjenje, ki ga je zagnal ChargePlan. Z **Polni zdaj** lahko vedno polniš takoj."
+          "stop_manual_charging": "Privzeto vklopljeno. Številni polnilniki brez RFID ali odobritve, kot sta Zaptec Go ali Easee, začnejo polniti takoj, ko priklopiš avto. Pusti to vklopljeno, da ChargePlan te seje in seje, ki si jih zagnal ročno, začasno ustavi zunaj načrtovanih ur polnjenja. Izklopi, če naj načrtovalnik ustavi samo polnjenje, ki ga je zagnal ChargePlan. Z **Polni zdaj** lahko vedno polniš takoj.",
+          "command_confirmation_minutes": "Kako dolgo ChargePlan čaka, da avto, polnilnik, klima ali omejitev polnjenja sporoči zahtevano stanje, preden isti ukaz pošlje znova. Privzeto 10 minut, razpon 2-30. Izberite vrednost, daljšo od intervala oblaka avtomobila."
         }
       },
       "prices": {

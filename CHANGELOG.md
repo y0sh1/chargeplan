@@ -2,11 +2,16 @@
 
 ## 0.2.2 - 2026-12-31
 
+### Added
+
+- Advanced option **Command confirmation time** (default 10 minutes, range 2-30). ChargePlan waits this long for a slow cloud entity to report the requested state before a bounded retry.
+
 ### Fixed
 
-- Preconditioning sends the start command once per window. If the climate or switch is slow to report, or somebody turns it off during the window, ChargePlan does not send the command again. A moved calendar event only updates the stored window end.
+- Commands are sent once per window or intent. If the entity never reports the requested state, ChargePlan retries at most twice, spaced by the confirmation time, then warns. This is intentional: cars such as a Polestar on a cloud API can take about 5 minutes to poll, so a retry is needed, but a command on every coordinator cycle is not.
+- If the entity was seen in the requested state and later changes away, ChargePlan treats that as a manual override and does not send the command again for that window or intent.
+- A moved calendar event only updates the stored window end.
 - Preconditioning and charger ownership are written to disk only when a stored value changes. Idle cycles no longer rewrite the storage files.
-- Charger switch, current, phase, and car charge-limit commands are sent once per intent while the entity is slow to report. A charger that ChargePlan started and that later turns off stays off until the next charging intent.
 - Repeated calendar, preconditioning, charger, and charge-limit warnings are logged once until the condition changes.
 
 ## 0.2.1 - 2026-12-30

@@ -40,7 +40,8 @@
           "phase_mode_entity": "Styring af fasetilstand (valgfrit)",
           "phase_1_value": "Værdi for 1 fase",
           "phase_3_value": "Værdi for 3 faser",
-          "stop_manual_charging": "Lad planlæggeren stoppe opladning, der er startet manuelt"
+          "stop_manual_charging": "Lad planlæggeren stoppe opladning, der er startet manuelt",
+          "command_confirmation_minutes": "Bekræftelsestid for kommandoer (minutter)"
         },
         "data_description": {
           "charger_switch": "Kontakt som planlæggeren bruger til at starte og stoppe opladning på ladestanderen, for eksempel switch.wallbox.",
@@ -52,7 +53,8 @@
           "phase_mode_entity": "Valgfri select-, number-, switch- eller sensor-entitet der skifter laderen mellem opladning på 1 fase og 3 faser.",
           "phase_1_value": "Værdi der skrives til fasetilstanden ved opladning på 1 fase, typisk 1.",
           "phase_3_value": "Værdi der skrives til fasetilstanden ved opladning på 3 faser, typisk 3.",
-          "stop_manual_charging": "Slået til som standard. Mange ladere uden RFID eller godkendelse, for eksempel Zaptec Go eller Easee, starter automatisk, når du sætter stikket i. Lad det være slået til, så ChargePlan sætter de sessioner og sessioner, du selv har startet, på pause uden for de planlagte ladetider. Slå det fra, hvis planlæggeren kun må stoppe opladning, som ChargePlan selv har startet. Med **Lad nu** kan du altid lade med det samme."
+          "stop_manual_charging": "Slået til som standard. Mange ladere uden RFID eller godkendelse, for eksempel Zaptec Go eller Easee, starter automatisk, når du sætter stikket i. Lad det være slået til, så ChargePlan sætter de sessioner og sessioner, du selv har startet, på pause uden for de planlagte ladetider. Slå det fra, hvis planlæggeren kun må stoppe opladning, som ChargePlan selv har startet. Med **Lad nu** kan du altid lade med det samme.",
+          "command_confirmation_minutes": "Hvor længe ChargePlan venter på, at bil, lader, klima eller ladegrænse melder den ønskede tilstand, før den samme kommando sendes igen. Standard 10 minutter, interval 2-30. Vælg en værdi, der er længere end bilens cloud-interval."
         }
       },
       "prices": {
@@ -231,7 +233,8 @@
           "phase_mode_entity": "Styring af fasetilstand (valgfrit)",
           "phase_1_value": "Værdi for 1 fase",
           "phase_3_value": "Værdi for 3 faser",
-          "stop_manual_charging": "Lad planlæggeren stoppe opladning, der er startet manuelt"
+          "stop_manual_charging": "Lad planlæggeren stoppe opladning, der er startet manuelt",
+          "command_confirmation_minutes": "Bekræftelsestid for kommandoer (minutter)"
         },
         "data_description": {
           "charger_switch": "Kontakt som planlæggeren bruger til at starte og stoppe opladning på ladestanderen, for eksempel switch.wallbox.",
@@ -243,7 +246,8 @@
           "phase_mode_entity": "Valgfri select-, number-, switch- eller sensor-entitet der skifter laderen mellem opladning på 1 fase og 3 faser.",
           "phase_1_value": "Værdi der skrives til fasetilstanden ved opladning på 1 fase, typisk 1.",
           "phase_3_value": "Værdi der skrives til fasetilstanden ved opladning på 3 faser, typisk 3.",
-          "stop_manual_charging": "Slået til som standard. Mange ladere uden RFID eller godkendelse, for eksempel Zaptec Go eller Easee, starter automatisk, når du sætter stikket i. Lad det være slået til, så ChargePlan sætter de sessioner og sessioner, du selv har startet, på pause uden for de planlagte ladetider. Slå det fra, hvis planlæggeren kun må stoppe opladning, som ChargePlan selv har startet. Med **Lad nu** kan du altid lade med det samme."
+          "stop_manual_charging": "Slået til som standard. Mange ladere uden RFID eller godkendelse, for eksempel Zaptec Go eller Easee, starter automatisk, når du sætter stikket i. Lad det være slået til, så ChargePlan sætter de sessioner og sessioner, du selv har startet, på pause uden for de planlagte ladetider. Slå det fra, hvis planlæggeren kun må stoppe opladning, som ChargePlan selv har startet. Med **Lad nu** kan du altid lade med det samme.",
+          "command_confirmation_minutes": "Hvor længe ChargePlan venter på, at bil, lader, klima eller ladegrænse melder den ønskede tilstand, før den samme kommando sendes igen. Standard 10 minutter, interval 2-30. Vælg en værdi, der er længere end bilens cloud-interval."
         }
       },
       "prices": {

@@ -35,7 +35,7 @@ Local Home Assistant control for any car, charger, calendar, and price sensor.
 
 ## What's new
 
-Version 0.2.2 sends the preconditioning command once per window, leaves a climate or switch off if it is turned off during that window, and writes ownership to disk only when a stored value changes.
+Version 0.2.2 sends each command once per window or intent, waits a confirmation time for slow cloud cars, retries at most twice, never overrides a manual change, and writes ownership to disk only when a stored value changes.
 
 Version 0.2.1 fixes the delayed top-off Repairs form, keeps preconditioning ownership when the calendar event moves or Home Assistant restarts, and requires Home Assistant 2026.10.0 or newer.
 
@@ -194,6 +194,7 @@ The flow validates that selected entities exist and have the expected domain. It
 | Phase mode control entity | no | `select.*`, `number.*`, `switch.*`, or `sensor.*`. |
 | 1-phase value / 3-phase value | no | Defaults `1` and `3`. |
 | Allow the planner to stop charging that was started manually | no | Default on. Pauses chargers that start automatically when plugged in, such as Zaptec Go or Easee, outside planned charging slots. **Boost / Charge now** overrides this to charge immediately. |
+| Command confirmation time (minutes) | no | Default 10, range 2-30. How long ChargePlan waits for a car, charger, climate, or charge-limit entity to report the requested state before a bounded retry. Use a value longer than the car's cloud poll interval. |
 
 ### 3. Dynamic prices
 
@@ -294,13 +295,17 @@ Day-ahead prices often arrive later in the day. The planner handles that as foll
 
 If current SoC is unknown and the deadline is inside the safety window, the planner also enters fail-safe with reason `missing_prices`.
 
+### How ChargePlan sends commands
+
+ChargePlan sends each command once per window or intent: preconditioning start, charger switch on or off, charging current, phase mode, and a car charge-limit raise. After a command it waits the **Command confirmation time** (default 10 minutes) so a slow cloud car, for example a Polestar that polls about every 5 minutes, can report the new state. If the entity never reports that state, ChargePlan retries the same command at most twice, then stops and adds `command_unconfirmed` to the charging mode warnings. If the entity was seen in the requested state and later changes away, for example because someone turned the climate off or stopped charging, ChargePlan treats that as a manual change and does not send the command again for that window or intent. Ownership and confirmation state are written to disk only when a stored value changes.
+
 ### Boost
 
 **Boost / Charge now** charges at full configured power (max current, 3 phases if configured). It overrides the calendar plan, solar surplus, and negative-price charging. It still requires the car to be home and connected, this entry to own the charger, and the car charge limit. Boost turns off when the car is unplugged or reaches the boost target or car limit.
 
 ### Preconditioning
 
-Preconditioning starts `lead_time` before the event **end time** and ends at that end time. A `switch.*` entity is turned on at the start of the window. A `climate.*` entity is started with `climate.turn_on` by default, or with the configured HVAC mode when the entity supports it. The command is sent once per window. If the car is slow to report the new state, or somebody turns the climate or switch off during the window, ChargePlan does not send the start command again. If the calendar event moves, only the stored window end is updated. A `button.*` entity is pressed once. While the car is plugged in and this entry owns the charger, the charger is switched on for the whole window even if the target SoC is already reached, so cabin climate can draw from the grid. When preconditioning is the only reason to enable the charger, ChargePlan uses the charger minimum current (typically 6 A). Planned charging, solar surplus, boost, fail-safe, and negative-price charging keep their own current. After the window ends, the charger returns to normal planner behaviour.
+Preconditioning starts `lead_time` before the event **end time** and ends at that end time. A `switch.*` entity is turned on at the start of the window. A `climate.*` entity is started with `climate.turn_on` by default, or with the configured HVAC mode when the entity supports it. The start command is sent once per window. If the car is slow to report, ChargePlan waits the confirmation time and retries at most twice. If somebody turns the climate or switch off after it was on, ChargePlan does not start it again during that window. If the calendar event moves, only the stored window end is updated. A `button.*` entity is pressed once. While the car is plugged in and this entry owns the charger, the charger is switched on for the whole window even if the target SoC is already reached, so cabin climate can draw from the grid. When preconditioning is the only reason to enable the charger, ChargePlan uses the charger minimum current (typically 6 A). Planned charging, solar surplus, boost, fail-safe, and negative-price charging keep their own current. After the window ends, the charger returns to normal planner behaviour.
 
 If the car’s own charge limit equals the current SoC, some cars refuse to draw power even with the charger on. Raise the car limit above the current SoC so climate can use wall power.
 

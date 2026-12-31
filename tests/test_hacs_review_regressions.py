@@ -338,11 +338,12 @@ async def test_review3_no_storage_save_on_repeated_stop_or_start_without_change(
 
     await controller.async_start(hass, "climate.car", DEADLINE)
     await hass.async_block_till_done()
-    after_start = saves.count
-    assert after_start == 1
+    await controller.async_start(hass, "climate.car", DEADLINE)
+    after_confirm = saves.count
+    assert after_confirm >= 1
     await controller.async_start(hass, "climate.car", DEADLINE)
     await controller.async_start(hass, "climate.car", DEADLINE)
-    assert saves.count == after_start
+    assert saves.count == after_confirm
 
     await controller.async_stop(hass, "climate.car")
     after_stop = saves.count
@@ -411,7 +412,15 @@ async def test_review3_charger_storage_saves_only_when_ownership_changes(
         stop_manual=False,
         allow_commands=True,
     )
-    assert saves.count == 1
+    after_confirm = saves.count
+    await controller.async_apply(
+        should_charge=True,
+        current_a=None,
+        phases=None,
+        stop_manual=False,
+        allow_commands=True,
+    )
+    assert saves.count == after_confirm
 
 
 async def test_review3_slow_charger_current_is_not_rewritten_each_cycle(

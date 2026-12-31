@@ -40,7 +40,8 @@
           "phase_mode_entity": "Steuerung des Phasenmodus (optional)",
           "phase_1_value": "Wert für 1 Phase",
           "phase_3_value": "Wert für 3 Phasen",
-          "stop_manual_charging": "Dem Planer erlauben, manuell gestartetes Laden zu stoppen"
+          "stop_manual_charging": "Dem Planer erlauben, manuell gestartetes Laden zu stoppen",
+          "command_confirmation_minutes": "Bestätigungszeit für Befehle (Minuten)"
         },
         "data_description": {
           "charger_switch": "Schalter, mit dem der Planer das Laden an der Ladestation startet und stoppt, zum Beispiel switch.wallbox.",
@@ -52,7 +53,8 @@
           "phase_mode_entity": "Optionale Select-, Number-, Switch- oder Sensor-Entität, die die Ladestation zwischen 1-phasigem und 3-phasigem Laden umschaltet.",
           "phase_1_value": "Wert, der für 1-phasiges Laden in den Phasenmodus geschrieben wird, meist 1.",
           "phase_3_value": "Wert, der für 3-phasiges Laden in den Phasenmodus geschrieben wird, meist 3.",
-          "stop_manual_charging": "Standardmäßig aktiv. Viele Ladestationen ohne RFID oder Freigabe, etwa Zaptec Go oder Easee, laden sofort, wenn du das Auto anschließt. Lass das an, damit ChargePlan diese Sitzungen und manuell gestartete Sitzungen außerhalb der geplanten Ladezeiten pausiert. Schalte es aus, wenn der Planer nur Laden stoppen soll, das ChargePlan selbst gestartet hat. Mit **Jetzt laden** kannst du jederzeit sofort laden."
+          "stop_manual_charging": "Standardmäßig aktiv. Viele Ladestationen ohne RFID oder Freigabe, etwa Zaptec Go oder Easee, laden sofort, wenn du das Auto anschließt. Lass das an, damit ChargePlan diese Sitzungen und manuell gestartete Sitzungen außerhalb der geplanten Ladezeiten pausiert. Schalte es aus, wenn der Planer nur Laden stoppen soll, das ChargePlan selbst gestartet hat. Mit **Jetzt laden** kannst du jederzeit sofort laden.",
+          "command_confirmation_minutes": "Wie lange ChargePlan wartet, bis Auto, Ladestation, Klima- oder Ladegrenzen-Entität den gewünschten Zustand meldet, bevor derselbe Befehl erneut gesendet wird. Standard 10 Minuten, Bereich 2-30. Wähle einen Wert, der länger ist als das Cloud-Intervall des Autos."
         }
       },
       "prices": {
@@ -231,7 +233,8 @@
           "phase_mode_entity": "Steuerung des Phasenmodus (optional)",
           "phase_1_value": "Wert für 1 Phase",
           "phase_3_value": "Wert für 3 Phasen",
-          "stop_manual_charging": "Dem Planer erlauben, manuell gestartetes Laden zu stoppen"
+          "stop_manual_charging": "Dem Planer erlauben, manuell gestartetes Laden zu stoppen",
+          "command_confirmation_minutes": "Bestätigungszeit für Befehle (Minuten)"
         },
         "data_description": {
           "charger_switch": "Schalter, mit dem der Planer das Laden an der Ladestation startet und stoppt, zum Beispiel switch.wallbox.",
@@ -243,7 +246,8 @@
           "phase_mode_entity": "Optionale Select-, Number-, Switch- oder Sensor-Entität, die die Ladestation zwischen 1-phasigem und 3-phasigem Laden umschaltet.",
           "phase_1_value": "Wert, der für 1-phasiges Laden in den Phasenmodus geschrieben wird, meist 1.",
           "phase_3_value": "Wert, der für 3-phasiges Laden in den Phasenmodus geschrieben wird, meist 3.",
-          "stop_manual_charging": "Standardmäßig aktiv. Viele Ladestationen ohne RFID oder Freigabe, etwa Zaptec Go oder Easee, laden sofort, wenn du das Auto anschließt. Lass das an, damit ChargePlan diese Sitzungen und manuell gestartete Sitzungen außerhalb der geplanten Ladezeiten pausiert. Schalte es aus, wenn der Planer nur Laden stoppen soll, das ChargePlan selbst gestartet hat. Mit **Jetzt laden** kannst du jederzeit sofort laden."
+          "stop_manual_charging": "Standardmäßig aktiv. Viele Ladestationen ohne RFID oder Freigabe, etwa Zaptec Go oder Easee, laden sofort, wenn du das Auto anschließt. Lass das an, damit ChargePlan diese Sitzungen und manuell gestartete Sitzungen außerhalb der geplanten Ladezeiten pausiert. Schalte es aus, wenn der Planer nur Laden stoppen soll, das ChargePlan selbst gestartet hat. Mit **Jetzt laden** kannst du jederzeit sofort laden.",
+          "command_confirmation_minutes": "Wie lange ChargePlan wartet, bis Auto, Ladestation, Klima- oder Ladegrenzen-Entität den gewünschten Zustand meldet, bevor derselbe Befehl erneut gesendet wird. Standard 10 Minuten, Bereich 2-30. Wähle einen Wert, der länger ist als das Cloud-Intervall des Autos."
         }
       },
       "prices": {

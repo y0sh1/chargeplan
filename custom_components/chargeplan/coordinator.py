@@ -23,6 +23,7 @@ from .charger_controller import (
     owns_charger,
     release_charger,
 )
+from .command_confirm import ConfirmTracker, grace_period
 from .const import (
     CONF_BATTERY_CAPACITY,
     CONF_BOOST_TARGET_SOC,
@@ -34,6 +35,7 @@ from .const import (
     CONF_CHARGER_POWER_SENSOR,
     CONF_CHARGER_SWITCH,
     CONF_CHARGING_EFFICIENCY,
+    CONF_COMMAND_CONFIRMATION_MINUTES,
     CONF_CONNECTED_STATES,
     CONF_CONNECTION_SENSOR,
     CONF_FAILSAFE_SAFETY_WINDOW_HOURS,
@@ -70,6 +72,7 @@ from .const import (
     CONF_VOLTAGE,
     DEFAULT_CALENDAR_REFRESH_MINUTES,
     DEFAULT_CHARGING_EFFICIENCY,
+    DEFAULT_COMMAND_CONFIRMATION_MINUTES,
     DEFAULT_FAILSAFE_SAFETY_WINDOW_HOURS,
     DEFAULT_FALLBACK_BEHAVIOR,
     DEFAULT_FALLBACK_MIN_SOC,
@@ -209,6 +212,7 @@ class ChargePlanCoordinator(DataUpdateCoordinator[PlannerSnapshot]):
         self._last_limit_raise: float | None = None
         self._limit_raise_failed_value: float | None = None
         self._limit_raise_warning_logged = False
+        self._limit_confirm = ConfirmTracker()
         config = merged_config(entry)
         self.settings.fallback_min_soc = float(
             config.get(CONF_FALLBACK_MIN_SOC, DEFAULT_FALLBACK_MIN_SOC)
@@ -387,13 +391,10 @@ class ChargePlanCoordinator(DataUpdateCoordinator[PlannerSnapshot]):
             and self._last_limit_raise is not None
             and car_limit + 1e-9 >= self._last_limit_raise
         ):
+            self._limit_confirm.observe(True)
             self._last_limit_raise = None
-        if (
-            car_limit is not None
-            and self._limit_raise_failed_value is not None
-            and abs(car_limit - self._limit_raise_failed_value) >= 0.01
-        ):
-            self._limit_raise_failed_value = None
+        elif self._last_limit_raise is not None:
+            self._limit_confirm.observe(False)
         calendar_soc = calendar_target.target_soc
         fallback = config.get(CONF_FALLBACK_BEHAVIOR, DEFAULT_FALLBACK_BEHAVIOR)
         planning_target = resolve_effective_target(
@@ -763,15 +764,27 @@ class ChargePlanCoordinator(DataUpdateCoordinator[PlannerSnapshot]):
                     config.get(CONF_PRECONDITION_ENTITY),
                     window.end,
                     config.get(CONF_PRECONDITION_HVAC_MODE, DEFAULT_PRECONDITION_HVAC_MODE),
+                    self._confirmation_minutes(),
                 )
             else:
                 await self._precondition.async_stop(
-                    self.hass, config.get(CONF_PRECONDITION_ENTITY)
+                    self.hass,
+                    config.get(CONF_PRECONDITION_ENTITY),
+                    self._confirmation_minutes(),
                 )
         elif not precondition_ok:
             await self._precondition.async_stop(
-                self.hass, config.get(CONF_PRECONDITION_ENTITY)
+                self.hass,
+                config.get(CONF_PRECONDITION_ENTITY),
+                self._confirmation_minutes(),
             )
+
+        if (
+            self._precondition.unconfirmed
+            or self._charger.unconfirmed
+            or self._limit_confirm.gave_up
+        ):
+            snapshot.warnings.append("command_unconfirmed")
 
         self._force_plan = False
         return snapshot
@@ -884,17 +897,48 @@ class ChargePlanCoordinator(DataUpdateCoordinator[PlannerSnapshot]):
         step = float(state.attributes.get("step", 1))
         return value, domain, minimum, maximum, step
 
+    def _confirmation_minutes(self) -> int:
+        try:
+            return int(
+                self.config.get(
+                    CONF_COMMAND_CONFIRMATION_MINUTES,
+                    DEFAULT_COMMAND_CONFIRMATION_MINUTES,
+                )
+            )
+        except (TypeError, ValueError):
+            return DEFAULT_COMMAND_CONFIRMATION_MINUTES
+
     async def _async_raise_car_limit(self, value: float) -> bool:
         entity_id = self.config.get(CONF_CAR_CHARGE_LIMIT_ENTITY)
         if not entity_id or not entity_id.startswith("number."):
             return False
-        if self._last_limit_raise is not None and abs(self._last_limit_raise - value) < 0.01:
+        now = dt_util.now()
+        grace = grace_period(self._confirmation_minutes())
+        if self._last_limit_raise is None or abs(self._last_limit_raise - value) >= 0.01:
+            if self._limit_confirm.attempts == 0 or (
+                self._last_limit_raise is not None
+                and abs(self._last_limit_raise - value) >= 0.01
+            ):
+                self._limit_confirm.reset()
+        car_limit, *_rest = self._read_car_limit()
+        confirmed = car_limit is not None and car_limit + 1e-9 >= value
+        self._limit_confirm.observe(confirmed)
+        if confirmed:
+            self._last_limit_raise = value
             return True
-        if (
-            self._limit_raise_failed_value is not None
-            and abs(self._limit_raise_failed_value - value) < 0.01
-        ):
+        if self._limit_confirm.override:
             return False
+        if self._limit_confirm.exhausted_without_confirm(now, grace):
+            if not self._limit_raise_warning_logged:
+                _LOGGER.warning(
+                    "Car charge limit %s did not confirm raise to %s after retries",
+                    entity_id,
+                    value,
+                )
+                self._limit_raise_warning_logged = True
+            return False
+        if not self._limit_confirm.should_send(now, grace):
+            return self._limit_confirm.attempts > 0 and not self._limit_confirm.gave_up
         try:
             await self.hass.services.async_call(
                 "number",
@@ -902,11 +946,13 @@ class ChargePlanCoordinator(DataUpdateCoordinator[PlannerSnapshot]):
                 {"entity_id": entity_id, "value": value},
                 blocking=True,
             )
+            self._limit_confirm.record_send(now)
             self._last_limit_raise = value
             self._limit_raise_failed_value = None
-            self._limit_raise_warning_logged = False
             return True
         except HomeAssistantError:
+            self._limit_confirm.record_send(now)
+            self._last_limit_raise = value
             self._limit_raise_failed_value = value
             if not self._limit_raise_warning_logged:
                 _LOGGER.warning(

@@ -40,7 +40,8 @@
           "phase_mode_entity": "Control del mode de fase (opcional)",
           "phase_1_value": "Valor per a 1 fase",
           "phase_3_value": "Valor per a 3 fases",
-          "stop_manual_charging": "Permetre que el planificador aturi una càrrega iniciada a mà"
+          "stop_manual_charging": "Permetre que el planificador aturi una càrrega iniciada a mà",
+          "command_confirmation_minutes": "Temps de confirmació de les ordres (minuts)"
         },
         "data_description": {
           "charger_switch": "Interruptor amb què el planificador inicia i atura la càrrega al carregador, per exemple switch.wallbox.",
@@ -52,7 +53,8 @@
           "phase_mode_entity": "Entitat select, number, switch o sensor opcional que canvia el carregador entre càrrega monofàsica i trifàsica.",
           "phase_1_value": "Valor que s'escriu al mode de fase per a càrrega monofàsica, normalment 1.",
           "phase_3_value": "Valor que s'escriu al mode de fase per a càrrega trifàsica, normalment 3.",
-          "stop_manual_charging": "Activat per defecte. Molts carregadors sense RFID ni autorització, com Zaptec Go o Easee, comencen a carregar tan bon punt endolles el cotxe. Deixa-ho activat perquè ChargePlan pausi aquestes sessions, i les que has iniciat a mà, fora de les hores previstes. Desactiva-ho si el planificador només ha d'aturar la càrrega que ha iniciat ChargePlan. Sempre pots usar **Carregar ara** per carregar de seguida."
+          "stop_manual_charging": "Activat per defecte. Molts carregadors sense RFID ni autorització, com Zaptec Go o Easee, comencen a carregar tan bon punt endolles el cotxe. Deixa-ho activat perquè ChargePlan pausi aquestes sessions, i les que has iniciat a mà, fora de les hores previstes. Desactiva-ho si el planificador només ha d'aturar la càrrega que ha iniciat ChargePlan. Sempre pots usar **Carregar ara** per carregar de seguida.",
+          "command_confirmation_minutes": "Quant espera ChargePlan que el cotxe, el carregador, el clima o el límit de càrrega informi l'estat demanat abans de tornar a enviar la mateixa ordre. Per defecte 10 minuts, interval 2-30. Trieu un valor més llarg que l'interval al núvol del cotxe."
         }
       },
       "prices": {
@@ -231,7 +233,8 @@
           "phase_mode_entity": "Control del mode de fase (opcional)",
           "phase_1_value": "Valor per a 1 fase",
           "phase_3_value": "Valor per a 3 fases",
-          "stop_manual_charging": "Permetre que el planificador aturi una càrrega iniciada a mà"
+          "stop_manual_charging": "Permetre que el planificador aturi una càrrega iniciada a mà",
+          "command_confirmation_minutes": "Temps de confirmació de les ordres (minuts)"
         },
         "data_description": {
           "charger_switch": "Interruptor amb què el planificador inicia i atura la càrrega al carregador, per exemple switch.wallbox.",
@@ -243,7 +246,8 @@
           "phase_mode_entity": "Entitat select, number, switch o sensor opcional que canvia el carregador entre càrrega monofàsica i trifàsica.",
           "phase_1_value": "Valor que s'escriu al mode de fase per a càrrega monofàsica, normalment 1.",
           "phase_3_value": "Valor que s'escriu al mode de fase per a càrrega trifàsica, normalment 3.",
-          "stop_manual_charging": "Activat per defecte. Molts carregadors sense RFID ni autorització, com Zaptec Go o Easee, comencen a carregar tan bon punt endolles el cotxe. Deixa-ho activat perquè ChargePlan pausi aquestes sessions, i les que has iniciat a mà, fora de les hores previstes. Desactiva-ho si el planificador només ha d'aturar la càrrega que ha iniciat ChargePlan. Sempre pots usar **Carregar ara** per carregar de seguida."
+          "stop_manual_charging": "Activat per defecte. Molts carregadors sense RFID ni autorització, com Zaptec Go o Easee, comencen a carregar tan bon punt endolles el cotxe. Deixa-ho activat perquè ChargePlan pausi aquestes sessions, i les que has iniciat a mà, fora de les hores previstes. Desactiva-ho si el planificador només ha d'aturar la càrrega que ha iniciat ChargePlan. Sempre pots usar **Carregar ara** per carregar de seguida.",
+          "command_confirmation_minutes": "Quant espera ChargePlan que el cotxe, el carregador, el clima o el límit de càrrega informi l'estat demanat abans de tornar a enviar la mateixa ordre. Per defecte 10 minuts, interval 2-30. Trieu un valor més llarg que l'interval al núvol del cotxe."
         }
       },
       "prices": {
