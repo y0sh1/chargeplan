@@ -59,11 +59,13 @@ async def test_stale_soc_underreading_power_is_capped(hass, freezer):
     freezer.tick(timedelta(minutes=20))
     await cyc(hass, coordinator)
     assert on(hass) == "on"
-    # 500 W needs about 7 hours to deliver the planned energy for 75% -> 80%.
+    # 500 W is below the physical minimum charge power, so it is untrusted.
+    # Charging continues until a fresh SoC arrives.
     for _ in range(42):
         freezer.tick(timedelta(minutes=10))
         await cyc(hass, coordinator)
-    assert on(hass) == "off"
+    assert on(hass) == "on"
+    assert coordinator.snapshot.mode != "target_reached"
 
 
 async def test_stale_soc_power_above_configured_max_is_capped(hass, freezer):

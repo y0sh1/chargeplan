@@ -212,12 +212,14 @@ class PreconditioningController:
         """Turn on a switch/climate entity or press a button once per window."""
         if not entity_id:
             return
-        if event_key and self._failsafe_event and event_key != self._failsafe_event:
+        now = dt_util.now()
+        if event_key and self._event_key and event_key != self._event_key:
+            await self._async_adopt_event(hass, entity_id, event_key, window_end, now)
+        elif event_key and self._failsafe_event and event_key != self._failsafe_event:
             self._failsafe_stopped = False
             self._failsafe_event = None
         if self._failsafe_stopped:
             return
-        now = dt_util.now()
         grace = grace_period(grace_minutes)
         if (
             self.started_by_us
@@ -399,6 +401,38 @@ class PreconditioningController:
     def _mark_started_at(self) -> None:
         if self.started_at is None:
             self.started_at = dt_util.now()
+
+    async def _async_adopt_event(
+        self,
+        hass: HomeAssistant,
+        entity_id: str,
+        event_key: str,
+        window_end: datetime | None,
+        now: datetime,
+    ) -> None:
+        """Bind ownership and the fail-safe timer to a new calendar event."""
+        self._failsafe_stopped = False
+        self._failsafe_event = None
+        self.started_for = None
+        self._attempted_for = None
+        self._attempted_entity = None
+        self._confirm.reset()
+        self.unconfirmed = False
+        already_on = self._entity_in_requested_state(hass, entity_id)
+        if self.started_by_us and already_on:
+            # Climate is still running from the previous event. Keep ownership
+            # and start a fresh fail-safe timer for this event.
+            self.started_at = now
+            self.started_for = window_end
+            self.started_entity = entity_id
+            self._event_key = event_key
+            await self._async_save()
+            return
+        if not already_on:
+            self.started_by_us = False
+            self.started_at = None
+        self._event_key = event_key
+        await self._async_save()
 
     async def async_maintain(
         self,

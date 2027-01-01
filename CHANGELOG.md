@@ -33,6 +33,8 @@
 - A fresh unplug or not-home reading releases the charger even when the other presence source has expired.
 - Entry removal keeps the charger claim until the stop is confirmed or the retry bound is exhausted.
 - ChargePlan no longer turns preconditioning off when its window or the departure time ends. The car's own climate timer finishes the session. If the climate or switch ChargePlan started is still on after 35 minutes, ChargePlan turns it off. That fail-safe time is configurable from 10 to 120 minutes.
+- A power reading is used for a stale SoC estimate only when it is plausible while charging. A 500 W under-read or a reading above the configured maximum is treated as missing, and charging continues until a fresh SoC arrives.
+- Each calendar event starts its own preconditioning window. If climate is still on from the previous event, the fail-safe timer restarts for the new event.
 
 ### Changed
 

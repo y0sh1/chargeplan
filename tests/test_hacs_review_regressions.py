@@ -948,3 +948,17 @@ async def test_review_diagnostics_redact_car_name(hass: HomeAssistant) -> None:
     diagnostics = await async_get_config_entry_diagnostics(hass, entry)
     assert diagnostics["entry"]["data"]["car_name"] == "**REDACTED**"
     assert "Car A" not in str(diagnostics)
+
+
+async def test_review_power_underread_is_untrusted(hass, freezer) -> None:
+    """A 500 W under-read is not trusted for a stale SoC estimate."""
+    from tests.test_review_round6 import test_stale_soc_500w_underread_is_untrusted
+
+    await test_stale_soc_500w_underread_is_untrusted(hass, freezer)
+
+
+async def test_review_precon_is_bound_to_calendar_event(hass, freezer) -> None:
+    """A later calendar event starts its own preconditioning window."""
+    from tests.test_review_round6 import test_second_event_starts_precon_after_car_timer
+
+    await test_second_event_starts_precon_after_car_timer(hass, freezer)

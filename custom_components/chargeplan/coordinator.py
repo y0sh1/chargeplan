@@ -115,6 +115,7 @@ from .const import (
     MODE_TARGET_REACHED,
     MODE_TOP_OFF,
     MODE_UNPLUGGED,
+    POWER_PLAUSIBILITY_TOLERANCE,
     UPDATE_INTERVAL,
 )
 from .helpers import entity_is_missing, merged_config, power_w, split_csv, state_float
@@ -264,6 +265,7 @@ class ChargePlanCoordinator(DataUpdateCoordinator[PlannerSnapshot]):
         self._soc_power_trusted = False
         self._stale_bound_latched = False
         self._last_power_at: datetime | None = None
+        self._active_phases = int(merged_config(entry).get(CONF_PHASES, DEFAULT_PHASES))
         self._sources_seen_fresh: set[str] = set()
         self._unavailable_logged: set[str] = set()
         self._option_fallback_min_soc = float(
@@ -888,6 +890,8 @@ class ChargePlanCoordinator(DataUpdateCoordinator[PlannerSnapshot]):
             configured_phases=int(config.get(CONF_PHASES, DEFAULT_PHASES)),
             solar_phases=solar.phases,
         )
+        if phases is not None:
+            self._active_phases = int(phases)
         if should_stop_for_bound:
             self._stale_bound_latched = True
         if self._stale_bound_latched and not soc_reading.fresh:
@@ -1181,10 +1185,28 @@ class ChargePlanCoordinator(DataUpdateCoordinator[PlannerSnapshot]):
         voltage = float(config.get(CONF_VOLTAGE, DEFAULT_VOLTAGE))
         return phases * voltage * float(self.settings.max_current)
 
+    def _physical_min_power_w(self, config: dict[str, Any]) -> float:
+        """Return the lowest plausible charging power for the active phases."""
+        phases = max(int(self._active_phases or config.get(CONF_PHASES, DEFAULT_PHASES)), 1)
+        voltage = float(config.get(CONF_VOLTAGE, DEFAULT_VOLTAGE))
+        return phases * voltage * float(DEFAULT_MIN_CURRENT)
+
+    def _power_reading_trusted(
+        self, measured: float | None, config: dict[str, Any]
+    ) -> bool:
+        """Trust a power reading only when it is plausible while charging."""
+        if measured is None or measured <= 0:
+            return False
+        if not self._charger.charger_is_on():
+            return False
+        minimum = self._physical_min_power_w(config) * POWER_PLAUSIBILITY_TOLERANCE
+        maximum = self._configured_max_power_w(config)
+        return minimum <= measured <= maximum
+
     def _effective_soc(self, reading, config: dict[str, Any], now: datetime) -> float | None:
         measured = power_w(self.hass, config.get(CONF_CHARGER_POWER_SENSOR))
         max_power = self._configured_max_power_w(config)
-        trusted = measured is not None and measured > 0
+        trusted = self._power_reading_trusted(measured, config)
         self._soc_power_trusted = trusted
         elapsed = 0.0
         if self._last_power_at is not None:
