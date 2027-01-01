@@ -14,7 +14,7 @@ from homeassistant.exceptions import HomeAssistantError
 from homeassistant.helpers.storage import Store
 from homeassistant.util import dt as dt_util
 
-from .command_confirm import ConfirmTracker, IntentIdentity, grace_period
+from .command_confirm import MAX_COMMAND_SENDS, ConfirmTracker, IntentIdentity, grace_period
 from .const import DATA_CHARGERS, DEFAULT_COMMAND_CONFIRMATION_MINUTES, DOMAIN
 from .helpers import state_is_missing
 
@@ -415,6 +415,8 @@ class ChargerController:
             await self.async_release(stop_if_started=stop_if_started, restore=False)
             if not stop_if_started or self.observe_charger_on() is False:
                 break
+            if self._off_confirm.gave_up:
+                break
             if attempt < 2:
                 await asyncio.sleep(grace.total_seconds())
         if restore:
@@ -437,10 +439,13 @@ class ChargerController:
                 elif self._off_confirm.should_send(now, grace):
                     await self._async_call("switch", "turn_off", self.charger_switch)
                     self._off_confirm.record_send(now)
-                if self.observe_charger_on() is not False and not self._off_confirm.gave_up:
+                if (
+                    self.observe_charger_on() is not False
+                    and not self._off_confirm.gave_up
+                    and self._off_confirm.attempts < MAX_COMMAND_SENDS
+                ):
                     if restore:
                         await self.async_restore_originals()
-                    release_charger(self.hass, self.charger_switch, self.entry_id)
                     await self._async_save(immediate=True)
                     return
         if restore:

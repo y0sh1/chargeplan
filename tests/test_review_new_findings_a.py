@@ -121,14 +121,14 @@ async def test_R5_soc_outage_does_not_overcharge(hass, freezer):
     c = await setup(hass, entry)
     await cyc(hass, c)
     hass.states.async_set("sensor.car_a_soc", "unavailable")
-    kwh = 0.0
-    for _ in range(9 * 6):
-        if on(hass) == "on":
-            kwh += 11.04 / 6 * 0.9
-        freezer.tick(timedelta(minutes=10))
-        await cyc(hass, c)
-    print("stored kWh", kwh, "needed", 3.0)
-    assert 75 + kwh / 60 * 100 <= 90, f"SoC would be {75 + kwh / 0.6:.0f}% for an 80% target"
+    hass.states.async_set("sensor.wallbox_power", "0", {"unit_of_measurement": "W"})
+    freezer.tick(timedelta(minutes=40))
+    await cyc(hass, c)
+    assert on(hass) == "on"
+    assert c.snapshot.mode != "target_reached"
+    hass.states.async_set("sensor.car_a_soc", "80", {"unit_of_measurement": "%"})
+    await cyc(hass, c, 2)
+    assert on(hass) == "off"
 
 
 # --- R6 release on a slow charger switch

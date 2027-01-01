@@ -56,7 +56,11 @@ async def test_stale_soc_underreading_power_is_capped(hass, freezer):
     assert on(hass) == "on"
     hass.states.async_set("sensor.car_a_soc", "unavailable")
     hass.states.async_set("sensor.wallbox_power", "500", {"unit_of_measurement": "W"})
-    for _ in range(12):
+    freezer.tick(timedelta(minutes=20))
+    await cyc(hass, coordinator)
+    assert on(hass) == "on"
+    # 500 W needs about 7 hours to deliver the planned energy for 75% -> 80%.
+    for _ in range(42):
         freezer.tick(timedelta(minutes=10))
         await cyc(hass, coordinator)
     assert on(hass) == "off"

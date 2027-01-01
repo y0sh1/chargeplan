@@ -483,8 +483,25 @@ class ChargePlanCoordinator(DataUpdateCoordinator[PlannerSnapshot]):
                 missing=climate_missing,
             )
             self._note_source("climate", climate_reading, climate_id)
+        fresh_gone = (home_reading.fresh and not bool(home_reading.value)) or (
+            connected_reading.fresh and not bool(connected_reading.value)
+        )
         presence_known = home_reading.usable and connected_reading.usable
-        if not presence_known and charger_switch:
+        if fresh_gone and charger_switch:
+            claimed = self.entry.entry_id in (
+                self.hass.data.get(DOMAIN, {}).get("chargers", {}).get(charger_switch).claims
+                if self.hass.data.get(DOMAIN, {}).get("chargers", {}).get(charger_switch)
+                else set()
+            )
+            if (
+                owns_charger(self.hass, charger_switch, self.entry.entry_id)
+                or claimed
+                or self._charger.started_by_us
+            ):
+                await self._charger.async_release(stop_if_started=True, restore=True)
+            else:
+                release_charger(self.hass, charger_switch, self.entry.entry_id)
+        elif not presence_known and charger_switch:
             if snapshot.home_and_plugged or self._charger.started_by_us:
                 claim_charger(self.hass, charger_switch, self.entry.entry_id)
         elif snapshot.home_and_plugged and charger_switch:
@@ -1206,6 +1223,8 @@ class ChargePlanCoordinator(DataUpdateCoordinator[PlannerSnapshot]):
         """Stop a stale-SoC session once planned energy plus a small margin is reached."""
         if reading.fresh or target is None or self._soc_anchor is None:
             return False
+        if not self._soc_power_trusted:
+            return False
         if not self._charger.charger_is_on():
             return False
         battery = float(config.get(CONF_BATTERY_CAPACITY, 0) or 0)
@@ -1217,9 +1236,7 @@ class ChargePlanCoordinator(DataUpdateCoordinator[PlannerSnapshot]):
         planned = energy_needed_kwh(float(target), self._soc_anchor, battery, efficiency)
         if planned <= 0:
             return True
-        ceiling = planned * 1.05
-        max_kwh = self._configured_max_power_w(config) / 1000 * self._stale_charge_s / 3600
-        return self._delivered_kwh >= ceiling or max_kwh >= ceiling
+        return self._delivered_kwh >= planned * 1.05
 
     def _sources_available(self, config: dict[str, Any]) -> bool:
         """Return False when a required source is missing, without stopping control."""

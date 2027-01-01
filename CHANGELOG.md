@@ -29,6 +29,9 @@
 - An expired location or plug sensor no longer leaves a charger ChargePlan started running past the target.
 - A stale SoC is estimated only from a trustworthy power reading, capped at the configured maximum. The stale session also stops at the planned energy plus a small margin. A missing or zero power reading does not declare the target reached.
 - Removing an entry retries a slow charger stop up to the confirm bound, then restores the original current.
+- A stale SoC session is not ended from elapsed time at maximum power. Without a trustworthy power reading, charging continues until a fresh SoC arrives. With a trustworthy reading, the planned-energy cap uses measured energy.
+- A fresh unplug or not-home reading releases the charger even when the other presence source has expired.
+- Entry removal keeps the charger claim until the stop is confirmed or the retry bound is exhausted.
 - ChargePlan no longer turns preconditioning off when its window or the departure time ends. The car's own climate timer finishes the session. If the climate or switch ChargePlan started is still on after 35 minutes, ChargePlan turns it off. That fail-safe time is configurable from 10 to 120 minutes.
 
 ### Changed

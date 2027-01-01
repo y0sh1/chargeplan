@@ -66,7 +66,7 @@ async def async_unload_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
 
 async def async_remove_entry(hass: HomeAssistant, entry: ConfigEntry) -> None:
     """Turn off preconditioning that ChargePlan started when the entry is removed."""
-    from .charger_controller import ChargerController
+    from .charger_controller import ChargerController, claim_charger
     from .const import DOMAIN
     from .helpers import merged_config
     from .preconditioning import PreconditioningController
@@ -78,6 +78,8 @@ async def async_remove_entry(hass: HomeAssistant, entry: ConfigEntry) -> None:
     await controller.async_stop(hass, entity_id)
     charger = ChargerController(hass, config, entry.entry_id)
     await charger.async_load()
+    if charger.charger_switch:
+        claim_charger(hass, charger.charger_switch, entry.entry_id)
     await charger.async_release_and_wait(stop_if_started=charger.started_by_us, restore=True)
     await charger.async_remove_store()
     await controller.async_remove_store()
