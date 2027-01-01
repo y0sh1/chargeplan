@@ -78,7 +78,7 @@ Machine-checked rules live in `scripts/check_review_rules.py`, `scripts/validate
 - **Flows: selectors with ranges, validate current step only, every optional field clearable:** `config_flow.py`. Tests: `test_boost_target_validated`, `test_numeric_ranges_rejected`, `test_optional_text_and_number_fields_can_be_cleared`.
 - **Price adapters scale by unit, None-check not falsy. Failing fetches back off. Time math in UTC:** adapters, coordinator calendar refresh, planner remaining time. Tests: `test_price_scale_follows_unit_not_magnitude`, `test_zero_price_slot_is_kept`, `test_calendar_failure_is_not_retried_every_cycle`, `test_dst_all_day_deadline_uses_real_elapsed_time`.
 - **quality_scale claims match code. Read-only entities get no commands:** `quality_scale.yaml`, charger phase setter. Test: `test_readonly_phase_sensor_gets_no_commands`.
-- **central source freshness with expiry:** `source_freshness.py`. Last-known values expire (P1 a few minutes, SoC by delivered energy, prices until the stored set is outdated). Tests: `test_R4_p1_outage_ends_solar_charging`, `test_R5_soc_outage_does_not_overcharge`.
+- **central source freshness with expiry:** `source_freshness.py`. Last-known values expire (P1 a few minutes, prices until the stored set is outdated). A stale SoC keeps the last fresh value for planning and display. Tests: `test_R4_p1_outage_ends_solar_charging`, `test_R5_soc_outage_does_not_overcharge`.
 - **startup gate:** no commands after start or reload until required sources have been read once, except a real fail-safe. Tests: `test_R1_restart_midslot_source_loading_keeps_charging`, `test_R2_restart_keeps_user_stop`.
 - **stale or missing data never resets trackers or user overrides:** coordinator intent reset requires fresh inputs. Tests: `test_R3_source_blip_midslot`, `test_R14_climate_restart`.
 - **all retry paths bounded, including release and removal:** `ConfirmTracker`, max 3 sends. Tests: `test_R6_leave_home_slow_charger_bounded_stop`, `test_S4_second_car_not_blocked`, `test_R7_remove_entry_slow_charger_restores_current`.
@@ -90,13 +90,11 @@ Machine-checked rules live in `scripts/check_review_rules.py`, `scripts/validate
 - **status entities stay available during fail-safe:** `test_R16_failsafe_state_visible_when_price_missing`.
 - **quality_scale claims have tests:** `log-when-unavailable` is `test_R17_source_outage_is_logged_once`; `exception-translations` is exempt.
 - **presence expiry must never leave an owned device uncontrolled:** keep the last known presence for control, and still stop an owned charger at the target. Test: `test_presence_expiry_still_stops_owned_charger_at_target`.
-- **stale-SoC estimation only with trustworthy, capped power, and capped at planned energy:** no max-power fallback; missing power does not declare `target_reached`. Tests: `test_stale_soc_without_power_does_not_stop_early`, `test_stale_soc_plausible_3600w_integrates`.
 - **removal uses the bounded confirm loop and tests assert the device is off:** `test_R7_remove_entry_slow_charger_restores_current`, `test_remove_entry_retries_slow_charger_until_off`.
 - **preconditioning is not turned off at window end; fail-safe stops an owned entity after the configured minutes:** `test_no_turn_off_at_window_end`, `test_failsafe_turns_off_at_35_minutes_if_still_owned`.
-- **never end a session on an unverified estimate:** without a trustworthy power reading, keep charging until a fresh SoC arrives. Test: `test_stale_soc_reaches_real_target`.
+- **Never estimate SoC; only a fresh SoC ends a session; car charge limit is the overshoot guard:** `test_stale_soc_does_not_stop_on_estimate`, `test_fresh_soc_at_target_stops`, `test_stale_soc_does_not_block_failsafe`, `test_stale_soc_still_sets_car_limit_to_target`.
 - **a fresh gone reading beats stale presence:** `not_home` or unplugged releases the charger even if the other presence source expired. Test: `test_fresh_gone_releases_when_other_presence_expired`.
 - **claims released only after confirmed off or bound exhausted:** `test_removal_keeps_claim_until_stop_bound`.
-- **power is trustworthy only when plausible while charging:** below `min_current × voltage × active phases` with tolerance, or above configured max, treat as missing. Tests: `test_stale_soc_500w_underread_is_untrusted`, `test_stale_soc_power_above_max_is_untrusted`.
 - **preconditioning ownership and fail-safe start are bound to the calendar event:** a new event starts its own window and fail-safe timer. Tests: `test_second_event_starts_precon_after_car_timer`, `test_second_event_resets_failsafe_while_climate_stays_on`.
 - Before every re-review request: independent reviewer on a different model.
 

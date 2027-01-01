@@ -132,6 +132,9 @@ class PlannerSensor(ChargePlanEntity, SensorEntity):
                 attrs["hold_soc"] = data.hold_soc
             if data.top_off_start is not None:
                 attrs["top_off_start"] = data.top_off_start.isoformat()
+            if data.soc is not None:
+                attrs["soc"] = data.soc
+                attrs["soc_stale"] = data.soc_stale
             return attrs
         if self.entity_description.key == "planned_schedule":
             return {"slots": data.planned_slots}

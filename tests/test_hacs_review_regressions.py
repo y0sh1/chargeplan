@@ -950,11 +950,11 @@ async def test_review_diagnostics_redact_car_name(hass: HomeAssistant) -> None:
     assert "Car A" not in str(diagnostics)
 
 
-async def test_review_power_underread_is_untrusted(hass, freezer) -> None:
-    """A 500 W under-read is not trusted for a stale SoC estimate."""
-    from tests.test_review_round6 import test_stale_soc_500w_underread_is_untrusted
+async def test_review_stale_soc_is_not_estimated(hass, freezer) -> None:
+    """A stale SoC never ends a session from an estimate."""
+    from tests.test_stale_soc import test_stale_soc_does_not_stop_on_estimate
 
-    await test_stale_soc_500w_underread_is_untrusted(hass, freezer)
+    await test_stale_soc_does_not_stop_on_estimate(hass, freezer)
 
 
 async def test_review_precon_is_bound_to_calendar_event(hass, freezer) -> None:

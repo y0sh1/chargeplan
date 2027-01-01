@@ -99,9 +99,6 @@ DEFAULT_CALENDAR_REFRESH_MINUTES = 15
 DEFAULT_NEGATIVE_PRICE_CAP_SOC = 100
 DEFAULT_MAX_CURRENT = 16
 DEFAULT_MIN_CURRENT = 6
-# While charging, a power reading below this fraction of min_current * voltage *
-# active phases is treated as missing. 0.8 leaves room for meter error.
-POWER_PLAUSIBILITY_TOLERANCE = 0.8
 DEFAULT_SOLAR_START_THRESHOLD_W = 1400
 DEFAULT_SOLAR_STOP_THRESHOLD_W = 1200
 DEFAULT_SOLAR_MIN_ON_SECONDS = 60

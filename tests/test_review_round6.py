@@ -1,59 +1,9 @@
-"""Round-6 regressions for power plausibility and per-event preconditioning."""
+"""Round-6 regressions for per-event preconditioning."""
 
 from datetime import timedelta
 
 from tests.conftest import async_add_fake_entities
-from tests.test_review_repros_pass1 import CHEAP, T0, cyc, ev, make, on, setup
-
-
-async def test_stale_soc_500w_underread_is_untrusted(hass, freezer):
-    freezer.move_to(T0)
-    entry, _ = await make(hass, [ev(T0 + timedelta(hours=10))], prices=[0.1] * 30, soc=75)
-    coordinator = await setup(hass, entry)
-    await cyc(hass, coordinator)
-    assert on(hass) == "on"
-    hass.states.async_set("sensor.car_a_soc", "unavailable")
-    hass.states.async_set("sensor.wallbox_power", "500", {"unit_of_measurement": "W"})
-    # A trusted 500 W reading would reach planned energy in about 7 hours and stop.
-    freezer.tick(timedelta(hours=8))
-    await cyc(hass, coordinator)
-    assert on(hass) == "on"
-    assert coordinator.snapshot.mode != "target_reached"
-    hass.states.async_set("sensor.car_a_soc", "80", {"unit_of_measurement": "%"})
-    await cyc(hass, coordinator, 2)
-    assert on(hass) == "off"
-
-
-async def test_stale_soc_power_above_max_is_untrusted(hass, freezer):
-    freezer.move_to(T0)
-    entry, _ = await make(hass, [ev(T0 + timedelta(hours=10))], prices=[0.1] * 30, soc=75)
-    coordinator = await setup(hass, entry)
-    await cyc(hass, coordinator)
-    assert on(hass) == "on"
-    hass.states.async_set("sensor.car_a_soc", "unavailable")
-    hass.states.async_set("sensor.wallbox_power", "50000", {"unit_of_measurement": "W"})
-    # A capped 11 kW integration would reach planned energy in well under an hour.
-    freezer.tick(timedelta(minutes=70))
-    await cyc(hass, coordinator)
-    assert on(hass) == "on"
-    assert coordinator.snapshot.mode != "target_reached"
-
-
-async def test_stale_soc_plausible_3600w_integrates(hass, freezer):
-    freezer.move_to(T0)
-    entry, _ = await make(hass, [ev(T0 + timedelta(hours=10))], prices=[0.1] * 30, soc=75)
-    coordinator = await setup(hass, entry)
-    await cyc(hass, coordinator)
-    assert on(hass) == "on"
-    hass.states.async_set("sensor.car_a_soc", "unavailable")
-    hass.states.async_set("sensor.wallbox_power", "3600", {"unit_of_measurement": "W"})
-    freezer.tick(timedelta(minutes=20))
-    await cyc(hass, coordinator)
-    assert on(hass) == "on"
-    # 3.6 kW delivers the planned energy for 75% -> 80% in about an hour.
-    freezer.tick(timedelta(minutes=50))
-    await cyc(hass, coordinator)
-    assert on(hass) == "off"
+from tests.test_review_repros_pass1 import CHEAP, T0, cyc, ev, make, setup
 
 
 async def _two_event_precon(hass, freezer):

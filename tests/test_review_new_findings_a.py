@@ -121,7 +121,6 @@ async def test_R5_soc_outage_does_not_overcharge(hass, freezer):
     c = await setup(hass, entry)
     await cyc(hass, c)
     hass.states.async_set("sensor.car_a_soc", "unavailable")
-    hass.states.async_set("sensor.wallbox_power", "0", {"unit_of_measurement": "W"})
     freezer.tick(timedelta(minutes=40))
     await cyc(hass, c)
     assert on(hass) == "on"

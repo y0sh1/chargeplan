@@ -115,7 +115,6 @@ from .const import (
     MODE_TARGET_REACHED,
     MODE_TOP_OFF,
     MODE_UNPLUGGED,
-    POWER_PLAUSIBILITY_TOLERANCE,
     UPDATE_INTERVAL,
 )
 from .helpers import entity_is_missing, merged_config, power_w, split_csv, state_float
@@ -124,7 +123,6 @@ from .planner import (
     boost_should_stop,
     build_plan,
     default_boost_target,
-    energy_needed_kwh,
     holding_plan,
     mark_top_off_plan,
     resolve_effective_target,
@@ -201,6 +199,8 @@ class PlannerSnapshot:
     charging: bool = False
     adapter: str | None = None
     calendar_summary: str | None = None
+    soc: float | None = None
+    soc_stale: bool = False
 
 
 class ChargePlanCoordinator(DataUpdateCoordinator[PlannerSnapshot]):
@@ -259,13 +259,6 @@ class ChargePlanCoordinator(DataUpdateCoordinator[PlannerSnapshot]):
         self._climate_tracker = SourceTracker(CHARGER_EXPIRY)
         self._last_slots: list[Any] = []
         self._last_adapter: str | None = None
-        self._soc_anchor: float | None = None
-        self._delivered_kwh = 0.0
-        self._stale_charge_s = 0.0
-        self._soc_power_trusted = False
-        self._stale_bound_latched = False
-        self._last_power_at: datetime | None = None
-        self._active_phases = int(merged_config(entry).get(CONF_PHASES, DEFAULT_PHASES))
         self._sources_seen_fresh: set[str] = set()
         self._unavailable_logged: set[str] = set()
         self._option_fallback_min_soc = float(
@@ -427,7 +420,9 @@ class ChargePlanCoordinator(DataUpdateCoordinator[PlannerSnapshot]):
             observed_soc, now, missing=observed_soc is None
         )
         self._note_source("soc", soc_reading, config.get(CONF_SOC_SENSOR))
-        current_soc = self._effective_soc(soc_reading, config, now)
+        current_soc, soc_stale = self._soc_for_control(soc_reading)
+        snapshot.soc = current_soc
+        snapshot.soc_stale = soc_stale
         home_obs = observe_car_home(
             self.hass,
             config.get(CONF_LOCATION_ENTITY),
@@ -760,7 +755,7 @@ class ChargePlanCoordinator(DataUpdateCoordinator[PlannerSnapshot]):
             )
             if boost_should_stop(
                 connected=connected and at_home,
-                current_soc=current_soc,
+                current_soc=current_soc if soc_reading.fresh else None,
                 boost_target=boost_target,
                 car_limit=car_limit,
             ):
@@ -862,10 +857,6 @@ class ChargePlanCoordinator(DataUpdateCoordinator[PlannerSnapshot]):
         if self.settings.boost_enabled:
             plan = apply_boost_override(plan, True)
 
-        if self._stale_soc_bound_reached(soc_reading, effective_target, config):
-            should_stop_for_bound = True
-        else:
-            should_stop_for_bound = False
         snapshot.planned_slots = [slot.as_dict() for slot in plan.planned_slots]
         snapshot.estimated_cost = plan.estimated_cost
 
@@ -878,7 +869,8 @@ class ChargePlanCoordinator(DataUpdateCoordinator[PlannerSnapshot]):
             plan_mode=plan.mode,
             plan_charge=plan.charge_now,
             failsafe_reason=plan.failsafe_reason,
-            target_reached=effective_target is not None
+            target_reached=soc_reading.fresh
+            and effective_target is not None
             and current_soc is not None
             and current_soc >= effective_target,
             solar_enabled=self.settings.solar_enabled,
@@ -890,13 +882,6 @@ class ChargePlanCoordinator(DataUpdateCoordinator[PlannerSnapshot]):
             configured_phases=int(config.get(CONF_PHASES, DEFAULT_PHASES)),
             solar_phases=solar.phases,
         )
-        if phases is not None:
-            self._active_phases = int(phases)
-        if should_stop_for_bound:
-            self._stale_bound_latched = True
-        if self._stale_bound_latched and not soc_reading.fresh:
-            should_charge = False
-
         snapshot.mode = mode
         snapshot.failsafe_active = mode == MODE_FAILSAFE
         snapshot.failsafe_reason = failsafe_reason if snapshot.failsafe_active else None
@@ -1180,85 +1165,15 @@ class ChargePlanCoordinator(DataUpdateCoordinator[PlannerSnapshot]):
             return bool(tracker.last_value)
         return False
 
-    def _configured_max_power_w(self, config: dict[str, Any]) -> float:
-        phases = int(config.get(CONF_PHASES, DEFAULT_PHASES))
-        voltage = float(config.get(CONF_VOLTAGE, DEFAULT_VOLTAGE))
-        return phases * voltage * float(self.settings.max_current)
-
-    def _physical_min_power_w(self, config: dict[str, Any]) -> float:
-        """Return the lowest plausible charging power for the active phases."""
-        phases = max(int(self._active_phases or config.get(CONF_PHASES, DEFAULT_PHASES)), 1)
-        voltage = float(config.get(CONF_VOLTAGE, DEFAULT_VOLTAGE))
-        return phases * voltage * float(DEFAULT_MIN_CURRENT)
-
-    def _power_reading_trusted(
-        self, measured: float | None, config: dict[str, Any]
-    ) -> bool:
-        """Trust a power reading only when it is plausible while charging."""
-        if measured is None or measured <= 0:
-            return False
-        if not self._charger.charger_is_on():
-            return False
-        minimum = self._physical_min_power_w(config) * POWER_PLAUSIBILITY_TOLERANCE
-        maximum = self._configured_max_power_w(config)
-        return minimum <= measured <= maximum
-
-    def _effective_soc(self, reading, config: dict[str, Any], now: datetime) -> float | None:
-        measured = power_w(self.hass, config.get(CONF_CHARGER_POWER_SENSOR))
-        max_power = self._configured_max_power_w(config)
-        trusted = self._power_reading_trusted(measured, config)
-        self._soc_power_trusted = trusted
-        elapsed = 0.0
-        if self._last_power_at is not None:
-            elapsed = max((now - self._last_power_at).total_seconds(), 0)
-        if not reading.fresh and self._charger.charger_is_on() and elapsed:
-            self._stale_charge_s += elapsed
-            if trusted:
-                power = min(measured, max_power)
-                self._delivered_kwh += power / 1000 * elapsed / 3600
-        self._last_power_at = now
+    def _soc_for_control(self, reading) -> tuple[float | None, bool]:
+        """Return the last known SoC. Never estimate from power, energy, or time."""
         if reading.fresh and reading.value is not None:
-            self._soc_anchor = float(reading.value)
-            self._delivered_kwh = 0.0
-            self._stale_charge_s = 0.0
-            self._stale_bound_latched = False
-            self._last_soc = self._soc_anchor
-            return self._soc_anchor
-        if self._soc_anchor is None:
-            return None
-        if not trusted and self._delivered_kwh <= 0:
-            self._last_soc = self._soc_anchor
-            return self._soc_anchor
-        battery = float(config.get(CONF_BATTERY_CAPACITY, 0) or 0)
-        efficiency = float(
-            config.get(CONF_CHARGING_EFFICIENCY, DEFAULT_CHARGING_EFFICIENCY)
-        )
-        if efficiency > 1:
-            efficiency = efficiency / 100
-        if battery <= 0 or not self._soc_power_trusted:
-            return self._soc_anchor
-        estimated = self._soc_anchor + (self._delivered_kwh * efficiency / battery) * 100
-        self._last_soc = estimated
-        return estimated
-
-    def _stale_soc_bound_reached(self, reading, target, config: dict[str, Any]) -> bool:
-        """Stop a stale-SoC session once planned energy plus a small margin is reached."""
-        if reading.fresh or target is None or self._soc_anchor is None:
-            return False
-        if not self._soc_power_trusted:
-            return False
-        if not self._charger.charger_is_on():
-            return False
-        battery = float(config.get(CONF_BATTERY_CAPACITY, 0) or 0)
-        efficiency = float(
-            config.get(CONF_CHARGING_EFFICIENCY, DEFAULT_CHARGING_EFFICIENCY)
-        )
-        if efficiency > 1:
-            efficiency /= 100
-        planned = energy_needed_kwh(float(target), self._soc_anchor, battery, efficiency)
-        if planned <= 0:
-            return True
-        return self._delivered_kwh >= planned * 1.05
+            self._last_soc = float(reading.value)
+            return self._last_soc, False
+        if self._soc_tracker.last_value is not None:
+            self._last_soc = float(self._soc_tracker.last_value)
+            return self._last_soc, True
+        return None, True
 
     def _sources_available(self, config: dict[str, Any]) -> bool:
         """Return False when a required source is missing, without stopping control."""

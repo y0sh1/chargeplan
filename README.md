@@ -213,7 +213,7 @@ The flow validates that selected entities exist and have the expected domain. It
 | Field | Required | Notes |
 | --- | --- | --- |
 | Charger switch | yes | `switch.*`. |
-| Charger power sensor | no | W or kW. Used for solar surplus so charging does not oscillate. |
+| Charger power sensor | no | W or kW. Used for solar surplus so charging does not oscillate. It is not used to estimate SoC. |
 | Charging current entity | no | `number.*` in amperes. Min and max are read from the entity. |
 | Number of phases | yes | `1` or `3`. Default 3. |
 | Voltage (V) | yes | Default 230. |
@@ -303,7 +303,7 @@ Preconditioning stays off until **Preconditioning enabled** is turned on. During
 
 During a planned slot the charger is on. Outside planned slots it is off, unless solar surplus, negative-price charging, boost, fail-safe, preconditioning, or delayed top-off applies.
 
-If the SoC sensor is stale, ChargePlan estimates progress only from a plausible charger power reading. While the charger is on, a value below the physical minimum charge power (`6 A × voltage × active phases`, with a small tolerance) or above the configured maximum is treated as missing. ChargePlan then keeps charging until a fresh SoC arrives. When SoC and power are both unreliable, the car's own charge limit, which ChargePlan raises to the target, is the overshoot guard.
+If the SoC sensor is stale or missing, ChargePlan does not estimate SoC from charger power, delivered energy, or elapsed time. It keeps the last known SoC for display, marked stale, and follows the plan or fail-safe as if that last fresh value were still current. ChargePlan stops at the target only when a fresh SoC reading reaches it. The car's own charge limit, which ChargePlan sets to the target, is the overshoot guard while SoC is unreliable.
 
 **Negative-price charging** is opt-in. When enabled, the planner charges while the current price is ≤ 0 €/kWh, the car is home and connected, and SoC is below the configured cap or the car limit.
 

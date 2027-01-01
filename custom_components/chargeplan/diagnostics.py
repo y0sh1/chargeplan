@@ -104,6 +104,8 @@ async def async_get_config_entry_diagnostics(
             "warnings": snapshot.warnings,
             "adapter": snapshot.adapter,
             "calendar_summary": snapshot.calendar_summary,
+            "soc": snapshot.soc,
+            "soc_stale": snapshot.soc_stale,
         },
         "chargers": charger_dump,
     }

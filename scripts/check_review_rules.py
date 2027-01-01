@@ -88,7 +88,7 @@ REQUIRED_REVIEW_TESTS = (
     "test_review4_boost_starts_charging_after_unconfirmed_starts",
     "test_review4_precon_already_on_then_user_off_stays_off",
     "test_review_diagnostics_redact_car_name",
-    "test_review_power_underread_is_untrusted",
+    "test_review_stale_soc_is_not_estimated",
     "test_review_precon_is_bound_to_calendar_event",
 )
 
