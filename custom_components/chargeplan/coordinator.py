@@ -12,7 +12,7 @@ from homeassistant.core import Event, HomeAssistant, callback
 from homeassistant.exceptions import HomeAssistantError
 from homeassistant.helpers.event import async_track_state_change_event
 from homeassistant.helpers.storage import Store
-from homeassistant.helpers.update_coordinator import DataUpdateCoordinator
+from homeassistant.helpers.update_coordinator import DataUpdateCoordinator, UpdateFailed
 from homeassistant.util import dt as dt_util
 
 from .calendar_parser import CalendarTarget, async_get_calendar_target
@@ -352,6 +352,7 @@ class ChargePlanCoordinator(DataUpdateCoordinator[PlannerSnapshot]):
         now = dt_util.now()
         snapshot = PlannerSnapshot()
         self._charger.config = config
+        self._async_require_sources(config)
 
         await self._async_refresh_calendar(now)
         calendar_target = self._calendar_target
@@ -792,7 +793,11 @@ class ChargePlanCoordinator(DataUpdateCoordinator[PlannerSnapshot]):
             and not self._shutting_down
         )
         if allow_commands:
-            intent_reason = "boost" if self.settings.boost_enabled else "charge"
+            intent_reason = (
+                "boost"
+                if self.settings.boost_enabled
+                else f"charge|{event_key or 'none'}"
+            )
             await self._charger.async_apply(
                 should_charge=should_charge,
                 current_a=current_a,
@@ -940,6 +945,29 @@ class ChargePlanCoordinator(DataUpdateCoordinator[PlannerSnapshot]):
         maximum = float(state.attributes.get("max", 100))
         step = float(state.attributes.get("step", 1))
         return value, domain, minimum, maximum, step
+
+    def _async_require_sources(self, config: dict[str, Any]) -> None:
+        """Fail the update when a required source entity cannot be read."""
+        required = (
+            CONF_SOC_SENSOR,
+            CONF_LOCATION_ENTITY,
+            CONF_CHARGER_SWITCH,
+            CONF_PRICE_SENSOR,
+            CONF_CALENDAR_ENTITY,
+        )
+        missing: list[str] = []
+        for key in required:
+            entity_id = config.get(key)
+            if not entity_id:
+                missing.append(key)
+                continue
+            state = self.hass.states.get(entity_id)
+            if state is None or state.state in {"unavailable", "unknown"}:
+                missing.append(entity_id)
+        if missing:
+            raise UpdateFailed(
+                f"Required ChargePlan source unavailable: {', '.join(missing)}"
+            )
 
     def _confirmation_minutes(self) -> int:
         try:

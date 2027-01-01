@@ -285,6 +285,97 @@ async def test_charger_restart_keeps_override(hass: HomeAssistant) -> None:
     )
     assert hass.states.get("switch.wallbox").state == "off"
     assert restored._on_confirm.override is True
+    assert restored._on_confirm.identity == "switch.wallbox|on|charge"
+
+
+async def test_restart_same_event_keeps_override(hass: HomeAssistant) -> None:
+    """A persisted override survives a restart when the calendar event is unchanged."""
+    from custom_components.chargeplan.const import DOMAIN
+    from homeassistant.util import dt as dt_util
+    from pytest_homeassistant_custom_component.common import MockConfigEntry
+
+    from tests.conftest import BASE_CONFIG, async_setup_base_entities, register_core_services
+
+    now = dt_util.now()
+    event = {
+        "uid": "trip-same",
+        "summary": "Car A 90%",
+        "start": (now + timedelta(hours=1)).isoformat(),
+        "end": (now + timedelta(minutes=20)).isoformat(),
+    }
+    register_core_services(hass, events=[event])
+    await async_setup_base_entities(hass, soc=20)
+    entry = MockConfigEntry(domain=DOMAIN, title="Car A", data=BASE_CONFIG)
+    entry.add_to_hass(hass)
+    assert await hass.config_entries.async_setup(entry.entry_id)
+    await hass.async_block_till_done()
+    coordinator = entry.runtime_data
+    assert hass.states.get("switch.wallbox").state == "on"
+    await coordinator.async_refresh()
+    await hass.services.async_call(
+        "switch", "turn_off", {"entity_id": "switch.wallbox"}, blocking=True
+    )
+    await coordinator.async_refresh()
+    await hass.async_block_till_done()
+    assert coordinator._charger._on_confirm.override is True
+    assert "trip-same" in (coordinator._charger._on_confirm.identity or "")
+
+    assert await hass.config_entries.async_reload(entry.entry_id)
+    await hass.async_block_till_done()
+    restored = entry.runtime_data
+    await restored.async_refresh()
+    await hass.async_block_till_done()
+    assert restored._charger._on_confirm.override is True
+    assert hass.states.get("switch.wallbox").state == "off"
+
+
+async def test_restart_after_event_change_discards_override(hass: HomeAssistant) -> None:
+    """A restart after the calendar event changed starts a fresh charger intent."""
+    from custom_components.chargeplan.const import DOMAIN
+    from homeassistant.util import dt as dt_util
+    from pytest_homeassistant_custom_component.common import MockConfigEntry
+
+    from tests.conftest import BASE_CONFIG, async_setup_base_entities, register_core_services
+
+    now = dt_util.now()
+    events = [
+        {
+            "uid": "trip-old",
+            "summary": "Car A 90%",
+            "start": (now + timedelta(hours=1)).isoformat(),
+            "end": (now + timedelta(minutes=20)).isoformat(),
+        }
+    ]
+    register_core_services(hass, events=events)
+    await async_setup_base_entities(hass, soc=20)
+    entry = MockConfigEntry(domain=DOMAIN, title="Car A", data=BASE_CONFIG)
+    entry.add_to_hass(hass)
+    assert await hass.config_entries.async_setup(entry.entry_id)
+    await hass.async_block_till_done()
+    coordinator = entry.runtime_data
+    await coordinator.async_refresh()
+    await hass.services.async_call(
+        "switch", "turn_off", {"entity_id": "switch.wallbox"}, blocking=True
+    )
+    await coordinator.async_refresh()
+    assert coordinator._charger._on_confirm.override is True
+
+    events[:] = [
+        {
+            "uid": "trip-new",
+            "summary": "Car A 90%",
+            "start": (now + timedelta(hours=2)).isoformat(),
+            "end": (now + timedelta(minutes=25)).isoformat(),
+        }
+    ]
+    assert await hass.config_entries.async_reload(entry.entry_id)
+    await hass.async_block_till_done()
+    restored = entry.runtime_data
+    restored._force_calendar = True
+    await restored.async_refresh()
+    await hass.async_block_till_done()
+    assert restored._charger._on_confirm.override is False
+    assert hass.states.get("switch.wallbox").state == "on"
 
 
 async def test_slow_charger_never_confirms_three_sends(

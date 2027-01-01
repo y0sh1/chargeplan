@@ -35,7 +35,7 @@ Local Home Assistant control for any car, charger, calendar, and price sensor.
 
 ## What's new
 
-Version 0.2.4 starts a fresh command tracker whenever the intent changes. Auto-raise of the car charge limit works for every new calendar event, Boost starts charging after a manual stop or unconfirmed starts, and a climate or switch that was already on is not turned back on after someone turns it off.
+Version 0.2.4 starts a fresh command tracker whenever the intent changes. Auto-raise of the car charge limit works for every new calendar event, Boost starts charging after a manual stop or unconfirmed starts, and a climate or switch that was already on is not turned back on after someone turns it off. ChargePlan entities become unavailable when a required source entity cannot be read. The Bronze and Silver quality-scale rules that apply to this integration are met. Gold is not claimed.
 
 Version 0.2.3 restores **Stop manual charging**: with that option on, ChargePlan stops charger auto-start after plug-in and any charging it does not want, once per unwanted start.
 

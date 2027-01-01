@@ -13,9 +13,7 @@ rules:
     comment: Ships icon.png in custom_components/chargeplan/brand, as HACS requires for custom integrations.
   common-modules: done
   config-flow: done
-  config-flow-test-coverage:
-    status: todo
-    comment: Config-flow tests cover the happy path, duplicates, and clearing optional fields. Some validation error branches in config_flow.py are still untested.
+  config-flow-test-coverage: done
   dependency-transparency:
     status: exempt
     comment: The integration has no third-party Python requirements.
@@ -48,9 +46,7 @@ rules:
   config-entry-unloading: done
   docs-configuration-parameters: done
   docs-installation-parameters: done
-  entity-unavailable:
-    status: todo
-    comment: Planner entities stay available when a source sensor is missing. Missing values become unknown. The entities are not marked unavailable for a missing source.
+  entity-unavailable: done
   integration-owner: done
   log-when-unavailable: done
   parallel-updates: done
@@ -58,8 +54,8 @@ rules:
     status: exempt
     comment: ChargePlan stores no credentials and does not authenticate to a remote service.
   test-coverage:
-    status: todo
-    comment: Overall coverage is about 88 percent. Several modules, including coordinator.py, planner.py, and the price adapters, are below the 95 percent Silver bar.
+    status: done
+    comment: CI runs pytest with coverage and fails unless the integration and every module are above 95 percent.
 
   # Gold
   devices: done

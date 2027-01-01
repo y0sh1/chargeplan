@@ -148,6 +148,7 @@ async def test_no_storage_writes_on_idle_confirmation_cycles(
         stop_manual=False,
         allow_commands=True,
     )
+    after_identity = charger_saves.count
     await charger.async_apply(
         should_charge=False,
         current_a=None,
@@ -155,4 +156,4 @@ async def test_no_storage_writes_on_idle_confirmation_cycles(
         stop_manual=False,
         allow_commands=True,
     )
-    assert charger_saves.count == 0
+    assert charger_saves.count == after_identity

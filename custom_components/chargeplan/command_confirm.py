@@ -71,8 +71,8 @@ class ConfirmTracker:
         """
         key = identity.key() if isinstance(identity, IntentIdentity) else str(identity)
         if self.identity is None:
-            # After a restart the persisted confirmation state belongs to the
-            # intent that is active now, unless a later bind sees a new key.
+            # Storage from before identity was persisted: adopt the current
+            # intent. A stored identity that differs is handled below.
             self.identity = key
             return False
         if self.identity == key:
@@ -138,6 +138,7 @@ class ConfirmTracker:
             "override": self.override,
             "gave_up": self.gave_up,
             "handled": self.handled,
+            "identity": self.identity,
         }
 
     def load_dict(self, data: dict[str, Any] | None) -> None:
@@ -148,7 +149,8 @@ class ConfirmTracker:
         self.override = bool(payload.get("override"))
         self.gave_up = bool(payload.get("gave_up"))
         self.handled = bool(payload.get("handled")) or self.attempts > 0
-        self.identity = None
+        identity = payload.get("identity")
+        self.identity = str(identity) if identity else None
         self.warning_logged = self.gave_up
 
 

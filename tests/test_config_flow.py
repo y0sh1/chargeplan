@@ -370,3 +370,102 @@ async def test_reconfigure_aborts_when_charger_already_used(hass: HomeAssistant)
     )
     assert result["type"] == FlowResultType.ABORT
     assert result["reason"] == "already_configured"
+
+
+async def test_reconfigure_aborts_if_duplicate_appears_before_save(
+    hass: HomeAssistant,
+) -> None:
+    register_core_services(hass)
+    await async_setup_base_entities(hass)
+    hass.states.async_set("sensor.car_c_soc", "40", {"unit_of_measurement": "%"})
+    entry = MockConfigEntry(
+        domain=DOMAIN,
+        title="Car A",
+        data=BASE_CONFIG,
+        unique_id="sensor.car_a_soc|switch.wallbox",
+    )
+    entry.add_to_hass(hass)
+    result = await hass.config_entries.flow.async_init(
+        DOMAIN,
+        context={
+            "source": config_entries.SOURCE_RECONFIGURE,
+            "entry_id": entry.entry_id,
+        },
+    )
+    result = await hass.config_entries.flow.async_configure(
+        result["flow_id"],
+        {
+            "car_name": "Car A",
+            "soc_sensor": "sensor.car_c_soc",
+            "battery_capacity_kwh": 60,
+            "location_entity": "device_tracker.car_a",
+            "home_zone": "zone.home",
+        },
+    )
+    result = await hass.config_entries.flow.async_configure(
+        result["flow_id"],
+        {
+            "charger_switch": "switch.wallbox",
+            "phases": 3,
+            "voltage": 230,
+            "charging_efficiency": 0.9,
+            "stop_manual_charging": True,
+        },
+    )
+    conflict = MockConfigEntry(
+        domain=DOMAIN,
+        title="Car C",
+        data={**BASE_CONFIG, "soc_sensor": "sensor.car_c_soc"},
+        unique_id="sensor.car_c_soc|switch.wallbox",
+    )
+    conflict.add_to_hass(hass)
+    result = await hass.config_entries.flow.async_configure(
+        result["flow_id"],
+        {
+            "price_sensor": "sensor.zonneplan_price",
+            "price_adapter": "zonneplan",
+            "generic_attribute": "forecast",
+            "generic_start_field": "start",
+            "generic_end_field": "end",
+            "generic_price_field": "price",
+            "generic_price_multiplier": 1.0,
+            "negative_price_cap_soc": 100,
+            "failsafe_safety_window_hours": 6,
+        },
+    )
+    result = await hass.config_entries.flow.async_configure(
+        result["flow_id"],
+        {
+            "calendar_entity": "calendar.ev",
+            "lookahead_days": 7,
+            "all_day_deadline_time": "08:00:00",
+            "fallback_behavior": "idle",
+            "fallback_min_soc": 50,
+            "calendar_refresh_minutes": 15,
+        },
+    )
+    result = await hass.config_entries.flow.async_configure(
+        result["flow_id"],
+        {
+            "solar_start_threshold_w": 1400,
+            "solar_stop_threshold_w": 1200,
+            "solar_min_on_seconds": 60,
+            "solar_min_off_seconds": 60,
+            "solar_smoothing_samples": 3,
+            "phase_switch_cooldown_seconds": 300,
+        },
+    )
+    result = await hass.config_entries.flow.async_configure(
+        result["flow_id"],
+        {"precondition_lead_minutes": 20, "precondition_keyword": ""},
+    )
+    result = await hass.config_entries.flow.async_configure(
+        result["flow_id"],
+        {
+            "top_off_hold_soc": 80,
+            "top_off_ready_before_minutes": 30,
+            "top_off_min_lead_minutes": 45,
+        },
+    )
+    assert result["type"] == FlowResultType.ABORT
+    assert result["reason"] == "already_configured"

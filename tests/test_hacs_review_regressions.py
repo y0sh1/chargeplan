@@ -397,8 +397,16 @@ async def test_review3_charger_storage_saves_only_when_ownership_changes(
         stop_manual=False,
         allow_commands=True,
     )
+    after_idle = saves.count
+    await controller.async_apply(
+        should_charge=False,
+        current_a=None,
+        phases=None,
+        stop_manual=False,
+        allow_commands=True,
+    )
+    assert saves.count == after_idle
     await controller.async_release(stop_if_started=False)
-    assert saves.count == 0
     await controller.async_apply(
         should_charge=True,
         current_a=None,
@@ -406,7 +414,7 @@ async def test_review3_charger_storage_saves_only_when_ownership_changes(
         stop_manual=False,
         allow_commands=True,
     )
-    assert saves.count == 1
+    assert saves.count > after_idle
     await controller.async_apply(
         should_charge=True,
         current_a=None,

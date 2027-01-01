@@ -11,6 +11,8 @@
 ### Changed
 
 - Command confirmation trackers are per intent. Intent identity is the target entity, the requested value, and the reason. A new value, calendar event, Boost change, plug-in, arrival home, or entity change starts a fresh tracker.
+- Tracker identity is stored with confirmation state. After a restart, a stored override is kept only when the identity still matches the current intent.
+- ChargePlan entities become unavailable when a required source entity is missing, unknown, or unavailable, and become available again when that source returns.
 
 ## 0.2.3 - 2027-01-01
 
