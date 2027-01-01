@@ -1,5 +1,8 @@
 # ChargePlan project goals
 
+## KISS first
+Keep it simple. Prefer the simplest safe behaviour. Remove a fragile heuristic instead of adding guards around it. Do not add options, fallbacks, or trackers for every reviewer edge case: fix a finding only if it is a real bug or an HA/HACS standards rule, otherwise document the limit. Ask the owner before adding complexity. Each fix round reports what was removed as well as what was added.
+
 Priority order. Each goal has a measurement.
 
 1. **Accepted into the HACS default store with no open frenck remarks.**  

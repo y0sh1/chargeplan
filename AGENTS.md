@@ -4,6 +4,13 @@ Rules for anyone (human or AI agent) who changes ChargePlan. They come from Home
 
 Project goals and how they are measured: `docs/project-goals.md`.
 
+## KISS first
+- Keep it simple. Prefer the simplest safe behaviour.
+- Remove a fragile heuristic instead of adding guards around it.
+- Do not add options, fallbacks, or trackers for every reviewer edge case. Fix a finding only if it is a real bug or an HA/HACS standards rule. Otherwise document the limit.
+- Ask the owner before adding complexity.
+- Each fix round reports what was removed as well as what was added.
+
 ## Standards
 Official Home Assistant and HACS docs take precedence over the project-specific rules below. When those rules are silent or in doubt, follow the official pages and update this file.
 
@@ -96,6 +103,8 @@ Machine-checked rules live in `scripts/check_review_rules.py`, `scripts/validate
 - **a fresh gone reading beats stale presence:** `not_home` or unplugged releases the charger even if the other presence source expired. Test: `test_fresh_gone_releases_when_other_presence_expired`.
 - **claims released only after confirmed off or bound exhausted:** `test_removal_keeps_claim_until_stop_bound`.
 - **preconditioning ownership and fail-safe start are bound to the calendar event:** a new event starts its own window and fail-safe timer. Tests: `test_second_event_starts_precon_after_car_timer`, `test_second_event_resets_failsafe_while_climate_stays_on`.
+- **Never rely on a device-side guard you do not set.** If the docs say the integration sets a limit, the code must do it. Otherwise the docs tell the user to set it.
+- **Check README and CHANGELOG claims against the code before release.**
 - Before every re-review request: independent reviewer on a different model.
 
 ## 8. Release and review
