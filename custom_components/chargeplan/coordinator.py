@@ -213,6 +213,9 @@ class ChargePlanCoordinator(DataUpdateCoordinator[PlannerSnapshot]):
         self._limit_raise_failed_value: float | None = None
         self._limit_raise_warning_logged = False
         self._limit_confirm = ConfirmTracker()
+        self._last_at_home: bool | None = None
+        self._last_connected: bool | None = None
+        self._last_should_charge: bool | None = None
         config = merged_config(entry)
         self.settings.fallback_min_soc = float(
             config.get(CONF_FALLBACK_MIN_SOC, DEFAULT_FALLBACK_MIN_SOC)
@@ -723,6 +726,17 @@ class ChargePlanCoordinator(DataUpdateCoordinator[PlannerSnapshot]):
         snapshot.failsafe_active = mode == MODE_FAILSAFE
         snapshot.failsafe_reason = failsafe_reason if snapshot.failsafe_active else None
         snapshot.charging = should_charge
+        arrived_home = at_home and self._last_at_home is False
+        plugged_in = connected and self._last_connected is False
+        desired_changed = (
+            self._last_should_charge is not None
+            and should_charge != self._last_should_charge
+        )
+        if arrived_home or plugged_in or desired_changed:
+            await self._charger.async_reset_intent()
+        self._last_at_home = at_home
+        self._last_connected = connected
+        self._last_should_charge = should_charge
         if precondition_ok and mode in {
             MODE_BOOST,
             MODE_FAILSAFE,

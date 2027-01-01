@@ -35,6 +35,8 @@ Local Home Assistant control for any car, charger, calendar, and price sensor.
 
 ## What's new
 
+Version 0.2.3 restores **Stop manual charging**: with that option on, ChargePlan stops charger auto-start after plug-in and any charging it does not want, once per unwanted start.
+
 Version 0.2.2 sends each command once per window or intent, waits a confirmation time for slow cloud cars, retries at most twice, never overrides a manual change, and writes ownership to disk only when a stored value changes.
 
 Version 0.2.1 fixes the delayed top-off Repairs form, keeps preconditioning ownership when the calendar event moves or Home Assistant restarts, and requires Home Assistant 2026.10.0 or newer.
@@ -297,7 +299,7 @@ If current SoC is unknown and the deadline is inside the safety window, the plan
 
 ### How ChargePlan sends commands
 
-ChargePlan sends each command once per window or intent: preconditioning start, charger switch on or off, charging current, phase mode, and a car charge-limit raise. After a command it waits the **Command confirmation time** (default 10 minutes) so a slow cloud car, for example a Polestar that polls about every 5 minutes, can report the new state. If the entity never reports that state, ChargePlan retries the same command at most twice, then stops and adds `command_unconfirmed` to the charging mode warnings. If the entity was seen in the requested state and later changes away, for example because someone turned the climate off or stopped charging, ChargePlan treats that as a manual change and does not send the command again for that window or intent. Ownership and confirmation state are written to disk only when a stored value changes.
+ChargePlan sends each command once per window or intent: preconditioning start, charger switch on or off, charging current, phase mode, and a car charge-limit raise. After a command it waits the **Command confirmation time** (default 10 minutes) so a slow cloud car, for example a Polestar that polls about every 5 minutes, can report the new state. If the entity never reports that state, ChargePlan retries the same command at most twice, then stops and adds `command_unconfirmed` to the charging mode warnings. If the entity was seen in the requested state and later changes away, for example because someone turned the climate off or stopped charging, ChargePlan treats that as a manual change and does not send the command again for that window or intent. For the charger switch, a manual start is respected only when **Allow the planner to stop charging that was started manually** is off. With that option on, ChargePlan stops charging it does not want, including a charger that starts itself after plug-in, once per unwanted start. Plug-in, arriving home, or a change of the desired charger state starts a new charger intent. Ownership and confirmation state are written to disk only when a stored value changes.
 
 ### Boost
 

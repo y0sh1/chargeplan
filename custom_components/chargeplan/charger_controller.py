@@ -110,6 +110,7 @@ class ChargerController:
         self._off_confirm = ConfirmTracker()
         self._current_confirm = ConfirmTracker()
         self._phase_confirm = ConfirmTracker()
+        self._last_charger_on: bool | None = None
         self.unconfirmed = False
 
     def _grace(self) -> timedelta:
@@ -136,7 +137,23 @@ class ChargerController:
             self._off_confirm.load_dict(data.get("off_confirm"))
         self._seen_charger_on = self._on_confirm.seen
         self._user_stopped_charging = self._on_confirm.override
+        self._last_charger_on = None
         self._saved = self._snapshot()
+
+    async def async_reset_intent(self) -> None:
+        """Start a new charger intent after plug-in, arrival, or a desired-state change."""
+        self._on_confirm.reset()
+        self._off_confirm.reset()
+        self._current_confirm.reset()
+        self._phase_confirm.reset()
+        self._pending_switch = None
+        self._seen_charger_on = False
+        self._user_stopped_charging = False
+        self._last_current = None
+        self._last_phase_value = None
+        self._last_charger_on = None
+        self.unconfirmed = False
+        await self._async_save()
 
     async def _async_save(self) -> None:
         data = self._snapshot()
@@ -169,11 +186,13 @@ class ChargerController:
         grace = self._grace()
         if should_charge:
             self._off_confirm.reset()
+            self._last_charger_on = self.charger_is_on()
             if phases is not None:
                 await self._async_set_phases(phases, now, grace)
             if current_a is not None:
                 await self._async_set_current(current_a, now, grace)
             self._on_confirm.observe(self.charger_is_on())
+            self._last_charger_on = self.charger_is_on()
             self._seen_charger_on = self._on_confirm.seen
             self._user_stopped_charging = self._on_confirm.override
             if self._user_stopped_charging:
@@ -203,17 +222,37 @@ class ChargerController:
         self._last_phase_value = None
         self._current_confirm.reset()
         self._phase_confirm.reset()
-        self._off_confirm.observe(not self.charger_is_on())
-        if not self.charger_is_on():
+        charger_on = self.charger_is_on()
+        # A rise while ChargePlan wants the charger off is a new unwanted start,
+        # not a manual override of the previous off intent. With
+        # stop_manual_charging on, that includes Zaptec/Easee auto-start.
+        if (
+            charger_on
+            and self._last_charger_on is False
+            and (self.started_by_us or stop_manual)
+        ):
+            self._off_confirm.reset()
+            self.unconfirmed = False
+        self._last_charger_on = charger_on
+        if stop_manual:
+            # Stopping unwanted charging is the documented meaning of the option.
+            # Do not treat a later auto-start as a user override of turn_off.
+            if self._off_confirm.attempts > 0 and not charger_on:
+                self._off_confirm.seen = True
+                self._off_confirm.override = False
+        else:
+            self._off_confirm.observe(not charger_on)
+        if not charger_on:
             self._pending_switch = None
             if self.started_by_us:
                 self.started_by_us = False
-                await self._async_save()
+            await self._async_save()
             return
         if not (self.started_by_us or stop_manual):
             return
         if self._off_confirm.exhausted_without_confirm(now, grace):
             self._flag_unconfirmed("charger switch off")
+            await self._async_save()
             return
         if not self._off_confirm.should_send(now, grace):
             return
@@ -238,6 +277,8 @@ class ChargerController:
         self._off_confirm.reset()
         self._current_confirm.reset()
         self._phase_confirm.reset()
+        self._last_charger_on = None
+        self.unconfirmed = False
         await self._async_save()
         release_charger(self.hass, self.charger_switch, self.entry_id)
 

@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.2.3 - 2027-01-01
+
+### Fixed
+
+- `stop_manual_charging` regression from 0.2.2. With the option on, ChargePlan again stops charging it does not want, including a charger auto-start right after plug-in and a charger that turns itself on while ChargePlan wants it off. Each unwanted start is stopped once, with the bounded confirm-and-retry. Plug-in, arriving home, or a change of the desired charger state starts a new charger intent. A manual charger start is respected only when `stop_manual_charging` is off. Climate and other manual-override rules are unchanged.
+
 ## 0.2.2 - 2026-12-31
 
 ### Added

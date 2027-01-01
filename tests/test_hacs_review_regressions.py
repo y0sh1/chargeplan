@@ -5,7 +5,7 @@ from __future__ import annotations
 from datetime import UTC, datetime, timedelta
 from typing import Any
 
-from custom_components.chargeplan.charger_controller import ChargerController
+from custom_components.chargeplan.charger_controller import ChargerController, get_claim
 from custom_components.chargeplan.const import DOMAIN
 from custom_components.chargeplan.preconditioning import PreconditioningController
 from custom_components.chargeplan.presence import is_car_home
@@ -14,7 +14,8 @@ from custom_components.chargeplan.upgrade_notice import issue_id_for_entry
 from homeassistant.components.climate.const import HVACMode
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers import issue_registry as ir
-from pytest_homeassistant_custom_component.common import MockConfigEntry
+from homeassistant.helpers.entity_component import DATA_INSTANCES
+from pytest_homeassistant_custom_component.common import MockConfigEntry, async_fire_time_changed
 
 from tests.conftest import (
     BASE_CONFIG,
@@ -452,3 +453,250 @@ async def test_review3_slow_charger_current_is_not_rewritten_each_cycle(
         call for call in writes if call.get("entity_id") == "number.sticky_current"
     ]
     assert len(sticky_writes) == 1
+
+
+async def _setup_idle_entry(
+    hass: HomeAssistant,
+    *,
+    options: dict[str, Any] | None = None,
+    location: str = "home",
+    plugged: str = "on",
+    charger: str = "off",
+):
+    register_core_services(hass, events=[])
+    await async_setup_base_entities(
+        hass, location=location, plugged=plugged, charger=charger
+    )
+    entry = MockConfigEntry(
+        domain=DOMAIN,
+        title="Car A",
+        data=BASE_CONFIG,
+        options=options or {"stop_manual_charging": True},
+    )
+    entry.add_to_hass(hass)
+    assert await hass.config_entries.async_setup(entry.entry_id)
+    await hass.async_block_till_done()
+    return entry, entry.runtime_data
+
+
+def _wallbox_calls(calls: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    return [call for call in calls if call.get("entity_id") == "switch.wallbox"]
+
+
+async def test_stop_manual_plugin_autostart_while_idle_sends_one_turn_off(
+    hass: HomeAssistant,
+) -> None:
+    """Plug-in auto-start while idle is stopped once when stop_manual_charging is on."""
+    entry, coordinator = await _setup_idle_entry(hass, plugged="off", charger="off")
+    off_calls = _listen_service(hass, "switch", "turn_off")
+
+    hass.states.async_set("binary_sensor.car_a_plugged", "on")
+    await coordinator.async_refresh()
+    await hass.async_block_till_done()
+    assert coordinator.data.mode == "idle"
+    assert hass.states.get("switch.wallbox").state == "off"
+
+    await hass.services.async_call(
+        "switch", "turn_on", {"entity_id": "switch.wallbox"}, blocking=True
+    )
+    await coordinator.async_refresh()
+    await hass.async_block_till_done()
+    await coordinator.async_refresh()
+    await hass.async_block_till_done()
+
+    assert coordinator.data.mode == "idle"
+    assert hass.states.get("switch.wallbox").state == "off"
+    assert len(_wallbox_calls(off_calls)) == 1
+
+
+async def test_stop_manual_plugin_autostart_retries_only_when_unconfirmed(
+    hass: HomeAssistant, freezer
+) -> None:
+    """Unconfirmed auto-start stop uses the bounded confirm-and-retry, not a command storm."""
+    entry, coordinator = await _setup_idle_entry(
+        hass,
+        options={"stop_manual_charging": True, "command_confirmation_minutes": 10},
+        charger="on",
+    )
+    await coordinator.async_refresh()
+    await hass.async_block_till_done()
+    assert hass.states.get("switch.wallbox").state == "off"
+
+    wallbox = hass.data[DATA_INSTANCES]["switch"].get_entity("switch.wallbox")
+    assert wallbox is not None
+
+    async def _ignore_turn_off(**kwargs: Any) -> None:
+        return
+
+    wallbox.async_turn_off = _ignore_turn_off
+    off_calls = _listen_service(hass, "switch", "turn_off")
+
+    hass.states.async_set("switch.wallbox", "on")
+    await coordinator.async_refresh()
+    await hass.async_block_till_done()
+    assert len(_wallbox_calls(off_calls)) == 1
+
+    for _ in range(3):
+        await coordinator.async_refresh()
+    assert len(_wallbox_calls(off_calls)) == 1
+
+    freezer.tick(timedelta(minutes=10))
+    async_fire_time_changed(hass)
+    await coordinator.async_refresh()
+    assert len(_wallbox_calls(off_calls)) == 2
+    freezer.tick(timedelta(minutes=10))
+    async_fire_time_changed(hass)
+    await coordinator.async_refresh()
+    assert len(_wallbox_calls(off_calls)) == 3
+    freezer.tick(timedelta(minutes=10))
+    async_fire_time_changed(hass)
+    await coordinator.async_refresh()
+    await hass.async_block_till_done()
+    assert len(_wallbox_calls(off_calls)) == 3
+    assert "command_unconfirmed" in coordinator.data.warnings
+
+
+async def test_stop_manual_charger_turns_itself_on_while_idle_is_stopped_once(
+    hass: HomeAssistant,
+) -> None:
+    """A charger that turns itself on after ChargePlan wanted it off is stopped once."""
+    entry, coordinator = await _setup_idle_entry(hass, charger="on")
+    await coordinator.async_refresh()
+    await hass.async_block_till_done()
+    assert hass.states.get("switch.wallbox").state == "off"
+    assert coordinator.data.mode == "idle"
+
+    off_calls = _listen_service(hass, "switch", "turn_off")
+    await hass.services.async_call(
+        "switch", "turn_on", {"entity_id": "switch.wallbox"}, blocking=True
+    )
+    await coordinator.async_refresh()
+    await hass.async_block_till_done()
+    await coordinator.async_refresh()
+    await hass.async_block_till_done()
+
+    assert hass.states.get("switch.wallbox").state == "off"
+    assert len(_wallbox_calls(off_calls)) == 1
+
+
+async def test_stop_manual_off_leaves_charger_that_turns_itself_on(
+    hass: HomeAssistant,
+) -> None:
+    """With stop_manual_charging off, a charger ChargePlan did not start is left on."""
+    entry, coordinator = await _setup_idle_entry(
+        hass, options={"stop_manual_charging": False}, charger="off"
+    )
+    await coordinator.async_refresh()
+    off_calls = _listen_service(hass, "switch", "turn_off")
+
+    await hass.services.async_call(
+        "switch", "turn_on", {"entity_id": "switch.wallbox"}, blocking=True
+    )
+    await coordinator.async_refresh()
+    await hass.async_block_till_done()
+    await coordinator.async_refresh()
+    await hass.async_block_till_done()
+
+    assert coordinator.data.mode == "idle"
+    assert hass.states.get("switch.wallbox").state == "on"
+    assert _wallbox_calls(off_calls) == []
+
+
+async def test_stop_manual_idle_cycles_do_not_write_storage(
+    hass: HomeAssistant,
+) -> None:
+    """Idle coordinator cycles must not rewrite charger ownership storage."""
+    entry, coordinator = await _setup_idle_entry(hass, charger="off")
+    saves = SaveCounter()
+    saves.attach(coordinator._charger._store)
+    await coordinator.async_refresh()
+    await coordinator.async_refresh()
+    await coordinator.async_refresh()
+    assert saves.count == 0
+
+
+async def test_stop_manual_planned_start_still_works_after_autostart_stop(
+    hass: HomeAssistant,
+) -> None:
+    """After stopping an auto-start, ChargePlan can still start a planned charge."""
+    entry, coordinator = await _setup_idle_entry(hass, plugged="off", charger="off")
+    hass.states.async_set("binary_sensor.car_a_plugged", "on")
+    await hass.services.async_call(
+        "switch", "turn_on", {"entity_id": "switch.wallbox"}, blocking=True
+    )
+    await coordinator.async_refresh()
+    await hass.async_block_till_done()
+    assert hass.states.get("switch.wallbox").state == "off"
+
+    coordinator.settings.boost_enabled = True
+    await coordinator.async_refresh()
+    await hass.async_block_till_done()
+    assert coordinator.data.mode == "boost"
+    assert hass.states.get("switch.wallbox").state == "on"
+    assert coordinator._charger.started_by_us is True
+
+
+async def test_plugin_after_confirmed_off_starts_new_charger_intent(
+    hass: HomeAssistant,
+) -> None:
+    """A later plug-in resets the previous off intent so auto-start is stopped again."""
+    entry, coordinator = await _setup_idle_entry(hass, charger="on")
+    await coordinator.async_refresh()
+    await hass.async_block_till_done()
+    assert hass.states.get("switch.wallbox").state == "off"
+
+    hass.states.async_set("binary_sensor.car_a_plugged", "off")
+    hass.states.async_set("device_tracker.car_a", "not_home")
+    await coordinator.async_refresh()
+    await hass.async_block_till_done()
+    claim = get_claim(hass, "switch.wallbox")
+    assert claim.owner is None
+    assert claim.claims == set()
+    assert coordinator.data.mode == "away"
+
+    hass.states.async_set("device_tracker.car_a", "home")
+    await coordinator.async_refresh()
+    hass.states.async_set("binary_sensor.car_a_plugged", "on")
+    await coordinator.async_refresh()
+    await hass.async_block_till_done()
+    assert coordinator.data.mode == "idle"
+    claim = get_claim(hass, "switch.wallbox")
+    assert claim.owner == entry.entry_id
+    assert claim.conflict is False
+
+    off_calls = _listen_service(hass, "switch", "turn_off")
+    await hass.services.async_call(
+        "switch", "turn_on", {"entity_id": "switch.wallbox"}, blocking=True
+    )
+    await coordinator.async_refresh()
+    await hass.async_block_till_done()
+    assert hass.states.get("switch.wallbox").state == "off"
+    assert len(_wallbox_calls(off_calls)) == 1
+
+
+async def test_charger_claim_released_after_hours_away(
+    hass: HomeAssistant, freezer
+) -> None:
+    """Ownership must not stay stale after the car was away and unplugged for hours."""
+    entry, coordinator = await _setup_idle_entry(hass, charger="off")
+    claim = get_claim(hass, "switch.wallbox")
+    assert claim.owner == entry.entry_id
+
+    hass.states.async_set("binary_sensor.car_a_plugged", "off")
+    hass.states.async_set("device_tracker.car_a", "not_home")
+    await coordinator.async_refresh()
+    await hass.async_block_till_done()
+    freezer.tick(timedelta(hours=8))
+    async_fire_time_changed(hass)
+    await coordinator.async_refresh()
+    await hass.async_block_till_done()
+
+    claim = get_claim(hass, "switch.wallbox")
+    assert claim.owner is None
+    assert entry.entry_id not in claim.claims
+    assert claim.conflict is False
+    assert coordinator.data.mode == "away"
+    assert coordinator._charger.started_by_us is False
+    assert coordinator._charger._off_confirm.attempts == 0
+    assert coordinator._charger._off_confirm.seen is False
+    assert coordinator._charger._off_confirm.override is False
