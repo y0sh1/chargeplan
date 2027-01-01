@@ -109,7 +109,7 @@ async def test_boost_and_failsafe_missing_prices(hass: HomeAssistant) -> None:
     assert coordinator.data.mode == "boost"
 
     coordinator.settings.boost_enabled = False
-    hass.states.async_set("sensor.zonneplan_price", "unknown")
+    hass.states.async_set("sensor.zonneplan_price", "0.25", {"forecast": []})
     hass.states.async_set("sensor.car_a_soc", "78")
     coordinator._calendar_target = CalendarTarget(
         80, dt_util.now() + timedelta(hours=5), "Car A 80%", None, "idle", True, True

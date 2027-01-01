@@ -1,0 +1,108 @@
+# Home Assistant Integration Quality Scale self-assessment.
+# Format: https://developers.home-assistant.io/docs/core/integration-quality-scale/
+# ChargePlan is a HACS custom integration and does not claim a core tier.
+# Status is honest: todo means the rule is not fully met.
+rules:
+  # Bronze
+  action-setup:
+    status: exempt
+    comment: ChargePlan does not register actions of its own.
+  appropriate-polling: done
+  brands:
+    status: done
+    comment: Ships icon.png in custom_components/chargeplan/brand, as HACS requires for custom integrations.
+  common-modules: done
+  config-flow: done
+  config-flow-test-coverage: done
+  dependency-transparency:
+    status: exempt
+    comment: The integration has no third-party Python requirements.
+  docs-actions:
+    status: exempt
+    comment: ChargePlan does not register actions of its own.
+  docs-conditions:
+    status: exempt
+    comment: ChargePlan does not provide conditions.
+  docs-high-level-description: done
+  docs-installation-instructions: done
+  docs-removal-instructions: done
+  docs-triggers:
+    status: exempt
+    comment: ChargePlan does not provide triggers.
+  entity-event-setup: done
+  entity-unique-id: done
+  has-entity-name: done
+  runtime-data: done
+  test-before-configure: done
+  test-before-setup:
+    status: exempt
+    comment: ChargePlan is a local planner over existing Home Assistant entities. The config flow checks that those entities exist. Missing live values are handled at runtime as unknown.
+  unique-config-entry: done
+
+  # Silver
+  action-exceptions:
+    status: exempt
+    comment: ChargePlan does not register actions of its own.
+  config-entry-unloading: done
+  docs-configuration-parameters: done
+  docs-installation-parameters: done
+  entity-unavailable: done
+  integration-owner: done
+  log-when-unavailable: done
+  parallel-updates: done
+  reauthentication-flow:
+    status: exempt
+    comment: ChargePlan stores no credentials and does not authenticate to a remote service.
+  test-coverage:
+    status: done
+    comment: CI runs pytest with coverage and fails unless the integration and every module are above 95 percent.
+
+  # Gold
+  devices: done
+  diagnostics: done
+  discovery:
+    status: exempt
+    comment: Users pick existing Home Assistant entities. ChargePlan does not discover devices on the network.
+  discovery-update-info:
+    status: exempt
+    comment: ChargePlan does not discover devices on the network.
+  docs-data-update: done
+  docs-examples:
+    status: todo
+    comment: The README has calendar examples, but no automation examples or blueprints.
+  docs-known-limitations: done
+  docs-supported-devices:
+    status: done
+    comment: The README lists the tested Zaptec, Polestar 2, Zonneplan, and Home Assistant calendar combinations, and says other standard-entity combinations are untested.
+  docs-supported-functions: done
+  docs-troubleshooting:
+    status: todo
+    comment: The README has no dedicated troubleshooting section.
+  docs-use-cases: done
+  dynamic-devices:
+    status: exempt
+    comment: Each config entry creates one device. New cars are added as new config entries.
+  entity-category: done
+  entity-device-class: done
+  entity-disabled-by-default:
+    status: todo
+    comment: Diagnostic entities are created enabled.
+  entity-translations: done
+  exception-translations: done
+  icon-translations:
+    status: todo
+    comment: There is no icons.json.
+  reconfiguration-flow: done
+  repair-issues: done
+  stale-devices: done
+
+  # Platinum
+  async-dependency:
+    status: exempt
+    comment: ChargePlan has no external library.
+  inject-websession:
+    status: exempt
+    comment: ChargePlan does not make HTTP requests of its own.
+  strict-typing:
+    status: todo
+    comment: The integration is typed, but it is not checked with strict mypy.

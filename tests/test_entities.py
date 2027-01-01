@@ -53,8 +53,23 @@ async def test_entities_created_and_diagnostics(hass: HomeAssistant) -> None:
     assert cost.attributes.get("state_class") == "total"
     assert cost.attributes.get("device_class") == "monetary"
 
+    hass.states.async_set("sensor.car_a_soc", "unavailable", {"unit_of_measurement": "%"})
+    coordinator = entry.runtime_data
+    await coordinator.async_refresh()
+    await hass.async_block_till_done()
+    assert hass.states.get("sensor.car_a_charging_mode").state == "unavailable"
+    assert hass.states.get("binary_sensor.car_a_car_home_and_plugged_in").state == "unavailable"
+    assert coordinator.last_update_success is False
+
+    hass.states.async_set("sensor.car_a_soc", "40", {"unit_of_measurement": "%"})
+    await coordinator.async_refresh()
+    await hass.async_block_till_done()
+    assert coordinator.last_update_success is True
+    assert hass.states.get("sensor.car_a_charging_mode").state != "unavailable"
+
     diagnostics = await async_get_config_entry_diagnostics(hass, entry)
-    assert diagnostics["entry"]["data"]["car_name"] == "Car A"
+    assert diagnostics["entry"]["data"]["car_name"] == "**REDACTED**"
+    assert diagnostics["entry"]["title"] == "**REDACTED**"
     assert "planner" in diagnostics
     assert diagnostics["planner"]["mode"] in {
         "idle",

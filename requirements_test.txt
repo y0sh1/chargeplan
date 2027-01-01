@@ -5,3 +5,4 @@ pytest-homeassistant-custom-component==0.13.375
 # which the matching pytest plugin still patches.
 habluetooth==7.1.2
 ruff>=0.8.0
+pytest-cov>=5.0.0

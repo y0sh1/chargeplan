@@ -233,7 +233,12 @@ async def async_setup_base_entities(
     hass.states.async_set(
         "sensor.zonneplan_price",
         str(price),
-        {"forecast": hourly_forecast(start, prices or [0.30, 0.10, 0.20, 0.40, 0.15, 0.35, 0.25, 0.22])},
+        {
+            "forecast": hourly_forecast(
+                start, prices or [0.30, 0.10, 0.20, 0.40, 0.15, 0.35, 0.25, 0.22]
+            ),
+            "unit_of_measurement": "EUR/kWh",
+        },
     )
     hass.states.async_set("calendar.ev", "off")
     hass.states.async_set("sensor.p1_net", "500", {"unit_of_measurement": "W"})

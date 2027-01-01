@@ -50,6 +50,7 @@ REQUIRED_FILES = [
     INTEGRATION / "price_adapters" / "nordpool.py",
     INTEGRATION / "price_adapters" / "generic.py",
     INTEGRATION / "translations" / "en.json",
+    INTEGRATION / "quality_scale.yaml",
     INTEGRATION / "translations" / "nl.json",
     ROOT / "hacs.json",
     ROOT / "README.md",

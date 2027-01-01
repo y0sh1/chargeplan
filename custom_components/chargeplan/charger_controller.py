@@ -13,10 +13,36 @@ from homeassistant.exceptions import HomeAssistantError
 from homeassistant.helpers.storage import Store
 from homeassistant.util import dt as dt_util
 
-from .command_confirm import ConfirmTracker, grace_period
+from .command_confirm import ConfirmTracker, IntentIdentity, grace_period
 from .const import DATA_CHARGERS, DEFAULT_COMMAND_CONFIRMATION_MINUTES, DOMAIN
 
 _LOGGER = logging.getLogger(__name__)
+
+
+def _optional_float(value: Any) -> float | None:
+    if value is None or value == "":
+        return None
+    try:
+        return float(value)
+    except (TypeError, ValueError):
+        return None
+
+
+def _entity_float(hass: HomeAssistant, entity_id: str) -> float | None:
+    state = hass.states.get(entity_id)
+    if state is None or state.state in {"unknown", "unavailable"}:
+        return None
+    try:
+        return float(state.state)
+    except (TypeError, ValueError):
+        return None
+
+
+def _entity_text(hass: HomeAssistant, entity_id: str) -> str | None:
+    state = hass.states.get(entity_id)
+    if state is None or state.state in {"unknown", "unavailable"}:
+        return None
+    return str(state.state)
 
 
 @dataclass
@@ -112,6 +138,10 @@ class ChargerController:
         self._phase_confirm = ConfirmTracker()
         self._last_charger_on: bool | None = None
         self.unconfirmed = False
+        self._original_current: float | None = None
+        self._commanded_current: float | None = None
+        self._original_phase: str | None = None
+        self._commanded_phase: str | None = None
 
     def _grace(self) -> timedelta:
         return grace_period(
@@ -125,6 +155,10 @@ class ChargerController:
             "started_by_us": self.started_by_us,
             "on_confirm": self._on_confirm.as_dict(),
             "off_confirm": self._off_confirm.as_dict(),
+            "original_current": self._original_current,
+            "commanded_current": self._commanded_current,
+            "original_phase": self._original_phase,
+            "commanded_phase": self._commanded_phase,
         }
 
     async def async_load(self) -> None:
@@ -138,6 +172,12 @@ class ChargerController:
         self._seen_charger_on = self._on_confirm.seen
         self._user_stopped_charging = self._on_confirm.override
         self._last_charger_on = None
+        self._original_current = _optional_float(data.get("original_current"))
+        self._commanded_current = _optional_float(data.get("commanded_current"))
+        phase = data.get("original_phase")
+        self._original_phase = str(phase) if phase is not None else None
+        commanded_phase = data.get("commanded_phase")
+        self._commanded_phase = str(commanded_phase) if commanded_phase is not None else None
         self._saved = self._snapshot()
 
     async def async_reset_intent(self) -> None:
@@ -178,6 +218,7 @@ class ChargerController:
         phases: int | None,
         stop_manual: bool,
         allow_commands: bool,
+        intent_reason: str = "charge",
     ) -> None:
         """Apply the desired charger state when this entry is allowed to command it."""
         if not allow_commands:
@@ -186,11 +227,15 @@ class ChargerController:
         grace = self._grace()
         if should_charge:
             self._off_confirm.reset()
+            on_identity = IntentIdentity(self.charger_switch, "on", intent_reason)
+            self._on_confirm.bind(on_identity)
             self._last_charger_on = self.charger_is_on()
             if phases is not None:
                 await self._async_set_phases(phases, now, grace)
             if current_a is not None:
                 await self._async_set_current(current_a, now, grace)
+            if self.charger_is_on() and self._on_confirm.attempts == 0:
+                self._on_confirm.mark_handled()
             self._on_confirm.observe(self.charger_is_on())
             self._last_charger_on = self.charger_is_on()
             self._seen_charger_on = self._on_confirm.seen
@@ -222,6 +267,8 @@ class ChargerController:
         self._last_phase_value = None
         self._current_confirm.reset()
         self._phase_confirm.reset()
+        off_reason = "stop_manual" if stop_manual else "stop"
+        self._off_confirm.bind(IntentIdentity(self.charger_switch, "off", off_reason))
         charger_on = self.charger_is_on()
         # A rise while ChargePlan wants the charger off is a new unwanted start,
         # not a manual override of the previous off intent. With
@@ -232,6 +279,9 @@ class ChargerController:
             and (self.started_by_us or stop_manual)
         ):
             self._off_confirm.reset()
+            self._off_confirm.bind(
+                IntentIdentity(self.charger_switch, "off", off_reason)
+            )
             self.unconfirmed = False
         self._last_charger_on = charger_on
         if stop_manual:
@@ -263,10 +313,12 @@ class ChargerController:
             self.started_by_us = False
         await self._async_save()
 
-    async def async_release(self, *, stop_if_started: bool) -> None:
+    async def async_release(self, *, stop_if_started: bool, restore: bool = False) -> None:
         """Release ownership. Optionally stop charging that this entry started."""
         if stop_if_started and self.started_by_us and self.charger_is_on():
             await self._async_call("switch", "turn_off", self.charger_switch)
+        if restore:
+            await self.async_restore_originals()
         self.started_by_us = False
         self._pending_switch = None
         self._seen_charger_on = False
@@ -281,6 +333,80 @@ class ChargerController:
         self.unconfirmed = False
         await self._async_save()
         release_charger(self.hass, self.charger_switch, self.entry_id)
+
+    async def async_restore_originals(self) -> None:
+        """Restore charger current and phase when this entry still owns the last command."""
+        claim = get_claim(self.hass, self.charger_switch)
+        if claim.claims - {self.entry_id}:
+            return
+        current_done = await self._async_restore_current()
+        phase_done = await self._async_restore_phase()
+        if current_done:
+            self._original_current = None
+            self._commanded_current = None
+        if phase_done:
+            self._original_phase = None
+            self._commanded_phase = None
+        await self._async_save()
+
+    async def async_remove_store(self) -> None:
+        """Delete this entry's charger store."""
+        await self._store.async_remove()
+
+    async def _async_restore_current(self) -> bool:
+        entity_id = self.config.get("charger_current_entity")
+        if (
+            not entity_id
+            or self._original_current is None
+            or self._commanded_current is None
+        ):
+            return True
+        current = _entity_float(self.hass, entity_id)
+        if current is None:
+            return False
+        if abs(current - self._commanded_current) >= 0.01:
+            return True
+        if abs(current - self._original_current) < 0.01:
+            return True
+        await self._async_call(
+            "number",
+            "set_value",
+            entity_id,
+            extra={"value": self._original_current},
+        )
+        return True
+
+    async def _async_restore_phase(self) -> bool:
+        entity_id = self.config.get("phase_mode_entity")
+        if not entity_id or self._original_phase is None or self._commanded_phase is None:
+            return True
+        current = _entity_text(self.hass, entity_id)
+        if current is None:
+            return False
+        if current != self._commanded_phase:
+            return True
+        if current == self._original_phase:
+            return True
+        domain = entity_id.split(".", 1)[0]
+        if domain == "select":
+            await self._async_call(
+                "select",
+                "select_option",
+                entity_id,
+                extra={"option": self._original_phase},
+            )
+        elif domain == "number":
+            try:
+                value = float(self._original_phase)
+            except (TypeError, ValueError):
+                return False
+            await self._async_call(
+                "number", "set_value", entity_id, extra={"value": value}
+            )
+        elif domain == "switch":
+            service = "turn_on" if self._original_phase == STATE_ON else "turn_off"
+            await self._async_call("switch", service, entity_id)
+        return True
 
     def _flag_unconfirmed(self, label: str) -> None:
         self.unconfirmed = True
@@ -302,9 +428,16 @@ class ChargerController:
         value = max(minimum, min(maximum, float(current_a)))
         now = now or dt_util.now()
         grace = grace or self._grace()
+        if self._original_current is None:
+            known = _entity_float(self.hass, entity_id)
+            if known is not None and abs(known - value) >= 0.01:
+                self._original_current = known
         if self._last_current is None or abs(self._last_current - value) >= 0.01:
-            self._current_confirm.reset()
+            self._current_confirm.bind(
+                IntentIdentity(entity_id, f"{value:.2f}", "current")
+            )
             self._last_current = value
+            self._commanded_current = value
         matched = False
         if state is not None:
             try:
@@ -338,10 +471,18 @@ class ChargerController:
         commanded = str(value)
         now = now or dt_util.now()
         grace = grace or self._grace()
-        if self._last_phase_value != commanded:
-            self._phase_confirm.reset()
-            self._last_phase_value = commanded
         domain = entity_id.split(".", 1)[0]
+        restore_value = (
+            STATE_ON if phases > 1 else "off" if domain == "switch" else commanded
+        )
+        if self._original_phase is None:
+            known = _entity_text(self.hass, entity_id)
+            if known is not None and known != restore_value:
+                self._original_phase = known
+        if self._last_phase_value != commanded:
+            self._phase_confirm.bind(IntentIdentity(entity_id, commanded, "phase"))
+            self._last_phase_value = commanded
+            self._commanded_phase = restore_value
         state = self.hass.states.get(entity_id)
         matched = False
         if domain == "select":
