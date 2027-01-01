@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import asyncio
 import logging
 from dataclasses import dataclass, field
 from datetime import timedelta
@@ -406,6 +407,19 @@ class ChargerController:
         self._off_confirm.record_send(now)
         self._pending_switch = "off"
         await self._async_save()
+
+    async def async_release_and_wait(self, *, stop_if_started: bool, restore: bool = False) -> None:
+        """Finish a bounded stop before the entry is removed."""
+        grace = self._grace()
+        for attempt in range(3):
+            await self.async_release(stop_if_started=stop_if_started, restore=False)
+            if not stop_if_started or self.observe_charger_on() is False:
+                break
+            if attempt < 2:
+                await asyncio.sleep(grace.total_seconds())
+        if restore:
+            await self.async_restore_originals()
+        release_charger(self.hass, self.charger_switch, self.entry_id)
 
     async def async_release(self, *, stop_if_started: bool, restore: bool = False) -> None:
         """Release ownership. Optionally stop charging that this entry started."""

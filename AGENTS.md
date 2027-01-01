@@ -89,6 +89,9 @@ Machine-checked rules live in `scripts/check_review_rules.py`, `scripts/validate
 - **one source of truth for options versus restored numbers; the option wins only when that option changed:** `test_R9_number_survives_restart`, `test_options_fallback_min_soc_applied`.
 - **status entities stay available during fail-safe:** `test_R16_failsafe_state_visible_when_price_missing`.
 - **quality_scale claims have tests:** `log-when-unavailable` is `test_R17_source_outage_is_logged_once`; `exception-translations` is exempt.
+- **presence expiry must never leave an owned device uncontrolled:** keep the last known presence for control, and still stop an owned charger at the target. Test: `test_presence_expiry_still_stops_owned_charger_at_target`.
+- **stale-SoC estimation only with trustworthy, capped power, and capped at planned energy:** no max-power fallback; missing power does not declare `target_reached`. Tests: `test_stale_soc_without_power_does_not_stop_early`, `test_stale_soc_underreading_power_is_capped`, `test_stale_soc_power_above_configured_max_is_capped`.
+- **removal uses the bounded confirm loop and tests assert the device is off:** `test_R7_remove_entry_slow_charger_restores_current`, `test_remove_entry_retries_slow_charger_until_off`.
 - Before every re-review request: independent reviewer on a different model.
 
 ## 8. Release and review

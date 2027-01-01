@@ -26,6 +26,9 @@
 - The charging mode and schedule warning stay visible during a price outage fail-safe. A source outage is logged once, and recovery is logged once.
 - An entry stored with charging efficiency 90 is migrated to 0.90.
 - A failed options form keeps the values the user just entered.
+- An expired location or plug sensor no longer leaves a charger ChargePlan started running past the target.
+- A stale SoC is estimated only from a trustworthy power reading, capped at the configured maximum. The stale session also stops at the planned energy plus a small margin. A missing or zero power reading does not declare the target reached.
+- Removing an entry retries a slow charger stop up to the confirm bound, then restores the original current.
 
 ### Changed
 

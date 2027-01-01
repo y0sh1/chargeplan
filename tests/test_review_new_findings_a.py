@@ -174,9 +174,23 @@ async def test_R7_remove_entry_slow_charger_restores_current(hass, freezer):
     c = await setup(hass, entry)
     await cyc(hass, c, 2)
     assert float(hass.states.get("number.wallbox_current").state) == 16
+    async def _respond_after_retry(delay, result=None):
+        freezer.tick(timedelta(seconds=delay))
+        if SlowSwitch.sent >= 2:
+            state = hass.states.get("switch.slow")
+            hass.states.async_set("switch.slow", "off", state.attributes if state else {})
+        return result
+
+    import custom_components.chargeplan.charger_controller as charger_mod
+
+    original_sleep = getattr(charger_mod, "asyncio", None)
+    if original_sleep is not None:
+        charger_mod.asyncio.sleep = _respond_after_retry
     await hass.config_entries.async_remove(entry.entry_id)
     await hass.async_block_till_done()
     assert float(hass.states.get("number.wallbox_current").state) == 8
+    assert SlowSwitch.sent <= 3
+    assert hass.states.get("switch.slow").state == "off"
 
 
 # --- R8 calendar failures
