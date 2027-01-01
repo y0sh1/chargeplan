@@ -178,7 +178,7 @@ async def test_preconditioning_after_target_reached_uses_min_current(hass: HomeA
     coordinator._force_calendar = False
     await coordinator.async_refresh()
     assert hass.states.get("switch.wallbox").state == "off"
-    assert hass.states.get("switch.cabin").state == "off"
+    assert hass.states.get("switch.cabin").state == "on"
 
 
 async def test_preconditioning_below_target_in_window_keeps_charger_on(

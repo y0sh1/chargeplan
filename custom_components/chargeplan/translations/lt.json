@@ -142,13 +142,15 @@
           "precondition_entity": "Salono paruošimo subjektas (nebūtina)",
           "precondition_lead_minutes": "Laikas prieš įvykio pabaigą (minutės)",
           "precondition_hvac_mode": "Klimato režimas",
-          "precondition_keyword": "Salono paruošimo raktažodis (nebūtina)"
+          "precondition_keyword": "Salono paruošimo raktažodis (nebūtina)",
+          "precondition_max_minutes": "Sustabdyti paruošimą po (minutės)"
         },
         "data_description": {
           "precondition_entity": "Nebūtinas jungiklis, termostatas arba mygtukas salonui pašildyti arba atvėsinti prieš išvykimą.",
           "precondition_lead_minutes": "Kiek minučių prieš kalendoriaus įvykio pabaigos laiką gali prasidėti salono paruošimas, paprastai 20.",
           "precondition_hvac_mode": "Kaip ChargePlan paleidžia termostatą. turn_on naudoja climate.turn_on. Kitos reikšmės nustato tą HVAC režimą, jei termostatas jį palaiko.",
-          "precondition_keyword": "Nebūtinas papildomas raktažodis, kuris turi atitikti kalendoriaus įvykį prieš pradedant salono paruošimą, pavyzdžiui, Preheat."
+          "precondition_keyword": "Nebūtinas papildomas raktažodis, kuris turi atitikti kalendoriaus įvykį prieš pradedant salono paruošimą, pavyzdžiui, Preheat.",
+          "precondition_max_minutes": "Jei ChargePlan paleido klimatą ar jungiklį ir po tiek minučių jie vis dar įjungti, ChargePlan juos išjungia. Automobilio laikmatis gali juos sustabdyti anksčiau. Numatyta 35, intervalas 10–120."
         }
       },
       "top_off": {
@@ -332,13 +334,15 @@
           "precondition_entity": "Salono paruošimo subjektas (nebūtina)",
           "precondition_lead_minutes": "Laikas prieš įvykio pabaigą (minutės)",
           "precondition_hvac_mode": "Klimato režimas",
-          "precondition_keyword": "Salono paruošimo raktažodis (nebūtina)"
+          "precondition_keyword": "Salono paruošimo raktažodis (nebūtina)",
+          "precondition_max_minutes": "Sustabdyti paruošimą po (minutės)"
         },
         "data_description": {
           "precondition_entity": "Nebūtinas jungiklis, termostatas arba mygtukas salonui pašildyti arba atvėsinti prieš išvykimą.",
           "precondition_lead_minutes": "Kiek minučių prieš kalendoriaus įvykio pabaigos laiką gali prasidėti salono paruošimas, paprastai 20.",
           "precondition_hvac_mode": "Kaip ChargePlan paleidžia termostatą. turn_on naudoja climate.turn_on. Kitos reikšmės nustato tą HVAC režimą, jei termostatas jį palaiko.",
-          "precondition_keyword": "Nebūtinas papildomas raktažodis, kuris turi atitikti kalendoriaus įvykį prieš pradedant salono paruošimą, pavyzdžiui, Preheat."
+          "precondition_keyword": "Nebūtinas papildomas raktažodis, kuris turi atitikti kalendoriaus įvykį prieš pradedant salono paruošimą, pavyzdžiui, Preheat.",
+          "precondition_max_minutes": "Jei ChargePlan paleido klimatą ar jungiklį ir po tiek minučių jie vis dar įjungti, ChargePlan juos išjungia. Automobilio laikmatis gali juos sustabdyti anksčiau. Numatyta 35, intervalas 10–120."
         }
       },
       "top_off": {

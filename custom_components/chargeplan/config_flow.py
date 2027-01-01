@@ -51,6 +51,7 @@ from .const import (
     CONF_PRECONDITION_HVAC_MODE,
     CONF_PRECONDITION_KEYWORD,
     CONF_PRECONDITION_LEAD_MINUTES,
+    CONF_PRECONDITION_MAX_MINUTES,
     CONF_PRICE_ADAPTER,
     CONF_PRICE_SENSOR,
     CONF_PV_POWER_SENSOR,
@@ -83,6 +84,7 @@ from .const import (
     DEFAULT_PHASES,
     DEFAULT_PRECONDITION_HVAC_MODE,
     DEFAULT_PRECONDITION_LEAD_MINUTES,
+    DEFAULT_PRECONDITION_MAX_MINUTES,
     DEFAULT_PRICE_ADAPTER,
     DEFAULT_SOLAR_MIN_OFF_SECONDS,
     DEFAULT_SOLAR_MIN_ON_SECONDS,
@@ -423,6 +425,16 @@ def precondition_schema(defaults: dict[str, Any] | None = None) -> vol.Schema:
                     CONF_PRECONDITION_LEAD_MINUTES, DEFAULT_PRECONDITION_LEAD_MINUTES
                 ),
             ): vol.Coerce(int),
+            vol.Required(
+                CONF_PRECONDITION_MAX_MINUTES,
+                default=defaults.get(
+                    CONF_PRECONDITION_MAX_MINUTES, DEFAULT_PRECONDITION_MAX_MINUTES
+                ),
+            ): selector.NumberSelector(
+                selector.NumberSelectorConfig(
+                    min=10, max=120, step=1, mode=selector.NumberSelectorMode.BOX
+                )
+            ),
             vol.Required(
                 CONF_PRECONDITION_HVAC_MODE,
                 default=defaults.get(

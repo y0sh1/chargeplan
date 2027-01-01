@@ -142,13 +142,15 @@
           "precondition_entity": "Entita pro přípravu kabiny (volitelné)",
           "precondition_lead_minutes": "Předstih před koncem události (minuty)",
           "precondition_hvac_mode": "Režim klimatu",
-          "precondition_keyword": "Klíčové slovo pro přípravu kabiny (volitelné)"
+          "precondition_keyword": "Klíčové slovo pro přípravu kabiny (volitelné)",
+          "precondition_max_minutes": "Ukončit předpřípravu po (minuty)"
         },
         "data_description": {
           "precondition_entity": "Volitelný spínač, termostat nebo tlačítko k vytopení nebo ochlazení kabiny před odjezdem.",
           "precondition_lead_minutes": "Kolik minut před koncem události smí příprava kabiny začít, obvykle 20.",
           "precondition_hvac_mode": "Jak ChargePlan spouští termostat. turn_on používá climate.turn_on. Ostatní hodnoty nastaví daný režim HVAC, pokud ho termostat podporuje.",
-          "precondition_keyword": "Volitelné další klíčové slovo, které musí odpovídat události, než se spustí příprava kabiny, například Preheat."
+          "precondition_keyword": "Volitelné další klíčové slovo, které musí odpovídat události, než se spustí příprava kabiny, například Preheat.",
+          "precondition_max_minutes": "Pokud ChargePlan spustil klimatizaci nebo spínač a po tomto počtu minut jsou stále zapnuté, ChargePlan je vypne. Vlastní časovač vozu je může zastavit dříve. Výchozí 35, rozsah 10 až 120."
         }
       },
       "top_off": {
@@ -332,13 +334,15 @@
           "precondition_entity": "Entita pro přípravu kabiny (volitelné)",
           "precondition_lead_minutes": "Předstih před koncem události (minuty)",
           "precondition_hvac_mode": "Režim klimatu",
-          "precondition_keyword": "Klíčové slovo pro přípravu kabiny (volitelné)"
+          "precondition_keyword": "Klíčové slovo pro přípravu kabiny (volitelné)",
+          "precondition_max_minutes": "Ukončit předpřípravu po (minuty)"
         },
         "data_description": {
           "precondition_entity": "Volitelný spínač, termostat nebo tlačítko k vytopení nebo ochlazení kabiny před odjezdem.",
           "precondition_lead_minutes": "Kolik minut před koncem události smí příprava kabiny začít, obvykle 20.",
           "precondition_hvac_mode": "Jak ChargePlan spouští termostat. turn_on používá climate.turn_on. Ostatní hodnoty nastaví daný režim HVAC, pokud ho termostat podporuje.",
-          "precondition_keyword": "Volitelné další klíčové slovo, které musí odpovídat události, než se spustí příprava kabiny, například Preheat."
+          "precondition_keyword": "Volitelné další klíčové slovo, které musí odpovídat události, než se spustí příprava kabiny, například Preheat.",
+          "precondition_max_minutes": "Pokud ChargePlan spustil klimatizaci nebo spínač a po tomto počtu minut jsou stále zapnuté, ChargePlan je vypne. Vlastní časovač vozu je může zastavit dříve. Výchozí 35, rozsah 10 až 120."
         }
       },
       "top_off": {

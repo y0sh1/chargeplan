@@ -74,6 +74,7 @@ ALLOWLIST_KEYS = {
     "solar_smoothing_samples",
     "phase_switch_cooldown_seconds",
     "precondition_lead_minutes",
+    "precondition_max_minutes",
     "precondition_hvac_mode",
     "command_confirmation_minutes",
     "top_off_hold_soc",

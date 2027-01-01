@@ -142,13 +142,15 @@
           "precondition_entity": "Entiteta za pripravo kabine (izbirno)",
           "precondition_lead_minutes": "Čas pred koncem dogodka (minute)",
           "precondition_hvac_mode": "Način HVAC",
-          "precondition_keyword": "Ključna beseda za pripravo kabine (izbirno)"
+          "precondition_keyword": "Ključna beseda za pripravo kabine (izbirno)",
+          "precondition_max_minutes": "Ustavi pripravo kabine po (minute)"
         },
         "data_description": {
           "precondition_entity": "Izbirno stikalo, termostat ali gumb za ogrevanje ali hlajenje kabine pred odhodom.",
           "precondition_lead_minutes": "Koliko minut pred časom konca dogodka v koledarju se sme začeti priprava kabine, običajno 20.",
           "precondition_hvac_mode": "Kako ChargePlan zažene termostat. turn_on uporabi climate.turn_on. Druge vrednosti nastavijo ta način HVAC, če ga termostat podpira.",
-          "precondition_keyword": "Izbirna dodatna ključna beseda, ki se mora ujemati z dogodkom v koledarju, preden se začne priprava kabine, na primer Preheat."
+          "precondition_keyword": "Izbirna dodatna ključna beseda, ki se mora ujemati z dogodkom v koledarju, preden se začne priprava kabine, na primer Preheat.",
+          "precondition_max_minutes": "Če je ChargePlan zagnal klimo ali stikalo in sta po toliko minutah še vedno vklopljena, ju ChargePlan izklopi. Lastni časovnik avtomobila ju lahko ustavi prej. Privzeto 35, razpon 10 do 120."
         }
       },
       "top_off": {
@@ -332,13 +334,15 @@
           "precondition_entity": "Entiteta za pripravo kabine (izbirno)",
           "precondition_lead_minutes": "Čas pred koncem dogodka (minute)",
           "precondition_hvac_mode": "Način HVAC",
-          "precondition_keyword": "Ključna beseda za pripravo kabine (izbirno)"
+          "precondition_keyword": "Ključna beseda za pripravo kabine (izbirno)",
+          "precondition_max_minutes": "Ustavi pripravo kabine po (minute)"
         },
         "data_description": {
           "precondition_entity": "Izbirno stikalo, termostat ali gumb za ogrevanje ali hlajenje kabine pred odhodom.",
           "precondition_lead_minutes": "Koliko minut pred časom konca dogodka v koledarju se sme začeti priprava kabine, običajno 20.",
           "precondition_hvac_mode": "Kako ChargePlan zažene termostat. turn_on uporabi climate.turn_on. Druge vrednosti nastavijo ta način HVAC, če ga termostat podpira.",
-          "precondition_keyword": "Izbirna dodatna ključna beseda, ki se mora ujemati z dogodkom v koledarju, preden se začne priprava kabine, na primer Preheat."
+          "precondition_keyword": "Izbirna dodatna ključna beseda, ki se mora ujemati z dogodkom v koledarju, preden se začne priprava kabine, na primer Preheat.",
+          "precondition_max_minutes": "Če je ChargePlan zagnal klimo ali stikalo in sta po toliko minutah še vedno vklopljena, ju ChargePlan izklopi. Lastni časovnik avtomobila ju lahko ustavi prej. Privzeto 35, razpon 10 do 120."
         }
       },
       "top_off": {

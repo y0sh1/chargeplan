@@ -142,13 +142,15 @@
           "precondition_entity": "Entitet til forklimatisering (valgfrit)",
           "precondition_lead_minutes": "Tid før begivenhedens slut (minutter)",
           "precondition_hvac_mode": "Klimatilstand",
-          "precondition_keyword": "Nøgleord til forklimatisering (valgfrit)"
+          "precondition_keyword": "Nøgleord til forklimatisering (valgfrit)",
+          "precondition_max_minutes": "Stop forkonditionering efter (minutter)"
         },
         "data_description": {
           "precondition_entity": "Valgfri kontakt, termostat eller knap til at varme eller køle kabinen før afgang.",
           "precondition_lead_minutes": "Hvor mange minutter før kalenderbegivenhedens sluttid forklimatiseringen må starte, typisk 20.",
           "precondition_hvac_mode": "Hvordan ChargePlan starter en termostat. turn_on bruger climate.turn_on. Andre værdier sætter den HVAC-tilstand, hvis termostaten understøtter den.",
-          "precondition_keyword": "Valgfrit ekstra nøgleord der skal passe til kalenderbegivenheden, før forklimatiseringen starter, for eksempel Preheat."
+          "precondition_keyword": "Valgfrit ekstra nøgleord der skal passe til kalenderbegivenheden, før forklimatiseringen starter, for eksempel Preheat.",
+          "precondition_max_minutes": "Hvis ChargePlan startede klimaet eller kontakten, og den stadig er tændt efter dette antal minutter, slukker ChargePlan den. Bilens egen timer kan stoppe den tidligere. Standard 35, interval 10 til 120."
         }
       },
       "top_off": {
@@ -332,13 +334,15 @@
           "precondition_entity": "Entitet til forklimatisering (valgfrit)",
           "precondition_lead_minutes": "Tid før begivenhedens slut (minutter)",
           "precondition_hvac_mode": "Klimatilstand",
-          "precondition_keyword": "Nøgleord til forklimatisering (valgfrit)"
+          "precondition_keyword": "Nøgleord til forklimatisering (valgfrit)",
+          "precondition_max_minutes": "Stop forkonditionering efter (minutter)"
         },
         "data_description": {
           "precondition_entity": "Valgfri kontakt, termostat eller knap til at varme eller køle kabinen før afgang.",
           "precondition_lead_minutes": "Hvor mange minutter før kalenderbegivenhedens sluttid forklimatiseringen må starte, typisk 20.",
           "precondition_hvac_mode": "Hvordan ChargePlan starter en termostat. turn_on bruger climate.turn_on. Andre værdier sætter den HVAC-tilstand, hvis termostaten understøtter den.",
-          "precondition_keyword": "Valgfrit ekstra nøgleord der skal passe til kalenderbegivenheden, før forklimatiseringen starter, for eksempel Preheat."
+          "precondition_keyword": "Valgfrit ekstra nøgleord der skal passe til kalenderbegivenheden, før forklimatiseringen starter, for eksempel Preheat.",
+          "precondition_max_minutes": "Hvis ChargePlan startede klimaet eller kontakten, og den stadig er tændt efter dette antal minutter, slukker ChargePlan den. Bilens egen timer kan stoppe den tidligere. Standard 35, interval 10 til 120."
         }
       },
       "top_off": {

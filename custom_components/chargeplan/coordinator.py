@@ -56,6 +56,7 @@ from .const import (
     CONF_PRECONDITION_HVAC_MODE,
     CONF_PRECONDITION_KEYWORD,
     CONF_PRECONDITION_LEAD_MINUTES,
+    CONF_PRECONDITION_MAX_MINUTES,
     CONF_PRICE_SENSOR,
     CONF_PV_POWER_SENSOR,
     CONF_SOC_SENSOR,
@@ -86,6 +87,7 @@ from .const import (
     DEFAULT_PHASES,
     DEFAULT_PRECONDITION_HVAC_MODE,
     DEFAULT_PRECONDITION_LEAD_MINUTES,
+    DEFAULT_PRECONDITION_MAX_MINUTES,
     DEFAULT_SOLAR_MIN_OFF_SECONDS,
     DEFAULT_SOLAR_MIN_ON_SECONDS,
     DEFAULT_SOLAR_SMOOTHING_SAMPLES,
@@ -963,16 +965,17 @@ class ChargePlanCoordinator(DataUpdateCoordinator[PlannerSnapshot]):
                     self._confirmation_minutes(),
                     event_key=event_key,
                 )
-            else:
-                await self._precondition.async_stop(
-                    self.hass,
-                    config.get(CONF_PRECONDITION_ENTITY),
-                    self._confirmation_minutes(),
-                )
-        elif not precondition_ok and startup_ready:
-            await self._precondition.async_stop(
+            await self._precondition.async_maintain(
                 self.hass,
                 config.get(CONF_PRECONDITION_ENTITY),
+                self._precondition_max_minutes(),
+                self._confirmation_minutes(),
+            )
+        elif startup_ready:
+            await self._precondition.async_maintain(
+                self.hass,
+                config.get(CONF_PRECONDITION_ENTITY),
+                self._precondition_max_minutes(),
                 self._confirmation_minutes(),
             )
 
@@ -1232,6 +1235,17 @@ class ChargePlanCoordinator(DataUpdateCoordinator[PlannerSnapshot]):
             if not entity_id or entity_is_missing(self.hass, entity_id):
                 return False
         return True
+
+    def _precondition_max_minutes(self) -> int:
+        try:
+            value = int(
+                self.config.get(
+                    CONF_PRECONDITION_MAX_MINUTES, DEFAULT_PRECONDITION_MAX_MINUTES
+                )
+            )
+        except (TypeError, ValueError):
+            return DEFAULT_PRECONDITION_MAX_MINUTES
+        return min(120, max(10, value))
 
     def _confirmation_minutes(self) -> int:
         try:

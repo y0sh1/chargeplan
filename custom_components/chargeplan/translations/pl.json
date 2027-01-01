@@ -142,13 +142,15 @@
           "precondition_entity": "Encja przygotowania kabiny (opcjonalnie)",
           "precondition_lead_minutes": "Czas przed końcem wydarzenia (minuty)",
           "precondition_hvac_mode": "Tryb klimatyzacji",
-          "precondition_keyword": "Słowo kluczowe przygotowania kabiny (opcjonalnie)"
+          "precondition_keyword": "Słowo kluczowe przygotowania kabiny (opcjonalnie)",
+          "precondition_max_minutes": "Zatrzymaj przygotowanie kabiny po (minuty)"
         },
         "data_description": {
           "precondition_entity": "Opcjonalny przełącznik, termostat albo przycisk, który ogrzewa albo chłodzi kabinę przed wyjazdem.",
           "precondition_lead_minutes": "Ile minut przed końcem wydarzenia w kalendarzu może zacząć się przygotowanie kabiny, zwykle 20.",
           "precondition_hvac_mode": "Jak ChargePlan uruchamia termostat. turn_on używa climate.turn_on. Inne wartości ustawiają dany tryb HVAC, jeśli termostat go obsługuje.",
-          "precondition_keyword": "Opcjonalne dodatkowe słowo kluczowe, które musi pasować do wydarzenia, zanim zacznie się przygotowanie kabiny, na przykład Preheat."
+          "precondition_keyword": "Opcjonalne dodatkowe słowo kluczowe, które musi pasować do wydarzenia, zanim zacznie się przygotowanie kabiny, na przykład Preheat.",
+          "precondition_max_minutes": "Jeśli ChargePlan uruchomił klimatyzację lub przełącznik i po tylu minutach nadal są włączone, ChargePlan je wyłącza. Własny timer samochodu może zatrzymać je wcześniej. Domyślnie 35, zakres 10–120."
         }
       },
       "top_off": {
@@ -332,13 +334,15 @@
           "precondition_entity": "Encja przygotowania kabiny (opcjonalnie)",
           "precondition_lead_minutes": "Czas przed końcem wydarzenia (minuty)",
           "precondition_hvac_mode": "Tryb klimatyzacji",
-          "precondition_keyword": "Słowo kluczowe przygotowania kabiny (opcjonalnie)"
+          "precondition_keyword": "Słowo kluczowe przygotowania kabiny (opcjonalnie)",
+          "precondition_max_minutes": "Zatrzymaj przygotowanie kabiny po (minuty)"
         },
         "data_description": {
           "precondition_entity": "Opcjonalny przełącznik, termostat albo przycisk, który ogrzewa albo chłodzi kabinę przed wyjazdem.",
           "precondition_lead_minutes": "Ile minut przed końcem wydarzenia w kalendarzu może zacząć się przygotowanie kabiny, zwykle 20.",
           "precondition_hvac_mode": "Jak ChargePlan uruchamia termostat. turn_on używa climate.turn_on. Inne wartości ustawiają dany tryb HVAC, jeśli termostat go obsługuje.",
-          "precondition_keyword": "Opcjonalne dodatkowe słowo kluczowe, które musi pasować do wydarzenia, zanim zacznie się przygotowanie kabiny, na przykład Preheat."
+          "precondition_keyword": "Opcjonalne dodatkowe słowo kluczowe, które musi pasować do wydarzenia, zanim zacznie się przygotowanie kabiny, na przykład Preheat.",
+          "precondition_max_minutes": "Jeśli ChargePlan uruchomił klimatyzację lub przełącznik i po tylu minutach nadal są włączone, ChargePlan je wyłącza. Własny timer samochodu może zatrzymać je wcześniej. Domyślnie 35, zakres 10–120."
         }
       },
       "top_off": {

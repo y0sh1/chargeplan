@@ -142,13 +142,15 @@
           "precondition_entity": "Entidade para preparar o habitáculo (opcional)",
           "precondition_lead_minutes": "Antecedência antes do fim do evento (minutos)",
           "precondition_hvac_mode": "Modo de climatização",
-          "precondition_keyword": "Palavra-chave para preparar o habitáculo (opcional)"
+          "precondition_keyword": "Palavra-chave para preparar o habitáculo (opcional)",
+          "precondition_max_minutes": "Parar o pré-condicionamento após (minutos)"
         },
         "data_description": {
           "precondition_entity": "Interruptor, termóstato ou botão opcional para aquecer ou arrefecer o habitáculo antes da partida.",
           "precondition_lead_minutes": "Quantos minutos antes do fim do evento pode começar a preparação do habitáculo, normalmente 20.",
           "precondition_hvac_mode": "Como o ChargePlan liga um termóstato. turn_on usa climate.turn_on. Os outros valores definem esse modo HVAC se o termóstato o suportar.",
-          "precondition_keyword": "Palavra-chave opcional que tem de coincidir com o evento antes de preparar o habitáculo, por exemplo Preheat."
+          "precondition_keyword": "Palavra-chave opcional que tem de coincidir com o evento antes de preparar o habitáculo, por exemplo Preheat.",
+          "precondition_max_minutes": "Se o ChargePlan iniciou o climatizador ou o interruptor e ele ainda estiver ligado após estes minutos, o ChargePlan desliga-o. O temporizador do carro pode pará-lo mais cedo. Predefinição 35, intervalo 10 a 120."
         }
       },
       "top_off": {
@@ -332,13 +334,15 @@
           "precondition_entity": "Entidade para preparar o habitáculo (opcional)",
           "precondition_lead_minutes": "Antecedência antes do fim do evento (minutos)",
           "precondition_hvac_mode": "Modo de climatização",
-          "precondition_keyword": "Palavra-chave para preparar o habitáculo (opcional)"
+          "precondition_keyword": "Palavra-chave para preparar o habitáculo (opcional)",
+          "precondition_max_minutes": "Parar o pré-condicionamento após (minutos)"
         },
         "data_description": {
           "precondition_entity": "Interruptor, termóstato ou botão opcional para aquecer ou arrefecer o habitáculo antes da partida.",
           "precondition_lead_minutes": "Quantos minutos antes do fim do evento pode começar a preparação do habitáculo, normalmente 20.",
           "precondition_hvac_mode": "Como o ChargePlan liga um termóstato. turn_on usa climate.turn_on. Os outros valores definem esse modo HVAC se o termóstato o suportar.",
-          "precondition_keyword": "Palavra-chave opcional que tem de coincidir com o evento antes de preparar o habitáculo, por exemplo Preheat."
+          "precondition_keyword": "Palavra-chave opcional que tem de coincidir com o evento antes de preparar o habitáculo, por exemplo Preheat.",
+          "precondition_max_minutes": "Se o ChargePlan iniciou o climatizador ou o interruptor e ele ainda estiver ligado após estes minutos, o ChargePlan desliga-o. O temporizador do carro pode pará-lo mais cedo. Predefinição 35, intervalo 10 a 120."
         }
       },
       "top_off": {

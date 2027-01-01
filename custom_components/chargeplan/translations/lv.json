@@ -142,13 +142,15 @@
           "precondition_entity": "Salona sagatavošanas vienība (neobligāti)",
           "precondition_lead_minutes": "Laiks pirms notikuma beigām (minūtes)",
           "precondition_hvac_mode": "Klimata režīms",
-          "precondition_keyword": "Salona sagatavošanas atslēgvārds (neobligāti)"
+          "precondition_keyword": "Salona sagatavošanas atslēgvārds (neobligāti)",
+          "precondition_max_minutes": "Apturēt sagatavošanu pēc (minūtes)"
         },
         "data_description": {
           "precondition_entity": "Neobligāts slēdzis, termostats vai poga, lai pirms izbraukšanas sasildītu vai atdzesētu salonu.",
           "precondition_lead_minutes": "Cik minūtes pirms kalendāra notikuma beigu laika drīkst sākties salona sagatavošana, parasti 20.",
           "precondition_hvac_mode": "Kā ChargePlan iedarbina termostatu. turn_on izmanto climate.turn_on. Citas vērtības iestata šo HVAC režīmu, ja termostats to atbalsta.",
-          "precondition_keyword": "Neobligāts papildu atslēgvārds, kam jāatbilst kalendāra notikumam, pirms sākas salona sagatavošana, piemēram, Preheat."
+          "precondition_keyword": "Neobligāts papildu atslēgvārds, kam jāatbilst kalendāra notikumam, pirms sākas salona sagatavošana, piemēram, Preheat.",
+          "precondition_max_minutes": "Ja ChargePlan palaida klimatu vai slēdzi un pēc šī minūšu skaita tie joprojām ir ieslēgti, ChargePlan tos izslēdz. Automašīnas taimeris var tos apturēt agrāk. Noklusējums 35, diapazons 10 līdz 120."
         }
       },
       "top_off": {
@@ -332,13 +334,15 @@
           "precondition_entity": "Salona sagatavošanas vienība (neobligāti)",
           "precondition_lead_minutes": "Laiks pirms notikuma beigām (minūtes)",
           "precondition_hvac_mode": "Klimata režīms",
-          "precondition_keyword": "Salona sagatavošanas atslēgvārds (neobligāti)"
+          "precondition_keyword": "Salona sagatavošanas atslēgvārds (neobligāti)",
+          "precondition_max_minutes": "Apturēt sagatavošanu pēc (minūtes)"
         },
         "data_description": {
           "precondition_entity": "Neobligāts slēdzis, termostats vai poga, lai pirms izbraukšanas sasildītu vai atdzesētu salonu.",
           "precondition_lead_minutes": "Cik minūtes pirms kalendāra notikuma beigu laika drīkst sākties salona sagatavošana, parasti 20.",
           "precondition_hvac_mode": "Kā ChargePlan iedarbina termostatu. turn_on izmanto climate.turn_on. Citas vērtības iestata šo HVAC režīmu, ja termostats to atbalsta.",
-          "precondition_keyword": "Neobligāts papildu atslēgvārds, kam jāatbilst kalendāra notikumam, pirms sākas salona sagatavošana, piemēram, Preheat."
+          "precondition_keyword": "Neobligāts papildu atslēgvārds, kam jāatbilst kalendāra notikumam, pirms sākas salona sagatavošana, piemēram, Preheat.",
+          "precondition_max_minutes": "Ja ChargePlan palaida klimatu vai slēdzi un pēc šī minūšu skaita tie joprojām ir ieslēgti, ChargePlan tos izslēdz. Automašīnas taimeris var tos apturēt agrāk. Noklusējums 35, diapazons 10 līdz 120."
         }
       },
       "top_off": {

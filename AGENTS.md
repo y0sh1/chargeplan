@@ -92,6 +92,7 @@ Machine-checked rules live in `scripts/check_review_rules.py`, `scripts/validate
 - **presence expiry must never leave an owned device uncontrolled:** keep the last known presence for control, and still stop an owned charger at the target. Test: `test_presence_expiry_still_stops_owned_charger_at_target`.
 - **stale-SoC estimation only with trustworthy, capped power, and capped at planned energy:** no max-power fallback; missing power does not declare `target_reached`. Tests: `test_stale_soc_without_power_does_not_stop_early`, `test_stale_soc_underreading_power_is_capped`, `test_stale_soc_power_above_configured_max_is_capped`.
 - **removal uses the bounded confirm loop and tests assert the device is off:** `test_R7_remove_entry_slow_charger_restores_current`, `test_remove_entry_retries_slow_charger_until_off`.
+- **preconditioning is not turned off at window end; fail-safe stops an owned entity after the configured minutes:** `test_no_turn_off_at_window_end`, `test_failsafe_turns_off_at_35_minutes_if_still_owned`.
 - Before every re-review request: independent reviewer on a different model.
 
 ## 8. Release and review

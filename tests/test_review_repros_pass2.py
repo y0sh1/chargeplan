@@ -80,6 +80,7 @@ async def test_restart_stops_climate_after_unavailable_restore(hass, hass_storag
             "started_by_us": True,
             "started_entity": "climate.car",
             "started_for": (T0 - timedelta(minutes=5)).isoformat(),
+            "started_at": (T0 - timedelta(minutes=10)).isoformat(),
             "confirm": {
                 "attempts": 1,
                 "seen": True,
@@ -93,7 +94,8 @@ async def test_restart_stops_climate_after_unavailable_restore(hass, hass_storag
     coordinator = await setup(hass, entry)
     hass.states.async_set("climate.car", "heat")
     await cyc(hass, coordinator, 3)
-    assert hass.states.get("climate.car").state == "off"
+    assert hass.states.get("climate.car").state == "heat"
+    assert coordinator._precondition.started_at == T0 - timedelta(minutes=10)
 
 
 async def test_autostart_during_restart_is_stopped(hass, freezer):

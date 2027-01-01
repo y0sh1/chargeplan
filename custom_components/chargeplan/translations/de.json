@@ -142,13 +142,15 @@
           "precondition_entity": "Entität für die Vorklimatisierung (optional)",
           "precondition_lead_minutes": "Vorlauf vor Terminende (Minuten)",
           "precondition_hvac_mode": "Klimamodus",
-          "precondition_keyword": "Stichwort für die Vorklimatisierung (optional)"
+          "precondition_keyword": "Stichwort für die Vorklimatisierung (optional)",
+          "precondition_max_minutes": "Vorklimatisierung stoppen nach (Minuten)"
         },
         "data_description": {
           "precondition_entity": "Optionaler Schalter, Thermostat oder Taste, um die Kabine vor der Abfahrt zu heizen oder zu kühlen.",
           "precondition_lead_minutes": "Wie viele Minuten vor der Endzeit des Kalendertermins die Vorklimatisierung starten darf, meist 20.",
           "precondition_hvac_mode": "Wie ChargePlan einen Thermostat startet. turn_on nutzt climate.turn_on. Andere Werte setzen diesen HVAC-Modus, wenn der Thermostat ihn unterstützt.",
-          "precondition_keyword": "Optionales zusätzliches Stichwort, das zum Kalendertermin passen muss, bevor die Vorklimatisierung startet, zum Beispiel Preheat."
+          "precondition_keyword": "Optionales zusätzliches Stichwort, das zum Kalendertermin passen muss, bevor die Vorklimatisierung startet, zum Beispiel Preheat.",
+          "precondition_max_minutes": "Wenn ChargePlan Klima oder Schalter gestartet hat und sie nach so vielen Minuten noch an sind, schaltet ChargePlan sie aus. Der eigene Timer des Fahrzeugs kann früher stoppen. Standard 35, Bereich 10 bis 120."
         }
       },
       "top_off": {
@@ -332,13 +334,15 @@
           "precondition_entity": "Entität für die Vorklimatisierung (optional)",
           "precondition_lead_minutes": "Vorlauf vor Terminende (Minuten)",
           "precondition_hvac_mode": "Klimamodus",
-          "precondition_keyword": "Stichwort für die Vorklimatisierung (optional)"
+          "precondition_keyword": "Stichwort für die Vorklimatisierung (optional)",
+          "precondition_max_minutes": "Vorklimatisierung stoppen nach (Minuten)"
         },
         "data_description": {
           "precondition_entity": "Optionaler Schalter, Thermostat oder Taste, um die Kabine vor der Abfahrt zu heizen oder zu kühlen.",
           "precondition_lead_minutes": "Wie viele Minuten vor der Endzeit des Kalendertermins die Vorklimatisierung starten darf, meist 20.",
           "precondition_hvac_mode": "Wie ChargePlan einen Thermostat startet. turn_on nutzt climate.turn_on. Andere Werte setzen diesen HVAC-Modus, wenn der Thermostat ihn unterstützt.",
-          "precondition_keyword": "Optionales zusätzliches Stichwort, das zum Kalendertermin passen muss, bevor die Vorklimatisierung startet, zum Beispiel Preheat."
+          "precondition_keyword": "Optionales zusätzliches Stichwort, das zum Kalendertermin passen muss, bevor die Vorklimatisierung startet, zum Beispiel Preheat.",
+          "precondition_max_minutes": "Wenn ChargePlan Klima oder Schalter gestartet hat und sie nach so vielen Minuten noch an sind, schaltet ChargePlan sie aus. Der eigene Timer des Fahrzeugs kann früher stoppen. Standard 35, Bereich 10 bis 120."
         }
       },
       "top_off": {

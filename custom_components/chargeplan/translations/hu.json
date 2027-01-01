@@ -142,13 +142,15 @@
           "precondition_entity": "Entitás az utastér előkészítéséhez (opcionális)",
           "precondition_lead_minutes": "Idő az esemény vége előtt (perc)",
           "precondition_hvac_mode": "HVAC mód",
-          "precondition_keyword": "Kulcsszó az utastér előkészítéséhez (opcionális)"
+          "precondition_keyword": "Kulcsszó az utastér előkészítéséhez (opcionális)",
+          "precondition_max_minutes": "Előkészítés leállítása ennyi perc után"
         },
         "data_description": {
           "precondition_entity": "Opcionális kapcsoló, termosztát vagy gomb az utastér fűtéséhez vagy hűtéséhez indulás előtt.",
           "precondition_lead_minutes": "Hány perccel a naptáresemény végideje előtt indulhat az utastér előkészítése, jellemzően 20.",
           "precondition_hvac_mode": "Hogyan indítja a ChargePlan a termosztátot. A turn_on a climate.turn_on hívást használja. Más értékek azt a HVAC módot állítják be, ha a termosztát támogatja.",
-          "precondition_keyword": "Opcionális extra kulcsszó, amelynek egyeznie kell a naptáreseménnyel, mielőtt az utastér előkészítése elindul, például Preheat."
+          "precondition_keyword": "Opcionális extra kulcsszó, amelynek egyeznie kell a naptáreseménnyel, mielőtt az utastér előkészítése elindul, például Preheat.",
+          "precondition_max_minutes": "Ha a ChargePlan indította a klímát vagy a kapcsolót, és ennyi perc után még be van kapcsolva, a ChargePlan kikapcsolja. Az autó saját időzítője korábban is leállíthatja. Alapértelmezés 35, tartomány 10–120."
         }
       },
       "top_off": {
@@ -332,13 +334,15 @@
           "precondition_entity": "Entitás az utastér előkészítéséhez (opcionális)",
           "precondition_lead_minutes": "Idő az esemény vége előtt (perc)",
           "precondition_hvac_mode": "HVAC mód",
-          "precondition_keyword": "Kulcsszó az utastér előkészítéséhez (opcionális)"
+          "precondition_keyword": "Kulcsszó az utastér előkészítéséhez (opcionális)",
+          "precondition_max_minutes": "Előkészítés leállítása ennyi perc után"
         },
         "data_description": {
           "precondition_entity": "Opcionális kapcsoló, termosztát vagy gomb az utastér fűtéséhez vagy hűtéséhez indulás előtt.",
           "precondition_lead_minutes": "Hány perccel a naptáresemény végideje előtt indulhat az utastér előkészítése, jellemzően 20.",
           "precondition_hvac_mode": "Hogyan indítja a ChargePlan a termosztátot. A turn_on a climate.turn_on hívást használja. Más értékek azt a HVAC módot állítják be, ha a termosztát támogatja.",
-          "precondition_keyword": "Opcionális extra kulcsszó, amelynek egyeznie kell a naptáreseménnyel, mielőtt az utastér előkészítése elindul, például Preheat."
+          "precondition_keyword": "Opcionális extra kulcsszó, amelynek egyeznie kell a naptáreseménnyel, mielőtt az utastér előkészítése elindul, például Preheat.",
+          "precondition_max_minutes": "Ha a ChargePlan indította a klímát vagy a kapcsolót, és ennyi perc után még be van kapcsolva, a ChargePlan kikapcsolja. Az autó saját időzítője korábban is leállíthatja. Alapértelmezés 35, tartomány 10–120."
         }
       },
       "top_off": {
