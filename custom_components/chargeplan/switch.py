@@ -7,10 +7,10 @@ from typing import Any
 
 from homeassistant.components.switch import SwitchEntity, SwitchEntityDescription
 from homeassistant.config_entries import ConfigEntry
-from homeassistant.const import STATE_ON, EntityCategory
+from homeassistant.const import STATE_ON, STATE_UNAVAILABLE, STATE_UNKNOWN, EntityCategory
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
-from homeassistant.helpers.restore_state import RestoreEntity
+from homeassistant.helpers.restore_state import ExtraStoredData, RestoreEntity
 
 from .coordinator import ChargePlanCoordinator
 from .entity import ChargePlanEntity
@@ -90,6 +90,16 @@ async def async_setup_entry(
     async_add_entities(PlannerSwitch(coordinator, description) for description in SWITCHES)
 
 
+class SwitchRestoreData(ExtraStoredData):
+    """Persisted switch value used when the last state is unavailable."""
+
+    def __init__(self, enabled: bool) -> None:
+        self.enabled = enabled
+
+    def as_dict(self) -> dict[str, bool]:
+        return {"enabled": self.enabled}
+
+
 class PlannerSwitch(ChargePlanEntity, SwitchEntity, RestoreEntity):
     """A planner control switch."""
 
@@ -102,15 +112,23 @@ class PlannerSwitch(ChargePlanEntity, SwitchEntity, RestoreEntity):
     ) -> None:
         super().__init__(coordinator, description.key)
         self.entity_description = description
+        self._config_entity = True
         setattr(coordinator.settings, description.setting, description.default)
 
     async def async_added_to_hass(self) -> None:
         await super().async_added_to_hass()
         if self.entity_description.restore:
+            extra = await self.async_get_last_extra_data()
             last_state = await self.async_get_last_state()
-            if last_state is not None:
+            enabled = self.entity_description.default
+            if extra is not None and "enabled" in extra.as_dict():
+                enabled = bool(extra.as_dict()["enabled"])
+            elif last_state is not None and last_state.state not in {
+                STATE_UNAVAILABLE,
+                STATE_UNKNOWN,
+            }:
                 enabled = last_state.state == STATE_ON
-                setattr(self.coordinator.settings, self.entity_description.setting, enabled)
+            setattr(self.coordinator.settings, self.entity_description.setting, enabled)
         else:
             setattr(self.coordinator.settings, self.entity_description.setting, False)
 
@@ -119,6 +137,10 @@ class PlannerSwitch(ChargePlanEntity, SwitchEntity, RestoreEntity):
         if self.entity_description.setting == "boost_enabled":
             return self.coordinator.settings.boost_enabled
         return bool(getattr(self.coordinator.settings, self.entity_description.setting))
+
+    @property
+    def extra_restore_state_data(self) -> ExtraStoredData:
+        return SwitchRestoreData(self.is_on)
 
     async def async_turn_on(self, **kwargs: Any) -> None:
         setattr(self.coordinator.settings, self.entity_description.setting, True)

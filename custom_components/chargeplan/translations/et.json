@@ -142,13 +142,15 @@
           "precondition_entity": "Salongi ettevalmistuse olem (valikuline)",
           "precondition_lead_minutes": "Aeg enne sündmuse lõppu (minutid)",
           "precondition_hvac_mode": "Kliimaseadme režiim",
-          "precondition_keyword": "Salongi ettevalmistuse märksõna (valikuline)"
+          "precondition_keyword": "Salongi ettevalmistuse märksõna (valikuline)",
+          "precondition_max_minutes": "Peata eelkonditsioneerimine pärast (minutit)"
         },
         "data_description": {
           "precondition_entity": "Valikuline lüliti, termostaat või nupp salongi soojendamiseks või jahutamiseks enne väljasõitu.",
           "precondition_lead_minutes": "Mitu minutit enne kalendrisündmuse lõpuaega tohib salongi ettevalmistus alata, tavaliselt 20.",
           "precondition_hvac_mode": "Kuidas ChargePlan termostaadi käivitab. turn_on kasutab climate.turn_on. Muud väärtused seavad selle HVAC-režiimi, kui termostaat seda toetab.",
-          "precondition_keyword": "Valikuline lisamärksõna, mis peab kalendrisündmusega sobima, enne kui salongi ettevalmistus algab, näiteks Preheat."
+          "precondition_keyword": "Valikuline lisamärksõna, mis peab kalendrisündmusega sobima, enne kui salongi ettevalmistus algab, näiteks Preheat.",
+          "precondition_max_minutes": "Kui ChargePlan käivitas kliima või lüliti ja see on pärast nii mitut minutit veel sees, lülitab ChargePlan selle välja. Auto enda taimer võib selle varem peatada. Vaikimisi 35, vahemik 10 kuni 120."
         }
       },
       "top_off": {
@@ -174,7 +176,8 @@
       "entity_not_found": "Valitud olemit pole olemas.",
       "invalid_domain": "Valitud olemil on vale domeen.",
       "entity_required": "See olem on kohustuslik.",
-      "already_configured": "See auto ja laadija kombinatsioon on juba seadistatud."
+      "already_configured": "See auto ja laadija kombinatsioon on juba seadistatud.",
+      "invalid_boost_target": "Sisesta Boosti sihtväärtus vahemikus 1 kuni 100."
     },
     "abort": {
       "already_configured": "See auto ja laadija kombinatsioon on juba seadistatud.",
@@ -331,13 +334,15 @@
           "precondition_entity": "Salongi ettevalmistuse olem (valikuline)",
           "precondition_lead_minutes": "Aeg enne sündmuse lõppu (minutid)",
           "precondition_hvac_mode": "Kliimaseadme režiim",
-          "precondition_keyword": "Salongi ettevalmistuse märksõna (valikuline)"
+          "precondition_keyword": "Salongi ettevalmistuse märksõna (valikuline)",
+          "precondition_max_minutes": "Peata eelkonditsioneerimine pärast (minutit)"
         },
         "data_description": {
           "precondition_entity": "Valikuline lüliti, termostaat või nupp salongi soojendamiseks või jahutamiseks enne väljasõitu.",
           "precondition_lead_minutes": "Mitu minutit enne kalendrisündmuse lõpuaega tohib salongi ettevalmistus alata, tavaliselt 20.",
           "precondition_hvac_mode": "Kuidas ChargePlan termostaadi käivitab. turn_on kasutab climate.turn_on. Muud väärtused seavad selle HVAC-režiimi, kui termostaat seda toetab.",
-          "precondition_keyword": "Valikuline lisamärksõna, mis peab kalendrisündmusega sobima, enne kui salongi ettevalmistus algab, näiteks Preheat."
+          "precondition_keyword": "Valikuline lisamärksõna, mis peab kalendrisündmusega sobima, enne kui salongi ettevalmistus algab, näiteks Preheat.",
+          "precondition_max_minutes": "Kui ChargePlan käivitas kliima või lüliti ja see on pärast nii mitut minutit veel sees, lülitab ChargePlan selle välja. Auto enda taimer võib selle varem peatada. Vaikimisi 35, vahemik 10 kuni 120."
         }
       },
       "top_off": {
@@ -362,7 +367,8 @@
       "entity_not_found": "Valitud olemit pole olemas.",
       "invalid_domain": "Valitud olemil on vale domeen.",
       "entity_required": "See olem on kohustuslik.",
-      "already_configured": "See auto ja laadija kombinatsioon on juba seadistatud."
+      "already_configured": "See auto ja laadija kombinatsioon on juba seadistatud.",
+      "invalid_boost_target": "Sisesta Boosti sihtväärtus vahemikus 1 kuni 100."
     }
   },
   "entity": {

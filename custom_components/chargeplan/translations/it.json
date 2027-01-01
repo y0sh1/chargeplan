@@ -142,13 +142,15 @@
           "precondition_entity": "Entità per preparare l'abitacolo (facoltativo)",
           "precondition_lead_minutes": "Anticipo prima della fine dell'evento (minuti)",
           "precondition_hvac_mode": "Modalità clima",
-          "precondition_keyword": "Parola chiave per preparare l'abitacolo (facoltativo)"
+          "precondition_keyword": "Parola chiave per preparare l'abitacolo (facoltativo)",
+          "precondition_max_minutes": "Interrompi il precondizionamento dopo (minuti)"
         },
         "data_description": {
           "precondition_entity": "Interruttore, termostato o pulsante facoltativo per riscaldare o raffreddare l'abitacolo prima della partenza.",
           "precondition_lead_minutes": "Quanti minuti prima della fine dell'evento può partire la preparazione dell'abitacolo, di solito 20.",
           "precondition_hvac_mode": "Come ChargePlan avvia un termostato. turn_on usa climate.turn_on. Gli altri valori impostano quella modalità HVAC se il termostato la supporta.",
-          "precondition_keyword": "Parola chiave facoltativa che deve corrispondere all'evento prima di preparare l'abitacolo, ad esempio Preheat."
+          "precondition_keyword": "Parola chiave facoltativa che deve corrispondere all'evento prima di preparare l'abitacolo, ad esempio Preheat.",
+          "precondition_max_minutes": "Se ChargePlan ha avviato il clima o l'interruttore e dopo questi minuti è ancora acceso, ChargePlan lo spegne. Il timer dell'auto può fermarlo prima. Predefinito 35, intervallo da 10 a 120."
         }
       },
       "top_off": {
@@ -174,7 +176,8 @@
       "entity_not_found": "L'entità selezionata non esiste.",
       "invalid_domain": "L'entità selezionata non appartiene al dominio corretto.",
       "entity_required": "Questa entità è obbligatoria.",
-      "already_configured": "Questa combinazione di auto e colonnina è già configurata."
+      "already_configured": "Questa combinazione di auto e colonnina è già configurata.",
+      "invalid_boost_target": "Inserisci un obiettivo Boost tra 1 e 100."
     },
     "abort": {
       "already_configured": "Questa combinazione di auto e colonnina è già configurata.",
@@ -331,13 +334,15 @@
           "precondition_entity": "Entità per preparare l'abitacolo (facoltativo)",
           "precondition_lead_minutes": "Anticipo prima della fine dell'evento (minuti)",
           "precondition_hvac_mode": "Modalità clima",
-          "precondition_keyword": "Parola chiave per preparare l'abitacolo (facoltativo)"
+          "precondition_keyword": "Parola chiave per preparare l'abitacolo (facoltativo)",
+          "precondition_max_minutes": "Interrompi il precondizionamento dopo (minuti)"
         },
         "data_description": {
           "precondition_entity": "Interruttore, termostato o pulsante facoltativo per riscaldare o raffreddare l'abitacolo prima della partenza.",
           "precondition_lead_minutes": "Quanti minuti prima della fine dell'evento può partire la preparazione dell'abitacolo, di solito 20.",
           "precondition_hvac_mode": "Come ChargePlan avvia un termostato. turn_on usa climate.turn_on. Gli altri valori impostano quella modalità HVAC se il termostato la supporta.",
-          "precondition_keyword": "Parola chiave facoltativa che deve corrispondere all'evento prima di preparare l'abitacolo, ad esempio Preheat."
+          "precondition_keyword": "Parola chiave facoltativa che deve corrispondere all'evento prima di preparare l'abitacolo, ad esempio Preheat.",
+          "precondition_max_minutes": "Se ChargePlan ha avviato il clima o l'interruttore e dopo questi minuti è ancora acceso, ChargePlan lo spegne. Il timer dell'auto può fermarlo prima. Predefinito 35, intervallo da 10 a 120."
         }
       },
       "top_off": {
@@ -362,7 +367,8 @@
       "entity_not_found": "L'entità selezionata non esiste.",
       "invalid_domain": "L'entità selezionata non appartiene al dominio corretto.",
       "entity_required": "Questa entità è obbligatoria.",
-      "already_configured": "Questa combinazione di auto e colonnina è già configurata."
+      "already_configured": "Questa combinazione di auto e colonnina è già configurata.",
+      "invalid_boost_target": "Inserisci un obiettivo Boost tra 1 e 100."
     }
   },
   "entity": {

@@ -50,11 +50,12 @@ class TibberAdapter(PriceAdapter):
                 or item.get("time")
             )
             end = parse_datetime(item.get("end") or item.get("till") or item.get("to"))
-            price = as_float(
-                item.get("total")
-                if item.get("total") is not None
-                else item.get("price") or item.get("energy")
-            )
+            raw_price = item.get("total")
+            if raw_price is None:
+                raw_price = item.get("price")
+            if raw_price is None:
+                raw_price = item.get("energy")
+            price = as_float(raw_price)
             if start is None or price is None:
                 continue
             parsed.append((start, price, end))

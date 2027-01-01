@@ -207,10 +207,7 @@ async def test_options_flow_updates_settings(hass: HomeAssistant) -> None:
             "battery_capacity_kwh": 60,
             "location_entity": "device_tracker.car_a",
             "home_zone": "zone.home",
-            "connection_sensor": "",
             "connected_states": "connected,charging,waiting",
-            "car_charge_limit_entity": "",
-            "car_charge_timer_entity": "",
         },
     )
     assert result["type"] == FlowResultType.CREATE_ENTRY
@@ -220,6 +217,7 @@ async def test_options_flow_updates_settings(hass: HomeAssistant) -> None:
 
 async def _reconfigure(hass: HomeAssistant, entry, overrides: dict | None = None) -> dict:
     data = {**BASE_CONFIG, **entry.options, **(overrides or {})}
+    data = {key: value for key, value in data.items() if value not in ("", None)}
     result = await hass.config_entries.flow.async_init(
         DOMAIN,
         context={
@@ -229,18 +227,17 @@ async def _reconfigure(hass: HomeAssistant, entry, overrides: dict | None = None
     )
     assert result["type"] == FlowResultType.FORM
     assert result["step_id"] == "user"
-    result = await hass.config_entries.flow.async_configure(
-        result["flow_id"],
-        {
-            "car_name": data["car_name"],
-            "soc_sensor": data["soc_sensor"],
-            "battery_capacity_kwh": data["battery_capacity_kwh"],
-            "location_entity": data["location_entity"],
-            "home_zone": data["home_zone"],
-            "connection_sensor": data.get("connection_sensor", ""),
-            "connected_states": data.get("connected_states", "connected,charging,waiting"),
-        },
-    )
+    user_input = {
+        "car_name": data["car_name"],
+        "soc_sensor": data["soc_sensor"],
+        "battery_capacity_kwh": data["battery_capacity_kwh"],
+        "location_entity": data["location_entity"],
+        "home_zone": data["home_zone"],
+        "connected_states": data.get("connected_states", "connected,charging,waiting"),
+    }
+    if data.get("connection_sensor"):
+        user_input["connection_sensor"] = data["connection_sensor"]
+    result = await hass.config_entries.flow.async_configure(result["flow_id"], user_input)
     if result["type"] == FlowResultType.ABORT:
         return result
     result = await hass.config_entries.flow.async_configure(

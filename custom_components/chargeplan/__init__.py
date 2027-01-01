@@ -22,11 +22,26 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
     hass.data.setdefault(DOMAIN, {})
     hass.data[DOMAIN].setdefault(DATA_CHARGERS, {})
 
+    efficiency = entry.data.get("charging_efficiency", entry.options.get("charging_efficiency"))
+    try:
+        efficiency_value = float(efficiency) if efficiency is not None else None
+    except (TypeError, ValueError):
+        efficiency_value = None
+    if efficiency_value is not None and efficiency_value > 1:
+        data = dict(entry.data)
+        options = dict(entry.options)
+        if "charging_efficiency" in options:
+            options["charging_efficiency"] = efficiency_value / 100
+        else:
+            data["charging_efficiency"] = efficiency_value / 100
+        hass.config_entries.async_update_entry(entry, data=data, options=options)
+
     coordinator = ChargePlanCoordinator(hass, entry)
     await coordinator.async_setup()
     entry.runtime_data = coordinator
 
     await hass.config_entries.async_forward_entry_setups(entry, PLATFORMS)
+    await coordinator.async_start_listening()
     await coordinator.async_refresh()
     async_notify_delayed_top_off(hass, entry)
 
@@ -51,7 +66,7 @@ async def async_unload_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
 
 async def async_remove_entry(hass: HomeAssistant, entry: ConfigEntry) -> None:
     """Turn off preconditioning that ChargePlan started when the entry is removed."""
-    from .charger_controller import ChargerController
+    from .charger_controller import ChargerController, claim_charger
     from .const import DOMAIN
     from .helpers import merged_config
     from .preconditioning import PreconditioningController
@@ -63,7 +78,9 @@ async def async_remove_entry(hass: HomeAssistant, entry: ConfigEntry) -> None:
     await controller.async_stop(hass, entity_id)
     charger = ChargerController(hass, config, entry.entry_id)
     await charger.async_load()
-    await charger.async_restore_originals()
+    if charger.charger_switch:
+        claim_charger(hass, charger.charger_switch, entry.entry_id)
+    await charger.async_release_and_wait(stop_if_started=charger.started_by_us, restore=True)
     await charger.async_remove_store()
     await controller.async_remove_store()
     limit_store = Store(hass, 1, f"{DOMAIN}.{entry.entry_id}.limit")

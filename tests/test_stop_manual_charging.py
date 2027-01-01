@@ -61,5 +61,7 @@ async def test_external_charging_outside_planned_slots(
 )
 def test_charger_schema_stop_manual_charging(defaults: dict, expected: bool) -> None:
     schema = charger_schema(defaults)
-    result = schema({"charger_switch": "switch.wallbox"})
+    key = next(item for item in schema.schema if str(item) == "stop_manual_charging")
+    assert key.description == {"suggested_value": expected}
+    result = schema({"charger_switch": "switch.wallbox", "stop_manual_charging": expected})
     assert result["stop_manual_charging"] is expected

@@ -142,13 +142,15 @@
           "precondition_entity": "Entidad para preparar el habitáculo (opcional)",
           "precondition_lead_minutes": "Antelación antes del fin del evento (minutos)",
           "precondition_hvac_mode": "Modo de climatización",
-          "precondition_keyword": "Palabra clave para preparar el habitáculo (opcional)"
+          "precondition_keyword": "Palabra clave para preparar el habitáculo (opcional)",
+          "precondition_max_minutes": "Detener el preacondicionamiento después de (minutos)"
         },
         "data_description": {
           "precondition_entity": "Interruptor, termostato o botón opcional para calentar o enfriar el habitáculo antes de salir.",
           "precondition_lead_minutes": "Cuántos minutos antes del fin del evento puede empezar la preparación del habitáculo, normalmente 20.",
           "precondition_hvac_mode": "Cómo ChargePlan enciende un termostato. turn_on usa climate.turn_on. Los demás valores ponen ese modo HVAC si el termostato lo admite.",
-          "precondition_keyword": "Palabra clave opcional que debe coincidir con el evento antes de preparar el habitáculo, por ejemplo Preheat."
+          "precondition_keyword": "Palabra clave opcional que debe coincidir con el evento antes de preparar el habitáculo, por ejemplo Preheat.",
+          "precondition_max_minutes": "Si ChargePlan inició el climatizador o el interruptor y sigue encendido tras estos minutos, ChargePlan lo apaga. El temporizador del coche puede detenerlo antes. Predeterminado 35, rango 10 a 120."
         }
       },
       "top_off": {
@@ -174,7 +176,8 @@
       "entity_not_found": "La entidad seleccionada no existe.",
       "invalid_domain": "La entidad seleccionada no pertenece al dominio correcto.",
       "entity_required": "Esta entidad es obligatoria.",
-      "already_configured": "Esta combinación de coche y cargador ya está configurada."
+      "already_configured": "Esta combinación de coche y cargador ya está configurada.",
+      "invalid_boost_target": "Introduce un objetivo de Boost entre 1 y 100."
     },
     "abort": {
       "already_configured": "Esta combinación de coche y cargador ya está configurada.",
@@ -331,13 +334,15 @@
           "precondition_entity": "Entidad para preparar el habitáculo (opcional)",
           "precondition_lead_minutes": "Antelación antes del fin del evento (minutos)",
           "precondition_hvac_mode": "Modo de climatización",
-          "precondition_keyword": "Palabra clave para preparar el habitáculo (opcional)"
+          "precondition_keyword": "Palabra clave para preparar el habitáculo (opcional)",
+          "precondition_max_minutes": "Detener el preacondicionamiento después de (minutos)"
         },
         "data_description": {
           "precondition_entity": "Interruptor, termostato o botón opcional para calentar o enfriar el habitáculo antes de salir.",
           "precondition_lead_minutes": "Cuántos minutos antes del fin del evento puede empezar la preparación del habitáculo, normalmente 20.",
           "precondition_hvac_mode": "Cómo ChargePlan enciende un termostato. turn_on usa climate.turn_on. Los demás valores ponen ese modo HVAC si el termostato lo admite.",
-          "precondition_keyword": "Palabra clave opcional que debe coincidir con el evento antes de preparar el habitáculo, por ejemplo Preheat."
+          "precondition_keyword": "Palabra clave opcional que debe coincidir con el evento antes de preparar el habitáculo, por ejemplo Preheat.",
+          "precondition_max_minutes": "Si ChargePlan inició el climatizador o el interruptor y sigue encendido tras estos minutos, ChargePlan lo apaga. El temporizador del coche puede detenerlo antes. Predeterminado 35, rango 10 a 120."
         }
       },
       "top_off": {
@@ -362,7 +367,8 @@
       "entity_not_found": "La entidad seleccionada no existe.",
       "invalid_domain": "La entidad seleccionada no pertenece al dominio correcto.",
       "entity_required": "Esta entidad es obligatoria.",
-      "already_configured": "Esta combinación de coche y cargador ya está configurada."
+      "already_configured": "Esta combinación de coche y cargador ya está configurada.",
+      "invalid_boost_target": "Introduce un objetivo de Boost entre 1 y 100."
     }
   },
   "entity": {

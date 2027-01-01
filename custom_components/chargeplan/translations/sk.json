@@ -142,13 +142,15 @@
           "precondition_entity": "Entita na prípravu kabíny (voliteľné)",
           "precondition_lead_minutes": "Predstih pred koncom udalosti (minúty)",
           "precondition_hvac_mode": "Režim klímy",
-          "precondition_keyword": "Kľúčové slovo na prípravu kabíny (voliteľné)"
+          "precondition_keyword": "Kľúčové slovo na prípravu kabíny (voliteľné)",
+          "precondition_max_minutes": "Ukončiť predprípravu po (minúty)"
         },
         "data_description": {
           "precondition_entity": "Voliteľný prepínač, termostat alebo tlačidlo na vykúrenie alebo ochladenie kabíny pred odjazdom.",
           "precondition_lead_minutes": "Koľko minút pred koncom udalosti smie príprava kabíny začať, zvyčajne 20.",
           "precondition_hvac_mode": "Ako ChargePlan spúšťa termostat. turn_on používa climate.turn_on. Ostatné hodnoty nastavia daný režim HVAC, ak ho termostat podporuje.",
-          "precondition_keyword": "Voliteľné ďalšie kľúčové slovo, ktoré musí zodpovedať udalosti, než sa spustí príprava kabíny, napríklad Preheat."
+          "precondition_keyword": "Voliteľné ďalšie kľúčové slovo, ktoré musí zodpovedať udalosti, než sa spustí príprava kabíny, napríklad Preheat.",
+          "precondition_max_minutes": "Ak ChargePlan spustil klimatizáciu alebo spínač a po tomto počte minút sú stále zapnuté, ChargePlan ich vypne. Vlastný časovač vozidla ich môže zastaviť skôr. Predvolené 35, rozsah 10 až 120."
         }
       },
       "top_off": {
@@ -174,7 +176,8 @@
       "entity_not_found": "Vybraná entita neexistuje.",
       "invalid_domain": "Vybraná entita má nesprávnu doménu.",
       "entity_required": "Táto entita je povinná.",
-      "already_configured": "Táto kombinácia auta a nabíjačky je už nastavená."
+      "already_configured": "Táto kombinácia auta a nabíjačky je už nastavená.",
+      "invalid_boost_target": "Zadajte cieľ Boost medzi 1 a 100."
     },
     "abort": {
       "already_configured": "Táto kombinácia auta a nabíjačky je už nastavená.",
@@ -331,13 +334,15 @@
           "precondition_entity": "Entita na prípravu kabíny (voliteľné)",
           "precondition_lead_minutes": "Predstih pred koncom udalosti (minúty)",
           "precondition_hvac_mode": "Režim klímy",
-          "precondition_keyword": "Kľúčové slovo na prípravu kabíny (voliteľné)"
+          "precondition_keyword": "Kľúčové slovo na prípravu kabíny (voliteľné)",
+          "precondition_max_minutes": "Ukončiť predprípravu po (minúty)"
         },
         "data_description": {
           "precondition_entity": "Voliteľný prepínač, termostat alebo tlačidlo na vykúrenie alebo ochladenie kabíny pred odjazdom.",
           "precondition_lead_minutes": "Koľko minút pred koncom udalosti smie príprava kabíny začať, zvyčajne 20.",
           "precondition_hvac_mode": "Ako ChargePlan spúšťa termostat. turn_on používa climate.turn_on. Ostatné hodnoty nastavia daný režim HVAC, ak ho termostat podporuje.",
-          "precondition_keyword": "Voliteľné ďalšie kľúčové slovo, ktoré musí zodpovedať udalosti, než sa spustí príprava kabíny, napríklad Preheat."
+          "precondition_keyword": "Voliteľné ďalšie kľúčové slovo, ktoré musí zodpovedať udalosti, než sa spustí príprava kabíny, napríklad Preheat.",
+          "precondition_max_minutes": "Ak ChargePlan spustil klimatizáciu alebo spínač a po tomto počte minút sú stále zapnuté, ChargePlan ich vypne. Vlastný časovač vozidla ich môže zastaviť skôr. Predvolené 35, rozsah 10 až 120."
         }
       },
       "top_off": {
@@ -362,7 +367,8 @@
       "entity_not_found": "Vybraná entita neexistuje.",
       "invalid_domain": "Vybraná entita má nesprávnu doménu.",
       "entity_required": "Táto entita je povinná.",
-      "already_configured": "Táto kombinácia auta a nabíjačky je už nastavená."
+      "already_configured": "Táto kombinácia auta a nabíjačky je už nastavená.",
+      "invalid_boost_target": "Zadajte cieľ Boost medzi 1 a 100."
     }
   },
   "entity": {

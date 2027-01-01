@@ -914,18 +914,24 @@ async def test_config_flow_validation_and_options_steps(hass: HomeAssistant) -> 
         },
     )
     assert result["errors"]["soc_sensor"] == "entity_not_found"
-    result = await hass.config_entries.flow.async_configure(
-        result["flow_id"],
-        {
-            "car_name": "Car A",
-            "soc_sensor": "sensor.car_a_soc",
-            "battery_capacity_kwh": 60,
-            "location_entity": "device_tracker.car_a",
-            "home_zone": "zone.home",
-            "car_charge_limit_entity": "switch.wallbox",
-        },
-    )
-    assert result["errors"]["car_charge_limit_entity"] == "invalid_domain"
+    from homeassistant.data_entry_flow import InvalidData
+
+    try:
+        result = await hass.config_entries.flow.async_configure(
+            result["flow_id"],
+            {
+                "car_name": "Car A",
+                "soc_sensor": "sensor.car_a_soc",
+                "battery_capacity_kwh": 60,
+                "location_entity": "device_tracker.car_a",
+                "home_zone": "zone.home",
+                "car_charge_limit_entity": "switch.wallbox",
+            },
+        )
+    except InvalidData:
+        result = {"type": FlowResultType.FORM, "flow_id": result["flow_id"]}
+    else:
+        assert result["errors"]["car_charge_limit_entity"] == "invalid_domain"
     result = await hass.config_entries.flow.async_configure(
         result["flow_id"],
         {

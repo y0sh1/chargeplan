@@ -142,13 +142,15 @@
           "precondition_entity": "Entitet za pripremu kabine (neobavezno)",
           "precondition_lead_minutes": "Vrijeme prije kraja događaja (minute)",
           "precondition_hvac_mode": "Način HVAC",
-          "precondition_keyword": "Ključna riječ za pripremu kabine (neobavezno)"
+          "precondition_keyword": "Ključna riječ za pripremu kabine (neobavezno)",
+          "precondition_max_minutes": "Zaustavi pripremu kabine nakon (minute)"
         },
         "data_description": {
           "precondition_entity": "Neobavezni prekidač, termostat ili gumb za grijanje ili hlađenje kabine prije polaska.",
           "precondition_lead_minutes": "Koliko minuta prije vremena završetka događaja u kalendaru priprema kabine smije početi, obično 20.",
           "precondition_hvac_mode": "Kako ChargePlan pokreće termostat. turn_on koristi climate.turn_on. Druge vrijednosti postavljaju taj način HVAC ako ga termostat podržava.",
-          "precondition_keyword": "Neobavezna dodatna ključna riječ koja mora odgovarati događaju u kalendaru prije pokretanja pripreme kabine, na primjer Preheat."
+          "precondition_keyword": "Neobavezna dodatna ključna riječ koja mora odgovarati događaju u kalendaru prije pokretanja pripreme kabine, na primjer Preheat.",
+          "precondition_max_minutes": "Ako je ChargePlan pokrenuo klimu ili prekidač i oni su nakon toliko minuta još uključeni, ChargePlan ih isključuje. Vlastiti timer automobila može ih zaustaviti ranije. Zadano 35, raspon 10 do 120."
         }
       },
       "top_off": {
@@ -174,7 +176,8 @@
       "entity_not_found": "Odabrani entitet ne postoji.",
       "invalid_domain": "Odabrani entitet ima pogrešnu domenu.",
       "entity_required": "Ovaj entitet je obavezan.",
-      "already_configured": "Ova kombinacija auta i punjača već je postavljena."
+      "already_configured": "Ova kombinacija auta i punjača već je postavljena.",
+      "invalid_boost_target": "Unesite Boost cilj između 1 i 100."
     },
     "abort": {
       "already_configured": "Ova kombinacija auta i punjača već je postavljena.",
@@ -331,13 +334,15 @@
           "precondition_entity": "Entitet za pripremu kabine (neobavezno)",
           "precondition_lead_minutes": "Vrijeme prije kraja događaja (minute)",
           "precondition_hvac_mode": "Način HVAC",
-          "precondition_keyword": "Ključna riječ za pripremu kabine (neobavezno)"
+          "precondition_keyword": "Ključna riječ za pripremu kabine (neobavezno)",
+          "precondition_max_minutes": "Zaustavi pripremu kabine nakon (minute)"
         },
         "data_description": {
           "precondition_entity": "Neobavezni prekidač, termostat ili gumb za grijanje ili hlađenje kabine prije polaska.",
           "precondition_lead_minutes": "Koliko minuta prije vremena završetka događaja u kalendaru priprema kabine smije početi, obično 20.",
           "precondition_hvac_mode": "Kako ChargePlan pokreće termostat. turn_on koristi climate.turn_on. Druge vrijednosti postavljaju taj način HVAC ako ga termostat podržava.",
-          "precondition_keyword": "Neobavezna dodatna ključna riječ koja mora odgovarati događaju u kalendaru prije pokretanja pripreme kabine, na primjer Preheat."
+          "precondition_keyword": "Neobavezna dodatna ključna riječ koja mora odgovarati događaju u kalendaru prije pokretanja pripreme kabine, na primjer Preheat.",
+          "precondition_max_minutes": "Ako je ChargePlan pokrenuo klimu ili prekidač i oni su nakon toliko minuta još uključeni, ChargePlan ih isključuje. Vlastiti timer automobila može ih zaustaviti ranije. Zadano 35, raspon 10 do 120."
         }
       },
       "top_off": {
@@ -362,7 +367,8 @@
       "entity_not_found": "Odabrani entitet ne postoji.",
       "invalid_domain": "Odabrani entitet ima pogrešnu domenu.",
       "entity_required": "Ovaj entitet je obavezan.",
-      "already_configured": "Ova kombinacija auta i punjača već je postavljena."
+      "already_configured": "Ova kombinacija auta i punjača već je postavljena.",
+      "invalid_boost_target": "Unesite Boost cilj između 1 i 100."
     }
   },
   "entity": {

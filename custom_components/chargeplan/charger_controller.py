@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import asyncio
 import logging
 from dataclasses import dataclass, field
 from datetime import timedelta
@@ -13,8 +14,9 @@ from homeassistant.exceptions import HomeAssistantError
 from homeassistant.helpers.storage import Store
 from homeassistant.util import dt as dt_util
 
-from .command_confirm import ConfirmTracker, IntentIdentity, grace_period
+from .command_confirm import MAX_COMMAND_SENDS, ConfirmTracker, IntentIdentity, grace_period
 from .const import DATA_CHARGERS, DEFAULT_COMMAND_CONFIRMATION_MINUTES, DOMAIN
+from .helpers import state_is_missing
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -30,7 +32,7 @@ def _optional_float(value: Any) -> float | None:
 
 def _entity_float(hass: HomeAssistant, entity_id: str) -> float | None:
     state = hass.states.get(entity_id)
-    if state is None or state.state in {"unknown", "unavailable"}:
+    if state_is_missing(state):
         return None
     try:
         return float(state.state)
@@ -40,7 +42,7 @@ def _entity_float(hass: HomeAssistant, entity_id: str) -> float | None:
 
 def _entity_text(hass: HomeAssistant, entity_id: str) -> str | None:
     state = hass.states.get(entity_id)
-    if state is None or state.state in {"unknown", "unavailable"}:
+    if state_is_missing(state):
         return None
     return str(state.state)
 
@@ -142,6 +144,9 @@ class ChargerController:
         self._commanded_current: float | None = None
         self._original_phase: str | None = None
         self._commanded_phase: str | None = None
+        self._current_entity: str | None = None
+        self._phase_entity: str | None = None
+        self._switch_entity: str | None = None
 
     def _grace(self) -> timedelta:
         return grace_period(
@@ -159,6 +164,15 @@ class ChargerController:
             "commanded_current": self._commanded_current,
             "original_phase": self._original_phase,
             "commanded_phase": self._commanded_phase,
+            "current_confirm": self._current_confirm.as_dict(),
+            "phase_confirm": self._phase_confirm.as_dict(),
+            "last_charger_on": self._last_charger_on,
+            "last_current": self._last_current,
+            "last_phase_value": self._last_phase_value,
+            "charger_switch": self._switch_entity or self.config.get("charger_switch"),
+            "current_entity": self._current_entity
+            or self.config.get("charger_current_entity"),
+            "phase_entity": self._phase_entity or self.config.get("phase_mode_entity"),
         }
 
     async def async_load(self) -> None:
@@ -169,16 +183,77 @@ class ChargerController:
             self._on_confirm.load_dict(data.get("on_confirm"))
         if isinstance(data.get("off_confirm"), dict):
             self._off_confirm.load_dict(data.get("off_confirm"))
+        if isinstance(data.get("current_confirm"), dict):
+            self._current_confirm.load_dict(data.get("current_confirm"))
+        if isinstance(data.get("phase_confirm"), dict):
+            self._phase_confirm.load_dict(data.get("phase_confirm"))
         self._seen_charger_on = self._on_confirm.seen
         self._user_stopped_charging = self._on_confirm.override
-        self._last_charger_on = None
+        last_on = data.get("last_charger_on")
+        self._last_charger_on = bool(last_on) if last_on is not None else None
+        self._last_current = _optional_float(data.get("last_current"))
+        phase_value = data.get("last_phase_value")
+        self._last_phase_value = str(phase_value) if phase_value is not None else None
+        self._switch_entity = data.get("charger_switch") or self.config.get("charger_switch")
+        self._current_entity = data.get("current_entity") or self.config.get(
+            "charger_current_entity"
+        )
+        self._phase_entity = data.get("phase_entity") or self.config.get("phase_mode_entity")
+        current_entity = self.config.get("charger_current_entity")
+        phase_entity = self.config.get("phase_mode_entity")
         self._original_current = _optional_float(data.get("original_current"))
         self._commanded_current = _optional_float(data.get("commanded_current"))
-        phase = data.get("original_phase")
-        self._original_phase = str(phase) if phase is not None else None
-        commanded_phase = data.get("commanded_phase")
-        self._commanded_phase = str(commanded_phase) if commanded_phase is not None else None
+        self._pending_current_restore = bool(
+            self._current_entity
+            and current_entity
+            and self._current_entity != current_entity
+        )
+        if self._pending_current_restore:
+            self._current_confirm.reset()
+            self._last_current = None
+        if self._phase_entity and phase_entity and self._phase_entity != phase_entity:
+            self._original_phase = None
+            self._commanded_phase = None
+            self._phase_confirm.reset()
+            self._last_phase_value = None
+        else:
+            phase = data.get("original_phase")
+            self._original_phase = str(phase) if phase is not None else None
+            commanded_phase = data.get("commanded_phase")
+            self._commanded_phase = (
+                str(commanded_phase) if commanded_phase is not None else None
+            )
+        if (
+            self._switch_entity
+            and self.config.get("charger_switch")
+            and self._switch_entity != self.config.get("charger_switch")
+        ):
+            self.started_by_us = bool(data.get("started_by_us"))
         self._saved = self._snapshot()
+
+    async def async_adopt_configured_entities(self) -> None:
+        """Stop and restore the previous charger when the configured entity changed."""
+        configured = self.config.get("charger_switch")
+        previous = self._switch_entity
+        if previous and configured and previous != configured:
+            state = self.hass.states.get(previous)
+            if self.started_by_us and state is not None and state.state == STATE_ON:
+                await self._async_call("switch", "turn_off", previous)
+            await self.async_restore_originals()
+            release_charger(self.hass, previous, self.entry_id)
+            self.started_by_us = False
+            self._on_confirm.reset()
+            self._off_confirm.reset()
+            self._last_charger_on = None
+        self._switch_entity = configured
+        if getattr(self, "_pending_current_restore", False):
+            await self._async_restore_current()
+            self._original_current = None
+            self._commanded_current = None
+            self._pending_current_restore = False
+        self._current_entity = self.config.get("charger_current_entity")
+        self._phase_entity = self.config.get("phase_mode_entity")
+        await self._async_save()
 
     async def async_reset_intent(self) -> None:
         """Start a new charger intent after plug-in, arrival, or a desired-state change."""
@@ -195,11 +270,18 @@ class ChargerController:
         self.unconfirmed = False
         await self._async_save()
 
-    async def _async_save(self) -> None:
+    async def _async_save(self, *, immediate: bool = False) -> None:
         data = self._snapshot()
         if data == self._saved:
             return
-        await self._store.async_save(data)
+        ownership_changed = self._saved is None or any(
+            data.get(key) != self._saved.get(key)
+            for key in ("started_by_us", "on_confirm", "off_confirm")
+        )
+        if immediate or ownership_changed:
+            await self._store.async_save(data)
+        else:
+            self._store.async_delay_save(self._snapshot, 180)
         self._saved = data
 
     @property
@@ -207,8 +289,16 @@ class ChargerController:
         return self.config["charger_switch"]
 
     def charger_is_on(self) -> bool:
+        observed = self.observe_charger_on()
+        if observed is None:
+            return bool(self._last_charger_on)
+        return observed
+
+    def observe_charger_on(self) -> bool | None:
         state = self.hass.states.get(self.charger_switch)
-        return state is not None and state.state == STATE_ON
+        if state_is_missing(state):
+            return None
+        return state.state == STATE_ON
 
     async def async_apply(
         self,
@@ -225,25 +315,28 @@ class ChargerController:
             return
         now = dt_util.now()
         grace = self._grace()
+        observed_on = self.observe_charger_on()
+        if observed_on is None:
+            return
         if should_charge:
             self._off_confirm.reset()
             on_identity = IntentIdentity(self.charger_switch, "on", intent_reason)
             self._on_confirm.bind(on_identity)
-            self._last_charger_on = self.charger_is_on()
             if phases is not None:
                 await self._async_set_phases(phases, now, grace)
             if current_a is not None:
                 await self._async_set_current(current_a, now, grace)
-            if self.charger_is_on() and self._on_confirm.attempts == 0:
+            if observed_on and self._on_confirm.attempts == 0:
                 self._on_confirm.mark_handled()
-            self._on_confirm.observe(self.charger_is_on())
-            self._last_charger_on = self.charger_is_on()
+            self._on_confirm.observe(observed_on)
+            self._last_charger_on = observed_on
             self._seen_charger_on = self._on_confirm.seen
             self._user_stopped_charging = self._on_confirm.override
             if self._user_stopped_charging:
+                self.started_by_us = False
                 await self._async_save()
                 return
-            if self.charger_is_on():
+            if observed_on:
                 self._pending_switch = None
                 await self._async_save()
                 return
@@ -269,15 +362,17 @@ class ChargerController:
         self._phase_confirm.reset()
         off_reason = "stop_manual" if stop_manual else "stop"
         self._off_confirm.bind(IntentIdentity(self.charger_switch, "off", off_reason))
-        charger_on = self.charger_is_on()
+        charger_on = observed_on
         # A rise while ChargePlan wants the charger off is a new unwanted start,
         # not a manual override of the previous off intent. With
         # stop_manual_charging on, that includes Zaptec/Easee auto-start.
-        if (
-            charger_on
-            and self._last_charger_on is False
-            and (self.started_by_us or stop_manual)
-        ):
+        # After a restart last_charger_on may be missing; a confirmed off plus
+        # the charger now on is the same new unwanted start.
+        rose = charger_on and (
+            self._last_charger_on is False
+            or (self._last_charger_on is None and self._off_confirm.seen)
+        )
+        if rose and (self.started_by_us or stop_manual):
             self._off_confirm.reset()
             self._off_confirm.bind(
                 IntentIdentity(self.charger_switch, "off", off_reason)
@@ -292,6 +387,8 @@ class ChargerController:
                 self._off_confirm.override = False
         else:
             self._off_confirm.observe(not charger_on)
+            if self._off_confirm.override:
+                self.started_by_us = False
         if not charger_on:
             self._pending_switch = None
             if self.started_by_us:
@@ -309,14 +406,48 @@ class ChargerController:
         await self._async_call("switch", "turn_off", self.charger_switch)
         self._off_confirm.record_send(now)
         self._pending_switch = "off"
-        if self.started_by_us:
-            self.started_by_us = False
         await self._async_save()
+
+    async def async_release_and_wait(self, *, stop_if_started: bool, restore: bool = False) -> None:
+        """Finish a bounded stop before the entry is removed."""
+        grace = self._grace()
+        for attempt in range(3):
+            await self.async_release(stop_if_started=stop_if_started, restore=False)
+            if not stop_if_started or self.observe_charger_on() is False:
+                break
+            if self._off_confirm.gave_up:
+                break
+            if attempt < 2:
+                await asyncio.sleep(grace.total_seconds())
+        if restore:
+            await self.async_restore_originals()
+        release_charger(self.hass, self.charger_switch, self.entry_id)
 
     async def async_release(self, *, stop_if_started: bool, restore: bool = False) -> None:
         """Release ownership. Optionally stop charging that this entry started."""
-        if stop_if_started and self.started_by_us and self.charger_is_on():
-            await self._async_call("switch", "turn_off", self.charger_switch)
+        observed = self.observe_charger_on()
+        if stop_if_started and self.started_by_us and observed is not False:
+            now = dt_util.now()
+            grace = self._grace()
+            self._off_confirm.bind(
+                IntentIdentity(self.charger_switch, "off", "release")
+            )
+            if observed:
+                self._off_confirm.observe(False)
+                if self._off_confirm.exhausted_without_confirm(now, grace):
+                    self._flag_unconfirmed("charger switch off")
+                elif self._off_confirm.should_send(now, grace):
+                    await self._async_call("switch", "turn_off", self.charger_switch)
+                    self._off_confirm.record_send(now)
+                if (
+                    self.observe_charger_on() is not False
+                    and not self._off_confirm.gave_up
+                    and self._off_confirm.attempts < MAX_COMMAND_SENDS
+                ):
+                    if restore:
+                        await self.async_restore_originals()
+                    await self._async_save(immediate=True)
+                    return
         if restore:
             await self.async_restore_originals()
         self.started_by_us = False
@@ -338,6 +469,13 @@ class ChargerController:
         """Restore charger current and phase when this entry still owns the last command."""
         claim = get_claim(self.hass, self.charger_switch)
         if claim.claims - {self.entry_id}:
+            # Another entry claimed the charger. Drop stale originals so a later
+            # release cannot overwrite a newer user value.
+            self._original_current = None
+            self._commanded_current = None
+            self._original_phase = None
+            self._commanded_phase = None
+            await self._async_save()
             return
         current_done = await self._async_restore_current()
         phase_done = await self._async_restore_phase()
@@ -354,7 +492,7 @@ class ChargerController:
         await self._store.async_remove()
 
     async def _async_restore_current(self) -> bool:
-        entity_id = self.config.get("charger_current_entity")
+        entity_id = self._current_entity or self.config.get("charger_current_entity")
         if (
             not entity_id
             or self._original_current is None
@@ -377,7 +515,7 @@ class ChargerController:
         return True
 
     async def _async_restore_phase(self) -> bool:
-        entity_id = self.config.get("phase_mode_entity")
+        entity_id = self._phase_entity or self.config.get("phase_mode_entity")
         if not entity_id or self._original_phase is None or self._commanded_phase is None:
             return True
         current = _entity_text(self.hass, entity_id)
@@ -422,7 +560,10 @@ class ChargerController:
         entity_id = self.config.get("charger_current_entity")
         if not entity_id:
             return
+        self._current_entity = entity_id
         state = self.hass.states.get(entity_id)
+        if state_is_missing(state):
+            return
         minimum = float(state.attributes.get("min", 6)) if state else 6
         maximum = float(state.attributes.get("max", 16)) if state else 16
         value = max(minimum, min(maximum, float(current_a)))
@@ -461,17 +602,20 @@ class ChargerController:
         entity_id = self.config.get("phase_mode_entity")
         if not entity_id:
             return
+        domain = entity_id.split(".", 1)[0]
+        if domain not in {"select", "number", "switch"}:
+            return
+        self._phase_entity = entity_id
         value = (
             self.config.get("phase_1_value")
             if phases <= 1
             else self.config.get("phase_3_value")
         )
-        if value is None:
-            return
+        if value in (None, ""):
+            value = "1" if phases <= 1 else "3"
         commanded = str(value)
         now = now or dt_util.now()
         grace = grace or self._grace()
-        domain = entity_id.split(".", 1)[0]
         restore_value = (
             STATE_ON if phases > 1 else "off" if domain == "switch" else commanded
         )

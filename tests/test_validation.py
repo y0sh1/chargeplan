@@ -49,6 +49,7 @@ def test_validation_scripts() -> None:
         "scripts/validate_hacs.py",
         "scripts/validate_translations.py",
         "scripts/validate_hassfest.py",
+        "scripts/check_review_rules.py",
     ):
         result = subprocess.run(
             [sys.executable, str(ROOT / script)],

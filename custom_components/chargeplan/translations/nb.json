@@ -142,13 +142,15 @@
           "precondition_entity": "Entitet for forklimatisering (valgfritt)",
           "precondition_lead_minutes": "Tid før hendelsens slutt (minutter)",
           "precondition_hvac_mode": "Klimamodus",
-          "precondition_keyword": "Nøkkelord for forklimatisering (valgfritt)"
+          "precondition_keyword": "Nøkkelord for forklimatisering (valgfritt)",
+          "precondition_max_minutes": "Stopp forbehandling etter (minutter)"
         },
         "data_description": {
           "precondition_entity": "Valgfri bryter, termostat eller knapp for å varme eller kjøle kupeen før avreise.",
           "precondition_lead_minutes": "Hvor mange minutter før kalenderhendelsens sluttid forklimatiseringen kan starte, vanligvis 20.",
           "precondition_hvac_mode": "Hvordan ChargePlan starter en termostat. turn_on bruker climate.turn_on. Andre verdier setter den HVAC-modusen hvis termostaten støtter den.",
-          "precondition_keyword": "Valgfritt ekstra nøkkelord som må passe til kalenderhendelsen før forklimatiseringen starter, for eksempel Preheat."
+          "precondition_keyword": "Valgfritt ekstra nøkkelord som må passe til kalenderhendelsen før forklimatiseringen starter, for eksempel Preheat.",
+          "precondition_max_minutes": "Hvis ChargePlan startet klimaet eller bryteren og den fortsatt er på etter så mange minutter, slår ChargePlan den av. Bilens egen tidtaker kan stoppe den tidligere. Standard 35, område 10 til 120."
         }
       },
       "top_off": {
@@ -174,7 +176,8 @@
       "entity_not_found": "Den valgte entiteten finnes ikke.",
       "invalid_domain": "Den valgte entiteten har feil domene.",
       "entity_required": "Denne entiteten er påkrevd.",
-      "already_configured": "Denne kombinasjonen av bil og lader er allerede satt opp."
+      "already_configured": "Denne kombinasjonen av bil og lader er allerede satt opp.",
+      "invalid_boost_target": "Oppgi et Boost-mål mellom 1 og 100."
     },
     "abort": {
       "already_configured": "Denne kombinasjonen av bil og lader er allerede satt opp.",
@@ -331,13 +334,15 @@
           "precondition_entity": "Entitet for forklimatisering (valgfritt)",
           "precondition_lead_minutes": "Tid før hendelsens slutt (minutter)",
           "precondition_hvac_mode": "Klimamodus",
-          "precondition_keyword": "Nøkkelord for forklimatisering (valgfritt)"
+          "precondition_keyword": "Nøkkelord for forklimatisering (valgfritt)",
+          "precondition_max_minutes": "Stopp forbehandling etter (minutter)"
         },
         "data_description": {
           "precondition_entity": "Valgfri bryter, termostat eller knapp for å varme eller kjøle kupeen før avreise.",
           "precondition_lead_minutes": "Hvor mange minutter før kalenderhendelsens sluttid forklimatiseringen kan starte, vanligvis 20.",
           "precondition_hvac_mode": "Hvordan ChargePlan starter en termostat. turn_on bruker climate.turn_on. Andre verdier setter den HVAC-modusen hvis termostaten støtter den.",
-          "precondition_keyword": "Valgfritt ekstra nøkkelord som må passe til kalenderhendelsen før forklimatiseringen starter, for eksempel Preheat."
+          "precondition_keyword": "Valgfritt ekstra nøkkelord som må passe til kalenderhendelsen før forklimatiseringen starter, for eksempel Preheat.",
+          "precondition_max_minutes": "Hvis ChargePlan startet klimaet eller bryteren og den fortsatt er på etter så mange minutter, slår ChargePlan den av. Bilens egen tidtaker kan stoppe den tidligere. Standard 35, område 10 til 120."
         }
       },
       "top_off": {
@@ -362,7 +367,8 @@
       "entity_not_found": "Den valgte entiteten finnes ikke.",
       "invalid_domain": "Den valgte entiteten har feil domene.",
       "entity_required": "Denne entiteten er påkrevd.",
-      "already_configured": "Denne kombinasjonen av bil og lader er allerede satt opp."
+      "already_configured": "Denne kombinasjonen av bil og lader er allerede satt opp.",
+      "invalid_boost_target": "Oppgi et Boost-mål mellom 1 og 100."
     }
   },
   "entity": {

@@ -1,5 +1,43 @@
 # Changelog
 
+## 0.2.5 - 2027-01-01
+
+### Fixed
+
+- Diagnostics redact the car charge-timer entity and the preconditioning keyword.
+- A person or tracker whose `in_zones` attribute contains the configured home zone counts as home, even when the state string is `not_home`.
+- Unavailable, unknown, or missing source states are not treated as unplug, off, or a manual override. The control loop keeps running so fail-safe, stop, and charger release still happen.
+- Config switches and numbers stay available during a source outage, and restore ignores an unavailable last state.
+- Preconditioning stop waits for a real `off`. Ownership is dropped on a manual override and cleared only after a confirmed off.
+- The car charge limit is raised once per cycle to the final target, and only while the planner may command the car.
+- Failed charger stops are retried. Current and phase trackers survive reload and stay bound to the entity id.
+- Removing a ChargePlan entry stops a charger that ChargePlan started and restores the original current.
+- Nord Pool and Tibber keep a zero price slot and scale Nord Pool prices by unit.
+- A failing calendar backs off instead of being called every cycle. An all-day deadline is refreshed when it passes. Planner remaining time uses UTC.
+- Config and options flows validate only the current step, reject out-of-range numbers, and allow every optional field to be cleared.
+- Source readings use one freshness model with expiry. A restart or a short dropout no longer stops charging or undoes a user stop. After start or reload, ChargePlan waits until required sources have been read once, except for a real fail-safe.
+- A stale P1 reading expires after a few minutes. A stale SoC keeps the last fresh value for planning and display, and is never estimated from power or time.
+- Charger release and entry removal use the same bounded confirm-and-retry. The shared charger claim is released, and the original current is restored even if the stop is not confirmed.
+- The car charge limit is not raised again after the user lowers it, and delayed top-off keeps the hold limit until the top-off window starts.
+- Calendar failures, an unavailable calendar, and a passed deadline back off. Only the recalculate button skips that backoff.
+- Solar current changes use a delayed store save. Ownership and override changes still save immediately.
+- Optional entity fields use an entity picker. Clearing a field omits it.
+- Fallback minimum SoC and Boost target keep the value set on the number entity across reload. An options change still wins when that option itself changed.
+- The charging mode and schedule warning stay visible during a price outage fail-safe. A source outage is logged once, and recovery is logged once.
+- An entry stored with charging efficiency 90 is migrated to 0.90.
+- A failed options form keeps the values the user just entered.
+- An expired location or plug sensor no longer leaves a charger ChargePlan started running past the target.
+- Removing an entry retries a slow charger stop up to the confirm bound, then restores the original current.
+- A fresh unplug or not-home reading releases the charger even when the other presence source has expired.
+- Entry removal keeps the charger claim until the stop is confirmed or the retry bound is exhausted.
+- ChargePlan no longer turns preconditioning off when its window or the departure time ends. The car's own climate timer finishes the session. If the climate or switch ChargePlan started is still on after 35 minutes, ChargePlan turns it off. That fail-safe time is configurable from 10 to 120 minutes.
+- Each calendar event starts its own preconditioning window. If climate is still on from the previous event, the fail-safe timer restarts for the new event.
+- ChargePlan never estimates SoC. While SoC is stale or missing, it keeps charging from the plan or fail-safe and stops at the target only on a fresh SoC reading. The car's own charge limit is the overshoot guard. ChargePlan does not lower that limit. Set the car limit to the desired target, or use auto-raise, which only raises.
+
+### Changed
+
+- Optional config-flow fields use `suggested_value` instead of `default=`. When an optional field is omitted, ChargePlan uses the documented runtime default.
+
 ## 0.2.4 - 2027-01-01
 
 ### Fixed

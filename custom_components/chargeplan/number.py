@@ -6,10 +6,16 @@ from dataclasses import dataclass
 
 from homeassistant.components.number import NumberEntity, NumberEntityDescription, NumberMode
 from homeassistant.config_entries import ConfigEntry
-from homeassistant.const import PERCENTAGE, EntityCategory, UnitOfElectricCurrent
+from homeassistant.const import (
+    PERCENTAGE,
+    STATE_UNAVAILABLE,
+    STATE_UNKNOWN,
+    EntityCategory,
+    UnitOfElectricCurrent,
+)
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
-from homeassistant.helpers.restore_state import RestoreEntity
+from homeassistant.helpers.restore_state import ExtraStoredData, RestoreEntity
 
 from .const import (
     CONF_BOOST_TARGET_SOC,
@@ -78,6 +84,17 @@ async def async_setup_entry(
     async_add_entities(PlannerNumber(coordinator, description) for description in NUMBERS)
 
 
+class NumberRestoreData(ExtraStoredData):
+    """Persisted number value used when the last state is unavailable."""
+
+    def __init__(self, value: float | None, option: float | None = None) -> None:
+        self.value = value
+        self.option = option
+
+    def as_dict(self) -> dict[str, float | None]:
+        return {"value": self.value, "option": self.option}
+
+
 class PlannerNumber(ChargePlanEntity, NumberEntity, RestoreEntity):
     """A planner configuration number."""
 
@@ -90,6 +107,8 @@ class PlannerNumber(ChargePlanEntity, NumberEntity, RestoreEntity):
     ) -> None:
         super().__init__(coordinator, description.key)
         self.entity_description = description
+        self._config_entity = True
+        self._option_snapshot = self._current_option()
         config = merged_config(coordinator.entry)
         if description.setting == "fallback_min_soc":
             coordinator.settings.fallback_min_soc = float(
@@ -105,14 +124,42 @@ class PlannerNumber(ChargePlanEntity, NumberEntity, RestoreEntity):
 
     async def async_added_to_hass(self) -> None:
         await super().async_added_to_hass()
+        extra = await self.async_get_last_extra_data()
         last_state = await self.async_get_last_state()
-        if last_state is None:
+        value = None
+        saved_option = None
+        if extra is not None and extra.as_dict().get("value") is not None:
+            value = extra.as_dict().get("value")
+            saved_option = extra.as_dict().get("option")
+        elif last_state is not None and last_state.state not in {
+            STATE_UNAVAILABLE,
+            STATE_UNKNOWN,
+        }:
+            value = last_state.state
+        if value is None:
             return
         try:
-            value = float(last_state.state)
+            parsed = float(value)
         except (TypeError, ValueError):
             return
-        setattr(self.coordinator.settings, self.entity_description.setting, value)
+        current_option = self._current_option()
+        if (
+            current_option is not None
+            and saved_option is not None
+            and float(saved_option) != current_option
+        ):
+            return
+        if (
+            current_option is not None
+            and saved_option is None
+            and parsed != current_option
+            and self.entity_description.setting in {"fallback_min_soc", "boost_target_soc"}
+        ):
+            # Legacy restore without the option snapshot: keep the configured option.
+            return
+        setattr(self.coordinator.settings, self.entity_description.setting, parsed)
+        if saved_option is not None:
+            self._option_snapshot = float(saved_option)
 
     @property
     def native_value(self) -> float | None:
@@ -120,6 +167,19 @@ class PlannerNumber(ChargePlanEntity, NumberEntity, RestoreEntity):
         if value is None:
             return None
         return float(value)
+
+    def _current_option(self) -> float | None:
+        config = merged_config(self.coordinator.entry)
+        if self.entity_description.setting == "fallback_min_soc":
+            return float(config.get(CONF_FALLBACK_MIN_SOC, DEFAULT_FALLBACK_MIN_SOC))
+        if self.entity_description.setting == "boost_target_soc":
+            boost = config.get(CONF_BOOST_TARGET_SOC)
+            return float(boost) if boost not in (None, "") else None
+        return None
+
+    @property
+    def extra_restore_state_data(self) -> ExtraStoredData:
+        return NumberRestoreData(self.native_value, self._option_snapshot)
 
     async def async_set_native_value(self, value: float) -> None:
         setattr(self.coordinator.settings, self.entity_description.setting, float(value))

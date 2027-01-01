@@ -142,13 +142,15 @@
           "precondition_entity": "Entitet för förklimatisering (valfritt)",
           "precondition_lead_minutes": "Tid före händelsens slut (minuter)",
           "precondition_hvac_mode": "Klimatläge",
-          "precondition_keyword": "Nyckelord för förklimatisering (valfritt)"
+          "precondition_keyword": "Nyckelord för förklimatisering (valfritt)",
+          "precondition_max_minutes": "Stoppa förkonditionering efter (minuter)"
         },
         "data_description": {
           "precondition_entity": "Valfri brytare, termostat eller knapp för att värma eller kyla kupén före avfärd.",
           "precondition_lead_minutes": "Hur många minuter före kalenderhändelsens sluttid förklimatiseringen får starta, vanligtvis 20.",
           "precondition_hvac_mode": "Hur ChargePlan startar en termostat. turn_on använder climate.turn_on. Andra värden ställer in det HVAC-läget om termostaten stöder det.",
-          "precondition_keyword": "Valfritt extra nyckelord som måste passa kalenderhändelsen innan förklimatiseringen startar, till exempel Preheat."
+          "precondition_keyword": "Valfritt extra nyckelord som måste passa kalenderhändelsen innan förklimatiseringen startar, till exempel Preheat.",
+          "precondition_max_minutes": "Om ChargePlan startade klimatet eller brytaren och den fortfarande är på efter så här många minuter stänger ChargePlan av den. Bilens egen timer kan stoppa den tidigare. Standard 35, intervall 10 till 120."
         }
       },
       "top_off": {
@@ -174,7 +176,8 @@
       "entity_not_found": "Den valda entiteten finns inte.",
       "invalid_domain": "Den valda entiteten har fel domän.",
       "entity_required": "Den här entiteten krävs.",
-      "already_configured": "Den här kombinationen av bil och laddare är redan konfigurerad."
+      "already_configured": "Den här kombinationen av bil och laddare är redan konfigurerad.",
+      "invalid_boost_target": "Ange ett Boost-mål mellan 1 och 100."
     },
     "abort": {
       "already_configured": "Den här kombinationen av bil och laddare är redan konfigurerad.",
@@ -331,13 +334,15 @@
           "precondition_entity": "Entitet för förklimatisering (valfritt)",
           "precondition_lead_minutes": "Tid före händelsens slut (minuter)",
           "precondition_hvac_mode": "Klimatläge",
-          "precondition_keyword": "Nyckelord för förklimatisering (valfritt)"
+          "precondition_keyword": "Nyckelord för förklimatisering (valfritt)",
+          "precondition_max_minutes": "Stoppa förkonditionering efter (minuter)"
         },
         "data_description": {
           "precondition_entity": "Valfri brytare, termostat eller knapp för att värma eller kyla kupén före avfärd.",
           "precondition_lead_minutes": "Hur många minuter före kalenderhändelsens sluttid förklimatiseringen får starta, vanligtvis 20.",
           "precondition_hvac_mode": "Hur ChargePlan startar en termostat. turn_on använder climate.turn_on. Andra värden ställer in det HVAC-läget om termostaten stöder det.",
-          "precondition_keyword": "Valfritt extra nyckelord som måste passa kalenderhändelsen innan förklimatiseringen startar, till exempel Preheat."
+          "precondition_keyword": "Valfritt extra nyckelord som måste passa kalenderhändelsen innan förklimatiseringen startar, till exempel Preheat.",
+          "precondition_max_minutes": "Om ChargePlan startade klimatet eller brytaren och den fortfarande är på efter så här många minuter stänger ChargePlan av den. Bilens egen timer kan stoppa den tidigare. Standard 35, intervall 10 till 120."
         }
       },
       "top_off": {
@@ -362,7 +367,8 @@
       "entity_not_found": "Den valda entiteten finns inte.",
       "invalid_domain": "Den valda entiteten har fel domän.",
       "entity_required": "Den här entiteten krävs.",
-      "already_configured": "Den här kombinationen av bil och laddare är redan konfigurerad."
+      "already_configured": "Den här kombinationen av bil och laddare är redan konfigurerad.",
+      "invalid_boost_target": "Ange ett Boost-mål mellan 1 och 100."
     }
   },
   "entity": {

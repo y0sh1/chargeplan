@@ -7,6 +7,20 @@ from typing import Any
 from homeassistant.const import STATE_UNAVAILABLE, STATE_UNKNOWN
 from homeassistant.core import HomeAssistant, State
 
+MISSING_STATES = {STATE_UNAVAILABLE, STATE_UNKNOWN, None, ""}
+
+
+def state_is_missing(state: State | None) -> bool:
+    """Return True when a state is missing, unavailable, or unknown."""
+    return state is None or state.state in MISSING_STATES
+
+
+def entity_is_missing(hass: HomeAssistant, entity_id: str | None) -> bool:
+    """Return True when an entity id is empty or its state is missing."""
+    if not entity_id:
+        return True
+    return state_is_missing(hass.states.get(entity_id))
+
 
 def merged_config(entry) -> dict[str, Any]:
     """Return config entry data overlaid with options."""
@@ -20,7 +34,7 @@ def get_state(hass: HomeAssistant, entity_id: str | None) -> State | None:
     if not entity_id:
         return None
     state = hass.states.get(entity_id)
-    if state is None or state.state in {STATE_UNAVAILABLE, STATE_UNKNOWN}:
+    if state_is_missing(state):
         return None
     return state
 

@@ -142,13 +142,15 @@
           "precondition_entity": "Entité de préparation de l'habitacle (facultatif)",
           "precondition_lead_minutes": "Délai avant la fin de l'événement (minutes)",
           "precondition_hvac_mode": "Mode climat",
-          "precondition_keyword": "Mot-clé de préparation de l'habitacle (facultatif)"
+          "precondition_keyword": "Mot-clé de préparation de l'habitacle (facultatif)",
+          "precondition_max_minutes": "Arrêter le préconditionnement après (minutes)"
         },
         "data_description": {
           "precondition_entity": "Interrupteur, thermostat ou bouton facultatif pour chauffer ou refroidir l'habitacle avant le départ.",
           "precondition_lead_minutes": "Nombre de minutes avant la fin de l'événement où la préparation de l'habitacle peut commencer, en général 20.",
           "precondition_hvac_mode": "Comment ChargePlan démarre un thermostat. turn_on utilise climate.turn_on. Les autres valeurs règlent ce mode CVC si le thermostat le prend en charge.",
-          "precondition_keyword": "Mot-clé facultatif qui doit correspondre à l'événement avant que la préparation de l'habitacle ne démarre, par exemple Preheat."
+          "precondition_keyword": "Mot-clé facultatif qui doit correspondre à l'événement avant que la préparation de l'habitacle ne démarre, par exemple Preheat.",
+          "precondition_max_minutes": "Si ChargePlan a démarré le climat ou l'interrupteur et qu'il est encore actif après ce nombre de minutes, ChargePlan l'arrête. Le minuteur de la voiture peut l'arrêter plus tôt. Valeur par défaut 35, plage 10 à 120."
         }
       },
       "top_off": {
@@ -174,7 +176,8 @@
       "entity_not_found": "L'entité sélectionnée n'existe pas.",
       "invalid_domain": "L'entité sélectionnée n'appartient pas au bon domaine.",
       "entity_required": "Cette entité est obligatoire.",
-      "already_configured": "Cette combinaison de voiture et de borne est déjà configurée."
+      "already_configured": "Cette combinaison de voiture et de borne est déjà configurée.",
+      "invalid_boost_target": "Saisissez une cible Boost entre 1 et 100."
     },
     "abort": {
       "already_configured": "Cette combinaison de voiture et de borne est déjà configurée.",
@@ -331,13 +334,15 @@
           "precondition_entity": "Entité de préparation de l'habitacle (facultatif)",
           "precondition_lead_minutes": "Délai avant la fin de l'événement (minutes)",
           "precondition_hvac_mode": "Mode climat",
-          "precondition_keyword": "Mot-clé de préparation de l'habitacle (facultatif)"
+          "precondition_keyword": "Mot-clé de préparation de l'habitacle (facultatif)",
+          "precondition_max_minutes": "Arrêter le préconditionnement après (minutes)"
         },
         "data_description": {
           "precondition_entity": "Interrupteur, thermostat ou bouton facultatif pour chauffer ou refroidir l'habitacle avant le départ.",
           "precondition_lead_minutes": "Nombre de minutes avant la fin de l'événement où la préparation de l'habitacle peut commencer, en général 20.",
           "precondition_hvac_mode": "Comment ChargePlan démarre un thermostat. turn_on utilise climate.turn_on. Les autres valeurs règlent ce mode CVC si le thermostat le prend en charge.",
-          "precondition_keyword": "Mot-clé facultatif qui doit correspondre à l'événement avant que la préparation de l'habitacle ne démarre, par exemple Preheat."
+          "precondition_keyword": "Mot-clé facultatif qui doit correspondre à l'événement avant que la préparation de l'habitacle ne démarre, par exemple Preheat.",
+          "precondition_max_minutes": "Si ChargePlan a démarré le climat ou l'interrupteur et qu'il est encore actif après ce nombre de minutes, ChargePlan l'arrête. Le minuteur de la voiture peut l'arrêter plus tôt. Valeur par défaut 35, plage 10 à 120."
         }
       },
       "top_off": {
@@ -362,7 +367,8 @@
       "entity_not_found": "L'entité sélectionnée n'existe pas.",
       "invalid_domain": "L'entité sélectionnée n'appartient pas au bon domaine.",
       "entity_required": "Cette entité est obligatoire.",
-      "already_configured": "Cette combinaison de voiture et de borne est déjà configurée."
+      "already_configured": "Cette combinaison de voiture et de borne est déjà configurée.",
+      "invalid_boost_target": "Saisissez une cible Boost entre 1 et 100."
     }
   },
   "entity": {

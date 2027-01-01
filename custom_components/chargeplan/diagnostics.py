@@ -31,6 +31,7 @@ TO_REDACT = {
     "price_sensor",
     "car_charge_limit_entity",
     "car_charge_timer_entity",
+    "precondition_keyword",
     "p1_net_power_sensor",
     "p1_import_power_sensor",
     "p1_export_power_sensor",
@@ -103,6 +104,8 @@ async def async_get_config_entry_diagnostics(
             "warnings": snapshot.warnings,
             "adapter": snapshot.adapter,
             "calendar_summary": snapshot.calendar_summary,
+            "soc": snapshot.soc,
+            "soc_stale": snapshot.soc_stale,
         },
         "chargers": charger_dump,
     }

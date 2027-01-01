@@ -213,7 +213,6 @@ async def test_review1_optional_fields_use_suggested_value_and_can_be_cleared(
             "battery_capacity_kwh": 60,
             "location_entity": "device_tracker.car_a",
             "home_zone": "zone.home",
-            "connection_sensor": "",
             "connected_states": "connected,charging",
         },
     )
@@ -949,3 +948,17 @@ async def test_review_diagnostics_redact_car_name(hass: HomeAssistant) -> None:
     diagnostics = await async_get_config_entry_diagnostics(hass, entry)
     assert diagnostics["entry"]["data"]["car_name"] == "**REDACTED**"
     assert "Car A" not in str(diagnostics)
+
+
+async def test_review_stale_soc_is_not_estimated(hass, freezer) -> None:
+    """A stale SoC never ends a session from an estimate."""
+    from tests.test_stale_soc import test_stale_soc_does_not_stop_on_estimate
+
+    await test_stale_soc_does_not_stop_on_estimate(hass, freezer)
+
+
+async def test_review_precon_is_bound_to_calendar_event(hass, freezer) -> None:
+    """A later calendar event starts its own preconditioning window."""
+    from tests.test_review_round6 import test_second_event_starts_precon_after_car_timer
+
+    await test_second_event_starts_precon_after_car_timer(hass, freezer)

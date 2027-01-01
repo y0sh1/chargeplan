@@ -142,13 +142,15 @@
           "precondition_entity": "Entiteit voor voorverwarmen of koelen (optioneel)",
           "precondition_lead_minutes": "Tijd voor het einde van het evenement (minuten)",
           "precondition_hvac_mode": "Klimaatmodus",
-          "precondition_keyword": "Trefwoord voor voorverwarmen of koelen (optioneel)"
+          "precondition_keyword": "Trefwoord voor voorverwarmen of koelen (optioneel)",
+          "precondition_max_minutes": "Voorverwarmen of koelen stoppen na (minuten)"
         },
         "data_description": {
           "precondition_entity": "Optionele schakelaar, thermostaat of knop om de cabine voor vertrek te verwarmen of te koelen.",
           "precondition_lead_minutes": "Hoeveel minuten voor de eindtijd van het kalenderevenement voorverwarmen of koelen mag starten, meestal 20.",
           "precondition_hvac_mode": "Hoe ChargePlan een thermostaat start. turn_on gebruikt climate.turn_on. Andere waarden zetten die HVAC-modus als de thermostaat die ondersteunt.",
-          "precondition_keyword": "Optioneel extra trefwoord dat bij het kalenderevenement moet passen voordat voorverwarmen of koelen start, bijvoorbeeld Preheat."
+          "precondition_keyword": "Optioneel extra trefwoord dat bij het kalenderevenement moet passen voordat voorverwarmen of koelen start, bijvoorbeeld Preheat.",
+          "precondition_max_minutes": "Als ChargePlan de thermostaat of schakelaar heeft gestart en die na dit aantal minuten nog aan staat, zet ChargePlan hem uit. De eigen timer van de auto kan eerder stoppen. Standaard 35, bereik 10 tot 120."
         }
       },
       "top_off": {
@@ -174,7 +176,8 @@
       "entity_not_found": "De geselecteerde entiteit bestaat niet.",
       "invalid_domain": "De geselecteerde entiteit heeft het verkeerde domein.",
       "entity_required": "Deze entiteit is verplicht.",
-      "already_configured": "Deze combinatie van auto en laadpaal is al ingesteld."
+      "already_configured": "Deze combinatie van auto en laadpaal is al ingesteld.",
+      "invalid_boost_target": "Voer een Boost-doel in tussen 1 en 100."
     },
     "abort": {
       "already_configured": "Deze combinatie van auto en laadpaal is al ingesteld.",
@@ -331,13 +334,15 @@
           "precondition_entity": "Entiteit voor voorverwarmen of koelen (optioneel)",
           "precondition_lead_minutes": "Tijd voor het einde van het evenement (minuten)",
           "precondition_hvac_mode": "Klimaatmodus",
-          "precondition_keyword": "Trefwoord voor voorverwarmen of koelen (optioneel)"
+          "precondition_keyword": "Trefwoord voor voorverwarmen of koelen (optioneel)",
+          "precondition_max_minutes": "Voorverwarmen of koelen stoppen na (minuten)"
         },
         "data_description": {
           "precondition_entity": "Optionele schakelaar, thermostaat of knop om de cabine voor vertrek te verwarmen of te koelen.",
           "precondition_lead_minutes": "Hoeveel minuten voor de eindtijd van het kalenderevenement voorverwarmen of koelen mag starten, meestal 20.",
           "precondition_hvac_mode": "Hoe ChargePlan een thermostaat start. turn_on gebruikt climate.turn_on. Andere waarden zetten die HVAC-modus als de thermostaat die ondersteunt.",
-          "precondition_keyword": "Optioneel extra trefwoord dat bij het kalenderevenement moet passen voordat voorverwarmen of koelen start, bijvoorbeeld Preheat."
+          "precondition_keyword": "Optioneel extra trefwoord dat bij het kalenderevenement moet passen voordat voorverwarmen of koelen start, bijvoorbeeld Preheat.",
+          "precondition_max_minutes": "Als ChargePlan de thermostaat of schakelaar heeft gestart en die na dit aantal minuten nog aan staat, zet ChargePlan hem uit. De eigen timer van de auto kan eerder stoppen. Standaard 35, bereik 10 tot 120."
         }
       },
       "top_off": {
@@ -362,7 +367,8 @@
       "entity_not_found": "De geselecteerde entiteit bestaat niet.",
       "invalid_domain": "De geselecteerde entiteit heeft het verkeerde domein.",
       "entity_required": "Deze entiteit is verplicht.",
-      "already_configured": "Deze combinatie van auto en laadpaal is al ingesteld."
+      "already_configured": "Deze combinatie van auto en laadpaal is al ingesteld.",
+      "invalid_boost_target": "Voer een Boost-doel in tussen 1 en 100."
     }
   },
   "entity": {

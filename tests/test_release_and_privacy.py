@@ -36,14 +36,26 @@ async def test_session_cost_uses_price_currency_then_hass_currency(
     assert price_currency(hass, "sensor.zonneplan_price") == "USD"
     hass.states.async_set("sensor.zonneplan_price", "0.25", {"currency": "SEK"})
     assert price_currency(hass, "sensor.zonneplan_price") == "SEK"
+    hass.config.currency = "USD"
     hass.states.async_set("sensor.zonneplan_price", "0.25", {})
-    assert price_currency(hass, "sensor.zonneplan_price") == hass.config.currency
+    assert price_currency(hass, "sensor.zonneplan_price") == "USD"
+    assert price_currency(hass, "sensor.zonneplan_price") != "EUR"
 
     entry = await _setup(hass)
+    hass.config.currency = "USD"
+    state = hass.states.get("sensor.zonneplan_price")
+    assert state is not None
+    hass.states.async_set(
+        "sensor.zonneplan_price",
+        state.state,
+        {key: value for key, value in state.attributes.items() if key != "unit_of_measurement"},
+    )
+    await entry.runtime_data.async_refresh()
+    await hass.async_block_till_done()
     cost = hass.states.get("sensor.car_a_estimated_session_cost")
     assert cost is not None
-    assert cost.attributes.get("unit_of_measurement") == hass.config.currency
-    assert entry.runtime_data is not None
+    assert cost.attributes.get("unit_of_measurement") == "USD"
+    assert cost.attributes.get("unit_of_measurement") != "EUR"
 
 
 async def test_diagnostics_redact_identifying_data(hass: HomeAssistant) -> None:

@@ -142,13 +142,15 @@
           "precondition_entity": "Entitate pentru pregătirea habitaclului (opțional)",
           "precondition_lead_minutes": "Timp înainte de sfârșitul evenimentului (minute)",
           "precondition_hvac_mode": "Mod HVAC",
-          "precondition_keyword": "Cuvânt-cheie pentru pregătirea habitaclului (opțional)"
+          "precondition_keyword": "Cuvânt-cheie pentru pregătirea habitaclului (opțional)",
+          "precondition_max_minutes": "Oprește precondiționarea după (minute)"
         },
         "data_description": {
           "precondition_entity": "Comutator, termostat sau buton opțional pentru a încălzi sau răci habitaclul înainte de plecare.",
           "precondition_lead_minutes": "Câte minute înainte de ora de sfârșit a evenimentului din calendar poate începe pregătirea habitaclului, de obicei 20.",
           "precondition_hvac_mode": "Cum pornește ChargePlan un termostat. turn_on folosește climate.turn_on. Celelalte valori setează acel mod HVAC dacă termostatul îl acceptă.",
-          "precondition_keyword": "Cuvânt-cheie extra opțional care trebuie să corespundă evenimentului din calendar înainte să înceapă pregătirea habitaclului, de exemplu Preheat."
+          "precondition_keyword": "Cuvânt-cheie extra opțional care trebuie să corespundă evenimentului din calendar înainte să înceapă pregătirea habitaclului, de exemplu Preheat.",
+          "precondition_max_minutes": "Dacă ChargePlan a pornit climatizarea sau comutatorul și acestea sunt încă pornite după acest număr de minute, ChargePlan le oprește. Temporizatorul mașinii le poate opri mai devreme. Implicit 35, interval 10–120."
         }
       },
       "top_off": {
@@ -174,7 +176,8 @@
       "entity_not_found": "Entitatea selectată nu există.",
       "invalid_domain": "Entitatea selectată nu aparține domeniului corect.",
       "entity_required": "Această entitate este obligatorie.",
-      "already_configured": "Această combinație de mașină și încărcător este deja configurată."
+      "already_configured": "Această combinație de mașină și încărcător este deja configurată.",
+      "invalid_boost_target": "Introduceți o țintă Boost între 1 și 100."
     },
     "abort": {
       "already_configured": "Această combinație de mașină și încărcător este deja configurată.",
@@ -331,13 +334,15 @@
           "precondition_entity": "Entitate pentru pregătirea habitaclului (opțional)",
           "precondition_lead_minutes": "Timp înainte de sfârșitul evenimentului (minute)",
           "precondition_hvac_mode": "Mod HVAC",
-          "precondition_keyword": "Cuvânt-cheie pentru pregătirea habitaclului (opțional)"
+          "precondition_keyword": "Cuvânt-cheie pentru pregătirea habitaclului (opțional)",
+          "precondition_max_minutes": "Oprește precondiționarea după (minute)"
         },
         "data_description": {
           "precondition_entity": "Comutator, termostat sau buton opțional pentru a încălzi sau răci habitaclul înainte de plecare.",
           "precondition_lead_minutes": "Câte minute înainte de ora de sfârșit a evenimentului din calendar poate începe pregătirea habitaclului, de obicei 20.",
           "precondition_hvac_mode": "Cum pornește ChargePlan un termostat. turn_on folosește climate.turn_on. Celelalte valori setează acel mod HVAC dacă termostatul îl acceptă.",
-          "precondition_keyword": "Cuvânt-cheie extra opțional care trebuie să corespundă evenimentului din calendar înainte să înceapă pregătirea habitaclului, de exemplu Preheat."
+          "precondition_keyword": "Cuvânt-cheie extra opțional care trebuie să corespundă evenimentului din calendar înainte să înceapă pregătirea habitaclului, de exemplu Preheat.",
+          "precondition_max_minutes": "Dacă ChargePlan a pornit climatizarea sau comutatorul și acestea sunt încă pornite după acest număr de minute, ChargePlan le oprește. Temporizatorul mașinii le poate opri mai devreme. Implicit 35, interval 10–120."
         }
       },
       "top_off": {
@@ -362,7 +367,8 @@
       "entity_not_found": "Entitatea selectată nu există.",
       "invalid_domain": "Entitatea selectată nu aparține domeniului corect.",
       "entity_required": "Această entitate este obligatorie.",
-      "already_configured": "Această combinație de mașină și încărcător este deja configurată."
+      "already_configured": "Această combinație de mașină și încărcător este deja configurată.",
+      "invalid_boost_target": "Introduceți o țintă Boost între 1 și 100."
     }
   },
   "entity": {

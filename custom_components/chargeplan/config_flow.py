@@ -51,6 +51,7 @@ from .const import (
     CONF_PRECONDITION_HVAC_MODE,
     CONF_PRECONDITION_KEYWORD,
     CONF_PRECONDITION_LEAD_MINUTES,
+    CONF_PRECONDITION_MAX_MINUTES,
     CONF_PRICE_ADAPTER,
     CONF_PRICE_SENSOR,
     CONF_PV_POWER_SENSOR,
@@ -83,6 +84,7 @@ from .const import (
     DEFAULT_PHASES,
     DEFAULT_PRECONDITION_HVAC_MODE,
     DEFAULT_PRECONDITION_LEAD_MINUTES,
+    DEFAULT_PRECONDITION_MAX_MINUTES,
     DEFAULT_PRICE_ADAPTER,
     DEFAULT_SOLAR_MIN_OFF_SECONDS,
     DEFAULT_SOLAR_MIN_ON_SECONDS,
@@ -148,8 +150,19 @@ OPTIONAL_FIELDS_BY_STEP: dict[str, tuple[str, ...]] = {
         CONF_CHARGER_POWER_SENSOR,
         CONF_CHARGER_CURRENT_ENTITY,
         CONF_PHASE_MODE_ENTITY,
+        CONF_PHASE_1_VALUE,
+        CONF_PHASE_3_VALUE,
+        CONF_STOP_MANUAL_CHARGING,
+        CONF_COMMAND_CONFIRMATION_MINUTES,
     ),
-    "prices": (CONF_BOOST_TARGET_SOC,),
+    "prices": (
+        CONF_BOOST_TARGET_SOC,
+        CONF_GENERIC_ATTRIBUTE,
+        CONF_GENERIC_START_FIELD,
+        CONF_GENERIC_END_FIELD,
+        CONF_GENERIC_PRICE_FIELD,
+        CONF_GENERIC_PRICE_MULTIPLIER,
+    ),
     "calendar": (CONF_CALENDAR_KEYWORD,),
     "solar": (
         CONF_P1_NET_POWER_SENSOR,
@@ -171,7 +184,7 @@ def ev_schema(defaults: dict[str, Any] | None = None) -> vol.Schema:
             ): _entity_selector(("sensor",)),
             vol.Required(
                 CONF_BATTERY_CAPACITY, default=defaults.get(CONF_BATTERY_CAPACITY, 60)
-            ): vol.Coerce(float),
+            ): vol.All(vol.Coerce(float), vol.Range(min=1, max=300)),
             vol.Required(
                 CONF_LOCATION_ENTITY, default=defaults.get(CONF_LOCATION_ENTITY)
             ): _entity_selector(("device_tracker", "person")),
@@ -180,7 +193,7 @@ def ev_schema(defaults: dict[str, Any] | None = None) -> vol.Schema:
             ): _entity_selector(("zone",)),
             _optional(
                 CONF_CONNECTION_SENSOR, defaults.get(CONF_CONNECTION_SENSOR, "")
-            ): str,
+            ): _entity_selector(OPTIONAL_ENTITY_FIELDS[CONF_CONNECTION_SENSOR]),
             _optional(
                 CONF_CONNECTED_STATES,
                 defaults.get(CONF_CONNECTED_STATES, DEFAULT_CONNECTED_STATES),
@@ -188,11 +201,11 @@ def ev_schema(defaults: dict[str, Any] | None = None) -> vol.Schema:
             _optional(
                 CONF_CAR_CHARGE_LIMIT_ENTITY,
                 defaults.get(CONF_CAR_CHARGE_LIMIT_ENTITY, ""),
-            ): str,
+            ): _entity_selector(OPTIONAL_ENTITY_FIELDS[CONF_CAR_CHARGE_LIMIT_ENTITY]),
             _optional(
                 CONF_CAR_CHARGE_TIMER_ENTITY,
                 defaults.get(CONF_CAR_CHARGE_TIMER_ENTITY, ""),
-            ): str,
+            ): _entity_selector(OPTIONAL_ENTITY_FIELDS[CONF_CAR_CHARGE_TIMER_ENTITY]),
         }
     )
 
@@ -207,24 +220,24 @@ def charger_schema(defaults: dict[str, Any] | None = None) -> vol.Schema:
             _optional(
                 CONF_CHARGER_POWER_SENSOR,
                 defaults.get(CONF_CHARGER_POWER_SENSOR, ""),
-            ): str,
+            ): _entity_selector(OPTIONAL_ENTITY_FIELDS[CONF_CHARGER_POWER_SENSOR]),
             _optional(
                 CONF_CHARGER_CURRENT_ENTITY,
                 defaults.get(CONF_CHARGER_CURRENT_ENTITY, ""),
-            ): str,
+            ): _entity_selector(OPTIONAL_ENTITY_FIELDS[CONF_CHARGER_CURRENT_ENTITY]),
             vol.Required(
                 CONF_PHASES, default=defaults.get(CONF_PHASES, DEFAULT_PHASES)
             ): vol.In([1, 3]),
             vol.Required(
                 CONF_VOLTAGE, default=defaults.get(CONF_VOLTAGE, DEFAULT_VOLTAGE)
-            ): vol.Coerce(float),
+            ): vol.All(vol.Coerce(float), vol.Range(min=100, max=500)),
             vol.Required(
                 CONF_CHARGING_EFFICIENCY,
                 default=defaults.get(CONF_CHARGING_EFFICIENCY, DEFAULT_CHARGING_EFFICIENCY),
-            ): vol.Coerce(float),
+            ): vol.All(vol.Coerce(float), vol.Range(min=0.5, max=1.0)),
             _optional(
                 CONF_PHASE_MODE_ENTITY, defaults.get(CONF_PHASE_MODE_ENTITY, "")
-            ): str,
+            ): _entity_selector(OPTIONAL_ENTITY_FIELDS[CONF_PHASE_MODE_ENTITY]),
             _optional(
                 CONF_PHASE_1_VALUE, defaults.get(CONF_PHASE_1_VALUE, "1")
             ): str,
@@ -233,7 +246,11 @@ def charger_schema(defaults: dict[str, Any] | None = None) -> vol.Schema:
             ): str,
             vol.Optional(
                 CONF_STOP_MANUAL_CHARGING,
-                default=defaults.get(CONF_STOP_MANUAL_CHARGING, DEFAULT_STOP_MANUAL_CHARGING),
+                description={
+                    "suggested_value": defaults.get(
+                        CONF_STOP_MANUAL_CHARGING, DEFAULT_STOP_MANUAL_CHARGING
+                    )
+                },
             ): bool,
             vol.Optional(
                 CONF_COMMAND_CONFIRMATION_MINUTES,
@@ -275,9 +292,11 @@ def prices_schema(defaults: dict[str, Any] | None = None) -> vol.Schema:
             ): str,
             vol.Optional(
                 CONF_GENERIC_PRICE_MULTIPLIER,
-                default=defaults.get(
-                    CONF_GENERIC_PRICE_MULTIPLIER, DEFAULT_GENERIC_PRICE_MULTIPLIER
-                ),
+                description={
+                    "suggested_value": defaults.get(
+                        CONF_GENERIC_PRICE_MULTIPLIER, DEFAULT_GENERIC_PRICE_MULTIPLIER
+                    )
+                },
             ): vol.Coerce(float),
             vol.Required(
                 CONF_NEGATIVE_PRICE_CAP_SOC,
@@ -309,13 +328,13 @@ def calendar_schema(defaults: dict[str, Any] | None = None) -> vol.Schema:
             vol.Required(
                 CONF_LOOKAHEAD_DAYS,
                 default=defaults.get(CONF_LOOKAHEAD_DAYS, DEFAULT_LOOKAHEAD_DAYS),
-            ): vol.Coerce(int),
+            ): vol.All(vol.Coerce(int), vol.Range(min=1, max=14)),
             vol.Required(
                 CONF_ALL_DAY_DEADLINE_TIME,
                 default=defaults.get(
                     CONF_ALL_DAY_DEADLINE_TIME, DEFAULT_ALL_DAY_DEADLINE_TIME
                 ),
-            ): str,
+            ): selector.TimeSelector(),
             vol.Required(
                 CONF_FALLBACK_BEHAVIOR,
                 default=defaults.get(CONF_FALLBACK_BEHAVIOR, DEFAULT_FALLBACK_BEHAVIOR),
@@ -323,13 +342,13 @@ def calendar_schema(defaults: dict[str, Any] | None = None) -> vol.Schema:
             vol.Required(
                 CONF_FALLBACK_MIN_SOC,
                 default=defaults.get(CONF_FALLBACK_MIN_SOC, DEFAULT_FALLBACK_MIN_SOC),
-            ): vol.Coerce(float),
+            ): vol.All(vol.Coerce(float), vol.Range(min=1, max=100)),
             vol.Required(
                 CONF_CALENDAR_REFRESH_MINUTES,
                 default=defaults.get(
                     CONF_CALENDAR_REFRESH_MINUTES, DEFAULT_CALENDAR_REFRESH_MINUTES
                 ),
-            ): vol.Coerce(int),
+            ): vol.All(vol.Coerce(int), vol.Range(min=1, max=120)),
         }
     )
 
@@ -341,18 +360,18 @@ def solar_schema(defaults: dict[str, Any] | None = None) -> vol.Schema:
             _optional(
                 CONF_P1_NET_POWER_SENSOR,
                 defaults.get(CONF_P1_NET_POWER_SENSOR, ""),
-            ): str,
+            ): _entity_selector(OPTIONAL_ENTITY_FIELDS[CONF_P1_NET_POWER_SENSOR]),
             _optional(
                 CONF_P1_IMPORT_POWER_SENSOR,
                 defaults.get(CONF_P1_IMPORT_POWER_SENSOR, ""),
-            ): str,
+            ): _entity_selector(OPTIONAL_ENTITY_FIELDS[CONF_P1_IMPORT_POWER_SENSOR]),
             _optional(
                 CONF_P1_EXPORT_POWER_SENSOR,
                 defaults.get(CONF_P1_EXPORT_POWER_SENSOR, ""),
-            ): str,
+            ): _entity_selector(OPTIONAL_ENTITY_FIELDS[CONF_P1_EXPORT_POWER_SENSOR]),
             _optional(
                 CONF_PV_POWER_SENSOR, defaults.get(CONF_PV_POWER_SENSOR, "")
-            ): str,
+            ): _entity_selector(OPTIONAL_ENTITY_FIELDS[CONF_PV_POWER_SENSOR]),
             vol.Required(
                 CONF_SOLAR_START_THRESHOLD_W,
                 default=defaults.get(
@@ -399,13 +418,23 @@ def precondition_schema(defaults: dict[str, Any] | None = None) -> vol.Schema:
             _optional(
                 CONF_PRECONDITION_ENTITY,
                 defaults.get(CONF_PRECONDITION_ENTITY, ""),
-            ): str,
+            ): _entity_selector(OPTIONAL_ENTITY_FIELDS[CONF_PRECONDITION_ENTITY]),
             vol.Required(
                 CONF_PRECONDITION_LEAD_MINUTES,
                 default=defaults.get(
                     CONF_PRECONDITION_LEAD_MINUTES, DEFAULT_PRECONDITION_LEAD_MINUTES
                 ),
             ): vol.Coerce(int),
+            vol.Required(
+                CONF_PRECONDITION_MAX_MINUTES,
+                default=defaults.get(
+                    CONF_PRECONDITION_MAX_MINUTES, DEFAULT_PRECONDITION_MAX_MINUTES
+                ),
+            ): selector.NumberSelector(
+                selector.NumberSelectorConfig(
+                    min=10, max=120, step=1, mode=selector.NumberSelectorMode.BOX
+                )
+            ),
             vol.Required(
                 CONF_PRECONDITION_HVAC_MODE,
                 default=defaults.get(
@@ -464,6 +493,19 @@ def _clean(user_input: dict[str, Any]) -> dict[str, Any]:
             continue
         cleaned[key] = value
     return cleaned
+
+
+def _boost_target_error(value: Any) -> dict[str, str]:
+    """Return a field error when Boost target SoC is not a percentage."""
+    if value in (None, ""):
+        return {}
+    try:
+        number = float(value)
+    except (TypeError, ValueError):
+        return {CONF_BOOST_TARGET_SOC: "invalid_boost_target"}
+    if not 1 <= number <= 100:
+        return {CONF_BOOST_TARGET_SOC: "invalid_boost_target"}
+    return {}
 
 
 def validate_entities(
@@ -569,9 +611,7 @@ class ChargePlanConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
         errors: dict[str, str] = {}
         if user_input is not None:
             cleaned = _clean(user_input)
-            errors = validate_entities(
-                self.hass, {**self._data, **cleaned}, (CONF_CHARGER_SWITCH,)
-            )
+            errors = validate_entities(self.hass, cleaned, (CONF_CHARGER_SWITCH,))
             if not errors:
                 current_id = (
                     self._get_reconfigure_entry().entry_id if self._reconfigure else None
@@ -595,9 +635,8 @@ class ChargePlanConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
         errors: dict[str, str] = {}
         if user_input is not None:
             cleaned = _clean(user_input)
-            errors = validate_entities(
-                self.hass, {**self._data, **cleaned}, (CONF_PRICE_SENSOR,)
-            )
+            errors = validate_entities(self.hass, cleaned, (CONF_PRICE_SENSOR,))
+            errors.update(_boost_target_error(cleaned.get(CONF_BOOST_TARGET_SOC)))
             if not errors:
                 self._store_step("prices", cleaned)
                 return await self.async_step_calendar()
@@ -627,7 +666,7 @@ class ChargePlanConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
         errors: dict[str, str] = {}
         if user_input is not None:
             cleaned = _clean(user_input)
-            errors = validate_entities(self.hass, {**self._data, **cleaned})
+            errors = validate_entities(self.hass, cleaned)
             if not errors:
                 self._store_step("solar", cleaned)
                 return await self.async_step_preconditioning()
@@ -641,7 +680,7 @@ class ChargePlanConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
         errors: dict[str, str] = {}
         if user_input is not None:
             cleaned = _clean(user_input)
-            errors = validate_entities(self.hass, {**self._data, **cleaned})
+            errors = validate_entities(self.hass, cleaned)
             if not errors:
                 self._store_step("preconditioning", cleaned)
                 return await self.async_step_top_off()
@@ -755,7 +794,13 @@ class ChargePlanOptionsFlow(config_entries.OptionsFlowWithReload):
             for key, value in user_input.items():
                 if value == "":
                     merged[key] = ""
-            errors = validate_entities(self.hass, merged)
+            step_fields = {str(key) for key in schema_fn(current).schema}
+            errors = validate_entities(
+                self.hass,
+                {key: merged[key] for key in step_fields if key in merged},
+            )
+            if step_id == "prices":
+                errors.update(_boost_target_error(cleaned.get(CONF_BOOST_TARGET_SOC)))
             if not errors:
                 if _duplicate_entry(
                     self.hass,
@@ -774,6 +819,7 @@ class ChargePlanOptionsFlow(config_entries.OptionsFlowWithReload):
                             self.config_entry, unique_id=unique
                         )
                     return self.async_create_entry(title="", data=merged)
+        defaults = {**current, **(user_input or {})}
         return self.async_show_form(
-            step_id=step_id, data_schema=schema_fn(current), errors=errors
+            step_id=step_id, data_schema=schema_fn(defaults), errors=errors
         )
