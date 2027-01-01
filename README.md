@@ -303,7 +303,7 @@ Preconditioning stays off until **Preconditioning enabled** is turned on. During
 
 During a planned slot the charger is on. Outside planned slots it is off, unless solar surplus, negative-price charging, boost, fail-safe, preconditioning, or delayed top-off applies.
 
-If the SoC sensor is stale or missing, ChargePlan does not estimate SoC from charger power, delivered energy, or elapsed time. It keeps the last known SoC for display, marked stale, and follows the plan or fail-safe as if that last fresh value were still current. ChargePlan stops at the target only when a fresh SoC reading reaches it. The car's own charge limit, which ChargePlan sets to the target, is the overshoot guard while SoC is unreliable.
+If the SoC sensor is stale or missing, ChargePlan does not estimate SoC from charger power, delivered energy, or elapsed time. It keeps the last known SoC for display, marked stale, and follows the plan or fail-safe as if that last fresh value were still current. ChargePlan stops at the target only when a fresh SoC reading reaches it. While SoC is unreliable, the car's own charge limit is the overshoot guard. ChargePlan does not lower that limit. Set the car's charge limit to the desired target, or turn on **Auto-raise car charge limit**, which only raises a writable limit and never lowers it. Auto-raise is off by default.
 
 **Negative-price charging** is opt-in. When enabled, the planner charges while the current price is ≤ 0 €/kWh, the car is home and connected, and SoC is below the configured cap or the car limit.
 

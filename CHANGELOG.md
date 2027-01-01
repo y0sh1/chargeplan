@@ -32,7 +32,7 @@
 - Entry removal keeps the charger claim until the stop is confirmed or the retry bound is exhausted.
 - ChargePlan no longer turns preconditioning off when its window or the departure time ends. The car's own climate timer finishes the session. If the climate or switch ChargePlan started is still on after 35 minutes, ChargePlan turns it off. That fail-safe time is configurable from 10 to 120 minutes.
 - Each calendar event starts its own preconditioning window. If climate is still on from the previous event, the fail-safe timer restarts for the new event.
-- ChargePlan never estimates SoC. While SoC is stale or missing, it keeps charging from the plan or fail-safe and stops at the target only on a fresh SoC reading. The car charge limit is the overshoot guard.
+- ChargePlan never estimates SoC. While SoC is stale or missing, it keeps charging from the plan or fail-safe and stops at the target only on a fresh SoC reading. The car's own charge limit is the overshoot guard. ChargePlan does not lower that limit. Set the car limit to the desired target, or use auto-raise, which only raises.
 
 ### Changed
 
