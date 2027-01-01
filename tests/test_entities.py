@@ -68,7 +68,8 @@ async def test_entities_created_and_diagnostics(hass: HomeAssistant) -> None:
     assert hass.states.get("sensor.car_a_charging_mode").state != "unavailable"
 
     diagnostics = await async_get_config_entry_diagnostics(hass, entry)
-    assert diagnostics["entry"]["data"]["car_name"] == "Car A"
+    assert diagnostics["entry"]["data"]["car_name"] == "**REDACTED**"
+    assert diagnostics["entry"]["title"] == "**REDACTED**"
     assert "planner" in diagnostics
     assert diagnostics["planner"]["mode"] in {
         "idle",

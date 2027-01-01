@@ -51,6 +51,35 @@ def power_w(hass: HomeAssistant, entity_id: str | None) -> float | None:
     return value
 
 
+def price_currency(hass: HomeAssistant, entity_id: str | None) -> str:
+    """Return the ISO currency of a price sensor, or the Home Assistant currency."""
+    state = hass.states.get(entity_id) if entity_id else None
+    if state is not None:
+        for key in ("currency", "currency_code"):
+            raw = state.attributes.get(key)
+            code = _currency_code(raw)
+            if code:
+                return code
+        for key in ("unit_of_measurement", "unit"):
+            code = _currency_code(state.attributes.get(key))
+            if code:
+                return code
+    return str(hass.config.currency)
+
+
+def _currency_code(value: Any) -> str | None:
+    """Return a three-letter currency code from a unit or attribute."""
+    if value is None:
+        return None
+    text = str(value).strip().upper().replace("€", "EUR")
+    if not text:
+        return None
+    token = text.split("/", 1)[0].split()[0]
+    if len(token) == 3 and token.isalpha():
+        return token
+    return None
+
+
 def split_csv(value: str | list[str] | None) -> list[str]:
     """Normalize a comma-separated string or list."""
     if value is None:

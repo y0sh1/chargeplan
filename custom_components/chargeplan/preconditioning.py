@@ -139,6 +139,11 @@ class PreconditioningController:
         self._event_key = str(event_key) if event_key else None
         self._saved = self._snapshot()
 
+    async def async_remove_store(self) -> None:
+        """Delete this entry's preconditioning store."""
+        if self._store is not None:
+            await self._store.async_remove()
+
     async def _async_save(self) -> None:
         if self._store is None:
             return

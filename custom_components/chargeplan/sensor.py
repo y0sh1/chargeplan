@@ -16,9 +16,10 @@ from homeassistant.const import PERCENTAGE, EntityCategory, UnitOfPower
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
 
-from .const import CHARGING_MODES
+from .const import CHARGING_MODES, CONF_PRICE_SENSOR
 from .coordinator import ChargePlanCoordinator
 from .entity import ChargePlanEntity
+from .helpers import price_currency
 
 PARALLEL_UPDATES = 0
 
@@ -54,7 +55,6 @@ SENSORS: tuple[PlannerSensorDescription, ...] = (
     PlannerSensorDescription(
         key="estimated_session_cost",
         translation_key="estimated_session_cost",
-        native_unit_of_measurement="EUR",
         device_class=SensorDeviceClass.MONETARY,
         state_class=SensorStateClass.TOTAL,
         entity_category=EntityCategory.DIAGNOSTIC,
@@ -91,6 +91,14 @@ class PlannerSensor(ChargePlanEntity, SensorEntity):
     ) -> None:
         super().__init__(coordinator, description.key)
         self.entity_description = description
+
+    @property
+    def native_unit_of_measurement(self) -> str | None:
+        if self.entity_description.key == "estimated_session_cost":
+            return price_currency(
+                self.coordinator.hass, self.coordinator.config.get(CONF_PRICE_SENSOR)
+            )
+        return self.entity_description.native_unit_of_measurement
 
     @property
     def native_value(self) -> Any:

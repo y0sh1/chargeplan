@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import asyncio
 import logging
 from dataclasses import dataclass, field
 from datetime import datetime, timedelta
@@ -223,6 +224,7 @@ class ChargePlanCoordinator(DataUpdateCoordinator[PlannerSnapshot]):
         self._last_should_charge: bool | None = None
         self._last_boost: bool | None = None
         self._last_event_key: str | None = None
+        self._control_lock = asyncio.Lock()
         config = merged_config(entry)
         self.settings.fallback_min_soc = float(
             config.get(CONF_FALLBACK_MIN_SOC, DEFAULT_FALLBACK_MIN_SOC)
@@ -348,6 +350,10 @@ class ChargePlanCoordinator(DataUpdateCoordinator[PlannerSnapshot]):
         return snapshot
 
     async def _async_run_control_loop(self) -> PlannerSnapshot:
+        async with self._control_lock:
+            return await self._async_run_control_loop_locked()
+
+    async def _async_run_control_loop_locked(self) -> PlannerSnapshot:
         config = self.config
         now = dt_util.now()
         snapshot = PlannerSnapshot()
@@ -391,7 +397,7 @@ class ChargePlanCoordinator(DataUpdateCoordinator[PlannerSnapshot]):
                     if self.hass.data.get(DOMAIN, {}).get("chargers", {}).get(charger_switch)
                     else set())
             ):
-                await self._charger.async_release(stop_if_started=True)
+                await self._charger.async_release(stop_if_started=True, restore=True)
             else:
                 release_charger(self.hass, charger_switch, self.entry.entry_id)
 

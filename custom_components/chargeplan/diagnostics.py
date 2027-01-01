@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from typing import Any
 
+from homeassistant.components.diagnostics import async_redact_data
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.core import HomeAssistant
 
@@ -11,24 +12,56 @@ from .const import DOMAIN
 from .coordinator import ChargePlanCoordinator
 from .helpers import merged_config
 
+TO_REDACT = {
+    "title",
+    "car_name",
+    "location_entity",
+    "home_zone",
+    "calendar_entity",
+    "calendar_keyword",
+    "calendar_summary",
+    "summary",
+    "description",
+    "soc_sensor",
+    "connection_sensor",
+    "charger_switch",
+    "charger_power_sensor",
+    "charger_current_entity",
+    "phase_mode_entity",
+    "price_sensor",
+    "car_charge_limit_entity",
+    "car_charge_timer_entity",
+    "p1_net_power_sensor",
+    "p1_import_power_sensor",
+    "p1_export_power_sensor",
+    "pv_power_sensor",
+    "precondition_entity",
+    "entity_id",
+    "latitude",
+    "longitude",
+    "gps",
+    "gps_accuracy",
+}
+
 
 async def async_get_config_entry_diagnostics(
     hass: HomeAssistant, entry: ConfigEntry
 ) -> dict[str, Any]:
-    """Return diagnostics for a config entry. This integration stores no secrets."""
+    """Return diagnostics for a config entry with identifying data redacted."""
     coordinator: ChargePlanCoordinator | None = getattr(entry, "runtime_data", None)
     snapshot = coordinator.snapshot if coordinator else None
     settings = coordinator.settings if coordinator else None
     chargers = hass.data.get(DOMAIN, {}).get("chargers", {})
-    charger_dump = {
-        entity_id: {
+    charger_dump = [
+        {
+            "entity_id": entity_id,
             "claims": sorted(claim.claims),
             "owner": claim.owner,
             "conflict": claim.conflict,
         }
         for entity_id, claim in chargers.items()
-    }
-    return {
+    ]
+    payload = {
         "entry": {
             "title": entry.title,
             "data": merged_config(entry),
@@ -69,6 +102,8 @@ async def async_get_config_entry_diagnostics(
             else None,
             "warnings": snapshot.warnings,
             "adapter": snapshot.adapter,
+            "calendar_summary": snapshot.calendar_summary,
         },
         "chargers": charger_dump,
     }
+    return async_redact_data(payload, TO_REDACT)

@@ -932,3 +932,20 @@ async def test_review4_precon_already_on_then_user_off_stays_off(
     assert hass.states.get("climate.car").state == "off"
     assert calls == []
     assert controller.started_by_us is False
+
+
+async def test_review_diagnostics_redact_car_name(hass: HomeAssistant) -> None:
+    """Diagnostics must not include the configured car name."""
+    from custom_components.chargeplan.diagnostics import (
+        async_get_config_entry_diagnostics,
+    )
+
+    register_core_services(hass, events=[])
+    await async_setup_base_entities(hass)
+    entry = MockConfigEntry(domain=DOMAIN, title="Car A", data=BASE_CONFIG)
+    entry.add_to_hass(hass)
+    assert await hass.config_entries.async_setup(entry.entry_id)
+    await hass.async_block_till_done()
+    diagnostics = await async_get_config_entry_diagnostics(hass, entry)
+    assert diagnostics["entry"]["data"]["car_name"] == "**REDACTED**"
+    assert "Car A" not in str(diagnostics)

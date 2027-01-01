@@ -72,8 +72,8 @@ rules:
     comment: The README has calendar examples, but no automation examples or blueprints.
   docs-known-limitations: done
   docs-supported-devices:
-    status: todo
-    comment: The README says ChargePlan works with any car, charger, calendar, and price sensor, but it has no supported or unsupported device list.
+    status: done
+    comment: The README lists the tested Zaptec, Polestar 2, Zonneplan, and Home Assistant calendar combinations, and says other standard-entity combinations are untested.
   docs-supported-functions: done
   docs-troubleshooting:
     status: todo

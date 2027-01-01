@@ -13,6 +13,10 @@
 - Command confirmation trackers are per intent. Intent identity is the target entity, the requested value, and the reason. A new value, calendar event, Boost change, plug-in, arrival home, or entity change starts a fresh tracker.
 - Tracker identity is stored with confirmation state. After a restart, a stored override is kept only when the identity still matches the current intent.
 - ChargePlan entities become unavailable when a required source entity is missing, unknown, or unavailable, and become available again when that source returns.
+- Estimated session cost now uses the currency of the price sensor, or the Home Assistant currency when the price sensor has no currency. The unit is no longer fixed to EUR. Home Assistant may ask to repair long-term statistics for that sensor if the unit changes.
+- Diagnostics redact the entry title, car name, location, home zone, calendar, entity ids, calendar summary, and coordinates.
+- Removing a ChargePlan entry deletes that entry's charger, charge-limit, and preconditioning storage.
+- When ChargePlan releases a charger because the car left or unplugged, or because the entry was removed, it restores the charger current and phase mode it found before its first change, unless those values are unknown or were changed afterwards. A reload does not restore them. A raised car charge limit is still not lowered.
 
 ## 0.2.3 - 2027-01-01
 

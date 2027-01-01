@@ -7,6 +7,7 @@ import logging
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.const import EVENT_HOMEASSISTANT_STOP
 from homeassistant.core import Event, HomeAssistant
+from homeassistant.helpers.storage import Store
 
 from .const import DATA_CHARGERS, DOMAIN, PLATFORMS
 from .coordinator import ChargePlanCoordinator
@@ -50,11 +51,21 @@ async def async_unload_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
 
 async def async_remove_entry(hass: HomeAssistant, entry: ConfigEntry) -> None:
     """Turn off preconditioning that ChargePlan started when the entry is removed."""
+    from .charger_controller import ChargerController
+    from .const import DOMAIN
     from .helpers import merged_config
     from .preconditioning import PreconditioningController
 
+    config = merged_config(entry)
     controller = PreconditioningController(hass, entry.entry_id)
     await controller.async_load()
-    entity_id = merged_config(entry).get("precondition_entity")
+    entity_id = config.get("precondition_entity")
     await controller.async_stop(hass, entity_id)
+    charger = ChargerController(hass, config, entry.entry_id)
+    await charger.async_load()
+    await charger.async_restore_originals()
+    await charger.async_remove_store()
+    await controller.async_remove_store()
+    limit_store = Store(hass, 1, f"{DOMAIN}.{entry.entry_id}.limit")
+    await limit_store.async_remove()
     async_delete_entry_issue(hass, entry)

@@ -24,6 +24,18 @@ Official Home Assistant and HACS docs take precedence over the project-specific 
 - Turn off only what ChargePlan started, and only if it is still on. Ownership must survive restarts, moved calendar windows and entity changes.
 - Do not force a climate mode. Use the "Climate mode" option (default `turn_on`) with fallback.
 - When you fix one point, re-check all earlier review points. Regressions caused extra review rounds before.
+- Apply a fix to every similar place in the same round.
+
+## Review lessons
+- Restore original charger current and phase mode when ChargePlan definitively releases the charger. Do not restore on reload. Do not write an unknown value. Leave a value the user changed afterwards.
+- Redact identifying data in diagnostics.
+- Derive currency and units from the source entity, otherwise from `hass.config`.
+- Delete this integration's storage files in `async_remove_entry`.
+- Serialize the control loop with a lock.
+- Claim only hardware that is actually tested.
+- Use only public interfaces of other integrations.
+- Never write user YAML or dashboards.
+- Once ChargePlan is listed in HACS, the README install section leads with searching ChargePlan in HACS.
 
 ## 2. Disk writes
 - Save `Store` data only when a stored value actually changed. Never per cycle (SD cards).
