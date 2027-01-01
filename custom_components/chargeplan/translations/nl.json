@@ -477,10 +477,5 @@
         }
       }
     }
-  },
-  "exceptions": {
-    "source_unavailable": {
-      "message": "Een vereiste ChargePlan-bron is niet beschikbaar: {entities}"
-    }
   }
 }

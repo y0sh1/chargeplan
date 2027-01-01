@@ -15,6 +15,17 @@
 - Nord Pool and Tibber keep a zero price slot and scale Nord Pool prices by unit.
 - A failing calendar backs off instead of being called every cycle. An all-day deadline is refreshed when it passes. Planner remaining time uses UTC.
 - Config and options flows validate only the current step, reject out-of-range numbers, and allow every optional field to be cleared.
+- Source readings use one freshness model with expiry. A restart or a short dropout no longer stops charging or undoes a user stop. After start or reload, ChargePlan waits until required sources have been read once, except for a real fail-safe.
+- A stale P1 reading expires after a few minutes, and a stale SoC is bounded by energy delivered since the last reading.
+- Charger release and entry removal use the same bounded confirm-and-retry. The shared charger claim is released, and the original current is restored even if the stop is not confirmed.
+- The car charge limit is not raised again after the user lowers it, and delayed top-off keeps the hold limit until the top-off window starts.
+- Calendar failures, an unavailable calendar, and a passed deadline back off. Only the recalculate button skips that backoff.
+- Solar current changes use a delayed store save. Ownership and override changes still save immediately.
+- Optional entity fields use an entity picker. Clearing a field omits it.
+- Fallback minimum SoC and Boost target keep the value set on the number entity across reload. An options change still wins when that option itself changed.
+- The charging mode and schedule warning stay visible during a price outage fail-safe. A source outage is logged once, and recovery is logged once.
+- An entry stored with charging efficiency 90 is migrated to 0.90.
+- A failed options form keeps the values the user just entered.
 
 ### Changed
 

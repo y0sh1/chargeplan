@@ -477,10 +477,5 @@
         }
       }
     }
-  },
-  "exceptions": {
-    "source_unavailable": {
-      "message": "Nõutud ChargePlani allikas pole saadaval: {entities}"
-    }
   }
 }

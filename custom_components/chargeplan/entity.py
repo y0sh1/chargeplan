@@ -33,4 +33,7 @@ class ChargePlanEntity(CoordinatorEntity[ChargePlanCoordinator]):
     def available(self) -> bool:
         if self._config_entity:
             return True
+        snapshot = self.coordinator.snapshot
+        if self._key in {"charging_mode", "failsafe_active"} and snapshot.failsafe_active:
+            return True
         return bool(getattr(self.coordinator, "sources_available", True)) and super().available

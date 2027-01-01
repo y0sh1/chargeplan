@@ -191,7 +191,7 @@ def ev_schema(defaults: dict[str, Any] | None = None) -> vol.Schema:
             ): _entity_selector(("zone",)),
             _optional(
                 CONF_CONNECTION_SENSOR, defaults.get(CONF_CONNECTION_SENSOR, "")
-            ): str,
+            ): _entity_selector(OPTIONAL_ENTITY_FIELDS[CONF_CONNECTION_SENSOR]),
             _optional(
                 CONF_CONNECTED_STATES,
                 defaults.get(CONF_CONNECTED_STATES, DEFAULT_CONNECTED_STATES),
@@ -199,11 +199,11 @@ def ev_schema(defaults: dict[str, Any] | None = None) -> vol.Schema:
             _optional(
                 CONF_CAR_CHARGE_LIMIT_ENTITY,
                 defaults.get(CONF_CAR_CHARGE_LIMIT_ENTITY, ""),
-            ): str,
+            ): _entity_selector(OPTIONAL_ENTITY_FIELDS[CONF_CAR_CHARGE_LIMIT_ENTITY]),
             _optional(
                 CONF_CAR_CHARGE_TIMER_ENTITY,
                 defaults.get(CONF_CAR_CHARGE_TIMER_ENTITY, ""),
-            ): str,
+            ): _entity_selector(OPTIONAL_ENTITY_FIELDS[CONF_CAR_CHARGE_TIMER_ENTITY]),
         }
     )
 
@@ -218,11 +218,11 @@ def charger_schema(defaults: dict[str, Any] | None = None) -> vol.Schema:
             _optional(
                 CONF_CHARGER_POWER_SENSOR,
                 defaults.get(CONF_CHARGER_POWER_SENSOR, ""),
-            ): str,
+            ): _entity_selector(OPTIONAL_ENTITY_FIELDS[CONF_CHARGER_POWER_SENSOR]),
             _optional(
                 CONF_CHARGER_CURRENT_ENTITY,
                 defaults.get(CONF_CHARGER_CURRENT_ENTITY, ""),
-            ): str,
+            ): _entity_selector(OPTIONAL_ENTITY_FIELDS[CONF_CHARGER_CURRENT_ENTITY]),
             vol.Required(
                 CONF_PHASES, default=defaults.get(CONF_PHASES, DEFAULT_PHASES)
             ): vol.In([1, 3]),
@@ -235,7 +235,7 @@ def charger_schema(defaults: dict[str, Any] | None = None) -> vol.Schema:
             ): vol.All(vol.Coerce(float), vol.Range(min=0.5, max=1.0)),
             _optional(
                 CONF_PHASE_MODE_ENTITY, defaults.get(CONF_PHASE_MODE_ENTITY, "")
-            ): str,
+            ): _entity_selector(OPTIONAL_ENTITY_FIELDS[CONF_PHASE_MODE_ENTITY]),
             _optional(
                 CONF_PHASE_1_VALUE, defaults.get(CONF_PHASE_1_VALUE, "1")
             ): str,
@@ -358,18 +358,18 @@ def solar_schema(defaults: dict[str, Any] | None = None) -> vol.Schema:
             _optional(
                 CONF_P1_NET_POWER_SENSOR,
                 defaults.get(CONF_P1_NET_POWER_SENSOR, ""),
-            ): str,
+            ): _entity_selector(OPTIONAL_ENTITY_FIELDS[CONF_P1_NET_POWER_SENSOR]),
             _optional(
                 CONF_P1_IMPORT_POWER_SENSOR,
                 defaults.get(CONF_P1_IMPORT_POWER_SENSOR, ""),
-            ): str,
+            ): _entity_selector(OPTIONAL_ENTITY_FIELDS[CONF_P1_IMPORT_POWER_SENSOR]),
             _optional(
                 CONF_P1_EXPORT_POWER_SENSOR,
                 defaults.get(CONF_P1_EXPORT_POWER_SENSOR, ""),
-            ): str,
+            ): _entity_selector(OPTIONAL_ENTITY_FIELDS[CONF_P1_EXPORT_POWER_SENSOR]),
             _optional(
                 CONF_PV_POWER_SENSOR, defaults.get(CONF_PV_POWER_SENSOR, "")
-            ): str,
+            ): _entity_selector(OPTIONAL_ENTITY_FIELDS[CONF_PV_POWER_SENSOR]),
             vol.Required(
                 CONF_SOLAR_START_THRESHOLD_W,
                 default=defaults.get(
@@ -416,7 +416,7 @@ def precondition_schema(defaults: dict[str, Any] | None = None) -> vol.Schema:
             _optional(
                 CONF_PRECONDITION_ENTITY,
                 defaults.get(CONF_PRECONDITION_ENTITY, ""),
-            ): str,
+            ): _entity_selector(OPTIONAL_ENTITY_FIELDS[CONF_PRECONDITION_ENTITY]),
             vol.Required(
                 CONF_PRECONDITION_LEAD_MINUTES,
                 default=defaults.get(
@@ -807,6 +807,7 @@ class ChargePlanOptionsFlow(config_entries.OptionsFlowWithReload):
                             self.config_entry, unique_id=unique
                         )
                     return self.async_create_entry(title="", data=merged)
+        defaults = {**current, **(user_input or {})}
         return self.async_show_form(
-            step_id=step_id, data_schema=schema_fn(current), errors=errors
+            step_id=step_id, data_schema=schema_fn(defaults), errors=errors
         )

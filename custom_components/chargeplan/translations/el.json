@@ -477,10 +477,5 @@
         }
       }
     }
-  },
-  "exceptions": {
-    "source_unavailable": {
-      "message": "Μια απαιτούμενη πηγή ChargePlan δεν είναι διαθέσιμη: {entities}"
-    }
   }
 }

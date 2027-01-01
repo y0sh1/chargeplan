@@ -269,11 +269,18 @@ class ChargerController:
         self.unconfirmed = False
         await self._async_save()
 
-    async def _async_save(self) -> None:
+    async def _async_save(self, *, immediate: bool = False) -> None:
         data = self._snapshot()
         if data == self._saved:
             return
-        await self._store.async_save(data)
+        ownership_changed = self._saved is None or any(
+            data.get(key) != self._saved.get(key)
+            for key in ("started_by_us", "on_confirm", "off_confirm")
+        )
+        if immediate or ownership_changed:
+            await self._store.async_save(data)
+        else:
+            self._store.async_delay_save(self._snapshot, 180)
         self._saved = data
 
     @property
@@ -404,10 +411,23 @@ class ChargerController:
         """Release ownership. Optionally stop charging that this entry started."""
         observed = self.observe_charger_on()
         if stop_if_started and self.started_by_us and observed is not False:
+            now = dt_util.now()
+            grace = self._grace()
+            self._off_confirm.bind(
+                IntentIdentity(self.charger_switch, "off", "release")
+            )
             if observed:
-                await self._async_call("switch", "turn_off", self.charger_switch)
-                if self.observe_charger_on() is not False:
-                    await self._async_save()
+                self._off_confirm.observe(False)
+                if self._off_confirm.exhausted_without_confirm(now, grace):
+                    self._flag_unconfirmed("charger switch off")
+                elif self._off_confirm.should_send(now, grace):
+                    await self._async_call("switch", "turn_off", self.charger_switch)
+                    self._off_confirm.record_send(now)
+                if self.observe_charger_on() is not False and not self._off_confirm.gave_up:
+                    if restore:
+                        await self.async_restore_originals()
+                    release_charger(self.hass, self.charger_switch, self.entry_id)
+                    await self._async_save(immediate=True)
                     return
         if restore:
             await self.async_restore_originals()
@@ -572,8 +592,8 @@ class ChargerController:
             if phases <= 1
             else self.config.get("phase_3_value")
         )
-        if value is None:
-            return
+        if value in (None, ""):
+            value = "1" if phases <= 1 else "3"
         commanded = str(value)
         now = now or dt_util.now()
         grace = grace or self._grace()

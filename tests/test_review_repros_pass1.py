@@ -96,6 +96,9 @@ def charger_on(hass) -> str:
     return hass.states.get("switch.wallbox").state
 
 
+on = charger_on
+
+
 class Limit(NumberEntity):
     _attr_should_poll = False
     _attr_native_min_value = 50

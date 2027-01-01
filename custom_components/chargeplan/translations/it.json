@@ -477,10 +477,5 @@
         }
       }
     }
-  },
-  "exceptions": {
-    "source_unavailable": {
-      "message": "Una fonte ChargePlan richiesta non è disponibile: {entities}"
-    }
   }
 }

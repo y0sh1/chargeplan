@@ -477,10 +477,5 @@
         }
       }
     }
-  },
-  "exceptions": {
-    "source_unavailable": {
-      "message": "En påkrevd ChargePlan-kilde er utilgjengelig: {entities}"
-    }
   }
 }

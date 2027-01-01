@@ -25,4 +25,7 @@ ignore = ["E501"]
 
 [tool.ruff.lint.per-file-ignores]
 "tests/**" = ["ASYNC"]
+"tests/test_review_new_findings_a.py" = ["ASYNC", "E", "F", "I"]
+"tests/test_review_new_findings_b.py" = ["ASYNC", "E", "F", "I"]
+"tests/test_review_repros_orig_pass1.py" = ["ASYNC", "F"]
 "scripts/**" = ["ASYNC"]

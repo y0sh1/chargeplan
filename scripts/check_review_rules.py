@@ -377,6 +377,23 @@ def check_review_tests_kept(errors: list[str]) -> None:
             errors.append(f"missing review regression test {name}")
 
 
+def check_source_freshness(errors: list[str]) -> None:
+    freshness = INTEGRATION / "source_freshness.py"
+    if not freshness.exists():
+        errors.append("source_freshness.py must define the central source freshness model")
+        return
+    text = freshness.read_text(encoding="utf-8")
+    for token in ("class SourceTracker", "FRESH", "STALE", "MISSING"):
+        if token not in text:
+            errors.append(f"source_freshness.py must define {token}")
+    coordinator = (INTEGRATION / "coordinator.py").read_text(encoding="utf-8")
+    if "SourceTracker" not in coordinator:
+        errors.append("coordinator.py must read sources through SourceTracker")
+    charger = (INTEGRATION / "charger_controller.py").read_text(encoding="utf-8")
+    if "async_delay_save" not in charger:
+        errors.append("charger_controller.py must delay-save frequent store updates")
+
+
 def check_missing_state_helper(errors: list[str]) -> None:
     helpers = (INTEGRATION / "helpers.py").read_text(encoding="utf-8")
     if "def state_is_missing(" not in helpers:
@@ -409,6 +426,7 @@ def validate() -> list[str]:
     check_review_tests_kept(errors)
     check_newer_api_guard(errors)
     check_missing_state_helper(errors)
+    check_source_freshness(errors)
     return errors
 
 

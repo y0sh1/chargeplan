@@ -145,6 +145,15 @@ from .solar import (
     grid_power_w,
     surplus_w,
 )
+from .source_freshness import (
+    CHARGER_EXPIRY,
+    P1_EXPIRY,
+    PRESENCE_EXPIRY,
+    PRICE_EXPIRY,
+    SOC_EXPIRY,
+    Freshness,
+    SourceTracker,
+)
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -210,6 +219,7 @@ class ChargePlanCoordinator(DataUpdateCoordinator[PlannerSnapshot]):
         )
         self._calendar_fetched_at: datetime | None = None
         self._force_calendar = True
+        self._calendar_manual = True
         self._force_plan = True
         self._charger = ChargerController(hass, merged_config(entry), entry.entry_id)
         self._precondition = PreconditioningController(hass, entry.entry_id)
@@ -231,8 +241,32 @@ class ChargePlanCoordinator(DataUpdateCoordinator[PlannerSnapshot]):
         self._last_soc: float | None = None
         self._last_p_grid: float | None = None
         self._calendar_attempted_at: datetime | None = None
+        self._calendar_manual = False
+        self._deadline_refresh_for: datetime | None = None
+        self._deadline_attempt_for: datetime | None = None
         self._listening = False
         self.sources_available = True
+        self._soc_tracker = SourceTracker(SOC_EXPIRY)
+        self._home_tracker = SourceTracker(PRESENCE_EXPIRY)
+        self._connected_tracker = SourceTracker(PRESENCE_EXPIRY)
+        self._price_tracker = SourceTracker(PRICE_EXPIRY)
+        self._p1_tracker = SourceTracker(P1_EXPIRY)
+        self._charger_tracker = SourceTracker(CHARGER_EXPIRY)
+        self._climate_tracker = SourceTracker(CHARGER_EXPIRY)
+        self._last_slots: list[Any] = []
+        self._last_adapter: str | None = None
+        self._soc_anchor: float | None = None
+        self._delivered_kwh = 0.0
+        self._last_power_at: datetime | None = None
+        self._sources_seen_fresh: set[str] = set()
+        self._unavailable_logged: set[str] = set()
+        self._option_fallback_min_soc = float(
+            merged_config(entry).get(CONF_FALLBACK_MIN_SOC, DEFAULT_FALLBACK_MIN_SOC)
+        )
+        boost_opt = merged_config(entry).get(CONF_BOOST_TARGET_SOC)
+        self._option_boost_target = (
+            float(boost_opt) if boost_opt not in (None, "") else None
+        )
         self._control_lock = asyncio.Lock()
         config = merged_config(entry)
         self.settings.fallback_min_soc = float(
@@ -359,6 +393,7 @@ class ChargePlanCoordinator(DataUpdateCoordinator[PlannerSnapshot]):
         """Force a new plan on the next refresh."""
         self._force_plan = True
         self._force_calendar = True
+        self._calendar_manual = True
 
     async def _async_update_data(self) -> PlannerSnapshot:
         snapshot = await self._async_run_control_loop()
@@ -380,30 +415,39 @@ class ChargePlanCoordinator(DataUpdateCoordinator[PlannerSnapshot]):
         calendar_target = self._calendar_target
 
         observed_soc = state_float(self.hass, config.get(CONF_SOC_SENSOR))
-        if observed_soc is None:
-            current_soc = self._last_soc
-        else:
-            current_soc = observed_soc
-            self._last_soc = observed_soc
+        soc_reading = self._soc_tracker.observe(
+            observed_soc, now, missing=observed_soc is None
+        )
+        self._note_source("soc", soc_reading, config.get(CONF_SOC_SENSOR))
+        current_soc = self._effective_soc(soc_reading, config, now)
         home_obs = observe_car_home(
             self.hass,
             config.get(CONF_LOCATION_ENTITY),
             config.get(CONF_HOME_ZONE, DEFAULT_HOME_ZONE),
         )
-        if home_obs is None:
-            at_home = bool(self._last_at_home)
-        else:
-            at_home = home_obs
+        home_reading = self._home_tracker.observe(
+            home_obs, now, missing=home_obs is None
+        )
+        self._note_source("location", home_reading, config.get(CONF_LOCATION_ENTITY))
+        at_home = bool(home_reading.value) if home_reading.usable else False
         connected_obs = observe_car_connected(
             self.hass,
             connection_sensor=config.get(CONF_CONNECTION_SENSOR),
             connected_states=split_csv(config.get(CONF_CONNECTED_STATES)),
             at_home=at_home,
         )
-        if connected_obs is None:
-            connected = bool(self._last_connected)
-        else:
-            connected = connected_obs
+        connected_reading = self._connected_tracker.observe(
+            connected_obs, now, missing=connected_obs is None
+        )
+        self._note_source(
+            "connection", connected_reading, config.get(CONF_CONNECTION_SENSOR)
+        )
+        connected = (
+            bool(connected_reading.value) if connected_reading.usable else False
+        )
+        inputs_fresh = (
+            soc_reading.fresh and home_reading.fresh and connected_reading.fresh
+        )
         snapshot.home_and_plugged = at_home and connected
         snapshot.car_timer_warning = car_timer_active(
             self.hass, config.get(CONF_CAR_CHARGE_TIMER_ENTITY)
@@ -417,7 +461,29 @@ class ChargePlanCoordinator(DataUpdateCoordinator[PlannerSnapshot]):
                 )
 
         charger_switch = config.get(CONF_CHARGER_SWITCH)
-        if snapshot.home_and_plugged and charger_switch:
+        charger_observed = self._charger.observe_charger_on() if charger_switch else None
+        charger_reading = self._charger_tracker.observe(
+            charger_observed, now, missing=charger_observed is None
+        )
+        self._note_source("charger", charger_reading, charger_switch)
+        climate_id = config.get(CONF_PRECONDITION_ENTITY)
+        if climate_id:
+            climate_state = self.hass.states.get(climate_id)
+            climate_missing = climate_state is None or climate_state.state in {
+                "unavailable",
+                "unknown",
+            }
+            climate_reading = self._climate_tracker.observe(
+                None if climate_missing else climate_state.state,
+                now,
+                missing=climate_missing,
+            )
+            self._note_source("climate", climate_reading, climate_id)
+        presence_known = home_reading.usable and connected_reading.usable
+        if not presence_known and charger_switch:
+            if snapshot.home_and_plugged or self._charger.started_by_us:
+                claim_charger(self.hass, charger_switch, self.entry.entry_id)
+        elif snapshot.home_and_plugged and charger_switch:
             claim_charger(self.hass, charger_switch, self.entry.entry_id)
         elif charger_switch:
             claimed = self.entry.entry_id in (
@@ -437,9 +503,26 @@ class ChargePlanCoordinator(DataUpdateCoordinator[PlannerSnapshot]):
         conflict = bool(charger_switch and has_conflict(self.hass, charger_switch))
         owns = bool(charger_switch and owns_charger(self.hass, charger_switch, self.entry.entry_id))
 
-        price_state = self.hass.states.get(config.get(CONF_PRICE_SENSOR) or "")
-        slots, adapter_name = parse_prices(price_state, config)
+        price_id = config.get(CONF_PRICE_SENSOR) or ""
+        price_state = self.hass.states.get(price_id)
+        price_missing = price_state is None or price_state.state in {
+            "unavailable",
+            "unknown",
+        }
+        price_reading = self._price_tracker.observe(
+            None if price_missing else True, now, missing=price_missing
+        )
+        self._note_source("price", price_reading, price_id)
+        if price_reading.fresh:
+            slots, adapter_name = parse_prices(price_state, config)
+            self._last_slots = slots
+            self._last_adapter = adapter_name
+        elif price_reading.freshness is Freshness.STALE:
+            slots, adapter_name = self._last_slots, self._last_adapter
+        else:
+            slots, adapter_name = [], self._last_adapter
         snapshot.adapter = adapter_name
+        inputs_fresh = inputs_fresh and price_reading.fresh
 
         car_limit, limit_domain, limit_min, limit_max, limit_step = self._read_car_limit()
         if self._limit_confirm.attempts > 0 and self._last_limit_raise is not None:
@@ -506,12 +589,16 @@ class ChargePlanCoordinator(DataUpdateCoordinator[PlannerSnapshot]):
         hold_phase = top_off.active and top_off.phase in {"to_hold", "holding"}
         # One final limit per cycle: raise to the calendar/planning target, not
         # the intermediate hold level and then the full target.
-        limit_target = planning_target
+        if hold_phase and not self.settings.boost_enabled:
+            limit_target = top_off.hold_soc
+        else:
+            limit_target = planning_target
         can_command_now = (
             self.settings.planner_enabled
             and at_home
             and connected
             and not self._shutting_down
+            and self._startup_sources_ready(config)
         )
 
         limit_decision = evaluate_charge_limit(
@@ -572,11 +659,11 @@ class ChargePlanCoordinator(DataUpdateCoordinator[PlannerSnapshot]):
             import_w=power_w(self.hass, config.get(CONF_P1_IMPORT_POWER_SENSOR)),
             export_w=power_w(self.hass, config.get(CONF_P1_EXPORT_POWER_SENSOR)),
         )
-        if observed_grid is None:
-            p_grid = self._last_p_grid
-        else:
-            p_grid = observed_grid
-            self._last_p_grid = observed_grid
+        p1_reading = self._p1_tracker.observe(
+            observed_grid, now, missing=observed_grid is None
+        )
+        self._note_source("p1", p1_reading, config.get(CONF_P1_NET_POWER_SENSOR))
+        p_grid = p1_reading.value if p1_reading.usable else None
         p_ev = power_w(self.hass, config.get(CONF_CHARGER_POWER_SENSOR)) or 0.0
         pv_sensor = config.get(CONF_PV_POWER_SENSOR)
         if pv_sensor:
@@ -795,22 +882,21 @@ class ChargePlanCoordinator(DataUpdateCoordinator[PlannerSnapshot]):
         event_changed = (
             self._last_event_key is not None and event_key != self._last_event_key
         )
-        if (
-            arrived_home
-            or plugged_in
-            or desired_changed
-            or boost_changed
-            or event_changed
+        # Stale or missing inputs must not look like a new intent.
+        if inputs_fresh and (
+            arrived_home or plugged_in or desired_changed or boost_changed or event_changed
         ):
             await self._charger.async_reset_intent()
+        if plugged_in or boost_changed or event_changed:
             self._limit_confirm.reset()
             self._last_limit_raise = None
             self._limit_raise_failed_value = None
-        if home_obs is not None:
+        if home_reading.fresh:
             self._last_at_home = at_home
-        if connected_obs is not None:
+        if connected_reading.fresh:
             self._last_connected = connected
-        self._last_should_charge = should_charge
+        if inputs_fresh:
+            self._last_should_charge = should_charge
         self._last_boost = self.settings.boost_enabled
         self._last_event_key = event_key
         if precondition_ok and mode in {
@@ -832,6 +918,7 @@ class ChargePlanCoordinator(DataUpdateCoordinator[PlannerSnapshot]):
         ):
             _LOGGER.warning("Fail-safe charging active: %s", snapshot.failsafe_reason)
 
+        startup_ready = self._startup_sources_ready(config)
         allow_commands = (
             self.settings.planner_enabled
             and not conflict
@@ -839,7 +926,10 @@ class ChargePlanCoordinator(DataUpdateCoordinator[PlannerSnapshot]):
             and connected
             and owns
             and not self._shutting_down
+            and (startup_ready or mode == MODE_FAILSAFE)
         )
+        if not startup_ready and mode != MODE_FAILSAFE:
+            allow_commands = False
         if allow_commands:
             intent_reason = (
                 "boost"
@@ -869,7 +959,7 @@ class ChargePlanCoordinator(DataUpdateCoordinator[PlannerSnapshot]):
                     config.get(CONF_PRECONDITION_ENTITY),
                     self._confirmation_minutes(),
                 )
-        elif not precondition_ok:
+        elif not precondition_ok and startup_ready:
             await self._precondition.async_stop(
                 self.hass,
                 config.get(CONF_PRECONDITION_ENTITY),
@@ -969,26 +1059,47 @@ class ChargePlanCoordinator(DataUpdateCoordinator[PlannerSnapshot]):
         deadline_passed = deadline is not None and dt_util.as_utc(now) >= dt_util.as_utc(
             deadline
         )
-        if (
-            not self._force_calendar
-            and not deadline_passed
-            and self._calendar_fetched_at is not None
-            and now - self._calendar_fetched_at < interval
-        ):
+        deadline_due = deadline_passed and self._deadline_refresh_for != deadline
+        due = (
+            self._force_calendar
+            or deadline_due
+            or self._calendar_fetched_at is None
+            or now - self._calendar_fetched_at >= interval
+        )
+        if not due:
             return
+        deadline_attempt_due = deadline_due and self._deadline_attempt_for != deadline
         if (
-            self._calendar_attempted_at is not None
+            not self._calendar_manual
+            and not deadline_attempt_due
+            and self._calendar_attempted_at is not None
             and now - self._calendar_attempted_at < interval
-            and not deadline_passed
-            and not self._force_calendar
         ):
             return
+        if deadline_due:
+            self._deadline_attempt_for = deadline
         self._calendar_attempted_at = now
+        self._calendar_manual = False
+        calendar_id = self.config.get(CONF_CALENDAR_ENTITY)
+        calendar_state = self.hass.states.get(calendar_id) if calendar_id else None
+        if calendar_id and (
+            calendar_state is None or calendar_state.state in {"unavailable", "unknown"}
+        ):
+            self._note_source(
+                "calendar",
+                SourceTracker(None).observe(None, now, missing=True),
+                calendar_id,
+            )
+            return
         target = await async_get_calendar_target(self.hass, self.config, now)
         if target is not None:
             self._calendar_target = target
             self._calendar_fetched_at = now
             self._force_calendar = False
+            if deadline_passed:
+                self._deadline_refresh_for = deadline
+            self._sources_seen_fresh.add("calendar")
+            self._note_recovered("calendar", calendar_id)
 
     def _read_car_limit(self) -> tuple[float | None, str | None, float, float, float]:
         entity_id = self.config.get(CONF_CAR_CHARGE_LIMIT_ENTITY)
@@ -1006,6 +1117,60 @@ class ChargePlanCoordinator(DataUpdateCoordinator[PlannerSnapshot]):
         maximum = float(state.attributes.get("max", 100))
         step = float(state.attributes.get("step", 1))
         return value, domain, minimum, maximum, step
+
+    def _note_source(self, key: str, reading, entity_id: str | None) -> None:
+        if reading.fresh:
+            self._sources_seen_fresh.add(key)
+            self._note_recovered(key, entity_id)
+            return
+        if key not in self._unavailable_logged:
+            _LOGGER.warning("ChargePlan source %s is unavailable", entity_id or key)
+            self._unavailable_logged.add(key)
+
+    def _note_recovered(self, key: str, entity_id: str | None) -> None:
+        if key in self._unavailable_logged:
+            _LOGGER.info("ChargePlan source %s is available again", entity_id or key)
+            self._unavailable_logged.discard(key)
+
+    def _startup_sources_ready(self, config: dict[str, Any]) -> bool:
+        required = {"soc", "location", "price", "calendar"}
+        if config.get(CONF_CONNECTION_SENSOR):
+            required.add("connection")
+        return required <= self._sources_seen_fresh
+
+    def _effective_soc(self, reading, config: dict[str, Any], now: datetime) -> float | None:
+        power = power_w(self.hass, config.get(CONF_CHARGER_POWER_SENSOR)) or 0.0
+        if power <= 0 and self._charger.charger_is_on():
+            phases = int(config.get(CONF_PHASES, DEFAULT_PHASES))
+            voltage = float(config.get(CONF_VOLTAGE, DEFAULT_VOLTAGE))
+            power = phases * voltage * float(self.settings.max_current)
+        if (
+            not reading.fresh
+            and self._last_power_at is not None
+            and power > 0
+            and self._charger.charger_is_on()
+        ):
+            hours = max((now - self._last_power_at).total_seconds(), 0) / 3600
+            self._delivered_kwh += power / 1000 * hours
+        self._last_power_at = now
+        if reading.fresh and reading.value is not None:
+            self._soc_anchor = float(reading.value)
+            self._delivered_kwh = 0.0
+            self._last_soc = self._soc_anchor
+            return self._soc_anchor
+        if self._soc_anchor is None:
+            return None
+        battery = float(config.get(CONF_BATTERY_CAPACITY, 0) or 0)
+        efficiency = float(
+            config.get(CONF_CHARGING_EFFICIENCY, DEFAULT_CHARGING_EFFICIENCY)
+        )
+        if efficiency > 1:
+            efficiency = efficiency / 100
+        if battery <= 0:
+            return self._soc_anchor
+        estimated = self._soc_anchor + (self._delivered_kwh * efficiency / battery) * 100
+        self._last_soc = estimated
+        return estimated
 
     def _sources_available(self, config: dict[str, Any]) -> bool:
         """Return False when a required source is missing, without stopping control."""

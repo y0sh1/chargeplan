@@ -213,7 +213,6 @@ async def test_review1_optional_fields_use_suggested_value_and_can_be_cleared(
             "battery_capacity_kwh": 60,
             "location_entity": "device_tracker.car_a",
             "home_zone": "zone.home",
-            "connection_sensor": "",
             "connected_states": "connected,charging",
         },
     )

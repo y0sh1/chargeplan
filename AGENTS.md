@@ -78,6 +78,17 @@ Machine-checked rules live in `scripts/check_review_rules.py`, `scripts/validate
 - **Flows: selectors with ranges, validate current step only, every optional field clearable:** `config_flow.py`. Tests: `test_boost_target_validated`, `test_numeric_ranges_rejected`, `test_optional_text_and_number_fields_can_be_cleared`.
 - **Price adapters scale by unit, None-check not falsy. Failing fetches back off. Time math in UTC:** adapters, coordinator calendar refresh, planner remaining time. Tests: `test_price_scale_follows_unit_not_magnitude`, `test_zero_price_slot_is_kept`, `test_calendar_failure_is_not_retried_every_cycle`, `test_dst_all_day_deadline_uses_real_elapsed_time`.
 - **quality_scale claims match code. Read-only entities get no commands:** `quality_scale.yaml`, charger phase setter. Test: `test_readonly_phase_sensor_gets_no_commands`.
+- **central source freshness with expiry:** `source_freshness.py`. Last-known values expire (P1 a few minutes, SoC by delivered energy, prices until the stored set is outdated). Tests: `test_R4_p1_outage_ends_solar_charging`, `test_R5_soc_outage_does_not_overcharge`.
+- **startup gate:** no commands after start or reload until required sources have been read once, except a real fail-safe. Tests: `test_R1_restart_midslot_source_loading_keeps_charging`, `test_R2_restart_keeps_user_stop`.
+- **stale or missing data never resets trackers or user overrides:** coordinator intent reset requires fresh inputs. Tests: `test_R3_source_blip_midslot`, `test_R14_climate_restart`.
+- **all retry paths bounded, including release and removal:** `ConfirmTracker`, max 3 sends. Tests: `test_R6_leave_home_slow_charger_bounded_stop`, `test_S4_second_car_not_blocked`, `test_R7_remove_entry_slow_charger_restores_current`.
+- **limit tracker resets only on a new intent:** plug-in, Boost, or a new event/target. Test: `test_R10_user_lowered_limit_survives_slot_change`.
+- **backoff for forced and deadline calendar refreshes; only the recalculate button skips it:** `test_R8_calendar_failure_backoff`, `test_S5_calendar_ok_after_all_day_deadline`.
+- **`Store.async_delay_save` for frequent values; immediate save only for ownership or override changes:** `test_R15_solar_modulation_disk_writes`.
+- **optional entity fields use `EntitySelector` and `suggested_value`; empty means omitted and cleared:** `test_S6_optional_entity_fields_use_picker`, `test_S7_optional_entity_clear_by_omission`.
+- **one source of truth for options versus restored numbers; the option wins only when that option changed:** `test_R9_number_survives_restart`, `test_options_fallback_min_soc_applied`.
+- **status entities stay available during fail-safe:** `test_R16_failsafe_state_visible_when_price_missing`.
+- **quality_scale claims have tests:** `log-when-unavailable` is `test_R17_source_outage_is_logged_once`; `exception-translations` is exempt.
 - Before every re-review request: independent reviewer on a different model.
 
 ## 8. Release and review

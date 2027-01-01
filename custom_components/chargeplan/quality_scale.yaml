@@ -88,7 +88,9 @@ rules:
     status: todo
     comment: Diagnostic entities are created enabled.
   entity-translations: done
-  exception-translations: done
+  exception-translations:
+    status: exempt
+    comment: ChargePlan does not raise translated Home Assistant exceptions. Source outages are logged and shown on planner entities.
   icon-translations:
     status: todo
     comment: There is no icons.json.
