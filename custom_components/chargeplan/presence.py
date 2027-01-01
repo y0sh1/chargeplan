@@ -42,6 +42,10 @@ def is_car_home(hass: HomeAssistant, location_entity: str | None, home_zone: str
     state = hass.states.get(location_entity)
     if not _usable(state):
         return False
+    entity_id = zone_entity_id(home_zone)
+    in_zones = state.attributes.get("in_zones")
+    if isinstance(in_zones, (list, tuple, set)) and entity_id in in_zones:
+        return True
     expected = {name.casefold() for name in zone_match_names(hass, home_zone)}
     return state.state.casefold() in expected
 

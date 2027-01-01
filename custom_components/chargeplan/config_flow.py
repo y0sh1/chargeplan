@@ -233,7 +233,11 @@ def charger_schema(defaults: dict[str, Any] | None = None) -> vol.Schema:
             ): str,
             vol.Optional(
                 CONF_STOP_MANUAL_CHARGING,
-                default=defaults.get(CONF_STOP_MANUAL_CHARGING, DEFAULT_STOP_MANUAL_CHARGING),
+                description={
+                    "suggested_value": defaults.get(
+                        CONF_STOP_MANUAL_CHARGING, DEFAULT_STOP_MANUAL_CHARGING
+                    )
+                },
             ): bool,
             vol.Optional(
                 CONF_COMMAND_CONFIRMATION_MINUTES,
@@ -275,9 +279,11 @@ def prices_schema(defaults: dict[str, Any] | None = None) -> vol.Schema:
             ): str,
             vol.Optional(
                 CONF_GENERIC_PRICE_MULTIPLIER,
-                default=defaults.get(
-                    CONF_GENERIC_PRICE_MULTIPLIER, DEFAULT_GENERIC_PRICE_MULTIPLIER
-                ),
+                description={
+                    "suggested_value": defaults.get(
+                        CONF_GENERIC_PRICE_MULTIPLIER, DEFAULT_GENERIC_PRICE_MULTIPLIER
+                    )
+                },
             ): vol.Coerce(float),
             vol.Required(
                 CONF_NEGATIVE_PRICE_CAP_SOC,

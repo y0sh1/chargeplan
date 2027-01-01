@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.2.5 - 2027-01-01
+
+### Fixed
+
+- Diagnostics redact the car charge-timer entity and the preconditioning keyword.
+- A person or tracker whose `in_zones` attribute contains the configured home zone counts as home, even when the state string is `not_home`.
+
+### Changed
+
+- Optional config-flow fields `stop_manual_charging` and `generic_price_multiplier` use `suggested_value` instead of `default=`. Runtime defaults are unchanged when the field is omitted.
+
 ## 0.2.4 - 2027-01-01
 
 ### Fixed

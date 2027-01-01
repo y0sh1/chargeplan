@@ -28,6 +28,6 @@ def test_manifest_and_hacs_metadata() -> None:
     assert manifest["single_config_entry"] is False
     assert manifest["iot_class"] == "local_polling"
     assert manifest["integration_type"] == "device"
-    assert manifest["version"] == "0.2.4"
+    assert manifest["version"] == "0.2.5"
     assert hacs["name"] == "ChargePlan"
     assert hacs["homeassistant"] == "2026.10.0"
