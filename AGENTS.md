@@ -2,8 +2,21 @@
 
 Rules for anyone (human or AI agent) who changes ChargePlan. They come from Home Assistant core-maintainer reviews of the HACS default-store submission (hacs/default#17392). Check every rule before you open or merge a merge request.
 
+## Standards
+Official Home Assistant and HACS docs take precedence over the project-specific rules below. When those rules are silent or in doubt, follow the official pages and update this file.
+
+- Integration Quality Scale: https://developers.home-assistant.io/docs/core/integration-quality-scale/
+- Config entries, config flow, options flow, reconfigure, repairs, entities, coordinator, actions, diagnostics, translations: https://developers.home-assistant.io
+- Recent deprecations: https://developers.home-assistant.io/blog
+- HACS publishing: https://hacs.xyz/docs/publish/start , https://hacs.xyz/docs/publish/integration , https://hacs.xyz/docs/publish/include , https://hacs.xyz/docs/publish/action
+- Self-assessment: `custom_components/chargeplan/quality_scale.yaml`. Mark a rule `todo` when it is not fully met.
+
 ## 1. Act on other entities once per intent
 - Send each command (climate on, switch on/off, charger current/phases, car charge limit) once per window or intent. Never on every coordinator cycle.
+- Command trackers are per intent. Intent identity is `(target entity, requested value/state, reason)`. Reason includes the calendar event id and end, planned slot, boost, or `stop_manual`.
+- Any change of identity starts a fresh tracker: new requested value, new calendar event, boost on or off, plug-in, arriving home, or entity change.
+- A manual override applies only within the same intent, and only when ChargePlan actually sent something or the window was already handled.
+- Pre-existing state counts as handled. If climate or a switch was already on when the preconditioning window started, never send a start for that window.
 - The coordinator can run every few seconds (event-driven on fast sensors such as a P1 meter). Assume that for all code that runs per cycle.
 - Write values only when they change.
 - Slow cloud cars (5+ minutes per poll): use the bounded confirm-and-retry. Wait the "Command confirmation time", retry at most 2 times, then warn once (`command_unconfirmed`). See "How ChargePlan sends commands" in the README.

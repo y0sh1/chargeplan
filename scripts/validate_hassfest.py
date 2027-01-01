@@ -20,6 +20,8 @@ def main() -> int:
         errors.append("config_flow must be true")
     if not (INTEGRATION / "config_flow.py").exists():
         errors.append("config_flow.py is required when config_flow is true")
+    if not (INTEGRATION / "quality_scale.yaml").exists():
+        errors.append("quality_scale.yaml is required")
     translations = INTEGRATION / "translations"
     translation_files = sorted(translations.glob("*.json"))
     if not (translations / "en.json").exists():

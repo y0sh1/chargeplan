@@ -13,7 +13,7 @@ from homeassistant.exceptions import HomeAssistantError
 from homeassistant.helpers.storage import Store
 from homeassistant.util import dt as dt_util
 
-from .command_confirm import ConfirmTracker, grace_period
+from .command_confirm import ConfirmTracker, IntentIdentity, grace_period
 from .const import DEFAULT_COMMAND_CONFIRMATION_MINUTES, DOMAIN
 
 _LOGGER = logging.getLogger(__name__)
@@ -102,6 +102,7 @@ class PreconditioningController:
         self._warned_unsupported: set[tuple[str, str]] = set()
         self._confirm = ConfirmTracker()
         self._stop_confirm = ConfirmTracker()
+        self._event_key: str | None = None
         self._start_error_logged = False
         self._store: Store[dict[str, Any]] | None = None
         self._saved: dict[str, Any] | None = None
@@ -118,6 +119,7 @@ class PreconditioningController:
             "button_pressed_for": _iso(self.button_pressed_for),
             "confirm": self._confirm.as_dict(),
             "stop_confirm": self._stop_confirm.as_dict(),
+            "event_key": self._event_key,
         }
 
     async def async_load(self) -> None:
@@ -133,6 +135,8 @@ class PreconditioningController:
         self._stop_confirm.load_dict(
             data.get("stop_confirm") if isinstance(data.get("stop_confirm"), dict) else None
         )
+        event_key = data.get("event_key")
+        self._event_key = str(event_key) if event_key else None
         self._saved = self._snapshot()
 
     async def _async_save(self) -> None:
@@ -187,6 +191,7 @@ class PreconditioningController:
         window_end: datetime | None,
         hvac_mode: str = HVAC_TURN_ON,
         grace_minutes: int = DEFAULT_COMMAND_CONFIRMATION_MINUTES,
+        event_key: str | None = None,
     ) -> None:
         """Turn on a switch/climate entity or press a button once per window."""
         if not entity_id:
@@ -202,7 +207,19 @@ class PreconditioningController:
         if self.started_entity and self.started_entity != entity_id:
             self._confirm.reset()
             self.unconfirmed = False
+        # A moved window of the same event keeps the same identity. A new
+        # calendar event, or a different entity, starts a fresh tracker.
+        resolved_event = event_key or self._event_key or "window"
+        if event_key:
+            self._event_key = event_key
+        identity = IntentIdentity(entity_id, "on", resolved_event)
+        self._confirm.bind(identity)
         domain = entity_id.split(".", 1)[0]
+        already_on = domain != "button" and self._entity_in_requested_state(
+            hass, entity_id
+        )
+        if already_on and self._confirm.attempts == 0:
+            self._confirm.mark_handled()
         if domain != "button":
             self._confirm.observe(self._entity_in_requested_state(hass, entity_id))
         if self._confirm.exhausted_without_confirm(now, grace):
@@ -221,7 +238,7 @@ class PreconditioningController:
                 self._attempted_for, window_end
             ):
                 self._attempted_for = window_end
-            if not self._confirm.should_send(now, grace):
+            if self._confirm.attempts == 0 or not self._confirm.should_send(now, grace):
                 return
         owned = self._owns(entity_id)
         try:
@@ -343,6 +360,7 @@ class PreconditioningController:
         self.started_entity = None
         self._attempted_for = None
         self._attempted_entity = None
+        self._event_key = None
         self.unconfirmed = False
         self._confirm.reset()
         self._stop_confirm.reset()
@@ -373,6 +391,9 @@ class PreconditioningController:
             still_on = state is None or state.state == STATE_ON
         else:
             still_on = False
+        self._stop_confirm.bind(IntentIdentity(target, "off", "stop"))
+        if not still_on and self._stop_confirm.attempts == 0:
+            self._stop_confirm.mark_handled()
         self._stop_confirm.observe(not still_on)
         if not still_on or self._stop_confirm.seen:
             self._clear_runtime_state()

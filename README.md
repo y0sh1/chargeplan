@@ -35,6 +35,8 @@ Local Home Assistant control for any car, charger, calendar, and price sensor.
 
 ## What's new
 
+Version 0.2.4 starts a fresh command tracker whenever the intent changes. Auto-raise of the car charge limit works for every new calendar event, Boost starts charging after a manual stop or unconfirmed starts, and a climate or switch that was already on is not turned back on after someone turns it off.
+
 Version 0.2.3 restores **Stop manual charging**: with that option on, ChargePlan stops charger auto-start after plug-in and any charging it does not want, once per unwanted start.
 
 Version 0.2.2 sends each command once per window or intent, waits a confirmation time for slow cloud cars, retries at most twice, never overrides a manual change, and writes ownership to disk only when a stored value changes.
@@ -299,7 +301,7 @@ If current SoC is unknown and the deadline is inside the safety window, the plan
 
 ### How ChargePlan sends commands
 
-ChargePlan sends each command once per window or intent: preconditioning start, charger switch on or off, charging current, phase mode, and a car charge-limit raise. After a command it waits the **Command confirmation time** (default 10 minutes) so a slow cloud car, for example a Polestar that polls about every 5 minutes, can report the new state. If the entity never reports that state, ChargePlan retries the same command at most twice, then stops and adds `command_unconfirmed` to the charging mode warnings. If the entity was seen in the requested state and later changes away, for example because someone turned the climate off or stopped charging, ChargePlan treats that as a manual change and does not send the command again for that window or intent. For the charger switch, a manual start is respected only when **Allow the planner to stop charging that was started manually** is off. With that option on, ChargePlan stops charging it does not want, including a charger that starts itself after plug-in, once per unwanted start. Plug-in, arriving home, or a change of the desired charger state starts a new charger intent. Ownership and confirmation state are written to disk only when a stored value changes.
+ChargePlan sends each command once per window or intent: preconditioning start, charger switch on or off, charging current, phase mode, and a car charge-limit raise. An intent is the target entity, the requested value, and the reason, such as the calendar event, a planned slot, Boost, or stopping unwanted charging. A new requested value, a new calendar event, Boost on or off, plug-in, arriving home, or a changed entity starts a fresh intent. After a command it waits the **Command confirmation time** (default 10 minutes) so a slow cloud car, for example a Polestar that polls about every 5 minutes, can report the new state. If the entity never reports that state, ChargePlan retries the same command at most twice, then stops and adds `command_unconfirmed` to the charging mode warnings. If the entity was seen in the requested state and later changes away, for example because someone turned the climate off or stopped charging, ChargePlan treats that as a manual change and does not send the command again for that same intent. If climate or a switch was already on when the preconditioning window started, ChargePlan treats the window as handled and does not start it again after someone turns it off. For the charger switch, a manual start is respected only when **Allow the planner to stop charging that was started manually** is off. With that option on, ChargePlan stops charging it does not want, including a charger that starts itself after plug-in, once per unwanted start. Ownership and confirmation state are written to disk only when a stored value changes.
 
 ### Boost
 
@@ -307,7 +309,7 @@ ChargePlan sends each command once per window or intent: preconditioning start, 
 
 ### Preconditioning
 
-Preconditioning starts `lead_time` before the event **end time** and ends at that end time. A `switch.*` entity is turned on at the start of the window. A `climate.*` entity is started with `climate.turn_on` by default, or with the configured HVAC mode when the entity supports it. The start command is sent once per window. If the car is slow to report, ChargePlan waits the confirmation time and retries at most twice. If somebody turns the climate or switch off after it was on, ChargePlan does not start it again during that window. If the calendar event moves, only the stored window end is updated. A `button.*` entity is pressed once. While the car is plugged in and this entry owns the charger, the charger is switched on for the whole window even if the target SoC is already reached, so cabin climate can draw from the grid. When preconditioning is the only reason to enable the charger, ChargePlan uses the charger minimum current (typically 6 A). Planned charging, solar surplus, boost, fail-safe, and negative-price charging keep their own current. After the window ends, the charger returns to normal planner behaviour.
+Preconditioning starts `lead_time` before the event **end time** and ends at that end time. A `switch.*` entity is turned on at the start of the window. A `climate.*` entity is started with `climate.turn_on` by default, or with the configured HVAC mode when the entity supports it. The start command is sent once per window. If the car is slow to report, ChargePlan waits the confirmation time and retries at most twice. If the climate or switch was already on when the window started, or if somebody turns it off after it was on, ChargePlan does not start it again during that window. If the calendar event moves, only the stored window end is updated. A `button.*` entity is pressed once. While the car is plugged in and this entry owns the charger, the charger is switched on for the whole window even if the target SoC is already reached, so cabin climate can draw from the grid. When preconditioning is the only reason to enable the charger, ChargePlan uses the charger minimum current (typically 6 A). Planned charging, solar surplus, boost, fail-safe, and negative-price charging keep their own current. After the window ends, the charger returns to normal planner behaviour.
 
 If the car’s own charge limit equals the current SoC, some cars refuse to draw power even with the charger on. Raise the car limit above the current SoC so climate can use wall power.
 
@@ -470,6 +472,15 @@ python scripts/validate_translations.py
 - Lovelace custom frontend card for the charging schedule.
 
 </details>
+
+## Removing ChargePlan
+
+1. In Home Assistant, go to **Settings → Devices & services**.
+2. Open **ChargePlan** and delete each car entry.
+3. If you installed with HACS, remove the ChargePlan repository from HACS.
+4. If you installed manually, delete `config/custom_components/chargeplan` and restart Home Assistant.
+
+ChargePlan stores no cloud tokens. Removing an entry stops further commands. If ChargePlan started preconditioning, it turns that climate or switch off when the entry is removed.
 
 ## Credits
 

@@ -11,6 +11,7 @@ from homeassistant.config_entries import ConfigEntry
 from homeassistant.core import Event, HomeAssistant, callback
 from homeassistant.exceptions import HomeAssistantError
 from homeassistant.helpers.event import async_track_state_change_event
+from homeassistant.helpers.storage import Store
 from homeassistant.helpers.update_coordinator import DataUpdateCoordinator
 from homeassistant.util import dt as dt_util
 
@@ -23,7 +24,7 @@ from .charger_controller import (
     owns_charger,
     release_charger,
 )
-from .command_confirm import ConfirmTracker, grace_period
+from .command_confirm import ConfirmTracker, IntentIdentity, grace_period
 from .const import (
     CONF_BATTERY_CAPACITY,
     CONF_BOOST_TARGET_SOC,
@@ -213,9 +214,15 @@ class ChargePlanCoordinator(DataUpdateCoordinator[PlannerSnapshot]):
         self._limit_raise_failed_value: float | None = None
         self._limit_raise_warning_logged = False
         self._limit_confirm = ConfirmTracker()
+        self._limit_store: Store[dict[str, Any]] = Store(
+            hass, 1, f"{DOMAIN}.{entry.entry_id}.limit"
+        )
+        self._limit_saved: dict[str, Any] | None = None
         self._last_at_home: bool | None = None
         self._last_connected: bool | None = None
         self._last_should_charge: bool | None = None
+        self._last_boost: bool | None = None
+        self._last_event_key: str | None = None
         config = merged_config(entry)
         self.settings.fallback_min_soc = float(
             config.get(CONF_FALLBACK_MIN_SOC, DEFAULT_FALLBACK_MIN_SOC)
@@ -298,6 +305,12 @@ class ChargePlanCoordinator(DataUpdateCoordinator[PlannerSnapshot]):
         """Subscribe to state changes of configured entities."""
         await self._charger.async_load()
         await self._precondition.async_load()
+        limit_data = await self._limit_store.async_load() or {}
+        if isinstance(limit_data.get("confirm"), dict):
+            self._limit_confirm.load_dict(limit_data.get("confirm"))
+        raised = limit_data.get("last_limit_raise")
+        self._last_limit_raise = float(raised) if raised is not None else None
+        self._limit_saved = self._limit_snapshot()
         entities = self.tracked_entities()
         if entities:
             self._unsub_state = async_track_state_change_event(
@@ -389,15 +402,13 @@ class ChargePlanCoordinator(DataUpdateCoordinator[PlannerSnapshot]):
         snapshot.adapter = adapter_name
 
         car_limit, limit_domain, limit_min, limit_max, limit_step = self._read_car_limit()
-        if (
-            car_limit is not None
-            and self._last_limit_raise is not None
-            and car_limit + 1e-9 >= self._last_limit_raise
-        ):
-            self._limit_confirm.observe(True)
-            self._last_limit_raise = None
-        elif self._last_limit_raise is not None:
-            self._limit_confirm.observe(False)
+        if self._limit_confirm.attempts > 0 and self._last_limit_raise is not None:
+            confirmed = (
+                car_limit is not None
+                and car_limit + 1e-9 >= self._last_limit_raise
+            )
+            self._limit_confirm.observe(confirmed)
+            await self._async_save_limit()
         calendar_soc = calendar_target.target_soc
         fallback = config.get(CONF_FALLBACK_BEHAVIOR, DEFAULT_FALLBACK_BEHAVIOR)
         planning_target = resolve_effective_target(
@@ -732,11 +743,27 @@ class ChargePlanCoordinator(DataUpdateCoordinator[PlannerSnapshot]):
             self._last_should_charge is not None
             and should_charge != self._last_should_charge
         )
-        if arrived_home or plugged_in or desired_changed:
+        boost_changed = (
+            self._last_boost is not None
+            and self.settings.boost_enabled != self._last_boost
+        )
+        event_key = calendar_target.event_key or calendar_target.summary
+        event_changed = (
+            self._last_event_key is not None and event_key != self._last_event_key
+        )
+        if (
+            arrived_home
+            or plugged_in
+            or desired_changed
+            or boost_changed
+            or event_changed
+        ):
             await self._charger.async_reset_intent()
         self._last_at_home = at_home
         self._last_connected = connected
         self._last_should_charge = should_charge
+        self._last_boost = self.settings.boost_enabled
+        self._last_event_key = event_key
         if precondition_ok and mode in {
             MODE_BOOST,
             MODE_FAILSAFE,
@@ -765,12 +792,14 @@ class ChargePlanCoordinator(DataUpdateCoordinator[PlannerSnapshot]):
             and not self._shutting_down
         )
         if allow_commands:
+            intent_reason = "boost" if self.settings.boost_enabled else "charge"
             await self._charger.async_apply(
                 should_charge=should_charge,
                 current_a=current_a,
                 phases=phases,
                 stop_manual=bool(config.get(CONF_STOP_MANUAL_CHARGING, DEFAULT_STOP_MANUAL_CHARGING)),
                 allow_commands=True,
+                intent_reason=intent_reason,
             )
             if precondition_ok:
                 await self._precondition.async_start(
@@ -779,6 +808,7 @@ class ChargePlanCoordinator(DataUpdateCoordinator[PlannerSnapshot]):
                     window.end,
                     config.get(CONF_PRECONDITION_HVAC_MODE, DEFAULT_PRECONDITION_HVAC_MODE),
                     self._confirmation_minutes(),
+                    event_key=event_key,
                 )
             else:
                 await self._precondition.async_stop(
@@ -928,19 +958,26 @@ class ChargePlanCoordinator(DataUpdateCoordinator[PlannerSnapshot]):
             return False
         now = dt_util.now()
         grace = grace_period(self._confirmation_minutes())
-        if self._last_limit_raise is None or abs(self._last_limit_raise - value) >= 0.01:
-            if self._limit_confirm.attempts == 0 or (
-                self._last_limit_raise is not None
-                and abs(self._last_limit_raise - value) >= 0.01
-            ):
-                self._limit_confirm.reset()
+        event_key = (
+            self._calendar_target.event_key
+            or self._calendar_target.summary
+            or "calendar"
+        )
+        reason = "boost" if self.settings.boost_enabled else event_key
+        self._limit_confirm.bind(IntentIdentity(entity_id, f"{value:.2f}", reason))
         car_limit, *_rest = self._read_car_limit()
         confirmed = car_limit is not None and car_limit + 1e-9 >= value
+        if confirmed and self._limit_confirm.attempts == 0:
+            self._limit_confirm.mark_handled()
         self._limit_confirm.observe(confirmed)
         if confirmed:
             self._last_limit_raise = value
+            await self._async_save_limit()
             return True
-        if self._limit_confirm.override:
+        if self._limit_confirm.override or (
+            self._limit_confirm.handled and self._limit_confirm.attempts == 0
+        ):
+            await self._async_save_limit()
             return False
         if self._limit_confirm.exhausted_without_confirm(now, grace):
             if not self._limit_raise_warning_logged:
@@ -950,8 +987,10 @@ class ChargePlanCoordinator(DataUpdateCoordinator[PlannerSnapshot]):
                     value,
                 )
                 self._limit_raise_warning_logged = True
+            await self._async_save_limit()
             return False
         if not self._limit_confirm.should_send(now, grace):
+            await self._async_save_limit()
             return self._limit_confirm.attempts > 0 and not self._limit_confirm.gave_up
         try:
             await self.hass.services.async_call(
@@ -963,6 +1002,7 @@ class ChargePlanCoordinator(DataUpdateCoordinator[PlannerSnapshot]):
             self._limit_confirm.record_send(now)
             self._last_limit_raise = value
             self._limit_raise_failed_value = None
+            await self._async_save_limit()
             return True
         except HomeAssistantError:
             self._limit_confirm.record_send(now)
@@ -973,4 +1013,18 @@ class ChargePlanCoordinator(DataUpdateCoordinator[PlannerSnapshot]):
                     "Failed to raise car charge limit %s", entity_id, exc_info=True
                 )
                 self._limit_raise_warning_logged = True
+            await self._async_save_limit()
             return False
+
+    def _limit_snapshot(self) -> dict[str, Any]:
+        return {
+            "confirm": self._limit_confirm.as_dict(),
+            "last_limit_raise": self._last_limit_raise,
+        }
+
+    async def _async_save_limit(self) -> None:
+        data = self._limit_snapshot()
+        if data == self._limit_saved:
+            return
+        await self._limit_store.async_save(data)
+        self._limit_saved = data

@@ -12,6 +12,7 @@ from custom_components.chargeplan.presence import is_car_home
 from custom_components.chargeplan.repairs import async_create_fix_flow
 from custom_components.chargeplan.upgrade_notice import issue_id_for_entry
 from homeassistant.components.climate.const import HVACMode
+from homeassistant.components.number import NumberEntity
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers import issue_registry as ir
 from homeassistant.helpers.entity_component import DATA_INSTANCES
@@ -700,3 +701,226 @@ async def test_charger_claim_released_after_hours_away(
     assert coordinator._charger._off_confirm.attempts == 0
     assert coordinator._charger._off_confirm.seen is False
     assert coordinator._charger._off_confirm.override is False
+
+
+class ChargeLimitNumber(NumberEntity):
+    """Writable car charge limit used by auto-raise tests."""
+
+    _attr_should_poll = False
+    _attr_native_min_value = 50
+    _attr_native_max_value = 100
+    _attr_native_step = 10
+
+    def __init__(self, value: float = 80) -> None:
+        self.entity_id = "number.car_limit"
+        self._attr_unique_id = self.entity_id
+        self._attr_name = "car_limit"
+        self._attr_native_value = value
+
+    async def async_set_native_value(self, value: float) -> None:
+        self._attr_native_value = value
+        self.async_write_ha_state()
+
+
+async def _setup_limit_entry(hass: HomeAssistant, *, event_summary: str, event_key: str):
+    from custom_components.chargeplan.calendar_parser import CalendarTarget
+
+    register_core_services(hass, events=[])
+    await async_setup_base_entities(hass, soc=40)
+    number_component = await _async_component(hass, "number")
+    await number_component.async_add_entities([ChargeLimitNumber(80)])
+    await hass.async_block_till_done()
+    entry = MockConfigEntry(
+        domain=DOMAIN,
+        title="Car A",
+        data={**BASE_CONFIG, "car_charge_limit_entity": "number.car_limit"},
+        options={"stop_manual_charging": True},
+    )
+    entry.add_to_hass(hass)
+    assert await hass.config_entries.async_setup(entry.entry_id)
+    await hass.async_block_till_done()
+    coordinator = entry.runtime_data
+    coordinator.settings.auto_raise_enabled = True
+    from homeassistant.util import dt as dt_util
+
+    deadline = dt_util.now() + timedelta(hours=8)
+    coordinator._calendar_target = CalendarTarget(
+        100,
+        deadline,
+        event_summary,
+        None,
+        "idle",
+        True,
+        True,
+        event_key=event_key,
+    )
+    coordinator._calendar_fetched_at = deadline
+    coordinator._force_calendar = False
+    return entry, coordinator
+
+
+async def test_review4_charge_limit_raises_again_for_a_later_event(
+    hass: HomeAssistant,
+) -> None:
+    """A confirmed raise must not block the next 100% event after a manual reset."""
+    from custom_components.chargeplan.calendar_parser import CalendarTarget
+    from homeassistant.util import dt as dt_util
+
+    entry, coordinator = await _setup_limit_entry(
+        hass, event_summary="Car A 100% trip", event_key="trip-1"
+    )
+    await coordinator.async_refresh()
+    await hass.async_block_till_done()
+    assert float(hass.states.get("number.car_limit").state) == 100
+
+    await hass.services.async_call(
+        "number",
+        "set_value",
+        {"entity_id": "number.car_limit", "value": 80},
+        blocking=True,
+    )
+    await coordinator.async_refresh()
+    await hass.async_block_till_done()
+    assert float(hass.states.get("number.car_limit").state) == 80
+
+    coordinator._calendar_target = CalendarTarget(
+        100,
+        dt_util.now() + timedelta(hours=10),
+        "Car A 100% later",
+        None,
+        "idle",
+        True,
+        True,
+        event_key="trip-2",
+    )
+    coordinator._force_calendar = False
+    coordinator._calendar_fetched_at = dt_util.now()
+    await coordinator.async_refresh()
+    await hass.async_block_till_done()
+    assert float(hass.states.get("number.car_limit").state) == 100
+    assert entry.runtime_data is coordinator
+
+
+async def test_review4_boost_starts_charging_after_manual_stop(
+    hass: HomeAssistant,
+) -> None:
+    """Boost is a new charger intent, even when the planned slot already wanted charge."""
+    from custom_components.chargeplan.calendar_parser import CalendarTarget
+    from homeassistant.util import dt as dt_util
+
+    entry, coordinator = await _setup_idle_entry(hass, charger="off")
+    coordinator._calendar_target = CalendarTarget(
+        90,
+        dt_util.now() + timedelta(minutes=20),
+        "Car A 90%",
+        None,
+        "idle",
+        True,
+        True,
+        event_key="slot-1",
+    )
+    coordinator._calendar_fetched_at = dt_util.now()
+    coordinator._force_calendar = False
+    hass.states.async_set("sensor.car_a_soc", "20")
+    await coordinator.async_refresh()
+    await hass.async_block_till_done()
+    assert coordinator.data.charging is True
+    assert hass.states.get("switch.wallbox").state == "on"
+
+    await hass.services.async_call(
+        "switch", "turn_off", {"entity_id": "switch.wallbox"}, blocking=True
+    )
+    await coordinator.async_refresh()
+    await hass.async_block_till_done()
+    assert hass.states.get("switch.wallbox").state == "off"
+
+    coordinator.settings.boost_enabled = True
+    await coordinator.async_refresh()
+    await hass.async_block_till_done()
+    assert coordinator.data.mode == "boost"
+    assert hass.states.get("switch.wallbox").state == "on"
+    assert entry.runtime_data is coordinator
+
+
+async def test_review4_boost_starts_charging_after_unconfirmed_starts(
+    hass: HomeAssistant, freezer
+) -> None:
+    """Boost starts a new intent after three unconfirmed charger start commands."""
+    from custom_components.chargeplan.calendar_parser import CalendarTarget
+    from homeassistant.util import dt as dt_util
+
+    entry, coordinator = await _setup_idle_entry(
+        hass,
+        options={"stop_manual_charging": True, "command_confirmation_minutes": 10},
+        charger="off",
+    )
+    wallbox = hass.data[DATA_INSTANCES]["switch"].get_entity("switch.wallbox")
+    assert wallbox is not None
+
+    async def _ignore_turn_on(**kwargs: Any) -> None:
+        return
+
+    wallbox.async_turn_on = _ignore_turn_on
+    on_calls = _listen_service(hass, "switch", "turn_on")
+    coordinator._calendar_target = CalendarTarget(
+        90,
+        dt_util.now() + timedelta(hours=3),
+        "Car A 90%",
+        None,
+        "idle",
+        True,
+        True,
+        event_key="slot-unconfirmed",
+    )
+    coordinator._calendar_fetched_at = dt_util.now()
+    coordinator._force_calendar = False
+    hass.states.async_set("sensor.car_a_soc", "20")
+
+    await coordinator.async_refresh()
+    for _ in range(3):
+        freezer.tick(timedelta(minutes=10))
+        async_fire_time_changed(hass)
+        coordinator._calendar_target = CalendarTarget(
+            90,
+            dt_util.now() + timedelta(hours=3),
+            "Car A 90%",
+            None,
+            "idle",
+            True,
+            True,
+            event_key="slot-unconfirmed",
+        )
+        coordinator._calendar_fetched_at = dt_util.now()
+        coordinator._force_calendar = False
+        await coordinator.async_refresh()
+    await hass.async_block_till_done()
+    assert coordinator._charger._on_confirm.attempts == 3
+    assert coordinator._charger._on_confirm.gave_up is True
+    assert len(_wallbox_calls(on_calls)) == 3
+    assert hass.states.get("switch.wallbox").state == "off"
+
+    coordinator.settings.boost_enabled = True
+    await coordinator.async_refresh()
+    await hass.async_block_till_done()
+    assert coordinator.data.mode == "boost"
+    assert len(_wallbox_calls(on_calls)) == 4
+    assert entry.runtime_data is coordinator
+
+
+async def test_review4_precon_already_on_then_user_off_stays_off(
+    hass: HomeAssistant,
+) -> None:
+    """A climate that was already on is handled; turning it off must not restart it."""
+    await async_add_fake_entities(hass, climates=["climate.car"])
+    hass.states.async_set("climate.car", "heat")
+    calls = _listen_service(hass, "climate", "turn_on")
+    controller = PreconditioningController()
+    await controller.async_start(hass, "climate.car", DEADLINE)
+    await hass.services.async_call(
+        "climate", "turn_off", {"entity_id": "climate.car"}, blocking=True
+    )
+    await controller.async_start(hass, "climate.car", DEADLINE)
+    await hass.async_block_till_done()
+    assert hass.states.get("climate.car").state == "off"
+    assert calls == []
+    assert controller.started_by_us is False

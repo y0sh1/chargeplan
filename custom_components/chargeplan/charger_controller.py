@@ -13,7 +13,7 @@ from homeassistant.exceptions import HomeAssistantError
 from homeassistant.helpers.storage import Store
 from homeassistant.util import dt as dt_util
 
-from .command_confirm import ConfirmTracker, grace_period
+from .command_confirm import ConfirmTracker, IntentIdentity, grace_period
 from .const import DATA_CHARGERS, DEFAULT_COMMAND_CONFIRMATION_MINUTES, DOMAIN
 
 _LOGGER = logging.getLogger(__name__)
@@ -178,6 +178,7 @@ class ChargerController:
         phases: int | None,
         stop_manual: bool,
         allow_commands: bool,
+        intent_reason: str = "charge",
     ) -> None:
         """Apply the desired charger state when this entry is allowed to command it."""
         if not allow_commands:
@@ -186,11 +187,15 @@ class ChargerController:
         grace = self._grace()
         if should_charge:
             self._off_confirm.reset()
+            on_identity = IntentIdentity(self.charger_switch, "on", intent_reason)
+            self._on_confirm.bind(on_identity)
             self._last_charger_on = self.charger_is_on()
             if phases is not None:
                 await self._async_set_phases(phases, now, grace)
             if current_a is not None:
                 await self._async_set_current(current_a, now, grace)
+            if self.charger_is_on() and self._on_confirm.attempts == 0:
+                self._on_confirm.mark_handled()
             self._on_confirm.observe(self.charger_is_on())
             self._last_charger_on = self.charger_is_on()
             self._seen_charger_on = self._on_confirm.seen
@@ -222,6 +227,8 @@ class ChargerController:
         self._last_phase_value = None
         self._current_confirm.reset()
         self._phase_confirm.reset()
+        off_reason = "stop_manual" if stop_manual else "stop"
+        self._off_confirm.bind(IntentIdentity(self.charger_switch, "off", off_reason))
         charger_on = self.charger_is_on()
         # A rise while ChargePlan wants the charger off is a new unwanted start,
         # not a manual override of the previous off intent. With
@@ -232,6 +239,9 @@ class ChargerController:
             and (self.started_by_us or stop_manual)
         ):
             self._off_confirm.reset()
+            self._off_confirm.bind(
+                IntentIdentity(self.charger_switch, "off", off_reason)
+            )
             self.unconfirmed = False
         self._last_charger_on = charger_on
         if stop_manual:
@@ -303,7 +313,9 @@ class ChargerController:
         now = now or dt_util.now()
         grace = grace or self._grace()
         if self._last_current is None or abs(self._last_current - value) >= 0.01:
-            self._current_confirm.reset()
+            self._current_confirm.bind(
+                IntentIdentity(entity_id, f"{value:.2f}", "current")
+            )
             self._last_current = value
         matched = False
         if state is not None:
@@ -339,7 +351,7 @@ class ChargerController:
         now = now or dt_util.now()
         grace = grace or self._grace()
         if self._last_phase_value != commanded:
-            self._phase_confirm.reset()
+            self._phase_confirm.bind(IntentIdentity(entity_id, commanded, "phase"))
             self._last_phase_value = commanded
         domain = entity_id.split(".", 1)[0]
         state = self.hass.states.get(entity_id)

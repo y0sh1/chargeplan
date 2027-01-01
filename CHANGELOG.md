@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.2.4 - 2027-01-01
+
+### Fixed
+
+- Auto-raise of the car charge limit works for every new calendar event. A confirmed raise no longer leaves the tracker in a state that treats the next event as a manual override.
+- Boost starts charging after a manual charger stop in the same planned slot, and after three unconfirmed start commands.
+- A climate or switch that was already on when the preconditioning window started stays off if someone turns it off. ChargePlan sent nothing in that case, so the window is handled and no start command goes out.
+
+### Changed
+
+- Command confirmation trackers are per intent. Intent identity is the target entity, the requested value, and the reason. A new value, calendar event, Boost change, plug-in, arrival home, or entity change starts a fresh tracker.
+
 ## 0.2.3 - 2027-01-01
 
 ### Fixed

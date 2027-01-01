@@ -43,6 +43,24 @@ class CalendarTarget:
     has_event: bool
     precondition_keyword_match: bool
     ignored_events: int = 0
+    event_key: str | None = None
+
+
+def calendar_event_key(event: dict[str, Any]) -> str:
+    """Return a stable identity for a calendar event.
+
+    Prefer the calendar uid. A moved end time of the same event keeps this key.
+    """
+    uid = event.get("uid") or event.get("id")
+    if uid:
+        return str(uid)
+    summary = event.get("summary") or event.get("title") or ""
+    start = event.get("start") or ""
+    if isinstance(start, dict):
+        start = start.get("dateTime") or start.get("date") or ""
+    # Do not include the end time: a moved window of the same event must keep
+    # the same identity so ChargePlan does not start preconditioning again.
+    return f"{summary}|{start}"
 
 
 def parse_target_soc(*texts: str | None) -> float | None:
@@ -181,6 +199,7 @@ def select_calendar_target(
             has_event=False,
             precondition_keyword_match=False,
             ignored_events=ignored,
+            event_key=None,
         )
 
     candidates.sort(key=lambda item: item[0])
@@ -200,6 +219,7 @@ def select_calendar_target(
         if precondition_keyword
         else True,
         ignored_events=ignored,
+        event_key=calendar_event_key(event),
     )
 
 
@@ -269,6 +289,7 @@ async def async_get_calendar_target(
             fallback=fallback,
             has_event=False,
             precondition_keyword_match=False,
+            event_key=None,
         )
     events = await async_fetch_calendar_events(
         hass,
