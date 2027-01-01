@@ -27,6 +27,7 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
     entry.runtime_data = coordinator
 
     await hass.config_entries.async_forward_entry_setups(entry, PLATFORMS)
+    await coordinator.async_start_listening()
     await coordinator.async_refresh()
     async_notify_delayed_top_off(hass, entry)
 
@@ -63,7 +64,10 @@ async def async_remove_entry(hass: HomeAssistant, entry: ConfigEntry) -> None:
     await controller.async_stop(hass, entity_id)
     charger = ChargerController(hass, config, entry.entry_id)
     await charger.async_load()
-    await charger.async_restore_originals()
+    if charger.started_by_us and charger.observe_charger_on():
+        await charger.async_release(stop_if_started=True, restore=True)
+    else:
+        await charger.async_restore_originals()
     await charger.async_remove_store()
     await controller.async_remove_store()
     limit_store = Store(hass, 1, f"{DOMAIN}.{entry.entry_id}.limit")

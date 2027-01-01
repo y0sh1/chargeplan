@@ -68,6 +68,18 @@ Machine-checked rules live in `scripts/check_review_rules.py`, `scripts/validate
 - **`tests/test_hacs_review_regressions.py` keeps one named test per review point; never remove one:** `scripts/check_review_rules.py`. Add a test there for every new review point.
 - Keep ruff, pytest, hassfest, HACS, translation validation, review-rule checks, and coverage above 95% overall and per module green.
 
+## Review follow-up lessons
+- **unavailable/unknown/missing previous state is never a real change:** handled in `helpers.state_is_missing` and used by presence, charger, preconditioning, and the coordinator. Tests: `tests/test_review_repros_pass1.py`, `tests/test_review_repros_pass2.py`.
+- **Restore ignores unavailable/unknown; config entities stay available during source outages:** `switch.py`, `number.py`, `entity.py`. Tests: `test_restore_keeps_planner_and_max_current_during_source_outage`, `test_restore_cache_unavailable_keeps_planner_on`, `test_planner_switch_usable_when_source_unavailable`.
+- **Missing optional inputs never stop the control loop:** coordinator `_sources_available`. Tests: `test_failsafe_when_price_sensor_unavailable`, `test_price_or_soc_outage_still_releases_claim_when_away`.
+- **Persist every tracker/override across restart, bound to entity id:** charger store snapshot. Tests: `test_user_current_survives_reload`, `test_original_current_not_applied_to_swapped_entity`.
+- **Clear ownership only on confirmed off; drop ownership on manual override:** charger and preconditioning controllers. Tests: `test_failed_stop_is_retried_when_stop_manual_off`, `test_climate_restarted_by_user_is_not_stopped`.
+- **One final target per cycle, sent once. Master switch and away/idle gate every command:** coordinator limit raise. Tests: `test_limit_raise_once_on_slow_car_hold_failsafe`, `test_limit_not_raised_when_planner_off_or_away`.
+- **Flows: selectors with ranges, validate current step only, every optional field clearable:** `config_flow.py`. Tests: `test_boost_target_validated`, `test_numeric_ranges_rejected`, `test_optional_text_and_number_fields_can_be_cleared`.
+- **Price adapters scale by unit, None-check not falsy. Failing fetches back off. Time math in UTC:** adapters, coordinator calendar refresh, planner remaining time. Tests: `test_price_scale_follows_unit_not_magnitude`, `test_zero_price_slot_is_kept`, `test_calendar_failure_is_not_retried_every_cycle`, `test_dst_all_day_deadline_uses_real_elapsed_time`.
+- **quality_scale claims match code. Read-only entities get no commands:** `quality_scale.yaml`, charger phase setter. Test: `test_readonly_phase_sensor_gets_no_commands`.
+- Before every re-review request: independent reviewer on a different model.
+
 ## 8. Release and review
 - Bump `manifest.json`, add a dated CHANGELOG section, tag `vX.Y.Z`, and wait for a green GitHub Validate run on that commit.
 - In the HACS PR, update only the three links and re-request review. No extra comments or pings.

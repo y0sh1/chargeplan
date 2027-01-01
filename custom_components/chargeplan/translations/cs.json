@@ -174,7 +174,8 @@
       "entity_not_found": "Vybraná entita neexistuje.",
       "invalid_domain": "Vybraná entita má špatnou doménu.",
       "entity_required": "Tato entita je povinná.",
-      "already_configured": "Tato kombinace auta a nabíječky je už nastavená."
+      "already_configured": "Tato kombinace auta a nabíječky je už nastavená.",
+      "invalid_boost_target": "Zadejte cíl Boost mezi 1 a 100."
     },
     "abort": {
       "already_configured": "Tato kombinace auta a nabíječky je už nastavená.",
@@ -362,7 +363,8 @@
       "entity_not_found": "Vybraná entita neexistuje.",
       "invalid_domain": "Vybraná entita má špatnou doménu.",
       "entity_required": "Tato entita je povinná.",
-      "already_configured": "Tato kombinace auta a nabíječky je už nastavená."
+      "already_configured": "Tato kombinace auta a nabíječky je už nastavená.",
+      "invalid_boost_target": "Zadejte cíl Boost mezi 1 a 100."
     }
   },
   "entity": {
@@ -474,6 +476,11 @@
           "entry_missing": "Toto vozidlo ChargePlan už není nastavené."
         }
       }
+    }
+  },
+  "exceptions": {
+    "source_unavailable": {
+      "message": "Požadovaný zdroj ChargePlan není dostupný: {entities}"
     }
   }
 }

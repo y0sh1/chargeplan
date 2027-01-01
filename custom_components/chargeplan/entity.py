@@ -14,6 +14,7 @@ class ChargePlanEntity(CoordinatorEntity[ChargePlanCoordinator]):
     """Common device info and unique ID handling."""
 
     _attr_has_entity_name = True
+    _config_entity = False
 
     def __init__(self, coordinator: ChargePlanCoordinator, key: str) -> None:
         super().__init__(coordinator)
@@ -27,3 +28,9 @@ class ChargePlanEntity(CoordinatorEntity[ChargePlanCoordinator]):
             manufacturer="ChargePlan",
             model="ChargePlan",
         )
+
+    @property
+    def available(self) -> bool:
+        if self._config_entity:
+            return True
+        return bool(getattr(self.coordinator, "sources_available", True)) and super().available

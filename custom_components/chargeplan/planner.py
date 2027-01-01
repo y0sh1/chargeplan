@@ -6,6 +6,8 @@ import math
 from dataclasses import dataclass, field
 from datetime import datetime, timedelta
 
+from homeassistant.util import dt as dt_util
+
 from .const import (
     FAILSAFE_INSUFFICIENT_TIME,
     FAILSAFE_MISSING_PRICES,
@@ -323,7 +325,7 @@ def build_plan(
     result = PlanResult(mode=MODE_IDLE, target_soc=target_soc)
 
     if current_soc is None:
-        if deadline is not None and deadline - now <= safety_window:
+        if deadline is not None and dt_util.as_utc(deadline) - dt_util.as_utc(now) <= safety_window:
             result.mode = MODE_FAILSAFE
             result.charge_now = True
             result.failsafe_reason = FAILSAFE_MISSING_PRICES
@@ -372,7 +374,11 @@ def build_plan(
     result.duration_hours = duration
     result.slots_needed = needed
 
-    remaining = None if deadline is None else deadline - now
+    remaining = (
+        None
+        if deadline is None
+        else dt_util.as_utc(deadline) - dt_util.as_utc(now)
+    )
     if deadline is not None and remaining is not None and remaining.total_seconds() < duration * 3600:
         result.mode = MODE_FAILSAFE
         result.charge_now = True

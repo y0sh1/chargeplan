@@ -174,7 +174,8 @@
       "entity_not_found": "Wybrana encja nie istnieje.",
       "invalid_domain": "Wybrana encja należy do niewłaściwej domeny.",
       "entity_required": "Ta encja jest wymagana.",
-      "already_configured": "Ten samochód i ta ładowarka są już skonfigurowane."
+      "already_configured": "Ten samochód i ta ładowarka są już skonfigurowane.",
+      "invalid_boost_target": "Podaj cel Boost od 1 do 100."
     },
     "abort": {
       "already_configured": "Ten samochód i ta ładowarka są już skonfigurowane.",
@@ -362,7 +363,8 @@
       "entity_not_found": "Wybrana encja nie istnieje.",
       "invalid_domain": "Wybrana encja należy do niewłaściwej domeny.",
       "entity_required": "Ta encja jest wymagana.",
-      "already_configured": "Ten samochód i ta ładowarka są już skonfigurowane."
+      "already_configured": "Ten samochód i ta ładowarka są już skonfigurowane.",
+      "invalid_boost_target": "Podaj cel Boost od 1 do 100."
     }
   },
   "entity": {
@@ -474,6 +476,11 @@
           "entry_missing": "Ten samochód ChargePlan nie jest już skonfigurowany."
         }
       }
+    }
+  },
+  "exceptions": {
+    "source_unavailable": {
+      "message": "Wymagane źródło ChargePlan jest niedostępne: {entities}"
     }
   }
 }

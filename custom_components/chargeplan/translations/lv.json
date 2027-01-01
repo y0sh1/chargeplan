@@ -174,7 +174,8 @@
       "entity_not_found": "Izvēlētā vienība nepastāv.",
       "invalid_domain": "Izvēlētajai vienībai ir nepareizs domēns.",
       "entity_required": "Šī vienība ir obligāta.",
-      "already_configured": "Šī auto un lādētāja kombinācija jau ir iestatīta."
+      "already_configured": "Šī auto un lādētāja kombinācija jau ir iestatīta.",
+      "invalid_boost_target": "Ievadiet Boost mērķi no 1 līdz 100."
     },
     "abort": {
       "already_configured": "Šī auto un lādētāja kombinācija jau ir iestatīta.",
@@ -362,7 +363,8 @@
       "entity_not_found": "Izvēlētā vienība nepastāv.",
       "invalid_domain": "Izvēlētajai vienībai ir nepareizs domēns.",
       "entity_required": "Šī vienība ir obligāta.",
-      "already_configured": "Šī auto un lādētāja kombinācija jau ir iestatīta."
+      "already_configured": "Šī auto un lādētāja kombinācija jau ir iestatīta.",
+      "invalid_boost_target": "Ievadiet Boost mērķi no 1 līdz 100."
     }
   },
   "entity": {
@@ -474,6 +476,11 @@
           "entry_missing": "Šī ChargePlan automašīna vairs nav konfigurēta."
         }
       }
+    }
+  },
+  "exceptions": {
+    "source_unavailable": {
+      "message": "Obligātais ChargePlan avots nav pieejams: {entities}"
     }
   }
 }

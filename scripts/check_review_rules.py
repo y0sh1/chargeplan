@@ -377,6 +377,16 @@ def check_review_tests_kept(errors: list[str]) -> None:
             errors.append(f"missing review regression test {name}")
 
 
+def check_missing_state_helper(errors: list[str]) -> None:
+    helpers = (INTEGRATION / "helpers.py").read_text(encoding="utf-8")
+    if "def state_is_missing(" not in helpers:
+        errors.append("helpers.py must define state_is_missing for unavailable/unknown")
+    for name in ("presence.py", "charger_controller.py", "preconditioning.py"):
+        text = (INTEGRATION / name).read_text(encoding="utf-8")
+        if "state_is_missing" not in text:
+            errors.append(f"{name} must use state_is_missing")
+
+
 def check_newer_api_guard(errors: list[str]) -> None:
     text = (INTEGRATION / "upgrade_notice.py").read_text(encoding="utf-8")
     if "config_entry_id" in text and "inspect.signature" not in text:
@@ -398,6 +408,7 @@ def validate() -> list[str]:
     check_translations(errors)
     check_review_tests_kept(errors)
     check_newer_api_guard(errors)
+    check_missing_state_helper(errors)
     return errors
 
 

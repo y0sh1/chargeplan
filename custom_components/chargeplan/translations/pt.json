@@ -174,7 +174,8 @@
       "entity_not_found": "A entidade selecionada não existe.",
       "invalid_domain": "A entidade selecionada não pertence ao domínio correto.",
       "entity_required": "Esta entidade é obrigatória.",
-      "already_configured": "Esta combinação de carro e carregador já está configurada."
+      "already_configured": "Esta combinação de carro e carregador já está configurada.",
+      "invalid_boost_target": "Introduza um objetivo de Boost entre 1 e 100."
     },
     "abort": {
       "already_configured": "Esta combinação de carro e carregador já está configurada.",
@@ -362,7 +363,8 @@
       "entity_not_found": "A entidade selecionada não existe.",
       "invalid_domain": "A entidade selecionada não pertence ao domínio correto.",
       "entity_required": "Esta entidade é obrigatória.",
-      "already_configured": "Esta combinação de carro e carregador já está configurada."
+      "already_configured": "Esta combinação de carro e carregador já está configurada.",
+      "invalid_boost_target": "Introduza um objetivo de Boost entre 1 e 100."
     }
   },
   "entity": {
@@ -474,6 +476,11 @@
           "entry_missing": "Este carro ChargePlan já não está configurado."
         }
       }
+    }
+  },
+  "exceptions": {
+    "source_unavailable": {
+      "message": "Uma fonte ChargePlan necessária está indisponível: {entities}"
     }
   }
 }

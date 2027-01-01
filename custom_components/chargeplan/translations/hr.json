@@ -174,7 +174,8 @@
       "entity_not_found": "Odabrani entitet ne postoji.",
       "invalid_domain": "Odabrani entitet ima pogrešnu domenu.",
       "entity_required": "Ovaj entitet je obavezan.",
-      "already_configured": "Ova kombinacija auta i punjača već je postavljena."
+      "already_configured": "Ova kombinacija auta i punjača već je postavljena.",
+      "invalid_boost_target": "Unesite Boost cilj između 1 i 100."
     },
     "abort": {
       "already_configured": "Ova kombinacija auta i punjača već je postavljena.",
@@ -362,7 +363,8 @@
       "entity_not_found": "Odabrani entitet ne postoji.",
       "invalid_domain": "Odabrani entitet ima pogrešnu domenu.",
       "entity_required": "Ovaj entitet je obavezan.",
-      "already_configured": "Ova kombinacija auta i punjača već je postavljena."
+      "already_configured": "Ova kombinacija auta i punjača već je postavljena.",
+      "invalid_boost_target": "Unesite Boost cilj između 1 i 100."
     }
   },
   "entity": {
@@ -474,6 +476,11 @@
           "entry_missing": "Ovaj ChargePlan automobil više nije konfiguriran."
         }
       }
+    }
+  },
+  "exceptions": {
+    "source_unavailable": {
+      "message": "Potreban ChargePlan izvor nije dostupan: {entities}"
     }
   }
 }

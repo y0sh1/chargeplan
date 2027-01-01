@@ -174,7 +174,8 @@
       "entity_not_found": "A kiválasztott entitás nem létezik.",
       "invalid_domain": "A kiválasztott entitás tartománya helytelen.",
       "entity_required": "Ez az entitás kötelező.",
-      "already_configured": "Ez az autó- és töltőkombináció már be van állítva."
+      "already_configured": "Ez az autó- és töltőkombináció már be van állítva.",
+      "invalid_boost_target": "Adjon meg egy Boost célt 1 és 100 között."
     },
     "abort": {
       "already_configured": "Ez az autó- és töltőkombináció már be van állítva.",
@@ -362,7 +363,8 @@
       "entity_not_found": "A kiválasztott entitás nem létezik.",
       "invalid_domain": "A kiválasztott entitás tartománya helytelen.",
       "entity_required": "Ez az entitás kötelező.",
-      "already_configured": "Ez az autó- és töltőkombináció már be van állítva."
+      "already_configured": "Ez az autó- és töltőkombináció már be van állítva.",
+      "invalid_boost_target": "Adjon meg egy Boost célt 1 és 100 között."
     }
   },
   "entity": {
@@ -474,6 +476,11 @@
           "entry_missing": "Ez a ChargePlan autó már nincs beállítva."
         }
       }
+    }
+  },
+  "exceptions": {
+    "source_unavailable": {
+      "message": "Egy kötelező ChargePlan-forrás nem érhető el: {entities}"
     }
   }
 }

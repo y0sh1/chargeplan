@@ -174,7 +174,8 @@
       "entity_not_found": "Die gewählte Entität existiert nicht.",
       "invalid_domain": "Die gewählte Entität hat die falsche Domäne.",
       "entity_required": "Diese Entität ist erforderlich.",
-      "already_configured": "Diese Kombination aus Auto und Ladestation ist schon eingerichtet."
+      "already_configured": "Diese Kombination aus Auto und Ladestation ist schon eingerichtet.",
+      "invalid_boost_target": "Geben Sie ein Boost-Ziel zwischen 1 und 100 ein."
     },
     "abort": {
       "already_configured": "Diese Kombination aus Auto und Ladestation ist schon eingerichtet.",
@@ -362,7 +363,8 @@
       "entity_not_found": "Die gewählte Entität existiert nicht.",
       "invalid_domain": "Die gewählte Entität hat die falsche Domäne.",
       "entity_required": "Diese Entität ist erforderlich.",
-      "already_configured": "Diese Kombination aus Auto und Ladestation ist schon eingerichtet."
+      "already_configured": "Diese Kombination aus Auto und Ladestation ist schon eingerichtet.",
+      "invalid_boost_target": "Geben Sie ein Boost-Ziel zwischen 1 und 100 ein."
     }
   },
   "entity": {
@@ -474,6 +476,11 @@
           "entry_missing": "Dieses ChargePlan-Fahrzeug ist nicht mehr eingerichtet."
         }
       }
+    }
+  },
+  "exceptions": {
+    "source_unavailable": {
+      "message": "Eine erforderliche ChargePlan-Quelle ist nicht verfügbar: {entities}"
     }
   }
 }

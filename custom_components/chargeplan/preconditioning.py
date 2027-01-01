@@ -15,6 +15,7 @@ from homeassistant.util import dt as dt_util
 
 from .command_confirm import ConfirmTracker, IntentIdentity, grace_period
 from .const import DEFAULT_COMMAND_CONFIRMATION_MINUTES, DOMAIN
+from .helpers import state_is_missing
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -226,7 +227,11 @@ class PreconditioningController:
         if already_on and self._confirm.attempts == 0:
             self._confirm.mark_handled()
         if domain != "button":
-            self._confirm.observe(self._entity_in_requested_state(hass, entity_id))
+            observed = hass.states.get(entity_id)
+            if not state_is_missing(observed):
+                self._confirm.observe(self._entity_in_requested_state(hass, entity_id))
+        if self._confirm.override:
+            self.started_by_us = False
         if self._confirm.exhausted_without_confirm(now, grace):
             self._flag_unconfirmed(entity_id)
             await self._async_mark_window(entity_id, window_end, persist=True)
@@ -390,19 +395,30 @@ class PreconditioningController:
             return
         domain = target.split(".", 1)[0]
         state = hass.states.get(target)
+        if state_is_missing(state):
+            # Unavailable is not a confirmed off. Keep ownership and retry later.
+            return
         if domain == "climate":
-            still_on = state is None or _climate_is_active(state.state)
+            still_on = _climate_is_active(state.state)
+            confirmed_off = state.state == STATE_OFF
         elif domain == "switch":
-            still_on = state is None or state.state == STATE_ON
+            still_on = state.state == STATE_ON
+            confirmed_off = state.state == STATE_OFF
         else:
             still_on = False
+            confirmed_off = True
         self._stop_confirm.bind(IntentIdentity(target, "off", "stop"))
-        if not still_on and self._stop_confirm.attempts == 0:
+        if confirmed_off and self._stop_confirm.attempts == 0:
             self._stop_confirm.mark_handled()
-        self._stop_confirm.observe(not still_on)
-        if not still_on or self._stop_confirm.seen:
-            self._clear_runtime_state()
-            await self._async_save()
+        self._stop_confirm.observe(confirmed_off)
+        if self._confirm.override:
+            self.started_by_us = False
+        if self._confirm.override or confirmed_off or self._stop_confirm.seen:
+            if confirmed_off or self._confirm.override:
+                self._clear_runtime_state()
+                await self._async_save()
+                return
+        if not still_on and not confirmed_off:
             return
         if self._stop_confirm.exhausted_without_confirm(now, grace):
             if not self._stop_confirm.warning_logged:
@@ -440,10 +456,12 @@ class PreconditioningController:
                 "Failed to stop preconditioning entity %s", target, exc_info=True
             )
         state = hass.states.get(target)
-        if domain == "climate":
-            confirmed = state is not None and not _climate_is_active(state.state)
+        if state_is_missing(state):
+            confirmed = False
+        elif domain == "climate":
+            confirmed = state.state == STATE_OFF
         elif domain == "switch":
-            confirmed = state is not None and state.state != STATE_ON
+            confirmed = state.state == STATE_OFF
         else:
             confirmed = True
         if confirmed:

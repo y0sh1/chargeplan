@@ -28,11 +28,12 @@ class NordPoolAdapter(PriceAdapter):
         if state is None:
             return []
         slots: list[PriceSlot] = []
-        slots.extend(_parse_raw(state.attributes.get("raw_today")))
-        slots.extend(_parse_raw(state.attributes.get("raw_tomorrow")))
+        scale = _unit_scale(state)
+        slots.extend(_parse_raw(state.attributes.get("raw_today"), scale))
+        slots.extend(_parse_raw(state.attributes.get("raw_tomorrow"), scale))
         if not slots:
             unit = str(state.attributes.get("unit_of_measurement") or state.attributes.get("unit") or "")
-            currency_scale = 0.001 if "mwh" in unit.lower() or _looks_like_mwh(state) else 1.0
+            currency_scale = 0.001 if "mwh" in unit.lower() or (not unit and _looks_like_mwh(state)) else 1.0
             today = dt_util.now().replace(hour=0, minute=0, second=0, microsecond=0)
             slots.extend(
                 _parse_price_list(state.attributes.get("prices_today"), today, currency_scale)
@@ -45,8 +46,18 @@ class NordPoolAdapter(PriceAdapter):
                 )
             )
         if not slots:
-            slots.extend(_parse_raw(state.attributes.get("prices")))
+            slots.extend(_parse_raw(state.attributes.get("prices"), scale))
         return finalize_slots(slots)
+
+
+def _unit_scale(state: State) -> float:
+    """Return the multiplier that converts the sensor unit to price per kWh."""
+    unit = str(
+        state.attributes.get("unit_of_measurement") or state.attributes.get("unit") or ""
+    ).lower()
+    if "mwh" in unit:
+        return 0.001
+    return 1.0
 
 
 def _looks_like_mwh(state: State) -> bool:
@@ -59,7 +70,7 @@ def _looks_like_mwh(state: State) -> bool:
     return current is not None and abs(current) > 5
 
 
-def _parse_raw(raw: Any) -> list[PriceSlot]:
+def _parse_raw(raw: Any, scale: float = 1.0) -> list[PriceSlot]:
     """Parse a list of dicts with start/end/value."""
     if not isinstance(raw, list):
         return []
@@ -69,15 +80,15 @@ def _parse_raw(raw: Any) -> list[PriceSlot]:
             continue
         start = parse_datetime(item.get("start") or item.get("from") or item.get("time"))
         end = parse_datetime(item.get("end") or item.get("till") or item.get("to"))
-        price = as_float(
-            item.get("value")
-            if item.get("value") is not None
-            else item.get("price") or item.get("amount")
-        )
+        raw_price = item.get("value")
+        if raw_price is None:
+            raw_price = item.get("price")
+        if raw_price is None:
+            raw_price = item.get("amount")
+        price = as_float(raw_price)
         if start is None or price is None:
             continue
-        if abs(price) > 5:
-            price = price / 1000.0
+        price = price * scale
         parsed.append((start, end, price))
     parsed.sort(key=lambda item: item[0])
     default = timedelta(hours=1)

@@ -174,7 +174,8 @@
       "entity_not_found": "L'entitat seleccionada no existeix.",
       "invalid_domain": "L'entitat seleccionada no pertany al domini correcte.",
       "entity_required": "Aquesta entitat és obligatòria.",
-      "already_configured": "Aquesta combinació de cotxe i carregador ja està configurada."
+      "already_configured": "Aquesta combinació de cotxe i carregador ja està configurada.",
+      "invalid_boost_target": "Introdueix un objectiu de Boost entre 1 i 100."
     },
     "abort": {
       "already_configured": "Aquesta combinació de cotxe i carregador ja està configurada.",
@@ -362,7 +363,8 @@
       "entity_not_found": "L'entitat seleccionada no existeix.",
       "invalid_domain": "L'entitat seleccionada no pertany al domini correcte.",
       "entity_required": "Aquesta entitat és obligatòria.",
-      "already_configured": "Aquesta combinació de cotxe i carregador ja està configurada."
+      "already_configured": "Aquesta combinació de cotxe i carregador ja està configurada.",
+      "invalid_boost_target": "Introdueix un objectiu de Boost entre 1 i 100."
     }
   },
   "entity": {
@@ -474,6 +476,11 @@
           "entry_missing": "Aquest cotxe de ChargePlan ja no està configurat."
         }
       }
+    }
+  },
+  "exceptions": {
+    "source_unavailable": {
+      "message": "Una font necessària de ChargePlan no està disponible: {entities}"
     }
   }
 }

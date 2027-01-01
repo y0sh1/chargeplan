@@ -174,7 +174,8 @@
       "entity_not_found": "The selected entity does not exist.",
       "invalid_domain": "The selected entity has the wrong domain.",
       "entity_required": "This entity is required.",
-      "already_configured": "This car and charger combination is already configured."
+      "already_configured": "This car and charger combination is already configured.",
+      "invalid_boost_target": "Enter a Boost target between 1 and 100."
     },
     "abort": {
       "already_configured": "This car and charger combination is already configured.",
@@ -362,7 +363,8 @@
       "entity_not_found": "The selected entity does not exist.",
       "invalid_domain": "The selected entity has the wrong domain.",
       "entity_required": "This entity is required.",
-      "already_configured": "This car and charger combination is already configured."
+      "already_configured": "This car and charger combination is already configured.",
+      "invalid_boost_target": "Enter a Boost target between 1 and 100."
     }
   },
   "entity": {
@@ -474,6 +476,11 @@
           "entry_missing": "This ChargePlan car is no longer configured."
         }
       }
+    }
+  },
+  "exceptions": {
+    "source_unavailable": {
+      "message": "A required ChargePlan source is unavailable: {entities}"
     }
   }
 }

@@ -174,7 +174,8 @@
       "entity_not_found": "Den valda entiteten finns inte.",
       "invalid_domain": "Den valda entiteten har fel domän.",
       "entity_required": "Den här entiteten krävs.",
-      "already_configured": "Den här kombinationen av bil och laddare är redan konfigurerad."
+      "already_configured": "Den här kombinationen av bil och laddare är redan konfigurerad.",
+      "invalid_boost_target": "Ange ett Boost-mål mellan 1 och 100."
     },
     "abort": {
       "already_configured": "Den här kombinationen av bil och laddare är redan konfigurerad.",
@@ -362,7 +363,8 @@
       "entity_not_found": "Den valda entiteten finns inte.",
       "invalid_domain": "Den valda entiteten har fel domän.",
       "entity_required": "Den här entiteten krävs.",
-      "already_configured": "Den här kombinationen av bil och laddare är redan konfigurerad."
+      "already_configured": "Den här kombinationen av bil och laddare är redan konfigurerad.",
+      "invalid_boost_target": "Ange ett Boost-mål mellan 1 och 100."
     }
   },
   "entity": {
@@ -474,6 +476,11 @@
           "entry_missing": "Den här ChargePlan-bilen är inte längre konfigurerad."
         }
       }
+    }
+  },
+  "exceptions": {
+    "source_unavailable": {
+      "message": "En nödvändig ChargePlan-källa är otillgänglig: {entities}"
     }
   }
 }

@@ -174,7 +174,8 @@
       "entity_not_found": "Izbrana entiteta ne obstaja.",
       "invalid_domain": "Izbrana entiteta ima napačno domeno.",
       "entity_required": "Ta entiteta je obvezna.",
-      "already_configured": "Ta kombinacija avta in polnilnika je že nastavljena."
+      "already_configured": "Ta kombinacija avta in polnilnika je že nastavljena.",
+      "invalid_boost_target": "Vnesite cilj Boost med 1 in 100."
     },
     "abort": {
       "already_configured": "Ta kombinacija avta in polnilnika je že nastavljena.",
@@ -362,7 +363,8 @@
       "entity_not_found": "Izbrana entiteta ne obstaja.",
       "invalid_domain": "Izbrana entiteta ima napačno domeno.",
       "entity_required": "Ta entiteta je obvezna.",
-      "already_configured": "Ta kombinacija avta in polnilnika je že nastavljena."
+      "already_configured": "Ta kombinacija avta in polnilnika je že nastavljena.",
+      "invalid_boost_target": "Vnesite cilj Boost med 1 in 100."
     }
   },
   "entity": {
@@ -474,6 +476,11 @@
           "entry_missing": "Ta avtomobil ChargePlan ni več nastavljen."
         }
       }
+    }
+  },
+  "exceptions": {
+    "source_unavailable": {
+      "message": "Zahtevani vir ChargePlan ni na voljo: {entities}"
     }
   }
 }

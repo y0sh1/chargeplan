@@ -174,7 +174,8 @@
       "entity_not_found": "De geselecteerde entiteit bestaat niet.",
       "invalid_domain": "De geselecteerde entiteit heeft het verkeerde domein.",
       "entity_required": "Deze entiteit is verplicht.",
-      "already_configured": "Deze combinatie van auto en laadpaal is al ingesteld."
+      "already_configured": "Deze combinatie van auto en laadpaal is al ingesteld.",
+      "invalid_boost_target": "Voer een Boost-doel in tussen 1 en 100."
     },
     "abort": {
       "already_configured": "Deze combinatie van auto en laadpaal is al ingesteld.",
@@ -362,7 +363,8 @@
       "entity_not_found": "De geselecteerde entiteit bestaat niet.",
       "invalid_domain": "De geselecteerde entiteit heeft het verkeerde domein.",
       "entity_required": "Deze entiteit is verplicht.",
-      "already_configured": "Deze combinatie van auto en laadpaal is al ingesteld."
+      "already_configured": "Deze combinatie van auto en laadpaal is al ingesteld.",
+      "invalid_boost_target": "Voer een Boost-doel in tussen 1 en 100."
     }
   },
   "entity": {
@@ -474,6 +476,11 @@
           "entry_missing": "Deze ChargePlan-auto is niet meer geconfigureerd."
         }
       }
+    }
+  },
+  "exceptions": {
+    "source_unavailable": {
+      "message": "Een vereiste ChargePlan-bron is niet beschikbaar: {entities}"
     }
   }
 }

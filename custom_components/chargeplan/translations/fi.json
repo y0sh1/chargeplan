@@ -174,7 +174,8 @@
       "entity_not_found": "Valittua entiteettiä ei ole.",
       "invalid_domain": "Valitulla entiteetillä on väärä toimialue.",
       "entity_required": "Tämä entiteetti on pakollinen.",
-      "already_configured": "Tämä auton ja laturin yhdistelmä on jo määritetty."
+      "already_configured": "Tämä auton ja laturin yhdistelmä on jo määritetty.",
+      "invalid_boost_target": "Anna Boost-tavoite väliltä 1–100."
     },
     "abort": {
       "already_configured": "Tämä auton ja laturin yhdistelmä on jo määritetty.",
@@ -362,7 +363,8 @@
       "entity_not_found": "Valittua entiteettiä ei ole.",
       "invalid_domain": "Valitulla entiteetillä on väärä toimialue.",
       "entity_required": "Tämä entiteetti on pakollinen.",
-      "already_configured": "Tämä auton ja laturin yhdistelmä on jo määritetty."
+      "already_configured": "Tämä auton ja laturin yhdistelmä on jo määritetty.",
+      "invalid_boost_target": "Anna Boost-tavoite väliltä 1–100."
     }
   },
   "entity": {
@@ -474,6 +476,11 @@
           "entry_missing": "Tätä ChargePlan-autoa ei ole enää määritetty."
         }
       }
+    }
+  },
+  "exceptions": {
+    "source_unavailable": {
+      "message": "Vaadittu ChargePlan-lähde ei ole käytettävissä: {entities}"
     }
   }
 }

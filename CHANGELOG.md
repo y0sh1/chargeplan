@@ -6,10 +6,19 @@
 
 - Diagnostics redact the car charge-timer entity and the preconditioning keyword.
 - A person or tracker whose `in_zones` attribute contains the configured home zone counts as home, even when the state string is `not_home`.
+- Unavailable, unknown, or missing source states are not treated as unplug, off, or a manual override. The control loop keeps running so fail-safe, stop, and charger release still happen.
+- Config switches and numbers stay available during a source outage, and restore ignores an unavailable last state.
+- Preconditioning stop waits for a real `off`. Ownership is dropped on a manual override and cleared only after a confirmed off.
+- The car charge limit is raised once per cycle to the final target, and only while the planner may command the car.
+- Failed charger stops are retried. Current and phase trackers survive reload and stay bound to the entity id.
+- Removing a ChargePlan entry stops a charger that ChargePlan started and restores the original current.
+- Nord Pool and Tibber keep a zero price slot and scale Nord Pool prices by unit.
+- A failing calendar backs off instead of being called every cycle. An all-day deadline is refreshed when it passes. Planner remaining time uses UTC.
+- Config and options flows validate only the current step, reject out-of-range numbers, and allow every optional field to be cleared.
 
 ### Changed
 
-- Optional config-flow fields `stop_manual_charging` and `generic_price_multiplier` use `suggested_value` instead of `default=`. Runtime defaults are unchanged when the field is omitted.
+- Optional config-flow fields use `suggested_value` instead of `default=`. When an optional field is omitted, ChargePlan uses the documented runtime default.
 
 ## 0.2.4 - 2027-01-01
 

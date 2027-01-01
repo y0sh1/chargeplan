@@ -174,7 +174,8 @@
       "entity_not_found": "Entitatea selectată nu există.",
       "invalid_domain": "Entitatea selectată nu aparține domeniului corect.",
       "entity_required": "Această entitate este obligatorie.",
-      "already_configured": "Această combinație de mașină și încărcător este deja configurată."
+      "already_configured": "Această combinație de mașină și încărcător este deja configurată.",
+      "invalid_boost_target": "Introduceți o țintă Boost între 1 și 100."
     },
     "abort": {
       "already_configured": "Această combinație de mașină și încărcător este deja configurată.",
@@ -362,7 +363,8 @@
       "entity_not_found": "Entitatea selectată nu există.",
       "invalid_domain": "Entitatea selectată nu aparține domeniului corect.",
       "entity_required": "Această entitate este obligatorie.",
-      "already_configured": "Această combinație de mașină și încărcător este deja configurată."
+      "already_configured": "Această combinație de mașină și încărcător este deja configurată.",
+      "invalid_boost_target": "Introduceți o țintă Boost între 1 și 100."
     }
   },
   "entity": {
@@ -474,6 +476,11 @@
           "entry_missing": "Această mașină ChargePlan nu mai este configurată."
         }
       }
+    }
+  },
+  "exceptions": {
+    "source_unavailable": {
+      "message": "O sursă ChargePlan necesară nu este disponibilă: {entities}"
     }
   }
 }

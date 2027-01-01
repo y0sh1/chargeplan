@@ -174,7 +174,8 @@
       "entity_not_found": "Den valgte entitet findes ikke.",
       "invalid_domain": "Den valgte entitet har det forkerte domæne.",
       "entity_required": "Denne entitet er påkrævet.",
-      "already_configured": "Denne kombination af bil og lader er allerede sat op."
+      "already_configured": "Denne kombination af bil og lader er allerede sat op.",
+      "invalid_boost_target": "Angiv et Boost-mål mellem 1 og 100."
     },
     "abort": {
       "already_configured": "Denne kombination af bil og lader er allerede sat op.",
@@ -362,7 +363,8 @@
       "entity_not_found": "Den valgte entitet findes ikke.",
       "invalid_domain": "Den valgte entitet har det forkerte domæne.",
       "entity_required": "Denne entitet er påkrævet.",
-      "already_configured": "Denne kombination af bil og lader er allerede sat op."
+      "already_configured": "Denne kombination af bil og lader er allerede sat op.",
+      "invalid_boost_target": "Angiv et Boost-mål mellem 1 og 100."
     }
   },
   "entity": {
@@ -474,6 +476,11 @@
           "entry_missing": "Denne ChargePlan-bil er ikke længere konfigureret."
         }
       }
+    }
+  },
+  "exceptions": {
+    "source_unavailable": {
+      "message": "En påkrævet ChargePlan-kilde er utilgængelig: {entities}"
     }
   }
 }

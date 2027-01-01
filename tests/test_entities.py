@@ -59,7 +59,8 @@ async def test_entities_created_and_diagnostics(hass: HomeAssistant) -> None:
     await hass.async_block_till_done()
     assert hass.states.get("sensor.car_a_charging_mode").state == "unavailable"
     assert hass.states.get("binary_sensor.car_a_car_home_and_plugged_in").state == "unavailable"
-    assert coordinator.last_update_success is False
+    assert coordinator.last_update_success is True
+    assert hass.states.get("switch.car_a_planner_enabled").state != "unavailable"
 
     hass.states.async_set("sensor.car_a_soc", "40", {"unit_of_measurement": "%"})
     await coordinator.async_refresh()

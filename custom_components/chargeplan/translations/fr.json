@@ -174,7 +174,8 @@
       "entity_not_found": "L'entité sélectionnée n'existe pas.",
       "invalid_domain": "L'entité sélectionnée n'appartient pas au bon domaine.",
       "entity_required": "Cette entité est obligatoire.",
-      "already_configured": "Cette combinaison de voiture et de borne est déjà configurée."
+      "already_configured": "Cette combinaison de voiture et de borne est déjà configurée.",
+      "invalid_boost_target": "Saisissez une cible Boost entre 1 et 100."
     },
     "abort": {
       "already_configured": "Cette combinaison de voiture et de borne est déjà configurée.",
@@ -362,7 +363,8 @@
       "entity_not_found": "L'entité sélectionnée n'existe pas.",
       "invalid_domain": "L'entité sélectionnée n'appartient pas au bon domaine.",
       "entity_required": "Cette entité est obligatoire.",
-      "already_configured": "Cette combinaison de voiture et de borne est déjà configurée."
+      "already_configured": "Cette combinaison de voiture et de borne est déjà configurée.",
+      "invalid_boost_target": "Saisissez une cible Boost entre 1 et 100."
     }
   },
   "entity": {
@@ -474,6 +476,11 @@
           "entry_missing": "Cette voiture ChargePlan n'est plus configurée."
         }
       }
+    }
+  },
+  "exceptions": {
+    "source_unavailable": {
+      "message": "Une source ChargePlan requise est indisponible : {entities}"
     }
   }
 }
